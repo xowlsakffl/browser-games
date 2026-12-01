@@ -156,7 +156,7 @@ const catalog = [
   {
     endYear: 1323,
     era: '고려와 원의 교역기, 1323년',
-    place: '닝보에서 하카타로 가는 바닷길과 신안 앞바다',
+    place: '고려 신안 앞바다의 무역선',
     roles: ['선원', '짐꾼'],
     work: '도자기 꾸러미의 임자를 목간으로 구분하기, 짐칸에서 그릇이 서로 부딪히지 않게 살피기',
     detail: '화물에는 나무 꼬리표를 달았다. 한 배에 깨지기 쉬운 그릇과 무거운 동전이 함께 실렸다.',
@@ -372,18 +372,11 @@ export function shortRole(role,place) {
   return role;
 }
 
-export function drawContext(birth, random = Math.random) {
-  const year = Number(/^(\d{4})-\d{2}-\d{2}$/.exec(birth)?.[1] ?? 1);
-  const groups = new Map();
-  for (const entry of catalog) {
-    if (entry.endYear >= year) continue;
-    const period = periods.find(item => entry.endYear <= item.through);
-    if (!groups.has(period)) groups.set(period, []);
-    groups.get(period).push(entry);
-  }
-  const pick = items => items[Math.floor(random() * items.length)];
-  const period = pick([...groups.keys()]);
-  const {era,place,roles,work,detail,history,sources} = pick(groups.get(period));
-  const selectionNote = '태어난 해보다 앞선 배경을 대상으로 '+groups.size+'개 시대권에 같은 확률을 주어 뽑았습니다. 그중 '+period.label+'에서 뽑힌 일터가 이 이야기의 무대입니다.';
+export function drawContext(eraChoice,random=Math.random) {
+  const pick=items=>items[Math.floor(random()*items.length)];
+  const period=periods[eraChoice] || pick(periods);
+  const settings=catalog.filter(entry=>periods.find(item=>entry.endYear<=item.through)===period);
+  const {era,place,roles,work,detail,history,sources}=pick(settings);
+  const selectionNote=eraChoice===periods.length ? '시대를 맡겨 '+period.label+'의 '+place+'에서 이야기를 시작합니다.' : '선택한 시대는 '+period.label+'입니다. 이야기의 무대는 ‘'+place+'’입니다.';
   return {era,place,roles,work,detail,history,sources,period:period.key,selectionNote};
 }

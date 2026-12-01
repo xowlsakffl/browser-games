@@ -17,7 +17,7 @@ export function rememberCompleted(session) {
   try {
     const id = validId(session.requestId) ? session.requestId : crypto.randomUUID();
     if (!savedReading(id)) {
-      const snapshot = readingSnapshot(session.reading, session.scenePick, session.profile?.face?.observations);
+      const snapshot = readingSnapshot(session.reading, session.scenePick);
       const created = Number.isFinite(session.updated) ? session.updated : Date.now();
       localStorage.setItem(prefix + id, JSON.stringify({id, created, ...snapshot}));
     }

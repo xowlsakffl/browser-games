@@ -44,12 +44,12 @@ export function recordSections(reading, {pick, observations = [], references = [
   }
   const clues = reading.clues || [];
   const fortune = reading.fortune || clues.find(clue => clue.label === '전생에 쌓은 복')?.detail;
-  sections.push({heading: '내 성격에서 온 단서', body: reading.habitCue}, {heading: '이번 생에 돌아온 복', body: fortune});
+  sections.push({heading: '선택의 단서', body: reading.habitCue}, {heading: '이번 생에 돌아온 복', body: fortune});
   for (const clue of clues) {
     if (clue.label !== '전생에 쌓은 복') sections.push({heading: clue.label, body: clue.detail});
   }
   if (observations.length) {
-    sections.push({heading: '부위별 얼굴 측정값', body: observations.map(o => [o.name, o.reading].filter(Boolean).join(' · ')).join('\n')});
+    sections.push({heading: '이 기록에 보관한 단서', body: observations.map(o => [o.name, o.reading].filter(Boolean).join(' · ')).join('\n')});
   }
   sections.push({heading: '기록과 창작 사이', body: reading.history, sources: reading.sources}, ...references);
   return sections.filter(section => section.body || section.sources?.length);
@@ -63,11 +63,11 @@ function namedPairs(values, first, second) {
 }
 export function readingSnapshot(reading, pick, observations) {
   const fields = Object.fromEntries(readingFields.map(key => [key, string(reading[key])]));
-  return {reading: {...fields, reverseChoices: reading.reverseChoices === true, faceIndex: Number.isInteger(reading.faceIndex) ? reading.faceIndex : 0,
+  return {reading: {...fields, reverseChoices: reading.reverseChoices === true,
     paragraphs: Array.isArray(reading.paragraphs) ? reading.paragraphs.filter(p => typeof p === 'string') : [],
     clues: namedPairs(reading.clues,'label','detail'),
     sources: namedPairs(reading.sources,'label','url').filter(s => /^https:\/\//i.test(s.url))},
-    pick: ['choiceMade','choiceOther'].includes(pick) ? pick : 'skip', observations: namedPairs(observations,'name','reading').slice(0,4)};
+    pick: ['choiceMade','choiceOther'].includes(pick) ? pick : 'skip', ...(observations?.length ? {observations:namedPairs(observations,'name','reading').slice(0,4)} : {})};
 }
 
 const maxBytes = 96000;

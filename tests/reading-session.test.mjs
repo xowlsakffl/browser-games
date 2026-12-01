@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readSession, writeSession} from '../web/reading-session.js';
+import {readSession} from '../web/reading-session.js';
 
-test('opening a legacy draft removes the stored thumbnail and keeps the reading usable', t=>{
+test('legacy personal input is discarded while a completed story remains usable', t=>{
   const data=new Map();
   const previous=Object.getOwnPropertyDescriptor(globalThis,'sessionStorage');
   Object.defineProperty(globalThis,'sessionStorage',{configurable:true,value:{
@@ -19,11 +19,11 @@ test('opening a legacy draft removes the stored thumbnail and keeps the reading 
     draft:{values:{traits:['밥값 먼저 내기']},step:2,features:face,preview:'data:image/jpeg;base64,example',photoName:'private.jpg'}};
   data.set(key,JSON.stringify(legacy));
   const restored=readSession();
-  assert.deepEqual(restored.profile.face,{observations});
-  assert.deepEqual(restored.draft,{values:legacy.draft.values,step:2,features:{observations}});
+  assert.equal(restored.profile,undefined);
+  assert.deepEqual(restored.draft,{});
   assert.deepEqual(restored.reading,legacy.reading);
-  assert.equal(restored.updated,legacy.updated);
-  assert.deepEqual(JSON.parse(data.get(key)),restored);
-  writeSession(legacy);
-  assert.deepEqual(JSON.parse(data.get(key)).draft,restored.draft);
+  assert.doesNotMatch(data.get(key),/preview|photoName|observations|features|밥값/);
+  data.set(key,JSON.stringify({...legacy,stage:'running'}));
+  assert.equal(readSession(),null);
+  assert.equal(data.has(key),false);
 });

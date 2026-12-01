@@ -1,13 +1,9 @@
-import { describeProfile } from './profile.js';
-
-async function fetchReading(profile,context,signal,requestId) {
-  const {era,place,roles,work,detail,history} = context;
-  const candidates=[{era,place,roles,work,detail,history}];
+async function fetchReading(answers,signal,requestId) {
   let response;
   try {
     response=await fetch('./api/reading',{
       method:'POST',headers:{'Content-Type':'application/json','X-Reading-Id':requestId},
-      body:JSON.stringify({...describeProfile(profile),candidates}),signal
+      body:JSON.stringify({answers}),signal
     });
   } catch(error) {
     if(signal.aborted)throw error;
@@ -26,8 +22,7 @@ async function fetchReading(profile,context,signal,requestId) {
     throw error;
   }
   const reading=data.reading;
-  const clues=[{label:'시대 선택',detail:context.selectionNote},...reading.clues];
-  return {...reading,clues,era,place,history,period:context.period,sources:context.sources,reverseChoices:Math.random()<0.5,engine:'서버 AI'};
+  return {...reading,reverseChoices:Math.random()<0.5,engine:'서버 AI'};
 }
 
 function waitToRetry(ms,signal) {
@@ -42,10 +37,10 @@ function waitToRetry(ms,signal) {
   });
 }
 
-export async function generateReading(profile,context,signal,requestId,{onRecovery,allowRecovery=true}={}) {
+export async function generateReading(answers,signal,requestId,{onRecovery,allowRecovery=true}={}) {
   const id=requestId || crypto.randomUUID();
   try {
-    return await fetchReading(profile,context,signal,id);
+    return await fetchReading(answers,signal,id);
   } catch(error) {
     const delay=error.autoRetryAfterMs;
     if(signal.aborted || !allowRecovery || !Number.isFinite(delay) || delay<0 || delay>10000)throw error;
@@ -54,7 +49,7 @@ export async function generateReading(profile,context,signal,requestId,{onRecove
     onRecovery?.(nextId);
     await waitToRetry(delay,signal);
     signal.throwIfAborted();
-    return fetchReading(profile,context,signal,nextId);
+    return fetchReading(answers,signal,nextId);
   }
 }
 

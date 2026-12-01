@@ -1,43 +1,27 @@
 import { rememberCompleted } from './saved-readings.js';
 
-// This tab carries form fields and measurement descriptions between pages.
 const key = 'jeonsaeng.reading-session.v1';
 const maxAge = 60 * 60 * 1000;
-export const readingVersion = 2;
-
-export function clearSession() {
-  sessionStorage.removeItem(key);
-}
-
-function withoutLegacyPhoto(value) {
-  const draft=value?.draft;
-  if (!draft || !('preview' in draft || 'photoName' in draft)) return value;
-  const measurements = face => face?.observations ? {
-    observations:face.observations.map(({name,reading})=>({name,reading}))
-  } : null;
-  const clean={...value,draft:{values:draft.values,step:draft.step,features:measurements(draft.features)}};
-  if (value.profile) clean.profile={...value.profile,face:measurements(value.profile.face)};
-  return clean;
-}
+export const readingVersion = 3;
+export function clearSession(){sessionStorage.removeItem(key);}
 
 export function readSession() {
-  try {
-    const value = JSON.parse(sessionStorage.getItem(key));
-    if (value?.draft) {
-      // Migrate the last completed result even if its temporary input draft has expired.
-      const clean = rememberCompleted(withoutLegacyPhoto(value));
-      if (Date.now() - value.updated >= maxAge) { clearSession(); return null; }
-      if (clean!==value) {
-        clearSession();
-        sessionStorage.setItem(key,JSON.stringify(clean));
-      }
-      return clean;
+  try{
+    let value=JSON.parse(sessionStorage.getItem(key));
+    if(!value)return null;
+    if(value.version!==readingVersion){
+      clearSession();
+      if(value.stage!=='done' || !value.reading?.title)return null;
+      const {reading,savedId,scenePick,updated,requestId}=value;
+      value={version:readingVersion,stage:'done',draft:{},reading,savedId,scenePick,updated,requestId};
+      value=rememberCompleted(value);
+      sessionStorage.setItem(key,JSON.stringify(value));
     }
-    clearSession();
-  } catch {}
-  return null;
+    if(!value.draft || Date.now()-value.updated>=maxAge){clearSession();return null;}
+    return value;
+  }catch{return null;}
 }
 
-export function writeSession(value) {
-  sessionStorage.setItem(key, JSON.stringify({...withoutLegacyPhoto(value), updated: Date.now()}));
+export function writeSession(value){
+  sessionStorage.setItem(key,JSON.stringify({...value,version:readingVersion,updated:Date.now()}));
 }

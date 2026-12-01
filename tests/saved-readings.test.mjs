@@ -28,7 +28,7 @@ test('complete results outlive the tab, keep the original pick, and stay deleted
   const saved=savedReading(first.savedId);
   assert.equal(saved.pick,'choiceOther');
   assert.deepEqual(saved.reading.paragraphs,example.paragraphs);
-  assert.deepEqual(saved.observations,[{name:'코',reading:'측정 예시'}]);
+  assert.equal(saved.observations,undefined);
   assert.doesNotMatch(JSON.stringify(saved),/971231|old-thumbnail|raw-form-field|raw-coordinates/);
   removeSavedReading(first.savedId);
   rememberCompleted(first);

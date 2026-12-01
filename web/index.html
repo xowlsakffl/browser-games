@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f5ec">
-  <meta name="description" content="전생록은 얼굴 사진과 생년월일, 성격을 단서로 나만의 이야기를 쓰는 전생 사이트입니다. AI 전생 테스트로 내가 살았을 시대와 직업, 결정적인 순간의 선택과 결말을 펼쳐보세요.">
-  <title>전생록 | 얼굴과 성격으로 보는 AI 전생 테스트</title>
+  <meta name="description" content="전생록은 여덟 가지 선택을 바탕으로 한국사 속 나만의 이야기를 쓰는 전생 사이트입니다. AI 전생 테스트로 내가 살았을 시대와 직업, 결정적인 순간의 선택과 결말을 펼쳐보세요.">
+  <title>전생록 | 한국사에서 찾는 나의 전생 | AI 전생 테스트</title>
   <link rel="canonical" href="https://jeonsaengrok.com/">
   <meta name="google-adsense-account" content="ca-pub-9112551758734193">
   <meta name="google-site-verification" content="jHCZ-8zuMvqIpJNCYDm5NDZZ39JSHHduAPQJS6K28FI">
@@ -17,7 +17,7 @@
   <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"WebSite","@id":"https://jeonsaengrok.com/#website","url":"https://jeonsaengrok.com/","name":"전생록","alternateName":"前生錄","inLanguage":"ko"}
   </script>
-  <meta property="og:title" content="전생록 | 얼굴과 성격으로 보는 AI 전생 테스트">
+  <meta property="og:title" content="전생록 | 한국사에서 찾는 나의 전생 | AI 전생 테스트">
   <meta property="og:description" content="내가 살았을 시대와 직업을 펼쳐보세요. 이야기 속 갈림길에서 지금의 내가 고른 답과 전생 인물이 내린 선택을 비교할 수 있어요.">
   <meta property="og:image" content="https://jeonsaengrok.com/assets/era-joseon.jpg">
   <meta property="og:url" content="https://jeonsaengrok.com/">
@@ -44,8 +44,8 @@
       <section class="hero" aria-labelledby="heroTitle">
         <div class="wrap hero-inner">
           <div class="hero-copy">
-            <h1 id="heroTitle">나의 전생 직업은<br>무엇이었을까<span class="hero-question">?</span></h1>
-            <p>전생록은 내 얼굴과 성격을 단서로 이야기를 쓰는 전생 사이트예요.<br>구석기 강가에서 서울역 매표소까지, 나는 결정적인 순간에 어떤 선택을 했을까요?</p>
+            <h1 id="heroTitle">나의 전생 직업은 <br>무엇이었을까<span class="hero-question">?</span></h1>
+            <p><span class="hero-teaser">네 사람이 나눌 식량이 세 몫뿐이라면, 누구부터 챙길 건가요?<br></span>여덟 번의 선택을 따라 AI가 한국사 속 당신의 직업과 그날의 결말을 씁니다.</p>
           </div>
         </div>
       </section>
@@ -53,68 +53,16 @@
         <section class="work-area" aria-labelledby="workTitle">
           <div class="section-title">
             <div class="heading-wrap"><i data-icon="book"></i><h2 id="workTitle">내 전생 찾기</h2></div>
-            <div class="steps" aria-label="입력 단계"><span id="progressOne" class="current"><b>1</b> 얼굴과 뿌리</span><span class="step-line"></span><span id="progressTwo"><b>2</b> 지금의 나</span></div>
           </div>
-          <form class="form-card" id="profileForm" novalidate>
-            <div id="firstStep">
-              <p id="availability" class="service-note" role="status" hidden>지금은 새 풀이를 쉬고 있습니다. <a href="./records.html">시대별 전생 이야기 읽기</a></p>
-              <div class="card-heading"><h3 tabindex="-1" id="firstTitle">얼굴과 뿌리</h3><span class="step-count">1 / 2</span></div>
-              <p class="form-intro">얼굴 사진과 태어난 날, 성씨와 본관을 알려주세요.</p>
-              <div class="field photo-field">
-                <label for="portrait">얼굴 사진 <em>*</em></label>
-                <div id="dropzone" class="upload-zone">
-                  <label for="portrait" class="upload-trigger" id="uploadTrigger">
-                    <span class="face-symbol"><i data-icon="face"></i></span>
-                    <span><strong>얼굴 사진 올리기</strong><small>정면 사진을 선택하거나 여기에 놓아주세요.</small></span>
-                    <span class="plus" aria-hidden="true">＋</span>
-                  </label>
-                  <div id="uploaded" class="uploaded" hidden>
-                    <span class="face-symbol" aria-hidden="true"><i data-icon="lock"></i></span>
-                    <div class="uploaded-copy"><strong id="photoTitle"></strong><small id="photoStatus" role="status"></small></div>
-                    <button type="button" class="icon-btn remove" id="photoRemove" aria-label="얼굴 분석 초기화"><i data-icon="close"></i></button>
-                  </div>
-                  <input type="file" accept="image/jpeg,image/png,image/webp" id="portrait" class="file-input" aria-describedby="photoHelp">
-                </div>
-                <div class="field-help" id="photoHelp"><i data-icon="lock"></i><span>얼굴 사진은 저장하거나 서버로 보내지 않아요. 이 기기에서 분석한 뒤 사진 데이터는 바로 지워요.</span><span class="file-spec">JPG · PNG · WEBP, 최대 12MB</span></div>
-              </div>
-              <div class="field"><label for="birth">생년월일 <em>*</em></label><input id="birth" name="birth" type="text" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" placeholder="예) 960517" aria-describedby="birthHint" required><small id="birthHint" class="field-help" aria-live="polite">연·월·일 순서로 숫자 6자리를 입력해주세요.</small></div>
-              <div class="field"><label for="clan">본관 <span class="optional">선택</span></label><input type="text" id="clan" name="clan" maxlength="32" placeholder="예) 김해"></div>
-              <div class="field"><label for="surname">성씨 <em>*</em></label><input type="text" id="surname" name="surname" maxlength="16" placeholder="예) 김" required></div>
-              <p id="errOne" class="error" role="alert" hidden></p>
-              <button type="submit" class="primary wide" id="nextBtn">다음 단계</button>
-            </div>
-            <div id="secondStep" hidden>
-              <div class="card-heading"><h3 tabindex="-1" id="secondTitle">지금의 나</h3><span class="step-count">2 / 2</span></div>
-              <p class="form-intro">지금의 살림과 생업은 전생에 쌓은 복으로, 평소 버릇은 이야기 속 선택으로 풀이합니다.</p>
-              <div class="row">
-                <div class="field"><label for="wealth">내 재산 <em>*</em></label>
-                  <select id="wealth" required><option value="" disabled selected>순자산 구간 선택</option><option value="debt">빚이 더 많음</option><option value="under50">0원 이상 ~ 5천만 원 미만</option><option value="to200">5천만 원 ~ 2억 원 미만</option><option value="to500">2억 원 ~ 5억 원 미만</option><option value="to1000">5억 원 ~ 10억 원 미만</option><option value="over1000">10억 원 이상</option><option value="private">밝히지 않을래요</option></select>
-                </div>
-                <div class="field"><label for="family">집안 형편 <em>*</em></label>
-                  <select id="family" required><option value="" disabled selected>자란 집의 형편 선택</option><option value="struggle">살림이 빠듯했어요</option><option value="modest">대체로 평범했어요</option><option value="comfortable">비교적 여유로웠어요</option><option value="affluent">매우 넉넉했어요</option><option value="private">밝히지 않을래요</option></select>
-                </div>
-              </div>
-              <div class="field"><label for="job">직업 <em>*</em></label><input type="text" id="job" maxlength="90" required aria-describedby="jobHint" placeholder="직업을 입력해주세요"><small id="jobHint" class="field-help">현재 직업이 없으면 ‘무직’이라고 적어주세요.</small></div>
-              <fieldset class="personality-field" aria-describedby="traitHelp">
-                <legend>내 성격 <em>*</em></legend>
-                <p id="traitHelp">상황별로 평소 내 모습과 닮은 말을 골라주세요. 여러 개를 고르거나 직접 적어도 돼요.</p>
-                <div class="trait-picker">
-                  <div class="trait-tabs" id="traitTabs" role="tablist" aria-label="행동 주제"></div>
-                  <div id="traitPanels"></div>
-                  <div class="trait-selection">
-                    <span id="traitCount" role="status">고른 행동 0개</span>
-                    <div id="chosenTraits" aria-label="선택한 행동"></div>
-                  </div>
-                </div>
-                <label class="trait-note-label" for="personality">내 말로 적기</label>
-                <textarea id="personality" rows="2" maxlength="260" placeholder="예) 친구들 밥값은 제가 내는데, 곤란한 부탁을 받으면 답장을 미뤄요."></textarea>
-              </fieldset>
-              <small class="field-help">이야기를 펼치면 얼굴 비율을 설명한 문장과 입력한 직업·성격 등 풀이 단서를 OpenAI에 보냅니다. 사진과 생년월일 여섯 자리는 전송하지 않아요.</small>
-              <small class="field-help">새 AI 집필은 하루 최대 2회이며, 일시적인 AI 오류가 나면 남은 한도 안에서 한 번 자동으로 다시 시도해요. 같은 인터넷 연결에서는 횟수를 공유해요. 공개 이야기는 언제든 읽을 수 있어요.</small>
-              <p id="errTwo" class="error" role="alert" hidden></p>
-              <small class="field-help">완성된 풀이는 이 브라우저의 ‘내 전생 목록’에 보관돼요.</small>
-              <div class="actions"><button type="button" class="secondary" id="backBtn">이전 단계</button><button type="submit" class="primary" id="revealBtn"><i data-icon="book"></i> 내 전생 펼치기</button></div>
-            </div>
+          <form class="form-card survey-card" id="surveyForm">
+            <p id="availability" class="service-note" role="status" hidden>지금은 새 풀이를 쉬고 있습니다. <a href="./records.html">시대별 전생 이야기 읽기</a></p>
+            <div class="survey-progress"><span id="surveyCount">1 / 8</span><span id="remaining">남은 질문 8개</span></div>
+            <progress id="surveyMeter" value="0" max="8" aria-label="응답한 문항"></progress>
+            <h3 id="questionTitle" tabindex="-1" aria-describedby="remaining">어느 시대의 문을 열어볼까요?</h3>
+            <div id="answers" role="group" aria-labelledby="questionTitle"></div>
+            <div class="survey-actions"><button type="button" id="previous" class="secondary" hidden>이전 질문</button><button type="submit" id="generate" class="primary" hidden>내 전생 펼치기</button></div>
+            <p id="formNotice" role="status"></p>
+            <noscript>전생 설문에는 자바스크립트가 필요해요. <a href="./records.html">공개 이야기 읽기</a></noscript>
           </form>
         </section>
         <aside class="aside">

@@ -2,36 +2,27 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { api } from '../worker/api.mjs';
 import { localD1 } from './local-d1.mjs';
-import { describeProfile } from '../web/profile.js';
+import { questions, validAnswers } from '../web/survey.js';
 import { generateReading } from '../web/reading.js';
 import { drawContext, shortRole } from '../web/history.js';
-import { describePersonality, traitGroups } from '../web/traits.js';
-
-const base = {
-  birth:'1997-06-15', season:'여름', surname:'김', clan:'김해',
-  personality:'제 차례를 기다리지만 친구 부탁을 거절하기는 어렵습니다.',
-  job:'개발자', wealthLabel:'2억 원 ~ 5억 원 미만', familyLabel:'대체로 평범했어요',
-  face:{observations:['코','턱','눈 사이','눈썹'].map(reading=>({reading}))},
-};
+const base=[2,0,1,0,1,1,2,0];
 const generated = {
   title:'갈림길에서', role:'짐꾼', summary:'누구의 짐을 먼저 나를지 정하는 날입니다.',
   opening:'당신은 짐을 나를 차례를 기다렸습니다.', deed:'당신은 기다리던 이에게 자기 차례를 내주었습니다.',
   choiceMade:'뒤에 선 이에게 차례를 내준다', choiceOther:'내 짐부터 배에 싣는다',
-  habitCue:'친구 부탁을 거절하기는 어렵습니다.',
+  habitCue:'가장 지친 사람부터 챙긴다',
   middle:'그는 해가 지기 전에 집에 닿았습니다.', ending:'그다음 날에는 그가 당신의 짐을 받아 들었습니다.',
   crossroads:'뱃사공이 빈자리 하나를 가리켰습니다.', consequence:'배가 떠난 뒤 당신의 짐은 강가에 남았습니다.',
   later:'이제는 두 사람이 번갈아 먼저 배에 올랐습니다.', keepsake:'닳은 짐끈',
   keepsakeStory:'짐끈을 건네받은 동무가 자기 짐에 둘렀습니다.', otherOutcome:'먼저 탔다면 동무는 강가에서 하룻밤을 더 보냈을 겁니다.',
-  presentFortune:'개발자로 일하는 지금, 급한 날이면 먼저 자리를 비워 주는 동료가 곁에 있습니다.',
-  faceIndex:0, focusFace:'그 짐이 오가던 날입니다.', focusHabit:'누구 차례인지 따져 보았습니다.', focusBirth:'',
+  presentFortune:'급한 날이면 먼저 자리를 비워 주는 동료가 곁에 있습니다.',
+  focusHabit:'급한 동료의 짐을 챙겼습니다.',
 };
 
-function makeRequest(profile) {
-  const {era,place,work,detail,history}=drawContext(profile.birth,()=>0.25);
-  const candidates=[{era,place,work,detail,history}];
+function makeRequest(answers,extra={}) {
   return new Request('https://site.test/api/reading',{
     method:'POST',headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({...describeProfile(profile),candidates}),
+    body:JSON.stringify({answers,...extra}),
   });
 }
 async function run(profile, story=generated) {
@@ -49,13 +40,14 @@ async function run(profile, story=generated) {
   return {input,reading,schema};
 }
 
-test('the job and both disclosed bands reach the model together, independently of the historical setting', async ()=>{
-  const {input,reading}=await run(base);
-  const changed=await run({...base,job:'택배 기사',wealthLabel:'빚이 더 많음',familyLabel:'매우 넉넉했어요'});
-  assert.deepEqual(input.presentLife,{job:base.job,wealth:base.wealthLabel,family:base.familyLabel});
-  assert.deepEqual(changed.input.setting,input.setting);
-  assert.equal(input.setting.history,drawContext(base.birth,()=>0.25).history);
-  assert.deepEqual(changed.input.presentLife,{job:'택배 기사',wealth:'빚이 더 많음',family:'매우 넉넉했어요'});
+test('only selected responses and an editorial Korean setting reach the writer',async()=>{
+  const {input,reading,schema}=await run(base);
+  assert.deepEqual(Object.keys(input).sort(),['answers','setting']);
+  assert.deepEqual(input.answers,questions.map((q,i)=>({question:q.title,answer:q.options[base[i]]})));
+  assert.equal(reading.period,'joseon');
+  assert.equal(input.setting.history,reading.history);
+  assert.deepEqual(schema.properties.role.enum,input.setting.roles);
+  assert.ok(reading.sources.length);
   const [fortune]=reading.clues.filter(clue=>clue.label==='전생에 쌓은 복');
   assert.ok(fortune.detail.includes(generated.deed));
   assert.deepEqual(reading.paragraphs,[
@@ -95,11 +87,11 @@ test('a deed echoed by the model appears just once before the present-day scene'
 });
 
 test('the full card survives truncation in optional annotations, while incomplete scenes and refusals do not',async t=>{
-  const {habitCue,focusBirth,...required}=generated;
+  const {habitCue,...required}=generated;
   const complete=JSON.stringify(required).slice(0,-1);
   const cases=[
     [complete+',"habitCue":"도중에', 'max_output_tokens',200],
-    [complete+',"habitCue":'+JSON.stringify(habitCue)+',"focusBirth":"계절', 'max_output_tokens',200],
+    [complete+',"habitCue":'+JSON.stringify(habitCue), 'max_output_tokens',200],
     ['{"title":"끝난 제목","opening":"미완성 본문', 'max_output_tokens',502],
     [complete+',"habitCue":"도중에','content_filter',422],
   ];
@@ -148,7 +140,7 @@ test('the loading flow recovers with the same input while each upstream attempt 
         : Response.json({output:[{content:[{type:'output_text',text:JSON.stringify(generated)}]}]});
     });
   });
-  const reading=await generateReading(base,drawContext(base.birth,()=>0.25),new AbortController().signal,crypto.randomUUID());
+  const reading=await generateReading(base,new AbortController().signal,crypto.randomUUID());
   assert.equal(reading.title,generated.title);
   assert.equal(inputs.length,2);
   assert.equal(inputs[0],inputs[1]);
@@ -163,7 +155,7 @@ test('lost browser responses reuse the same ID and recovery stops after a single
     throw new TypeError('network interrupted');
   });
   const id=crypto.randomUUID();
-  await assert.rejects(generateReading(base,drawContext(base.birth),new AbortController().signal,id));
+  await assert.rejects(generateReading(base,new AbortController().signal,id));
   assert.deepEqual(ids,[id,id]);
 });
 
@@ -173,7 +165,7 @@ test('leaving the loading page cancels a pending recovery',async t=>{
     calls++;
     return Response.json({error:'다시 연결',autoRetryAfterMs:1000},{status:503});
   });
-  await assert.rejects(generateReading(base,drawContext(base.birth),controller.signal,crypto.randomUUID(),{
+  await assert.rejects(generateReading(base,controller.signal,crypto.randomUUID(),{
     onRecovery:()=>controller.abort(),
   }),{name:'AbortError'});
   assert.equal(calls,1);
@@ -218,7 +210,7 @@ test('all 34 settings have simple occupation names and every eligible period has
   for (let i=0; i<100; i++) {
     for (let j=0; j<20; j++) {
       const sample=[(i+0.5)/100,(j+0.5)/20];
-      const {place,period,roles}=drawContext('2024-01-01',()=>sample.shift());
+      const {place,period,roles}=drawContext(5,()=>sample.shift());
       assert.ok(roles.length && roles.every(role=>/^[가-힣]{1,10}$/.test(role)));
       visited.add(place);
       counts.set(period,(counts.get(period)||0)+1);
@@ -227,80 +219,25 @@ test('all 34 settings have simple occupation names and every eligible period has
   assert.equal(visited.size,34);
   assert.deepEqual([...counts.values()],[400,400,400,400,400]);
   for(const side of ['수나라 군대','거란군','여진 마을','일본군'])assert.ok([...visited].some(place=>place.includes(side)));
-  assert.match(drawContext(base.birth,()=>0).era,/구석기/);
-  assert.match(drawContext('1900-01-01',()=>0.999).era,/1898/);
-  assert.match(drawContext('1996-03-01',()=>0.999).era,/1983/);
-  assert.match(drawContext('2024-03-01',()=>0.999).era,/2023/);
-});
-
-test('the current client constrains the writer and the returned card to the short roles for the selected setting',async ()=>{
-  const body=await makeRequest(base).json();
-  body.candidates[0].roles=['병사'];
-  const db=localD1();
-  try {
-    const response=await api(new Request('https://site.test/api/reading',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}),{DB:db,OPENAI_API_KEY:'test'},async(_url,options)=>{
-      const payload=JSON.parse(options.body);
-      assert.deepEqual(JSON.parse(payload.input).setting.roles,['병사']);
-      assert.deepEqual(payload.text.format.schema.properties.role.enum,['병사']);
-      return Response.json({output:[{content:[{type:'output_text',text:JSON.stringify({...generated,role:'젖은 말을 돌보는 병사'})}]}]});
-    });
-    assert.equal(response.status,200);
-    assert.equal((await response.json()).reading.role,'병사');
-  } finally {db.close();}
+  assert.match(drawContext(0,()=>0).era,/구석기/);
+  assert.match(drawContext(4,()=>0.999).era,/2023/);
+  assert.deepEqual([0,1,2,3,4].map(i=>drawContext(i).period),['early','ancient','joseon','modern','recent']);
   assert.equal(shortRole('품삯을 셈하는 서기','수원 화성'),'서기');
-  assert.equal(shortRole('벽보를 붙이는 사람','서울 여의도 방송국 앞, 이산가족을 찾는 벽보가 붙은 광장'),'자원봉사자');
 });
 
-test('changing personality reaches the writer while the same independent draw keeps its setting', async ()=>{
-  const a=await run(base);
-  const personality='내 잘못을 말하기 전에 친구 밥값부터 냅니다.';
-  const b=await run({...base,personality});
-  assert.deepEqual(a.input.setting,b.input.setting);
-  assert.equal(b.input.personality,personality);
-  assert.equal(b.reading.habitCue,'');
+test('every answer reaches the writer and only a selected behavior can be the quoted clue',async()=>{
+  const changed=[...base];changed[6]=0;
+  const {input,reading}=await run(changed,{...generated,habitCue:'입력하지 않은 말'});
+  assert.equal(input.answers[6].answer,questions[6].options[0]);
+  assert.equal(reading.habitCue,'');
 });
 
-test('private financial fields are omitted and unemployed is a valid occupation', async ()=>{
-  const partial=await run({...base,wealthLabel:'밝히지 않을래요',familyLabel:''});
-  assert.deepEqual(partial.input.presentLife,{job:'개발자'});
-  const hidden=await run({...base,job:' 무직 ',wealthLabel:'',familyLabel:'비공개'});
-  assert.deepEqual(hidden.input.presentLife,{job:'무직'});
-  assert.ok(hidden.reading.clues.some(clue=>clue.label==='전생에 쌓은 복'));
-});
-
-test('missing, empty and whitespace-only occupations cannot start generation', async ()=>{
+test('invalid, missing and legacy fields are rejected before quota or model access',async()=>{
   let calls=0;
-  for(const job of [undefined,'','   ','　']){
-    const response=await api(makeRequest({...base,job}),{OPENAI_API_KEY:'test'},async()=>{calls++;});
-    assert.equal(response.status,422);
-    assert.match((await response.json()).error,/직업/);
-  }
+  const requests=[makeRequest(undefined),makeRequest([...base,1]),makeRequest(base.slice(1)),makeRequest([9,...base.slice(1)]),makeRequest(['이름',...base.slice(1)]),makeRequest(base,{candidates:[]}),makeRequest(base,{job:'비공개'}),makeRequest(null,{face:['측정값']})];
+  for(const req of requests)assert.equal((await api(req,{OPENAI_API_KEY:'test'},()=>{calls++})).status,422);
+  assert.equal(validAnswers(Array(8)),false);
   assert.equal(calls,0);
-});
-
-test('all behavior badges and a full free-text note reach the model together with the job', async ()=>{
-  const traits = traitGroups.flatMap(group => group.traits);
-  const labels = traits.map(([label]) => label);
-  assert.equal(new Set(labels).size,labels.length);
-  const note = '가'.repeat(260);
-  const personality = describePersonality(note,labels);
-  const {input} = await run({...base,personality});
-  assert.equal(input.personality,[note,...traits.map(([,sentence])=>sentence)].join(' '));
-  assert.equal(input.presentLife.job,base.job);
-});
-
-test('a note containing a badge sentence stays intact when the badge is selected or removed', ()=>{
-  const [label,sentence] = traitGroups[0].traits[0];
-  const note = '저는 '+sentence+' 가끔은 혼자 있고 싶어요.';
-  assert.equal(describePersonality(note,[label]),note);
-  assert.equal(describePersonality(note,[]),note);
-});
-
-test('legacy badge choices keep their meaning and aliases do not duplicate the description', ()=>{
-  assert.equal(describePersonality('직접 쓴 말',['마감 몰아치기','마감 직전에 몰아서 해요']), '직접 쓴 말 시간이 넉넉할 땐 미루다가 마감이 닥쳐야 집중해요.');
-  const aliases = traitGroups.flatMap(group=>group.traits.flatMap(([, , ...aliases])=>aliases));
-  assert.equal(new Set(aliases).size,40);
-  assert.equal(aliases.length,40);
 });
 
 test('a declined input lets the reader return to the form', async ()=>{

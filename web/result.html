@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#f8f5ec">
   <meta name="robots" content="noindex">
   <meta name="referrer" content="no-referrer">
-  <meta name="description" content="얼굴 관상과 생년월일, 성씨와 삶의 단서를 엮어 나만의 전생 이야기와 풀이를 읽어 보세요.">
+  <meta name="description" content="여덟 번의 선택으로 쓴 한국사 속 나의 전생과 그 결말을 읽어보세요.">
   <title>전생록 — 전생 인물첩</title>
   <link rel="icon" href="./assets/seal.svg" type="image/svg+xml">
   <link rel="preload" as="font" href="./assets/myeongjo-entry.woff2" type="font/woff2" crossorigin>
@@ -41,7 +41,7 @@
           <button type="button" id="saveRecord"><i data-icon="book"></i>전체 기록 이미지 저장</button>
           <button type="button" id="shareRecord"><i data-icon="share"></i>공유하기</button>
         </div>
-        <p class="record-share-note">공유 링크를 받은 사람은 결말과 성격·재산 등 개인 풀이 근거까지 볼 수 있어요.</p>
+        <p class="record-share-note">공유 링크를 받은 사람은 결말과 내 선택이 이야기에 쓰인 대목까지 볼 수 있어요.</p>
         <p id="resultMessage" role="status"></p>
         <input id="manualCopy" type="text" readonly hidden aria-label="전체 기록 공유 링크">
         <article class="reading-paper">
@@ -61,7 +61,7 @@
           </div>
         </article>
         <section id="fortuneCard" class="fortune-card" aria-labelledby="fortuneHeading" hidden>
-          <span class="fortune-seal" aria-hidden="true">福</span><div><h2 id="fortuneHeading">이번 생에 돌아온 복</h2><p id="fortuneText"></p><div id="fortuneSource"></div></div>
+          <span class="fortune-seal" aria-hidden="true">福</span><div><h2 id="fortuneHeading">이번 생에 돌아온 복</h2><p id="fortuneText"></p></div>
         </section>
         <details id="explain" class="explain"><summary><i data-icon="scroll"></i>왜 이런 전생이 나왔을까?<span class="chevron"></span></summary><dl id="clues"></dl></details>
         <section class="history"><h2>기록과 창작 사이</h2><p id="historyText"></p><div id="sourceLinks"></div></section>
@@ -72,28 +72,6 @@
 
     <section id="unavailableRecord" class="public-reading" hidden><h1 id="unavailableTitle">공유 기록을 열 수 없어요</h1><p id="unavailableHelp">받은 링크가 끝까지 복사됐는지 확인해주세요.</p><a class="friend-start" href="./#past-lives">내 전생 목록으로</a></section>
   </main>
-  <template id="measurementDiagram">
-    <svg viewBox="0 0 200 145" class="measurement-diagram" role="img" aria-label="측정 부위를 표시한 얼굴 도식">
-      <g fill="none" stroke="#756c55" stroke-width="2" stroke-linecap="round">
-        <path d="M64 57 Q61 11 100 11 Q139 11 136 57 Q137 93 120 117 Q108 132 100 133 Q92 132 80 117 Q63 93 64 57Z"/>
-        <path d="M73 54 Q80 50 91 54 M109 54 Q119 50 127 54 M73 63 Q82 58 91 63 M109 63 Q118 58 127 63 M100 66 L96 82 Q101 86 106 82 M88 103 Q100 107 112 103"/>
-      </g>
-    </svg>
-  </template>
-  <template id="fortuneReference">
-    <details class="clue-reference"><summary>‘복’이라는 풀이의 출처</summary>
-      <p>초기 불교 경전 MN 135에는 수행자에게 음식과 옷을 베푼 사람이 인간으로 다시 태어날 때 재물이 풍족해진다는 가르침이 있습니다. 오늘의 직업·재산·집안 형편에서 이 인물이 무엇을 베풀었는지 떠올리는 부분은 전생록의 창작입니다.</p>
-      <a href="https://www.dhammatalks.net/suttacentral/sc2016/sc/ko/mn135.html" target="_blank" rel="noopener noreferrer">MN 135 「업의 분별에 관한 짧은 설법」 한국어로 읽기</a>
-    </details>
-  </template>
-  <template id="faceReference">
-    <details class="clue-reference"><summary>관상 문헌과 사진 측정의 근거</summary>
-      <p>『마의상법』 상권에서 코는 재물을 상징합니다. 원문에서 명궁은 두 눈썹 사이이고, 전생록이 재는 눈 간격은 양쪽 눈 안쪽 끝 사이의 거리입니다. 얼굴 너비 몇 퍼센트에 특정 전생을 배정하는 기준은 이 대목에 없습니다.</p>
-      <a href="https://gongu.copyright.or.kr/webview/result/disk1/newdata/2014/97/CLS1/digi_9086064_0120140925.files/33.png" target="_blank" rel="noopener noreferrer">국회도서관 제공 『마의상법』 상권 33면 보기</a>
-      <p>같은 사람의 사진을 여러 장 보여 줬을 때, 사진에 따라 첫인상 평가가 사람 사이의 차이만큼 크게 달라지기도 했습니다.</p>
-      <a href="https://pubmed.ncbi.nlm.nih.gov/24866921/" target="_blank" rel="noopener noreferrer">토도로프·포터의 얼굴 사진 실험 읽기 (2014)</a>
-    </details>
-  </template>
-  <footer class="footer"><div class="wrap"><a class="foot-brand" href="./#home">전생록 <span>前生錄</span></a><span>역사와 전통 관상에서 영감을 얻은 창작 이야기</span></div></footer>
+  <footer class="footer"><div class="wrap"><a class="foot-brand" href="./#home">전생록 <span>前生錄</span></a><span>한국사 기록과 선택에서 시작한 창작 이야기</span></div></footer>
 </body>
 </html>

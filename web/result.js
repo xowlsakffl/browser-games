@@ -9,7 +9,7 @@ const $ = id => document.getElementById(id);
 let activeReading = null;
 let activeExample = false;
 let activePick = null;
-let faceObservations = [];
+let archivedObservations = [];
 let savingCard = false;
 let sharedView = false;
 let savedView = false;
@@ -22,32 +22,6 @@ function showProse(id,text) {
   const paragraphs=(text || '').trim().split(/\n\s*\n/).filter(Boolean);
   $(id).replaceChildren(...paragraphs.map(paragraph=>node('p',paragraph)));
 }
-function makeFaceGuide(observations, selectedIndex) {
-  const details=node('details',undefined,'face-guide');
-  details.append(node('summary','부위별 측정값 보기'));
-  const box=node('div',undefined,'face-guide-frame');
-  box.append($('measurementDiagram').content.cloneNode(true));
-  const positions=[[50,57],[50,90],[50,43],[60,36]];
-  const note=node('p',undefined,'face-note'),tabs=node('div',undefined,'face-tabs');
-  note.setAttribute('aria-live','polite');
-  const buttons=[],markers=[];
-  observations.forEach(({name,reading},i)=>{
-    const pin=node('span',String(i+1),'pin'), button=node('button',(i+1)+' '+name);
-    pin.setAttribute('aria-hidden','true');
-    pin.style.left=positions[i][0]+'%';
-    pin.style.top=positions[i][1]+'%';
-    button.type='button';
-    button.addEventListener('click',()=>{
-      buttons.forEach((b,j)=>{b.setAttribute('aria-pressed',String(j===i));markers[j].hidden=j!==i;});
-      note.textContent=reading;
-    });
-    buttons.push(button);markers.push(pin);box.append(pin);tabs.append(button);
-  });
-  (buttons[selectedIndex] ?? buttons[0]).click();
-  details.append(box,tabs,note);
-  return details;
-}
-
 const periodKeys = ['early','ancient','joseon','modern','recent'];
 function eraImage(period) {
   return periodKeys.includes(period) ? './assets/era-'+period+'.jpg' : './assets/landscape.jpg';
@@ -76,7 +50,6 @@ function revealScene(pick,fromButton=false) {
   }
 }
 $('skipChoice').addEventListener('click',()=>revealScene('skip',true));
-$('fortuneSource').append($('fortuneReference').content.cloneNode(true));
 
 function showReading(record,isExample,session,view = 'own') {
   const reading={...record,role:shortRole(record.role,record.place)};
@@ -89,7 +62,7 @@ function showReading(record,isExample,session,view = 'own') {
   activeReading = reading;
   activeExample = isExample;
   activePick=null;
-  faceObservations=isExample ? [] : session?.profile?.face?.observations || [];
+  archivedObservations=session?.observations || [];
   $('manualCopy').hidden=true;
   $('resultBack').hidden=shared;
   $('resultView').hidden = false;
@@ -104,7 +77,7 @@ function showReading(record,isExample,session,view = 'own') {
   showProse('sceneOpening',opening);
   showProse('sceneDeed',action);
   $('habitEcho').hidden=!reading.habitCue;
-  $('habitEcho').textContent=reading.habitCue ? '내 성격에서 온 단서 · “'+reading.habitCue+'”' : '';
+  $('habitEcho').textContent=reading.habitCue ? '선택의 단서 · “'+reading.habitCue+'”' : '';
   showProse('sceneEnding',ending.join('\n\n'));
   $('keepsakeSection').hidden=!(reading.keepsake && reading.keepsakeStory);
   $('keepsakeTitle').textContent='당신이 남긴 물건 · '+(reading.keepsake || '');
@@ -133,18 +106,14 @@ function showReading(record,isExample,session,view = 'own') {
   $('clues').replaceChildren(...reading.clues.filter(clue=>clue.label!=='전생에 쌓은 복').map(clue=>{
     const div=node('div',undefined,'clue');
     const description=node('dd',clue.detail);
-    if (clue.label==='얼굴 관상') description.append($('faceReference').content.cloneNode(true));
-    const measurements=faceObservations;
-    if (clue.label==='얼굴 관상' && !isExample && measurements?.length===4) {
-      if(expanded){
-        const list=node('ul');
-        for(const item of measurements)list.append(node('li',item.name+' · '+item.reading));
-        description.append(list);
-      }else description.append(makeFaceGuide(measurements,reading.faceIndex));
-    }
     div.append(node('dt',clue.label),description);
     return div;
   }));
+  if(archivedObservations.length){
+    const details=node('div',undefined,'clue');
+    details.append(node('dt','이 기록에 보관한 단서'),node('dd',archivedObservations.map(o=>o.name+' · '+o.reading).join(' / ')));
+    $('clues').append(details);
+  }
   $('historyText').textContent=reading.history;
   $('sourceLinks').replaceChildren(...reading.sources.filter(s=>/^https:\/\//.test(s.url)).map(s=>{const a=node('a',s.label);a.href=s.url;a.target='_blank';a.rel='noopener noreferrer';return a;}));
   $('resultBack').querySelector('span').textContent=savedView?'내 전생 목록으로':isExample?'풀이로 돌아가기':'입력 수정하기';
@@ -242,13 +211,7 @@ $('saveRecord').addEventListener('click',async()=>{
   $('saveRecord').disabled=true;
   $('resultMessage').textContent='전체 기록을 이미지로 만들고 있어요.';
   try{
-    const references=['faceReference','fortuneReference'].map(id=>{
-      const template=$(id).content;
-      return {heading:template.querySelector('summary').textContent,
-        body:[...template.querySelectorAll('p')].map(p=>p.textContent).join('\n\n'),
-        sources:[...template.querySelectorAll('a')].map(a=>({label:a.textContent,url:a.href}))};
-    });
-    const blob=await recordImage(reading,{pick:activePick,observations:faceObservations,references});
+    const blob=await recordImage(reading,{pick:activePick,observations:archivedObservations});
     const title=reading.title.replace(/[<>:"/\\|?*\u0000-\u001f]/g,' ').trim().slice(0,72);
     downloadFile(blob,'전생록-'+(title || '전체 기록')+'-전체.png');
     $('resultMessage').textContent='이야기와 풀이 근거를 PNG 이미지 한 장에 담았어요.';
@@ -258,7 +221,7 @@ $('saveRecord').addEventListener('click',async()=>{
 
 function prepareLink(){
   currentLink=sharedView ? Promise.resolve(location.href) :
-    fullRecordLink(activeReading,activePick,faceObservations,activeExample).catch(()=>null);
+    fullRecordLink(activeReading,activePick,archivedObservations,activeExample).catch(()=>null);
 }
 
 $('shareRecord').addEventListener('click',async()=>{
@@ -298,7 +261,7 @@ async function openRecord() {
       document.title=message+' · 전생록';
       return;
     }
-    showReading(snapshot.reading,false,{scenePick:snapshot.pick,profile:{face:{observations:snapshot.observations}}},archived?'saved':'shared');
+    showReading(snapshot.reading,false,{scenePick:snapshot.pick,observations:snapshot.observations},archived?'saved':'shared');
     return;
   }
   const session=readSession();
