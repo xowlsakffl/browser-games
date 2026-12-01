@@ -259,3 +259,9 @@ dialog p{font-size:.94rem;color:#595b51;margin-top:4px}
   #answers button {padding:9px 10px}
   .survey-actions {margin-top:10px}
 }
+
+#survey-questions {margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+#survey-questions summary {cursor:pointer;color:var(--rust);font-weight:700}
+#questionList {padding-left:1.5em}
+#questionList li {margin:12px 0}
+#questionList li p {margin:3px 0 0}

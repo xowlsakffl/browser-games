@@ -73,6 +73,8 @@ test('the fortune uses the deed from the main scene even when the other ending w
   assert.equal(reading.fortune,'“'+story.deed+'” '+story.presentFortune);
   assert.equal(reading.clues.find(clue=>clue.label==='전생에 쌓은 복').detail,reading.fortune);
   const order=Object.keys(schema.properties);
+  assert.ok(order.indexOf('habitCue') < order.indexOf('choiceMade'));
+  assert.ok(order.indexOf('choiceMade') < order.indexOf('deed'));
   assert.ok(order.indexOf('ending')<order.indexOf('presentFortune'));
   for(const field of ['choiceOther','otherOutcome'])assert.ok(order.indexOf('presentFortune')<order.indexOf(field));
   const changed=await run(base,{...story,choiceOther:'일을 쉬어요',otherOutcome:'당신은 일을 덮어 두고 쉽니다.'});
@@ -87,13 +89,13 @@ test('a deed echoed by the model appears just once before the present-day scene'
 });
 
 test('the full card survives truncation in optional annotations, while incomplete scenes and refusals do not',async t=>{
-  const {habitCue,...required}=generated;
+  const {focusHabit,...required}=generated;
   const complete=JSON.stringify(required).slice(0,-1);
   const cases=[
-    [complete+',"habitCue":"도중에', 'max_output_tokens',200],
-    [complete+',"habitCue":'+JSON.stringify(habitCue), 'max_output_tokens',200],
+    [complete+',"focusHabit":"도중에', 'max_output_tokens',200],
+    [complete+',"focusHabit":'+JSON.stringify(focusHabit), 'max_output_tokens',200],
     ['{"title":"끝난 제목","opening":"미완성 본문', 'max_output_tokens',502],
-    [complete+',"habitCue":"도중에','content_filter',422],
+    [complete+',"focusHabit":"도중에','content_filter',422],
   ];
   for(const [text,reason,status] of cases){
     const db=localD1();t.after(()=>db.close());

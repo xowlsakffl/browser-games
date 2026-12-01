@@ -7,7 +7,7 @@ const declinedReading = () => respond({error:'AI가 이번 입력으로 전생 �
 const instructions = `당신은 한국사 단편 소설가다. 실제 독자의 신상이나 과거 생애를 추측하지 않는다. 배경 자료와 여덟 개의 가상 상황 응답에서 한 인물의 이야기를 쓴다. 한국사 사건의 상대편 인물도 그 현장에 살았던 사람으로 다룬다. 독립적인 외국사 사건으로 옮겨 가지 않는다.
 setting.history에서 확인되는 물건이나 조건 하나를 사건에 사용한다. 관직·사료·실존 인물과의 인연을 지어내지 않는다. 선사 시대에 문자·화폐를 쓰지 않는다. 역할은 제공된 roles 중 하나로 고르고, 소속과 임무는 본문에 쓴다. 침공군을 현지 주민으로 바꾸지 않는다.
 답 1은 시대, 2는 첫 장면에서 인물이 무엇을 알아채는지, 3은 일을 푸는 방식이다. 답 4의 지키고 싶은 것과 답 5의 두려움을 충돌시켜 둘 다 가질 수 없는 곤란을 만든다. 답 6이나 7에서 드러난 행동을 그 시대에 맞게 바꿔 결정과 대가를 쓴다. 답 8은 훗날 다시 만날 사람, 또는 끝내 만나지 못한 사람의 흔적에 쓴다. 질문 속 길 잃기나 식량 나누기를 그대로 재연할 필요는 없다. 답을 순서대로 설명하지 말고 한 사건으로 엮는다. 인물이 체면을 지키느라 남을 기다리게 했다면 누구에게 얼마만큼의 손해가 돌아갔는지 숨기지 않는다.
-habitCue는 답 3, 6, 7 중 본편 선택에 실제로 쓴 응답 원문 하나다. focusHabit은 그 답과 다른 응답 하나를 정확히 인용하고 둘 사이의 긴장이 드러난 구체적인 행동을 짚는다. presentFortune은 본편 deed에서 실제로 한 행동의 득이나 대가가 오늘도 생긴다면 어떤 모습일지 그리는 짧은 비유다. 현실의 직업·자산·가족·건강을 지어내지 않는다. 서버가 deed를 복 풀이 앞에 붙인다. 일어나지 않은 대체 결말의 선행을 본편의 복으로 돌리지 않는다.
+갈림길을 쓴 다음, 답 3·6·7 중 이 상황에서 실제 행동이 될 답 하나를 habitCue로 먼저 고른다. choiceMade와 deed는 그 답을 이행한 행동이어야 한다. 예를 들어 내 몫부터 뗀다는 답을 고른 인물이 제 몫을 남에게 줬다고 풀이하면 앞뒤가 어긋난다. 마음이 바뀌었다면 최초 선택과 훗날의 후회를 구별한다. focusHabit에서는 본편의 첫 결정을 누가 어떻게 감당했는지 짚는다. presentFortune은 본편 deed에서 실제로 한 행동의 득이나 대가가 오늘도 생긴다면 어떤 모습일지 그리는 짧은 비유다. 현실의 직업·자산·가족·건강을 지어내지 않는다. 서버가 deed를 복 풀이 앞에 붙인다. 일어나지 않은 대체 결말의 선행을 본편의 복으로 돌리지 않는다.
 summary와 title은 선택 전까지의 곤란만 드러낸다. choiceMade와 choiceOther는 상대 또는 목적어를 포함하고 어미를 통일한 짧은 두 행동이다. 각각 대가가 다르다. 본편 인물은 choiceMade를 실행한다.
 한 편의 역사 단편으로 읽히도록 도입부터 다른 결말까지 합쳐 한글 약 1,100~1,500자를 쓴다. 아래 장면마다 사건이 한 걸음씩 전진해야 한다. 자연스러운 2인칭 존댓말을 쓰되 같은 어미가 계속 이어지지 않게 한다. 모호한 감상이나 같은 사실을 다시 말해서 분량을 채우지 않는다.
 opening에는 주인공이 평소 하던 일에 이상이 생기는 순간을, crossroads에는 그 이상을 두고 상대가 주인공과 다르게 원하는 것이 무엇인지 쓴다. 각각 100~155자의 한 문단이다. 독자가 두 선택을 모두 상상할 수 있는 찰나에 멈춘다.
@@ -16,10 +16,9 @@ ending은 얼마 뒤 누가 무엇을 되찾거나 떠안았는지 보여주는 
 `;
 const textField={type:'string'};
 const epilogueInstructions = `keepsake는 이 인물이 만졌던 물건의 짧은 이름이다. keepsakeStory는 한 문단(150~230자)으로, 닳거나 고쳐 쓴 자국을 알아보는 사람과 그가 훗날 이 물건을 어디에 썼는지를 그린다. 본편의 마지막 장면을 재연하지 않는다. otherOutcome은 choiceOther를 정말로 실행한 짧은 별개의 결말(170~250자)이다. 첫 행동, 그로 인해 달라진 상대의 대응, 이 길에서만 생기는 이득이나 손실을 차례로 보여준다. 가정형을 매 문장 되풀이하거나 본편과 비교해 어느 쪽이 낫다고 평하지 않는다.`;
-const textKeys = ['title','role','summary','opening','crossroads','choiceMade','deed','middle','consequence','ending','later','presentFortune','choiceOther','otherOutcome','keepsake','keepsakeStory','focusHabit'];
+const textKeys = ['title','role','summary','opening','crossroads','habitCue','choiceMade','deed','middle','consequence','ending','later','presentFortune','choiceOther','otherOutcome','keepsake','keepsakeStory','focusHabit'];
 const properties = Object.fromEntries(textKeys.map(key => [key,textField]));
 properties.presentFortune = {type:'string',description:'deed 원문 다음에 붙는 오늘의 짧은 장면. 현생의 도움 또는 치르는 대가를 두 문장 이내로 그린다. 과거를 다시 쓰거나 풀이 자체를 논평하지 않는다.'};
-properties.habitCue=textField;
 
 function authorInput(answers) {
   // Replaying the same answers after a connection failure keeps the historical setting.
@@ -33,7 +32,7 @@ function authorInput(answers) {
 
 function resultData(t,p) {
   if(!t)return null;
-  const limits = {title:80,role:64,summary:200,opening:750,crossroads:750,choiceMade:80,choiceOther:80,deed:320,middle:750,consequence:750,ending:750,later:750,keepsake:100,keepsakeStory:750,otherOutcome:750,focusHabit:600,presentFortune:800};
+  const limits = {title:80,role:64,summary:200,opening:750,crossroads:750,choiceMade:80,choiceOther:80,deed:320,middle:750,consequence:750,ending:750,later:750,keepsake:100,keepsakeStory:750,otherOutcome:750,presentFortune:800};
   for (const [key,max] of Object.entries(limits)) {
     if (typeof t[key]!=='string' || !/[가-힣]/.test(t[key]) || t[key].length>max) return null;
   }
@@ -42,9 +41,12 @@ function resultData(t,p) {
     t.deed.trim()+' '+t.middle.trim()+'\n\n'+t.consequence.trim(),
     t.ending.trim()+'\n\n'+t.later.trim(),
   ];
+  const habitCue=p.behaviorChoices.includes(t.habitCue) ? t.habitCue : '';
+  const detail=typeof t.focusHabit==='string' && /[가-힣]/.test(t.focusHabit) && t.focusHabit.length<=600
+    ? t.focusHabit.trim() : t.deed.trim();
   const clues = [
     {label:'시대 선택',detail:p.setting.selectionNote},
-    {label:'답이 드러난 장면',detail:t.focusHabit.trim()},
+    {label:'답이 드러난 장면',detail},
   ];
   const deed = t.deed.trim();
   let present = t.presentFortune.trim();
@@ -57,7 +59,6 @@ function resultData(t,p) {
   if (!/[가-힣]/.test(present)) return null;
   const fortune = '“'+deed+'” '+present;
   clues.push({label:'전생에 쌓은 복',detail:fortune});
-  const habitCue=p.behaviorChoices.includes(t.habitCue) ? t.habitCue : '';
   const {era,place,roles,history,sources,period}=p.setting;
   const role=roles.includes(t.role) ? t.role : roles[0];
   return {era,place,history,sources,period,title:t.title,role,summary:t.summary,paragraphs,clues,
@@ -70,7 +71,7 @@ const dayMilliseconds = 86400000;
 function recoverCompleteStory(raw,brief) {
   // Only a completed, validated card is usable. Never complete an unfinished story sentence.
   const candidates=[raw,raw.trimEnd()+'}'];
-  const annotations=[...raw.matchAll(/,\s*"habitCue"\s*:/g)];
+  const annotations=[...raw.matchAll(/,\s*"focusHabit"\s*:/g)];
   for(const match of annotations.reverse())candidates.push(raw.slice(0,match.index)+'}');
   for(const candidate of candidates){
     try {
