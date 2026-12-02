@@ -1,8 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readSession} from '../web/reading-session.js';
+import {readSession,writeSession} from '../web/reading-session.js';
+import {questions} from '../web/survey.js';
 
-test('legacy personal input is discarded while a completed story remains usable', t=>{
+function mockSessionStorage(t){
   const data=new Map();
   const previous=Object.getOwnPropertyDescriptor(globalThis,'sessionStorage');
   Object.defineProperty(globalThis,'sessionStorage',{configurable:true,value:{
@@ -12,6 +13,28 @@ test('legacy personal input is discarded while a completed story remains usable'
     if (previous) Object.defineProperty(globalThis,'sessionStorage',previous);
     else delete globalThis.sessionStorage;
   });
+  return data;
+}
+
+test('a completed reading starts a fresh survey while the result and later drafts remain available', t=>{
+  mockSessionStorage(t);
+  const answers=questions.map(()=>0);
+  const reading={title:'기록',choiceMade:'사실을 말한다'};
+  writeSession({stage:'done',answers,reading,savedId:'record-1',draft:{answers,step:answers.length}});
+  const completed=readSession();
+  assert.deepEqual(completed.draft,{});
+  assert.deepEqual(completed.reading,reading);
+  assert.equal(completed.savedId,'record-1');
+  assert.deepEqual(completed.answers,answers);
+  const draft={answers:questions.map((_,i)=>i===0 ? 1 : null),step:1};
+  writeSession({...completed,stage:'draft',draft});
+  assert.deepEqual(readSession().draft,draft);
+  writeSession({...completed,stage:'retry',draft:{answers,step:answers.length}});
+  assert.equal(readSession().draft.step,answers.length);
+});
+
+test('legacy personal input is discarded while a completed story remains usable', t=>{
+  const data=mockSessionStorage(t);
   const key='jeonsaeng.reading-session.v1';
   const observations=[{name:'코',reading:'약 30%입니다.'}];
   const face={marks:{},observations:[{...observations[0],mark:{x:0.2,y:0.3}}]};

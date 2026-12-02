@@ -116,7 +116,7 @@ function showReading(record,isExample,session,view = 'own') {
   }
   $('historyText').textContent=reading.history;
   $('sourceLinks').replaceChildren(...reading.sources.filter(s=>/^https:\/\//.test(s.url)).map(s=>{const a=node('a',s.label);a.href=s.url;a.target='_blank';a.rel='noopener noreferrer';return a;}));
-  $('resultBack').querySelector('span').textContent=savedView?'내 전생 목록으로':isExample?'풀이로 돌아가기':'입력 수정하기';
+  $('resultBack').querySelector('span').textContent=savedView?'내 전생 목록으로':isExample?'풀이로 돌아가기':'홈으로 돌아가기';
   $('again').textContent=isExample?'내 전생 풀이하기':'새 전생 풀이 시작';
   $('resultMessage').textContent=!expanded && !isExample && !session?.savedId ? '이 브라우저에 기록을 보관하지 못했어요. 전체 기록 이미지로 저장할 수 있어요.' : '';
   const sharedChoices=$('sharedChoices');

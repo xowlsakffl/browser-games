@@ -70,7 +70,7 @@ async function start(session) {
       },
     });
     if (controller.signal.aborted) return;
-    writeSession(rememberCompleted({...session, stage: 'done', reading, updated:Date.now()}));
+    writeSession(rememberCompleted({...session, stage: 'done', draft:{}, reading, updated:Date.now()}));
     stopWait();
     location.replace(resultUrl);
   } catch (error) {
@@ -86,7 +86,7 @@ async function start(session) {
 
 function enter() {
   const session = readSession();
-  if (!session) { location.replace(formUrl); return; }
+  if (!session || session.stage === 'draft') { location.replace(formUrl); return; }
   if (session.stage === 'done' && session.reading) { location.replace(resultUrl); return; }
   if (session.version !== readingVersion || !validAnswers(session.answers)) { location.replace(formUrl); return; }
   if (session.stage === 'ready') { start(session); return; }

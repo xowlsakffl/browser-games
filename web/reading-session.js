@@ -18,6 +18,8 @@ export function readSession() {
       sessionStorage.setItem(key,JSON.stringify(value));
     }
     if(!value.draft || Date.now()-value.updated>=maxAge){clearSession();return null;}
+    // Older completed sessions still carry the last page of the submitted questionnaire.
+    if(value.stage==='done') value.draft={};
     return value;
   }catch{return null;}
 }

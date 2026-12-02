@@ -21,7 +21,7 @@ function restore(){
 }
 function saveDraft(){
   const previous=readSession();
-  writeSession({...previous,version:readingVersion,draft:{answers:[...answers],step}});
+  writeSession({...previous,stage:'draft',draft:{answers:[...answers],step}});
 }
 function render(focus=false){
   const done=step===total;
@@ -59,7 +59,7 @@ $('surveyForm').addEventListener('submit',event=>{
     const previous=readSession();
     const draft={answers:[...answers],step};
     if(previous?.reading?.choiceMade && JSON.stringify(previous.answers)===JSON.stringify(answers)){
-      writeSession({...previous,draft});
+      writeSession({...previous,stage:'done',draft:{}});
       location.assign('./result.html');
     }else{
       writeSession({version:readingVersion,draft,answers:[...answers],stage:'ready'});
