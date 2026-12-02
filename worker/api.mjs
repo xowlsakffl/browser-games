@@ -1,13 +1,13 @@
-import { questions, validAnswers, surveyVersion, workInterests } from '../web/survey.js';
+import { questions, validAnswers, surveyVersion, landscapes } from '../web/survey.js';
 import { drawContext } from '../web/history.js';
 
 const respond = (obj,status=200) => new Response(JSON.stringify(obj),{status,headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff'}});
 const declinedReading = () => respond({error:'AI가 이번 입력으로 전생 풀이를 작성하지 못했습니다. 입력으로 돌아가 내용을 확인해주세요.'},422);
 
-const instructions = `당신은 한국사 단편 소설가다. 실제 독자의 신상이나 과거 생애를 추측하지 않는다. 배경 자료와 여덟 개의 가상 상황 응답에서 한 인물의 이야기를 쓴다. 한국사 사건의 상대편 인물도 그 현장에 살았던 사람으로 다룬다. 독립적인 외국사 사건으로 옮겨 가지 않는다.
+const instructions = `당신은 한국사 단편 소설가다. 실제 독자의 신상이나 과거 생애를 추측하지 않는다. 배경 자료와 아홉 개의 가상 상황 응답에서 한 인물의 이야기를 쓴다. 한국사 사건의 상대편 인물도 그 현장에 살았던 사람으로 다룬다. 독립적인 외국사 사건으로 옮겨 가지 않는다.
 setting.history에서 확인되는 물건이나 조건 하나를 사건에 사용한다. 관직·사료·실존 인물과의 인연을 지어내지 않는다. 선사 시대에 문자·화폐를 쓰지 않는다. 역할은 제공된 roles 중 하나로 고르고, 소속과 임무는 본문에 쓴다. 침공군을 현지 주민으로 바꾸지 않는다.
-답 1은 그곳에서 거들고 싶은 일이다. 이 답과 관련된 한국사 현장을 서버가 이미 골랐다. 독자가 그 시대를 골랐다고 쓰지 않는다. 답 2는 첫 장면에서 인물이 무엇을 알아채는지, 3은 일을 푸는 방식이다. 답 4의 지키고 싶은 것과 답 5의 두려움을 충돌시켜 둘 다 가질 수 없는 곤란을 만든다. 답 6이나 7에서 드러난 행동을 그 시대에 맞게 바꿔 결정과 대가를 쓴다. 답 8은 훗날 다시 만날 사람, 또는 끝내 만나지 못한 사람의 흔적에 쓴다. 질문 속 길 잃기나 식량 나누기를 그대로 재연할 필요는 없다. 답을 순서대로 설명하지 말고 한 사건으로 엮는다. 인물이 체면을 지키느라 남을 기다리게 했다면 누구에게 얼마만큼의 손해가 돌아갔는지 숨기지 않는다.
-갈림길을 쓴 다음, 답 3·6·7 중 이 상황에서 실제 행동이 될 답 하나를 habitCue로 먼저 고른다. choiceMade와 deed는 그 답을 이행한 행동이어야 한다. 예를 들어 내 몫부터 뗀다는 답을 고른 인물이 제 몫을 남에게 줬다고 풀이하면 앞뒤가 어긋난다. 마음이 바뀌었다면 최초 선택과 훗날의 후회를 구별한다. focusHabit에서는 본편의 첫 결정을 누가 어떻게 감당했는지 짚는다. presentFortune은 본편 deed에서 실제로 한 행동의 득이나 대가가 오늘도 생긴다면 어떤 모습일지 그리는 짧은 비유다. 현실의 직업·자산·가족·건강을 지어내지 않는다. 서버가 deed를 복 풀이 앞에 붙인다. 일어나지 않은 대체 결말의 선행을 본편의 복으로 돌리지 않는다.
+1번 장소는 서버가 정한 배경의 단서다. 2번 물건은 한 인물과 얽혀 사건에 쓰이고 훗날 다른 뜻을 얻는다. 시대에 있을 수 없는 은반지·지도·유리 거울 등을 그대로 등장시키지 말고 그 쓰임이나 추억을 당시의 물건으로 옮긴다. 3번 꿈은 도입이나 반복되는 이미지로, 4번 평소 역할은 사람들 사이의 위치로, 5번 두려움과 6번 가치는 결정의 대가로 쓴다. ‘딱히 없음’과 ‘기억나는 꿈 없음’은 해당 단서를 생략한다는 뜻이다. 꿈이나 공포에서 실제 전생·질병·죽음의 원인을 추론하지 않는다.
+7번은 판단 근거이고 8번은 그 판단이 행동으로 바뀌는 방식이다. habitCue는 8번 응답 원문이다. choiceMade와 deed는 이 답의 태도를 실천한 행동이어야 한다. 한발 물러난 사람이 모두 앞에서 결백을 외쳤다고 풀이하지 않는다. 억울한 친구를 매번 등장시키지 말고 당시 일터의 곤란으로 바꾼다. 행동으로 누가 도움을 얻고 무엇을 잃었는지 focusHabit에서 구체적으로 짚는다. 9번 인연은 본편에서 역할을 하고 끝에서 다시 떠오르는 동일한 사람이다. 설문을 차례로 복창하지 말고 단서가 한 사건 안에서 만나게 한다. presentFortune은 본편 deed에서 실제로 한 행동의 득이나 대가가 오늘도 생긴다면 어떤 모습일지 그리는 짧은 비유다. 현실의 직업·자산·가족·건강을 지어내지 않는다. 서버가 deed를 복 풀이 앞에 붙인다. 일어나지 않은 대체 결말의 선행을 본편의 복으로 돌리지 않는다.
 summary와 title은 선택 전까지의 곤란만 드러낸다. choiceMade와 choiceOther는 상대 또는 목적어를 포함하고 어미를 통일한 짧은 두 행동이다. 각각 대가가 다르다. 본편 인물은 choiceMade를 실행한다.
 한 편의 역사 단편으로 읽히도록 도입부터 다른 결말까지 합쳐 한글 약 1,100~1,500자를 쓴다. 아래 장면마다 사건이 한 걸음씩 전진해야 한다. 자연스러운 2인칭 존댓말을 쓰되 같은 어미가 계속 이어지지 않게 한다. 모호한 감상이나 같은 사실을 다시 말해서 분량을 채우지 않는다.
 opening에는 주인공이 평소 하던 일에 이상이 생기는 순간을, crossroads에는 그 이상을 두고 상대가 주인공과 다르게 원하는 것이 무엇인지 쓴다. 각각 100~155자의 한 문단이다. 독자가 두 선택을 모두 상상할 수 있는 찰나에 멈춘다.
@@ -24,10 +24,10 @@ function authorInput(answers) {
   // Replaying the same answers after a connection failure keeps the historical setting.
   let seed=answers.reduce((n,answer)=>Math.imul(n ^ (answer+1),16777619)>>>0,2166136261);
   function random(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296;}
-  const setting=drawContext(workInterests[answers[0]],random);
+  const setting=drawContext(landscapes[answers[0]],random);
   const {era,place,roles,work,detail,history}=setting;
   const responses=questions.map(({title,options},i)=>({question:title,answer:options[answers[i]]}));
-  return {setting,settingForWriter:{era,place,roles,work,detail,history},responses,behaviorChoices:[2,5,6].map(i=>responses[i].answer)};
+  return {setting,settingForWriter:{era,place,roles,work,detail,history},responses,behaviorCue:responses[7].answer};
 }
 
 function resultData(t,p) {
@@ -41,7 +41,7 @@ function resultData(t,p) {
     t.deed.trim()+' '+t.middle.trim()+'\n\n'+t.consequence.trim(),
     t.ending.trim()+'\n\n'+t.later.trim(),
   ];
-  const habitCue=p.behaviorChoices.includes(t.habitCue) ? t.habitCue : '';
+  const habitCue=p.behaviorCue;
   const detail=typeof t.focusHabit==='string' && /[가-힣]/.test(t.focusHabit) && t.focusHabit.length<=600
     ? t.focusHabit.trim() : t.deed.trim();
   const clues = [
@@ -154,7 +154,7 @@ export async function api(request,env,providerFetch=fetch) {
     const data=await new Response(new Blob(chunks)).json();
     if(data && Object.keys(data).length===1 && validAnswers(data.answers)) answers=data.answers;
   }catch{return respond({error:'입력을 확인해주세요.'},400);}
-  if(!answers)return respond({error:'새 설문의 여덟 문항에 답해주세요. 이전 화면이 열려 있다면 새로고침해주세요.'},422);
+  if(!answers)return respond({error:'새 설문의 아홉 문항에 답해주세요. 이전 화면이 열려 있다면 새로고침해주세요.'},422);
   const id=readingId(request), started=Date.now();
   try {
     const blocked=await reserveGeneration(request,env.DB,started,id);
@@ -173,7 +173,7 @@ export async function api(request,env,providerFetch=fetch) {
   const deadline=AbortSignal.timeout(85000);
   let stage='connection';
   try {
-    const storySchema={type:'object',additionalProperties:false,required:Object.keys(properties),properties:{...properties,role:{type:'string',enum:brief.setting.roles},habitCue:{type:'string',enum:brief.behaviorChoices}}};
+    const storySchema={type:'object',additionalProperties:false,required:Object.keys(properties),properties:{...properties,role:{type:'string',enum:brief.setting.roles},habitCue:{type:'string',enum:[brief.behaviorCue]}}};
     const response=await providerFetch('https://api.openai.com/v1/responses',{method:'POST',headers:{Authorization:'Bearer '+env.OPENAI_API_KEY,'Content-Type':'application/json'},
       body:JSON.stringify({model:'gpt-6-luna',reasoning:{effort:'none'},store:false,instructions:instructions+'\n'+epilogueInstructions,input:JSON.stringify({setting:brief.settingForWriter,answers:brief.responses}),max_output_tokens:4800,text:{format:{type:'json_schema',name:'korean_past_life',strict:true,schema:storySchema}}}),
       signal:AbortSignal.any([request.signal,deadline])});

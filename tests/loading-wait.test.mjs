@@ -10,7 +10,7 @@ test('a reduced-motion mobile wait catches up after suspension and cleans up on 
     return elements.get(id);
   };
   win.matchMedia=()=>({matches:true});
-  const ready={stage:'ready',version:surveyVersion,updated:10000,answers:[0,1,0,1,0,1,0,1],draft:{}};
+  const ready={stage:'ready',version:surveyVersion,updated:10000,answers:[0,1,0,1,0,1,0,1,0],draft:{}};
   let stored=JSON.stringify(ready), target, requests=0, time=10000, next=0;
   const timers=new Map();
   const globals={document:events,window:win,location:{replace:url=>{target=url;}},

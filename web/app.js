@@ -29,10 +29,11 @@ function saveDraft(){
 function render(focus=false){
   const done=step===total;
   const remaining=answers.filter(i=>i===null).length;
-  $('surveyCount').textContent=done ? '8 / 8' : (step+1)+' / '+total;
+  $('surveyCount').textContent=Math.min(step+1,total)+' / '+total;
   $('remaining').textContent='남은 질문 '+remaining+'개';
+  $('surveyMeter').max=total;
   $('surveyMeter').value=total-remaining;
-  $('questionTitle').textContent=done ? '여덟 번의 선택이 모였습니다.' : questions[step].title;
+  $('questionTitle').textContent=done ? '아홉 번의 선택이 모였습니다.' : questions[step].title;
   $('answers').replaceChildren();
   $('previous').hidden=step===0;
   $('generate').hidden=!done;

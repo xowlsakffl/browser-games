@@ -27,9 +27,9 @@ test('legacy personal input is discarded while a completed story remains usable'
   assert.equal(readSession(),null);
   assert.equal(data.has(key),false);
   const old=[2,1,0,2,3,1,2,0];
-  data.set(key,JSON.stringify({version:3,stage:'ready',answers:old,draft:{answers:old,step:8},updated:Date.now()}));
-  const migrated=readSession();
-  assert.deepEqual(migrated.draft,{step:0,answers:[null,...old.slice(1)]});
-  assert.equal(migrated.answers,undefined);
-  assert.equal(migrated.stage,undefined);
+  for(const version of [3,4]){
+    data.set(key,JSON.stringify({version,stage:'ready',answers:old,draft:{answers:old,step:8},updated:Date.now()}));
+    assert.equal(readSession(),null);
+    assert.equal(data.has(key),false);
+  }
 });

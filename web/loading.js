@@ -55,7 +55,7 @@ async function start(session) {
     session = {...session, requestId:session.requestId || crypto.randomUUID()};
     writeSession({...session, stage: 'running'});
     title.textContent = '전생록을 펼치는 중';
-    status.textContent = '여덟 가지 선택을 바탕으로 한국사 속 그날의 이야기를 쓰고 있습니다.';
+    status.textContent = '아홉 가지 선택을 바탕으로 한국사 속 그날의 이야기를 쓰고 있습니다.';
     startedAt = Date.now();
     wait.hidden = false;
     updateWait();

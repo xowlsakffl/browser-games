@@ -1,4 +1,4 @@
-import { questions, surveyVersion } from './survey.js';
+import { surveyVersion } from './survey.js';
 import { rememberCompleted } from './saved-readings.js';
 
 const key = 'jeonsaeng.reading-session.v1';
@@ -13,17 +13,8 @@ export function readSession() {
     if(value.version!==readingVersion){
       clearSession();
       const {reading,savedId,scenePick,updated,requestId}=value;
-      const draft={};
-      if(value.version===3 && Array.isArray(value.draft?.answers)){
-        const old=value.draft.answers;
-        draft.answers=questions.map(({options},i)=>i>0 && Number.isInteger(old[i]) && options[old[i]] ? old[i] : null);
-        draft.step=0;
-      }
-      if(value.stage==='done' && reading?.title){
-        value=rememberCompleted({version:readingVersion,stage:'done',draft,reading,savedId,scenePick,updated,requestId});
-      }else if(draft.answers){
-        value={version:readingVersion,draft,updated};
-      }else{return null;}
+      if(value.stage!=='done' || !reading?.title)return null;
+      value=rememberCompleted({version:readingVersion,stage:'done',draft:{},reading,savedId,scenePick,updated,requestId});
       sessionStorage.setItem(key,JSON.stringify(value));
     }
     if(!value.draft || Date.now()-value.updated>=maxAge){clearSession();return null;}

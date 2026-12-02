@@ -2,15 +2,15 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { api } from '../worker/api.mjs';
 import { localD1 } from './local-d1.mjs';
-import { questions, validAnswers, surveyVersion, workInterests } from '../web/survey.js';
+import { questions, validAnswers, surveyVersion, landscapes } from '../web/survey.js';
 import { generateReading } from '../web/reading.js';
 import { drawContext, shortRole } from '../web/history.js';
-const base=[2,0,1,0,1,1,2,0];
+const base=[2,3,1,0,1,1,2,2,0];
 const generated = {
   title:'갈림길에서', role:'짐꾼', summary:'누구의 짐을 먼저 나를지 정하는 날입니다.',
   opening:'당신은 짐을 나를 차례를 기다렸습니다.', deed:'당신은 기다리던 이에게 자기 차례를 내주었습니다.',
   choiceMade:'뒤에 선 이에게 차례를 내준다', choiceOther:'내 짐부터 배에 싣는다',
-  habitCue:'가장 지친 사람부터 챙긴다',
+  habitCue:'친구에게 먼저 가서 무슨 도움이 필요한지 묻는다',
   middle:'그는 해가 지기 전에 집에 닿았습니다.', ending:'그다음 날에는 그가 당신의 짐을 받아 들었습니다.',
   crossroads:'뱃사공이 빈자리 하나를 가리켰습니다.', consequence:'배가 떠난 뒤 당신의 짐은 강가에 남았습니다.',
   later:'이제는 두 사람이 번갈아 먼저 배에 올랐습니다.', keepsake:'닳은 짐끈',
@@ -207,22 +207,22 @@ test('one extra attempt follows an upstream failure while duplicate and daily li
   assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM reading_attempts').first()).n,3);
 });
 
-test('all 34 settings are reachable and each work interest spans multiple periods', ()=>{
+test('all 34 settings are reachable and each landscape is drawn from related historical settings', ()=>{
   const visited=new Set(), periods=new Set();
-  for(const interest of workInterests){
+  for(const interest of landscapes){
     const possible=new Set();
     for(let i=0;i<60;i++){
       for(let j=0;j<30;j++){
         const sample=[(i+0.5)/60,(j+0.5)/30];
         const result=drawContext(interest,()=>sample.shift());
         assert.ok(result.roles.length && result.roles.every(role=>/^[가-힣]{1,10}$/.test(role)));
-        assert.ok(result.selectionNote.includes(interest.label));
+        assert.ok(result.selectionNote.includes(interest.key==='any'?'장소를 따로 고르지 않아':interest.label));
         visited.add(result.place);
         periods.add(result.period);
         possible.add(result.period);
       }
     }
-    assert.ok(possible.size>=3,interest.key);
+    assert.ok(possible.size>=1,interest.key);
   }
   assert.deepEqual([...periods].sort(),['ancient','early','joseon','modern','recent']);
   assert.equal(visited.size,34);
@@ -230,11 +230,11 @@ test('all 34 settings are reachable and each work interest spans multiple period
   assert.equal(shortRole('품삯을 셈하는 서기','수원 화성'),'서기');
 });
 
-test('every answer reaches the writer and only a selected behavior can be the quoted clue',async()=>{
-  const changed=[...base];changed[6]=0;
+test('every answer reaches the writer and the returned clue always quotes the answer about the accused friend',async()=>{
+  const changed=[...base];changed[7]=0;
   const {input,reading}=await run(changed,{...generated,habitCue:'입력하지 않은 말'});
-  assert.equal(input.answers[6].answer,questions[6].options[0]);
-  assert.equal(reading.habitCue,'');
+  assert.equal(input.answers[7].answer,questions[7].options[0]);
+  assert.equal(reading.habitCue,questions[7].options[0]);
 });
 
 test('invalid, missing and legacy fields are rejected before quota or model access',async()=>{
@@ -242,7 +242,7 @@ test('invalid, missing and legacy fields are rejected before quota or model acce
   const old=makeRequest(base);old.headers.delete('X-Survey-Version');
   const requests=[old,makeRequest(undefined),makeRequest([...base,1]),makeRequest(base.slice(1)),makeRequest([9,...base.slice(1)]),makeRequest(['이름',...base.slice(1)]),makeRequest(base,{candidates:[]}),makeRequest(base,{job:'비공개'}),makeRequest(null,{face:['측정값']})];
   for(const req of requests)assert.equal((await api(req,{OPENAI_API_KEY:'test'},()=>{calls++})).status,422);
-  assert.equal(validAnswers(Array(8)),false);
+  assert.equal(validAnswers(Array(9)),false);
   assert.equal(calls,0);
 });
 
