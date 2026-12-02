@@ -1,6 +1,14 @@
 // The order and option indices are shared by the form, tab drafts and the Worker.
+export const surveyVersion = 4;
+export const workInterests = [
+  {key:'provisions',label:'먹을 것과 살림살이를 챙긴다'},
+  {key:'craft',label:'손으로 물건을 만들거나 고친다'},
+  {key:'transport',label:'길을 안내하거나 짐을 나른다'},
+  {key:'stories',label:'사람들의 이야기를 듣고 전한다'},
+];
+
 export const questions = [
-  {title:'어느 시대의 문을 열어볼까요?', options:['선사 시대','고대·고려','조선','개항기·일제강점기','광복 이후','시대는 맡길래요']},
+  {title:'한 마을에 며칠 머물게 됐습니다. 어떤 일을 거들고 싶나요?', options:workInterests.map(interest=>interest.label)},
   {title:'낯선 곳에 도착했습니다. 무엇부터 눈에 들어오나요?', options:['누가 누구에게 고개를 숙이는지','사람들이 무엇을 주고받는지','어디로 빠져나갈 수 있는지','혼자 떨어져 있는 사람이 있는지']},
   {title:'일행이 길을 잃었습니다. 내가 먼저 할 일은?', options:['높은 곳에 올라 길을 살핀다','지나온 길을 되짚는다','근처 사람에게 길을 묻는다','내가 앞장서서 한 길을 택한다']},
   {title:'내일이면 떠납니다. 딱 하나 지킬 수 있다면?', options:['기다리는 사람과 한 약속','여럿이 고생해서 모은 몫','어렵게 얻은 내 자유','오해받은 사람의 진실']},

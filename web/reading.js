@@ -1,8 +1,10 @@
+import { surveyVersion } from './survey.js';
+
 async function fetchReading(answers,signal,requestId) {
   let response;
   try {
     response=await fetch('./api/reading',{
-      method:'POST',headers:{'Content-Type':'application/json','X-Reading-Id':requestId},
+      method:'POST',headers:{'Content-Type':'application/json','X-Reading-Id':requestId,'X-Survey-Version':String(surveyVersion)},
       body:JSON.stringify({answers}),signal
     });
   } catch(error) {

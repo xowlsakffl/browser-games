@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { api } from '../worker/api.mjs';
 import { localD1 } from './local-d1.mjs';
-import { questions, validAnswers } from '../web/survey.js';
+import { questions, validAnswers, surveyVersion, workInterests } from '../web/survey.js';
 import { generateReading } from '../web/reading.js';
 import { drawContext, shortRole } from '../web/history.js';
 const base=[2,0,1,0,1,1,2,0];
@@ -21,7 +21,7 @@ const generated = {
 
 function makeRequest(answers,extra={}) {
   return new Request('https://site.test/api/reading',{
-    method:'POST',headers:{'Content-Type':'application/json'},
+    method:'POST',headers:{'Content-Type':'application/json','X-Survey-Version':String(surveyVersion)},
     body:JSON.stringify({answers,...extra}),
   });
 }
@@ -44,7 +44,7 @@ test('only selected responses and an editorial Korean setting reach the writer',
   const {input,reading,schema}=await run(base);
   assert.deepEqual(Object.keys(input).sort(),['answers','setting']);
   assert.deepEqual(input.answers,questions.map((q,i)=>({question:q.title,answer:q.options[base[i]]})));
-  assert.equal(reading.period,'joseon');
+  assert.ok(reading.clues.find(c=>c.label==='이야기의 무대').detail.includes(questions[0].options[base[0]]));
   assert.equal(input.setting.history,reading.history);
   assert.deepEqual(schema.properties.role.enum,input.setting.roles);
   assert.ok(reading.sources.length);
@@ -207,23 +207,26 @@ test('one extra attempt follows an upstream failure while duplicate and daily li
   assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM reading_attempts').first()).n,3);
 });
 
-test('all 34 settings have simple occupation names and every eligible period has the same draw interval', ()=>{
-  const visited=new Set(), counts=new Map();
-  for (let i=0; i<100; i++) {
-    for (let j=0; j<20; j++) {
-      const sample=[(i+0.5)/100,(j+0.5)/20];
-      const {place,period,roles}=drawContext(5,()=>sample.shift());
-      assert.ok(roles.length && roles.every(role=>/^[가-힣]{1,10}$/.test(role)));
-      visited.add(place);
-      counts.set(period,(counts.get(period)||0)+1);
+test('all 34 settings are reachable and each work interest spans multiple periods', ()=>{
+  const visited=new Set(), periods=new Set();
+  for(const interest of workInterests){
+    const possible=new Set();
+    for(let i=0;i<60;i++){
+      for(let j=0;j<30;j++){
+        const sample=[(i+0.5)/60,(j+0.5)/30];
+        const result=drawContext(interest,()=>sample.shift());
+        assert.ok(result.roles.length && result.roles.every(role=>/^[가-힣]{1,10}$/.test(role)));
+        assert.ok(result.selectionNote.includes(interest.label));
+        visited.add(result.place);
+        periods.add(result.period);
+        possible.add(result.period);
+      }
     }
+    assert.ok(possible.size>=3,interest.key);
   }
+  assert.deepEqual([...periods].sort(),['ancient','early','joseon','modern','recent']);
   assert.equal(visited.size,34);
-  assert.deepEqual([...counts.values()],[400,400,400,400,400]);
   for(const side of ['수나라 군대','거란군','여진 마을','일본군'])assert.ok([...visited].some(place=>place.includes(side)));
-  assert.match(drawContext(0,()=>0).era,/구석기/);
-  assert.match(drawContext(4,()=>0.999).era,/2023/);
-  assert.deepEqual([0,1,2,3,4].map(i=>drawContext(i).period),['early','ancient','joseon','modern','recent']);
   assert.equal(shortRole('품삯을 셈하는 서기','수원 화성'),'서기');
 });
 
@@ -236,7 +239,8 @@ test('every answer reaches the writer and only a selected behavior can be the qu
 
 test('invalid, missing and legacy fields are rejected before quota or model access',async()=>{
   let calls=0;
-  const requests=[makeRequest(undefined),makeRequest([...base,1]),makeRequest(base.slice(1)),makeRequest([9,...base.slice(1)]),makeRequest(['이름',...base.slice(1)]),makeRequest(base,{candidates:[]}),makeRequest(base,{job:'비공개'}),makeRequest(null,{face:['측정값']})];
+  const old=makeRequest(base);old.headers.delete('X-Survey-Version');
+  const requests=[old,makeRequest(undefined),makeRequest([...base,1]),makeRequest(base.slice(1)),makeRequest([9,...base.slice(1)]),makeRequest(['이름',...base.slice(1)]),makeRequest(base,{candidates:[]}),makeRequest(base,{job:'비공개'}),makeRequest(null,{face:['측정값']})];
   for(const req of requests)assert.equal((await api(req,{OPENAI_API_KEY:'test'},()=>{calls++})).status,422);
   assert.equal(validAnswers(Array(8)),false);
   assert.equal(calls,0);

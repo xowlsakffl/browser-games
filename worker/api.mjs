@@ -1,4 +1,4 @@
-import { questions, validAnswers } from '../web/survey.js';
+import { questions, validAnswers, surveyVersion, workInterests } from '../web/survey.js';
 import { drawContext } from '../web/history.js';
 
 const respond = (obj,status=200) => new Response(JSON.stringify(obj),{status,headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff'}});
@@ -6,7 +6,7 @@ const declinedReading = () => respond({error:'AI가 이번 입력으로 전생 �
 
 const instructions = `당신은 한국사 단편 소설가다. 실제 독자의 신상이나 과거 생애를 추측하지 않는다. 배경 자료와 여덟 개의 가상 상황 응답에서 한 인물의 이야기를 쓴다. 한국사 사건의 상대편 인물도 그 현장에 살았던 사람으로 다룬다. 독립적인 외국사 사건으로 옮겨 가지 않는다.
 setting.history에서 확인되는 물건이나 조건 하나를 사건에 사용한다. 관직·사료·실존 인물과의 인연을 지어내지 않는다. 선사 시대에 문자·화폐를 쓰지 않는다. 역할은 제공된 roles 중 하나로 고르고, 소속과 임무는 본문에 쓴다. 침공군을 현지 주민으로 바꾸지 않는다.
-답 1은 시대, 2는 첫 장면에서 인물이 무엇을 알아채는지, 3은 일을 푸는 방식이다. 답 4의 지키고 싶은 것과 답 5의 두려움을 충돌시켜 둘 다 가질 수 없는 곤란을 만든다. 답 6이나 7에서 드러난 행동을 그 시대에 맞게 바꿔 결정과 대가를 쓴다. 답 8은 훗날 다시 만날 사람, 또는 끝내 만나지 못한 사람의 흔적에 쓴다. 질문 속 길 잃기나 식량 나누기를 그대로 재연할 필요는 없다. 답을 순서대로 설명하지 말고 한 사건으로 엮는다. 인물이 체면을 지키느라 남을 기다리게 했다면 누구에게 얼마만큼의 손해가 돌아갔는지 숨기지 않는다.
+답 1은 그곳에서 거들고 싶은 일이다. 이 답과 관련된 한국사 현장을 서버가 이미 골랐다. 독자가 그 시대를 골랐다고 쓰지 않는다. 답 2는 첫 장면에서 인물이 무엇을 알아채는지, 3은 일을 푸는 방식이다. 답 4의 지키고 싶은 것과 답 5의 두려움을 충돌시켜 둘 다 가질 수 없는 곤란을 만든다. 답 6이나 7에서 드러난 행동을 그 시대에 맞게 바꿔 결정과 대가를 쓴다. 답 8은 훗날 다시 만날 사람, 또는 끝내 만나지 못한 사람의 흔적에 쓴다. 질문 속 길 잃기나 식량 나누기를 그대로 재연할 필요는 없다. 답을 순서대로 설명하지 말고 한 사건으로 엮는다. 인물이 체면을 지키느라 남을 기다리게 했다면 누구에게 얼마만큼의 손해가 돌아갔는지 숨기지 않는다.
 갈림길을 쓴 다음, 답 3·6·7 중 이 상황에서 실제 행동이 될 답 하나를 habitCue로 먼저 고른다. choiceMade와 deed는 그 답을 이행한 행동이어야 한다. 예를 들어 내 몫부터 뗀다는 답을 고른 인물이 제 몫을 남에게 줬다고 풀이하면 앞뒤가 어긋난다. 마음이 바뀌었다면 최초 선택과 훗날의 후회를 구별한다. focusHabit에서는 본편의 첫 결정을 누가 어떻게 감당했는지 짚는다. presentFortune은 본편 deed에서 실제로 한 행동의 득이나 대가가 오늘도 생긴다면 어떤 모습일지 그리는 짧은 비유다. 현실의 직업·자산·가족·건강을 지어내지 않는다. 서버가 deed를 복 풀이 앞에 붙인다. 일어나지 않은 대체 결말의 선행을 본편의 복으로 돌리지 않는다.
 summary와 title은 선택 전까지의 곤란만 드러낸다. choiceMade와 choiceOther는 상대 또는 목적어를 포함하고 어미를 통일한 짧은 두 행동이다. 각각 대가가 다르다. 본편 인물은 choiceMade를 실행한다.
 한 편의 역사 단편으로 읽히도록 도입부터 다른 결말까지 합쳐 한글 약 1,100~1,500자를 쓴다. 아래 장면마다 사건이 한 걸음씩 전진해야 한다. 자연스러운 2인칭 존댓말을 쓰되 같은 어미가 계속 이어지지 않게 한다. 모호한 감상이나 같은 사실을 다시 말해서 분량을 채우지 않는다.
@@ -24,7 +24,7 @@ function authorInput(answers) {
   // Replaying the same answers after a connection failure keeps the historical setting.
   let seed=answers.reduce((n,answer)=>Math.imul(n ^ (answer+1),16777619)>>>0,2166136261);
   function random(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296;}
-  const setting=drawContext(answers[0],random);
+  const setting=drawContext(workInterests[answers[0]],random);
   const {era,place,roles,work,detail,history}=setting;
   const responses=questions.map(({title,options},i)=>({question:title,answer:options[answers[i]]}));
   return {setting,settingForWriter:{era,place,roles,work,detail,history},responses,behaviorChoices:[2,5,6].map(i=>responses[i].answer)};
@@ -45,7 +45,7 @@ function resultData(t,p) {
   const detail=typeof t.focusHabit==='string' && /[가-힣]/.test(t.focusHabit) && t.focusHabit.length<=600
     ? t.focusHabit.trim() : t.deed.trim();
   const clues = [
-    {label:'시대 선택',detail:p.setting.selectionNote},
+    {label:'이야기의 무대',detail:p.setting.selectionNote},
     {label:'답이 드러난 장면',detail},
   ];
   const deed = t.deed.trim();
@@ -145,6 +145,7 @@ export async function api(request,env,providerFetch=fetch) {
   if(!env.OPENAI_API_KEY)return respond({error:'서버 AI 연결을 준비하고 있어요. 잠시 후 다시 시도해주세요.'},503);
   if(!request.headers.get('content-type')?.includes('application/json'))return respond({error:'입력 형식을 확인해주세요.'},415);
   if(Number(request.headers.get('content-length'))>12000)return respond({error:'입력이 너무 깁니다.'},413);
+  if(request.headers.get('X-Survey-Version')!==String(surveyVersion))return respond({error:'설문이 바뀌었습니다. 홈을 새로고침하고 첫 질문에 답해주세요.'},422);
   let answers;
   try{
     const reader=request.body?.getReader();if(!reader)return respond({error:'입력이 비어 있습니다.'},400);

@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {surveyVersion} from '../web/survey.js';
 import assert from 'node:assert/strict';
 
 test('a reduced-motion mobile wait catches up after suspension and cleans up on leaving',async t=>{
@@ -9,7 +10,7 @@ test('a reduced-motion mobile wait catches up after suspension and cleans up on 
     return elements.get(id);
   };
   win.matchMedia=()=>({matches:true});
-  const ready={stage:'ready',version:3,updated:10000,answers:[0,1,0,1,0,1,0,1],draft:{}};
+  const ready={stage:'ready',version:surveyVersion,updated:10000,answers:[0,1,0,1,0,1,0,1],draft:{}};
   let stored=JSON.stringify(ready), target, requests=0, time=10000, next=0;
   const timers=new Map();
   const globals={document:events,window:win,location:{replace:url=>{target=url;}},
