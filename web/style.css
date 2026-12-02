@@ -191,6 +191,12 @@ dialog p{font-size:.94rem;color:#595b51;margin-top:4px}
 .archive-next small{display:block;margin-top:3px;color:#55654f;font-weight:500;font-size:.88rem}
 .library-intro{margin-bottom:42px;padding:22px;border:1px solid var(--line);border-radius:6px;background:var(--card)}
 .library-intro p{margin:8px 0;max-width:65ch}
+.reading-picks ul{padding-left:1.25rem;margin:.65rem 0 .9rem}
+.reading-picks li+li{margin-top:.45rem}
+.reading-picks a,.guide-entry a{color:var(--rust);text-decoration:underline;text-underline-offset:4px}
+.library .reading-picks{border-left:3px solid var(--line);padding-left:1rem;margin:0 0 2rem}
+.library .reading-picks h2{font-size:1.35rem;margin-bottom:.45rem}
+.guide-entry{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem}
 .library-intro a,.public-back,.public-more a,.public-reading .public-prose a,.service-note a{color:var(--rust);text-decoration:underline;text-underline-offset:4px}
 .public-reading{max-width:760px;width:calc(100% - 36px);margin:35px auto 60px}
 .public-reading h1{font:700 clamp(2rem,5vw,3.4rem)/1.35 var(--serif);color:#263e33;margin:8px 0 12px}

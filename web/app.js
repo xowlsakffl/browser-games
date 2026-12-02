@@ -1,13 +1,10 @@
 import './site.js';
 import { shortRole } from './history.js';
-import { example } from './sample.js';
 import { questions, validAnswers } from './survey.js';
 import { readSession, writeSession, readingVersion } from './reading-session.js';
 import { listSavedReadings, removeSavedReading } from './saved-readings.js';
 
 const $ = id => document.getElementById(id);
-$('sampleRole').textContent=example.role;
-$('sampleTeaser').textContent=example.summary;
 fetch('./api/availability',{cache:'no-store'}).then(r=>r.json()).then(data=>{
   if(data?.server===false)$('availability').hidden=false;
 }).catch(()=>{});
@@ -70,9 +67,6 @@ $('surveyForm').addEventListener('submit',event=>{
     }
   }catch{$('formNotice').textContent='이 탭에 답을 보관할 수 없어요. 브라우저의 사이트 데이터 설정을 확인해주세요.';}
 });
-for(const button of document.querySelectorAll('[data-example]')){
-  button.addEventListener('click',()=>location.assign('./result.html#example'));
-}
 restore();
 const savedDate = new Intl.DateTimeFormat('ko-KR',{year:'numeric',month:'long',day:'numeric'});
 function renderSavedList() {
