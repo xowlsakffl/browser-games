@@ -1,8 +1,19 @@
 import { api } from './api.mjs';
+import { auctionHost, auctionOrigin, internalPrefix, legacyDestination, originalHost, serveAuction } from './auction-domain.mjs';
 
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname.startsWith(internalPrefix)) return new Response(null,{status:404});
+    if (url.hostname === auctionHost || url.hostname === 'www.' + auctionHost) return serveAuction(request, env);
+    if (url.hostname === originalHost && env.AUCTION_DOMAIN_LIVE === '1' && ['GET','HEAD'].includes(request.method)) {
+      const destination = legacyDestination(url.pathname);
+      if (destination) return Response.redirect(auctionOrigin + destination + url.search, 308);
+      if (url.pathname === '/sitemap.xml') {
+        const movedSitemap = new URL(internalPrefix + 'original-sitemap.xml',url);
+        return env.ASSETS.fetch(new Request(movedSitemap, request));
+      }
+    }
     const publicHttp = url.hostname === 'jeonsaengrok.com' && url.protocol === 'http:';
     const indexAlias = url.pathname === '/index.html' && ['GET', 'HEAD'].includes(request.method);
     if (publicHttp || indexAlias) {

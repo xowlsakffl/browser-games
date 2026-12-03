@@ -50,3 +50,12 @@ npm test
 ```
 
 </details>
+
+## 경매 게임 운영
+
+‘얼마에 팔렸게?’는 실제 경매 물건 100개를 비교하는 한국어·영어 게임입니다. `web/auction/lots.json`의 기록과 사진 출처를 수정한 후 `node tools/render-auction.mjs`를 실행하면 두 사이트에 배포할 HTML과 경매 사이트맵이 갱신됩니다.
+
+- **주소와 배포** — 전생록과 `howmuch.win`은 같은 Cloudflare Worker를 사용합니다. 도메인 등록 후 Worker `jeonsaengrok`의 사용자 지정 도메인에 `howmuch.win`을 연결합니다. 루트에서 한국어 게임이, `/en/`에서 영어 게임이 열립니다. DNS와 HTTPS가 연결된 것을 확인한 뒤 Worker 환경 변수 `AUCTION_DOMAIN_LIVE=1`을 배포하면 기존 경매 주소가 새 주소로 영구 이동합니다.
+- **검색 등록** — Search Console에서 도메인 속성 `howmuch.win`을 추가하고 Google이 발급한 TXT 값을 Cloudflare DNS에 등록합니다. 소유권 확인 후 `https://howmuch.win/sitemap.xml`을 제출합니다. 사이트맵에는 언어별 게임, 전체 경매 기록, 주제별 경매 안내와 개인정보 안내가 들어갑니다.
+- **광고 등록** — 기존 애드센스 계정의 사이트 목록에 `howmuch.win`을 추가합니다. 홈페이지의 게시자 메타 태그 또는 루트의 `ads.txt`로 소유권을 확인하고 심사를 요청합니다. 개인정보 보호 및 메시지 설정에서 새 도메인의 동의 메시지를 확인합니다. 경매 기록과 주제별 안내에서만 광고 코드를 불러옵니다.
+- **검색엔진 갱신 알림** — 최초 공개 후 `node tools/submit-auction-search.mjs`를 실행하면 실제 사이트에서 소유 확인 파일과 사이트맵을 확인한 뒤 IndexNow에 주소를 제출합니다. 이후에는 갱신한 경로만 지정합니다. 예를 들어 한국어 스포츠 안내를 수정했다면 `node tools/submit-auction-search.mjs /records/sports/`를 사용합니다.

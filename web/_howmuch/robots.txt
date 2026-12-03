@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /api/
+Disallow: /_howmuch/
+Sitemap: https://howmuch.win/sitemap.xml

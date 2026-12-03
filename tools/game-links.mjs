@@ -14,12 +14,12 @@ const games = {
   }
 };
 
-export function gameLinks(lang, surface) {
+export function gameLinks(lang, surface, standalone = false) {
   const onAuction = surface.startsWith('auction');
   const order = onAuction ? ['reading', 'auction'] : ['auction', 'reading'];
   const urls = {
-    reading: '/#reading',
-    auction: surface === 'auction-game' ? '#heading' : lang === 'en' ? '/auction/en/' : '/auction/'
+    reading: standalone ? 'https://jeonsaengrok.com/#reading' : '/#reading',
+    auction: surface === 'auction-game' ? '#heading' : (standalone ? '/' : '/auction/') + (lang === 'en' ? 'en/' : '')
   };
   const cards = order.map(id => {
     const { image, [lang]: [name, description] } = games[id];

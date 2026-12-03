@@ -1,7 +1,7 @@
 // Only public editorial pages request ads, outside a personal reading session.
-if (location.origin === 'https://jeonsaengrok.com') {
+if (['https://jeonsaengrok.com', 'https://howmuch.win'].includes(location.origin)) {
   try {
-    if (!sessionStorage.getItem('jeonsaeng.reading-session.v1')) {
+    if (location.hostname === 'howmuch.win' || !sessionStorage.getItem('jeonsaeng.reading-session.v1')) {
       const consent = window.googlefc ||= {};
       consent.callbackQueue ||= [];
       consent.callbackQueue.push({
