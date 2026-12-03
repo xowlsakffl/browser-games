@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFile, writeFile } from 'node:fs/promises';
+import { gameLinks } from './game-links.mjs';
 
 const dir = new URL('../web/auction/', import.meta.url);
 const lots = JSON.parse(await readFile(new URL('lots.json', dir), 'utf8'));
@@ -52,14 +53,14 @@ function head(lang, archive) {
 ${['ko','en','x-default'].map(l=>`<link rel="alternate" hreflang="${l}" href="${origin+route(l==='en'?'en':'ko',archive)}">`).join('\n')}
 <meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${origin+route(lang,archive)}">
 <meta property="og:image" content="${origin}/auction/media/mars.jpg"><meta property="og:image:alt" content="${lang==='ko'?'니제르에서 발견된 화성 운석 NWA 16788':'Martian meteorite NWA 16788, found in Niger'}">
-<link rel="icon" href="/assets/seal.svg" type="image/svg+xml"><link rel="stylesheet" href="/auction/game.css">${archive ? '<script defer src="/public-ads.js"></script>' : '<script defer src="/auction/game.js"></script>'}</head>`;
+<link rel="icon" href="/assets/seal.svg" type="image/svg+xml"><link rel="stylesheet" href="/auction/game.css"><link rel="stylesheet" href="/game-links.css">${archive ? '<script defer src="/public-ads.js"></script>' : '<script defer src="/auction/game.js"></script>'}</head>`;
 }
 function languages(lang, archive) {
   return `<nav id="languages" class="languages" aria-label="${lang==='ko'?'언어 선택':'Choose language'}">${['ko','en'].map(l=>`<a href="${route(l,archive)}" lang="${l}" hreflang="${l}"${l===lang?' aria-current="page"':''}>${l==='ko'?'한국어':'English'}</a>`).join('')}</nav>`;
 }
 function footer(lang, archive) {
   const w=locales[lang];
-  return `<footer><nav class="wrap game-footer"><a href="${route(lang,!archive)}">${archive?w.back:w.archiveLink}</a><a href="/">${w.site}</a><a href="/privacy.html${lang==='en'?'#auction-privacy-en':''}">${w.privacy}</a></nav></footer>`;
+  return gameLinks(lang, archive ? 'auction-records' : 'auction-game') + `<footer><nav class="wrap game-footer"><a href="${route(lang,!archive)}">${archive?w.back:w.archiveLink}</a><a href="/privacy.html${lang==='en'?'#auction-privacy-en':''}">${w.privacy}</a></nav></footer>`;
 }
 function featuredRecords(lang) {
   const archive = route(lang, true);

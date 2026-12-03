@@ -5,7 +5,7 @@
 <link rel="alternate" hreflang="x-default" href="https://jeonsaengrok.com/auction/">
 <meta property="og:type" content="website"><meta property="og:title" content="얼마에 팔렸게? | 실제 경매 낙찰가 맞히기"><meta property="og:description" content="실제로 경매에 나온 두 물건 중 어느 쪽의 기록 금액이 더 높을까? 실물 사진으로 고르고 달러 낙찰가, 원화 환산액, 물건에 얽힌 사연을 확인해 보세요."><meta property="og:url" content="https://jeonsaengrok.com/auction/">
 <meta property="og:image" content="https://jeonsaengrok.com/auction/media/mars.jpg"><meta property="og:image:alt" content="니제르에서 발견된 화성 운석 NWA 16788">
-<link rel="icon" href="/assets/seal.svg" type="image/svg+xml"><link rel="stylesheet" href="/auction/game.css"><script defer src="/auction/game.js"></script></head><body><main><header><div class="brand"><span class="mark" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m10 4 6 6-3 3-6-6zM13 11l7 7M3 20h10M6 17h4"/></svg></span><span data-copy="brand">얼마에 팔렸게?</span></div>
+<link rel="icon" href="/assets/seal.svg" type="image/svg+xml"><link rel="stylesheet" href="/auction/game.css"><link rel="stylesheet" href="/game-links.css"><script defer src="/auction/game.js"></script></head><body><main><header><div class="brand"><span class="mark" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m10 4 6 6-3 3-6-6zM13 11l7 7M3 20h10M6 17h4"/></svg></span><span data-copy="brand">얼마에 팔렸게?</span></div>
 <div class="header-tools"><div class="stats"><span><span data-copy="score">정답</span> <strong id="score">0 / 0</strong></span><span><span data-copy="streak">연속</span> <strong id="streak">0</strong></span></div>
 <nav id="languages" class="languages" aria-label="언어 선택"><a href="/auction/" lang="ko" hreflang="ko" aria-current="page">한국어</a><a href="/auction/en/" lang="en" hreflang="en">English</a></nav></div></header>
 <div class="heading" id="heading"><div><p class="round" id="round"></p><div class="verdict-title"><span class="stamp" id="stamp" aria-hidden="true" hidden></span><h1 id="question" tabindex="-1">어느 쪽이 더 비싸게 팔렸을까?</h1></div><p class="winning-item" id="winning-item" hidden></p></div></div>
@@ -17,4 +17,16 @@
 <section class="result" id="result" hidden aria-label="대결 결과"><div class="result-top"><div><p class="outcome" id="outcome" data-copy="difference">낙찰가 차이</p><h2 id="gap"><span id="gap-usd"></span><small class="won" id="gap-krw" hidden></small></h2></div><button type="button" class="next" id="next">다음 대결</button></div><p class="finish-note" id="finish-note" hidden data-copy="finished">준비된 경매 물건을 모두 봤어.</p>
 <div class="rate-note"><span id="rate-note"></span> <a id="rate-source" href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" target="_blank" rel="noopener noreferrer">ECB</a><button type="button" id="fx-retry" data-copy="retryRate" hidden>환율 다시 조회</button></div><div class="stories"><h2 data-copy="stories">두 물건의 뒷이야기</h2><div class="story-grid" id="stories-body"></div></div></section>
 <p class="sr-only" aria-live="polite" id="announcement"></p>
-<noscript><p>플레이하려면 자바스크립트를 켜 주세요. 경매 기록은 바로 읽을 수 있어요.</p></noscript><details class="featured-records"><summary>경매 기록 미리 보기 (가격 공개)</summary><ul><li><a href="/auction/records.html#pickford-hair">메리 픽퍼드의 머리카락</a></li><li><a href="/auction/records.html#blackie">에릭 클랩튼의 기타 블래키</a></li><li><a href="/auction/records.html#mars">화성 운석 NWA 16788</a></li></ul></details><footer><nav class="wrap game-footer"><a href="/auction/records.html">낙찰 기록과 사진 이용 조건</a><a href="/">전생록</a><a href="/privacy.html">개인정보·광고 안내</a></nav></footer></main></body></html>
+<noscript><p>플레이하려면 자바스크립트를 켜 주세요. 경매 기록은 바로 읽을 수 있어요.</p></noscript><details class="featured-records"><summary>경매 기록 미리 보기 (가격 공개)</summary><ul><li><a href="/auction/records.html#pickford-hair">메리 픽퍼드의 머리카락</a></li><li><a href="/auction/records.html#blackie">에릭 클랩튼의 기타 블래키</a></li><li><a href="/auction/records.html#mars">화성 운석 NWA 16788</a></li></ul></details><nav class="game-discovery" aria-labelledby="game-discovery-title">
+  <h2 id="game-discovery-title">다른 거 해보기</h2>
+  <div class="discovery-list">
+    <a class="discovery-card game-reading" href="/#reading" hreflang="ko">
+      <img src="/assets/scribe.jpg" alt="" width="88" height="80" loading="lazy" decoding="async">
+      <span class="discovery-copy"><strong>전생록</strong><span>아홉 가지 선택으로 내 전생 직업과 그날의 결말을 만나봐.</span></span>
+    </a>
+    <a class="discovery-card game-auction" href="#heading">
+      <img src="/auction/media/getty-103JNH.jpg" alt="" width="88" height="80" loading="lazy" decoding="async">
+      <span class="discovery-copy"><strong>얼마에 팔렸게?</strong><span>실제 경매 물건 두 개 중 어느 쪽이 더 비싸게 팔렸을까?</span></span>
+    </a>
+  </div>
+</nav><footer><nav class="wrap game-footer"><a href="/auction/records.html">낙찰 기록과 사진 이용 조건</a><a href="/privacy.html">개인정보·광고 안내</a></nav></footer></main></body></html>
