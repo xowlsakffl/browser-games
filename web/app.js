@@ -37,7 +37,16 @@ function render(focus=false){
   $('formNotice').textContent=done ? '선택한 답으로 AI가 한국사 단편 한 편을 씁니다. 새 집필은 하루 최대 2회예요.' : '';
   if(!done)for(const [i,label] of questions[step].options.entries()){
     const button=document.createElement('button');
-    button.type='button';button.textContent=label;
+    button.type='button';
+    const art=document.createElement('img');
+    art.alt='';
+    art.width=art.height=240;
+    art.decoding='async';
+    art.addEventListener('error',()=>art.remove(),{once:true});
+    art.src='./assets/choices/q'+(step+1)+'-'+(i+1)+'.webp';
+    const caption=document.createElement('span');
+    caption.textContent=label;
+    button.append(art,caption);
     button.setAttribute('aria-pressed',String(answers[step]===i));
     button.addEventListener('click',event=>{
       if(event.detail>1)return;

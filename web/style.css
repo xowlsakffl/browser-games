@@ -194,6 +194,7 @@ dialog p{font-size:.94rem;color:#595b51;margin-top:4px}
 .reading-picks ul{padding-left:1.25rem;margin:.65rem 0 .9rem}
 .reading-picks li+li{margin-top:.45rem}
 .reading-picks a,.guide-entry a{color:var(--rust);text-decoration:underline;text-underline-offset:4px}
+#guide a{color:var(--rust);text-decoration:underline;text-underline-offset:3px}
 .library .reading-picks{border-left:3px solid var(--line);padding-left:1rem;margin:0 0 2rem}
 .library .reading-picks h2{font-size:1.35rem;margin-bottom:.45rem}
 .guide-entry{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem}
@@ -228,10 +229,6 @@ dialog p{font-size:.94rem;color:#595b51;margin-top:4px}
 .fortune-seal{display:grid;place-items:center;width:43px;height:49px;border:3px double #477056;border-radius:4px;color:#396448;font:700 1.75rem var(--serif);transform:rotate(-5deg)}
 @media(max-width:530px){.scene-choices{grid-template-columns:1fr}.reading-paper{padding:22px 18px}.fortune-card{gap:12px}.fortune-seal{width:34px;height:40px;font-size:1.4rem}}
 
-.public-ad-slot:not([hidden]) { width: 320px; max-width: 100%; margin: 0 auto 32px; text-align: center; }
-.public-ad-slot > span { display: block; font-size: .875rem; color: var(--muted); margin-bottom: 6px; }
-.public-ad-banner { width: 320px; max-width: 100%; min-height: 100px; }
-@media (max-width: 319px) { .public-ad-slot:not([hidden]) { display: none; } }
 @media (max-width: 530px) { .footer .wrap { flex-wrap: wrap; gap: 12px; } }
 
 .survey-card {padding:clamp(18px,4vw,38px)}
@@ -241,7 +238,9 @@ dialog p{font-size:.94rem;color:#595b51;margin-top:4px}
 #surveyMeter::-webkit-progress-bar {background:#e5dece;border-radius:4px}#surveyMeter::-webkit-progress-value {background:#465d4f;border-radius:4px}#surveyMeter::-moz-progress-bar {background:#465d4f}
 #questionTitle {margin:0 0 16px;font:700 clamp(1.18rem,3vw,1.55rem)/1.45 var(--serif);color:#243e33;word-break:keep-all}
 #answers {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-#answers button {border:1px solid #cfc4ad;border-radius:5px;padding:11px 14px;min-height:46px;background:#fffdf7;color:#302e27;line-height:1.4;text-align:left;word-break:keep-all}
+#answers button {display:flex;align-items:center;gap:12px;min-width:0;min-height:46px;padding:5px 12px 5px 5px;border:1px solid #cfc4ad;border-radius:6px;background:#fffdf7;color:#302e27;line-height:1.4;text-align:left;word-break:keep-all}
+#answers button img {width:clamp(3.25rem,6vw,5rem);height:auto;aspect-ratio:1;flex:none;border-radius:3px;background:#eee7d9}
+#answers button span {flex:1;overflow-wrap:anywhere}
 #answers button:focus-visible,#answers button[aria-pressed=true] {outline:2px solid #41604c;outline-offset:-2px;background:#eef0e6}
 @media(hover:hover){#answers button:hover{background:#f1eddf}}
 .survey-actions:not(:has(button:not([hidden]))) {display:none}
@@ -262,7 +261,8 @@ dialog p{font-size:.94rem;color:#595b51;margin-top:4px}
 @media(max-width:540px) and (max-height:600px) {
   .hero p,.work-area>.section-title {display:none}
   #answers {grid-template-columns:repeat(2,minmax(0,1fr))}
-  #answers button {padding:9px 10px}
+  #answers button {gap:6px;padding:4px 6px 4px 4px}
+  #answers button img {width:2.6rem}
   .survey-actions {margin-top:10px}
 }
 

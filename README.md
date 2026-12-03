@@ -37,7 +37,7 @@
 - **갈림길**에는 내게 중요한 것과 두려운 일이 동시에 걸립니다. 친한 사람이 억울하게 의심받을 때의 태도가 인물의 행동이 됩니다.
 - **결말**에는 그 선택의 이득과 대가, 다시 만나고 싶은 사람의 흔적이 남습니다. 결과 카드에서 설문 답이 쓰인 대목과 시대 자료를 확인할 수 있습니다. [전생의 뜻과 풀이법](https://jeonsaengrok.com/past-life.html)
 
-집필 요청에는 아홉 개의 답 번호만 담습니다. 서버는 선택지와 한국사 배경을 AI에 전달합니다. [개인정보와 광고 안내](https://jeonsaengrok.com/privacy.html)
+집필 요청에는 아홉 개의 답 번호만 담습니다. 서버는 선택지와 한국사 배경을 AI에 전달합니다. [설문 기록과 광고 쿠키 안내](https://jeonsaengrok.com/privacy.html)
 
 <details>
 <summary><strong>개발 환경과 테스트</strong></summary>

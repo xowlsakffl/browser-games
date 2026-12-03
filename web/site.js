@@ -8,7 +8,7 @@ document.body.insertAdjacentHTML('beforeend', `  <dialog id="guide"><div class="
       <dt>다시 만나고 싶은 사람</dt><dd>마지막에 누구를 찾아가고 무엇을 끝내 돌려주지 못했는지 읽어보세요. 결과에는 참고한 한국사 자료와 내 답이 쓰인 대목이 함께 나옵니다.</dd>
     </dl>
     <h3>내 답은 어디로 가나요?</h3><p>집필을 시작하면 서버가 선택한 답 아홉 개와 한국사 배경 자료를 OpenAI에 보내 창작 단편을 씁니다. 답은 이 탭에서 잠시 보관합니다.</p>
-    <p>완성된 이야기와 풀이 근거는 이 브라우저의 ‘내 전생 목록’에서 다시 읽거나 삭제할 수 있습니다.</p>
+    <p>완성된 이야기와 풀이 근거는 이 브라우저의 ‘내 전생 목록’에서 다시 읽거나 삭제할 수 있습니다. <a href="/privacy.html">설문 기록과 광고 쿠키 안내</a></p>
     <button type="button" id="guideDone" class="primary wide">확인</button>
   </dialog>
 `);
