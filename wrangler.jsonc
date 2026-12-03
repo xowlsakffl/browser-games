@@ -4,6 +4,7 @@
   "main": "worker/cloudflare.mjs",
   "compatibility_date": "2025-09-01",
   "keep_vars": true,
+  "vars": { "AUCTION_DOMAIN_LIVE": "1" },
   "assets": {
     "directory": "./web",
     "binding": "ASSETS",

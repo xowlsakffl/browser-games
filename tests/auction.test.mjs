@@ -49,7 +49,7 @@ test('each lot identifies a unique image, auction record and reuse terms', async
 test('the game and both static records pages are linked, translated and listed in the sitemap', async () => {
   const sitemap=await read('sitemap.xml','utf8');
   const home=await read('index.html','utf8');
-  assert.ok(home.includes('href="/auction/"'));
+  assert.ok(home.includes('href="https://howmuch.win/"'));
   for(const [prefix,lang] of [['auction/','ko'],['auction/en/','en']]){
     for(const [file,suffix] of [['index.html',''],['records.html','records.html']]){
       const html=await read(prefix+file,'utf8');

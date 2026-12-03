@@ -18,8 +18,9 @@ jobs:
           node-version: 24
       - name: 게임과 검색 페이지 생성 결과 검사
         run: |
+          node tools/game-links.mjs
           node tools/render-auction.mjs
-          git diff --exit-code -- web/auction web/_howmuch
+          git diff --exit-code -- web
           test -z "$(git ls-files --others --exclude-standard -- web/_howmuch)"
       - name: 전체 테스트
         run: npm test

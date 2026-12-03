@@ -1,5 +1,6 @@
 import { readFile, readdir, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
+import { auctionOrigin } from '../worker/auction-domain.mjs';
 
 const games = {
   reading: {
@@ -17,9 +18,10 @@ const games = {
 export function gameLinks(lang, surface, standalone = false) {
   const onAuction = surface.startsWith('auction');
   const order = onAuction ? ['reading', 'auction'] : ['auction', 'reading'];
+  const auctionBase = standalone ? '/' : onAuction ? '/auction/' : auctionOrigin + '/';
   const urls = {
     reading: standalone ? 'https://jeonsaengrok.com/#reading' : '/#reading',
-    auction: surface === 'auction-game' ? '#heading' : (standalone ? '/' : '/auction/') + (lang === 'en' ? 'en/' : '')
+    auction: surface === 'auction-game' ? '#heading' : auctionBase + (lang === 'en' ? 'en/' : '')
   };
   const cards = order.map(id => {
     const { image, [lang]: [name, description] } = games[id];
