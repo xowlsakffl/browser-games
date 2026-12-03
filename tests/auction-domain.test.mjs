@@ -15,6 +15,46 @@ const assets={async fetch(request){
 }};
 const visit=(url, live=false, method='GET')=>worker.fetch(new Request(url,{method}),{ASSETS:assets, AUCTION_DOMAIN_LIVE:live?'1':'0'});
 
+test('대표 주소에서 직접 선택한 언어, 브라우저 선호 언어, 접속 국가 순으로 이동한다',async()=>{
+  for (const [languages,cookie,country,expected] of [
+    ['ko-KR, en-US;q=0.8','','US','ko'],
+    ['en-US, ko;q=0.8','','KR','en'],
+    ['en;q=0.3, ko-KR;q=0.9','','US','ko'],
+    ['en;q=1, ko;q=1','','KR','en'],
+    ['ja-JP, fr;q=0.9','','KR','en'],
+    ['ko;q=0, en;q=0.4','','KR','en'],
+    ['','','KR','ko'], ['*','','JP','en'],
+    ['en','other=ok; __Host-howmuch_lang=ko','US','ko'],
+    ['ko','__Host-howmuch_lang=en','KR','en'],
+    ['ko','__Host-howmuch_lang=invalid','US','ko']
+  ]) {
+    const request=new Request(auctionOrigin+'/?from=share',{headers:{'Accept-Language':languages,Cookie:cookie}});
+    Object.defineProperty(request,'cf',{value:{country}});
+    const response=await worker.fetch(request,{ASSETS:assets});
+    assert.equal(response.status,302);
+    assert.equal(response.headers.get('location'),auctionOrigin+'/'+expected+'/?from=share');
+    assert.match(response.headers.get('cache-control'),/no-store/);
+    assert.equal(response.headers.has('set-cookie'),false);
+  }
+});
+
+test('언어 버튼은 선택을 저장하고 같은 페이지로 돌아가며 언어별 직접 링크는 항상 열린다',async()=>{
+  for (const [language,path] of [['ko','/ko/'],['en','/en/'],['ko','/records/film/'],['en','/en/privacy/']]) {
+    const request=new Request(auctionOrigin+path+'?ref=menu&setlang=1');
+    const response=await worker.fetch(request,{ASSETS:assets});
+    const saved=response.headers.get('set-cookie');
+    assert.equal(response.status,303);
+    assert.equal(response.headers.get('location'),auctionOrigin+path+'?ref=menu');
+    assert.match(saved,new RegExp('^__Host-howmuch_lang='+language+';'));
+    const next=await worker.fetch(new Request(auctionOrigin+'/',{headers:{Cookie:saved.split(';')[0]}}),{ASSETS:assets});
+    assert.equal(next.headers.get('location'),auctionOrigin+'/'+language+'/');
+    const other=language==='en'?'ko':'en';
+    const direct=await worker.fetch(new Request(auctionOrigin+path,{headers:{Cookie:'__Host-howmuch_lang='+other,'Accept-Language':other}}),{ASSETS:assets});
+    assert.equal(direct.status,200);
+    assert.ok((await direct.text()).includes('<html lang="'+language+'">'));
+  }
+});
+
 test('새 도메인의 사이트맵에 실린 모든 주소가 올바른 언어와 광고 설정으로 열린다',async()=>{
   const sitemap=await (await visit(auctionOrigin+'/sitemap.xml')).text();
   const pages=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
@@ -32,7 +72,7 @@ test('새 도메인의 사이트맵에 실린 모든 주소가 올바른 언어�
     assert.ok(html.includes(`lang="${url.pathname.startsWith('/en/')?'en':'ko'}"`));
     assert.ok(html.includes(`name="google-adsense-account" content="ca-${publisher}"`));
     assert.equal(html.includes('src="/public-ads.js"'),archive);
-    assert.equal(html.includes('src="/auction/game.js"'),['/','/en/'].includes(url.pathname));
+    assert.equal(html.includes('src="/auction/game.js"'),['/ko/','/en/'].includes(url.pathname));
     assert.ok(html.includes('https://jeonsaengrok.com/#reading'));
     assert.ok(html.includes('rel="icon" href="/auction/gavel.svg"'),page);
     assert.ok(html.includes('rel="apple-touch-icon" href="/auction/apple-touch-icon.png"'),page);
@@ -40,13 +80,18 @@ test('새 도메인의 사이트맵에 실린 모든 주소가 올바른 언어�
     const alternate=[...html.matchAll(/rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)];
     assert.equal(alternate.length,3);
     for(const [,lang,href] of alternate) {
-      assert.ok(entries.has(href),href);
+      if (lang==='x-default' && ['/ko/','/en/'].includes(url.pathname)) assert.equal(href,auctionOrigin+'/');
+      else assert.ok(entries.has(href),href);
       assert.equal(new URL(href).pathname.startsWith('/en/'),lang==='en');
     }
     const schema=JSON.parse(html.match(/application\/ld\+json">([^<]+)</)[1]);
     assert.equal(schema.url,page);
     for(const [,href] of html.matchAll(/href="(\/[^"#]*)(?:#[^"]*)?"/g)) {
-      assert.equal((await visit(auctionOrigin+href,false,'HEAD')).status,200,href);
+      const response=await visit(auctionOrigin+href,false,'HEAD');
+      if(href.endsWith('?setlang=1')) {
+        assert.equal(response.status,303,href);
+        assert.equal(response.headers.get('location'),auctionOrigin+href.split('?')[0]);
+      } else assert.equal(response.status,200,href);
     }
   }
 });
@@ -69,7 +114,7 @@ test('경매 도메인의 기본 아이콘과 모바일 아이콘이 경매 전�
 });
 
 test('기존 경매 주소는 도메인 전환 후에만 이동하며 대표 주소는 한 번에 정규화된다',async()=>{
-  for(const [legacy,next] of [['/auction/','/'],['/auction/en/','/en/'],['/auction/records.html','/records/'],['/auction/en/records.html','/en/records/']]){
+  for(const [legacy,next] of [['/auction/','/ko/'],['/auction/en/','/en/'],['/auction/records.html','/records/'],['/auction/en/records.html','/en/records/']]){
     assert.equal((await visit(old+legacy)).status,200);
     const redirect=await visit(old+legacy+'?from=old',true);
     assert.equal(redirect.status,308);

@@ -1,6 +1,13 @@
-<h1 align="center">전생록 · 前生錄</h1>
+# 브라우저 게임
 
-<p align="center"><strong>다른 시대에 태어났어도, 나는 같은 선택을 했을까?</strong></p>
+| 게임 | 무엇을 하나요? | 플레이 |
+| --- | --- | --- |
+| 전생록 | 아홉 가지 선택으로 한국사 속 나의 직업과 결말을 읽습니다. | [한국어](https://jeonsaengrok.com/#reading) |
+| 얼마에 팔렸게? | 실제 경매 물건 두 개를 보고 어느 쪽이 더 비싸게 팔렸는지 맞힙니다. | [한국어](https://howmuch.win/ko/) · [English](https://howmuch.win/en/) |
+
+## 전생록 · 前生錄
+
+**다른 시대에 태어났어도, 나는 같은 선택을 했을까?**
 
 <p align="center">
   <a href="https://jeonsaengrok.com/#reading">내 전생 테스트하기</a>
@@ -14,7 +21,7 @@
 
 전생록은 **아홉 가지 선택을 단서로 AI가 한국사 속 한 사람의 전생을 단편으로 쓰는 한국어 웹 서비스**입니다. 카드를 열면 먼저 시대와 직업이 드러납니다. 이야기의 갈림길에서 지금의 내가 고를 쪽을 누르면, 전생의 내가 내린 결정과 그 뒤에 벌어진 일이 펼쳐집니다.
 
-## 장부에서 사라진 세 줄
+### 장부에서 사라진 세 줄
 
 > **조선 후기 · 수원 화성 / 서기**
 >
@@ -22,14 +29,14 @@
 
 감독을 붙잡고 내 실수를 밝힐까요? 아니면 내 쌀로 세 집의 저녁부터 챙길까요? 선택을 누르면 막내 일꾼이 보름 뒤에 어떤 말을 꺼냈는지 읽을 수 있습니다. [이 장면 체험하기](https://jeonsaengrok.com/result.html#example)
 
-## 시대별 이야기 서고
+### 시대별 이야기 서고
 
 | 구석기 · 전곡리 | 조선 후기 · 한산 | 1974년 · 서울 종로 |
 | :--- | :--- | :--- |
 | [![한탄강가에 놓인 돌과 석기](web/assets/era-early.jpg)](https://jeonsaengrok.com/stories/jeongokri-stone-flake.html) | [![산 아래 마을에서 열린 장터](web/assets/era-joseon.jpg)](https://jeonsaengrok.com/stories/hansan-ramie-sleeve.html) | [![강 위의 다리를 건너는 초록색 버스](web/assets/era-recent.jpg)](https://jeonsaengrok.com/stories/jongno-ticket-window.html) |
 | **[망치돌을 놓은 손](https://jeonsaengrok.com/stories/jeongokri-stone-flake.html)** | **[기름 반 병 값의 소맷부리](https://jeonsaengrok.com/stories/hansan-ramie-sleeve.html)** | **[창구 밖에선 거짓말이 된 세 글자](https://jeonsaengrok.com/stories/jongno-ticket-window.html)** |
 
-## 내 선택은 어떻게 이야기가 될까?
+### 내 선택은 어떻게 이야기가 될까?
 
 설문은 한 화면에 한 문항씩 열립니다. 보기를 누르면 다음 문항으로 넘어가고, 이전 질문에서 답을 고칠 수 있습니다.
 
@@ -39,23 +46,29 @@
 
 집필 요청에는 아홉 개의 답 번호만 담습니다. 서버는 선택지와 한국사 배경을 AI에 전달합니다. [설문 기록과 광고 쿠키 안내](https://jeonsaengrok.com/privacy.html)
 
-<details>
-<summary><strong>개발 환경과 테스트</strong></summary>
+## 얼마에 팔렸게? · What Did It Sell For?
 
-브라우저 화면과 공개 단편은 [web](./web/), AI 집필과 이용 한도 처리는 [worker](./worker/), D1 스키마 변경은 [drizzle](./drizzle/)에 있습니다. Node.js 22.13 이상에서 다음 명령으로 테스트할 수 있습니다.
+스티브 잡스가 신던 샌들과 상자째 봉인된 초대 아이폰 중 어느 쪽이 더 비싸게 팔렸을까요? 사진 두 장에서 하나를 고르면 두 물건의 실제 낙찰가, 가격 차이, 물건에 얽힌 사연이 공개됩니다. 미국 달러 금액 옆에는 기준환율로 환산한 원화 참고값을 표시합니다.
+
+한 번 시작하면 물건 100개가 겹치지 않게 50번의 대결로 이어집니다. 중간에 닫거나 언어를 바꿔도 같은 브라우저에서 대결과 점수를 이어갈 수 있습니다. 참고 사진에는 실제 낙찰품과의 차이를 표시합니다. 게임에 나온 물건의 경매 출처와 사진 이용 조건은 기록에서 확인할 수 있습니다. [게임 시작](https://howmuch.win/) · [경매 기록 100개](https://howmuch.win/records/) · [Auction records in English](https://howmuch.win/en/records/)
+
+대표 주소는 브라우저가 선호하는 지원 언어로 열립니다. 한국어와 영어가 모두 목록에 있으면 우선순위가 높은 언어로, 다른 언어만 있으면 영어로 엽니다. 브라우저가 언어를 보내지 않으면 한국 접속은 한국어, 그 외는 영어로 엽니다. 화면 상단에서 직접 선택한 언어는 이후 방문에 우선합니다.
+
+## 개발과 운영
+
+- **전생록**의 화면과 단편은 [web](./web/), 집필 요청과 이용 한도 처리는 [worker](./worker/), D1 스키마 변경은 [drizzle](./drizzle/)에 있습니다.
+- **얼마에 팔렸게?**의 게임과 경매 데이터는 [web/auction](./web/auction/)에 있습니다. 사진·가격·출처를 수정한 뒤 `node tools/render-auction.mjs`를 실행하면 언어별 페이지와 사이트맵이 갱신됩니다.
+- **배포**는 두 도메인이 기존 Cloudflare Worker `jeonsaengrok`을 공유합니다. `www.howmuch.win`과 전생록의 기존 경매 주소는 대응하는 대표 주소로 영구 이동합니다.
+
+Node.js 22.13 이상에서 다음 명령으로 전체 테스트를 실행합니다.
 
 ```sh
 npm ci
 npm test
 ```
 
-</details>
+### 경매 게임의 검색과 광고
 
-## 경매 게임 운영
-
-‘얼마에 팔렸게?’는 실제 경매 물건 100개를 비교하는 한국어·영어 게임입니다. `web/auction/lots.json`의 기록과 사진 출처를 수정한 후 `node tools/render-auction.mjs`를 실행하면 두 사이트에 배포할 HTML과 경매 사이트맵이 갱신됩니다.
-
-- **주소와 배포** — [한국어 게임](https://howmuch.win/)과 [영어 게임](https://howmuch.win/en/)은 전생록과 같은 Cloudflare Worker에서 운영합니다. `www.howmuch.win`과 전생록의 기존 경매 페이지는 새 대표 주소로 영구 이동합니다. 전환 설정은 `wrangler.jsonc`의 `AUCTION_DOMAIN_LIVE`에 있습니다.
 - **검색 등록** — Search Console 도메인 속성의 소유권을 확인하고 [사이트맵](https://howmuch.win/sitemap.xml)을 제출했습니다. 소유권 유지를 위해 Cloudflare DNS의 Google 인증 TXT 레코드를 유지합니다. 사이트맵에는 언어별 게임, 전체 경매 기록, 주제별 안내와 개인정보 안내가 들어갑니다.
 - **광고 등록** — `howmuch.win`의 애드센스 소유권 확인과 심사 신청을 마쳤습니다. 사이트별 자동 광고와 유럽 규정 동의 메시지를 설정했습니다. 경매 기록과 주제별 안내에서만 광고 코드를 불러옵니다.
 - **검색엔진 갱신 알림** — 최초 공개 후 `node tools/submit-auction-search.mjs`를 실행하면 실제 사이트에서 소유 확인 파일과 사이트맵을 확인한 뒤 IndexNow에 주소를 제출합니다. 이후에는 갱신한 경로만 지정합니다. 예를 들어 한국어 스포츠 안내를 수정했다면 `node tools/submit-auction-search.mjs /records/sports/`를 사용합니다.

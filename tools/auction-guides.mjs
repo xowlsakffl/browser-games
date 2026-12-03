@@ -36,6 +36,7 @@ export const privacyCopy = {
     title:'개인정보와 광고 안내', description:'게임 기록의 기기 저장, 원화 참고 환율, 광고 쿠키와 동의 설정을 안내합니다.',
     sections:[
       ['게임 기록','현재 대결, 선택, 정답 수와 연속 정답 수는 이 주소의 브라우저 저장소에 보관돼요. 사이트 데이터를 지우면 진행 기록도 삭제돼요. 전생록 주소와 이 주소는 기록을 따로 저장해요.'],
+      ['언어 선택','첫 방문에는 브라우저의 언어 설정을 사용해요. 언어 정보가 없으면 접속 국가를 참고해요. 한국어 또는 English를 직접 누르면 이 사이트의 쿠키에 선택한 언어를 1년 동안 기억해요.'],
       ['사진과 환율','사진은 이 사이트에서 불러와요. 원화 금액을 표시할 때 브라우저가 Frankfurter에 유럽중앙은행의 달러·원 기준환율을 요청합니다. 선택이나 점수는 요청에 들어가지 않아요.'],
       ['광고와 동의','공개 경매 기록과 주제별 페이지에는 Google 애드센스 광고가 표시될 수 있어요. Google과 광고 파트너는 IP 주소, 쿠키, 기기 식별자와 방문 정보를 이용해 광고를 제공하고 측정할 수 있어요. 동의 메시지가 적용되는 지역에서는 광고 페이지 하단의 광고 동의 설정에서 선택을 변경할 수 있어요.']
     ], google:'Google의 파트너 사이트 데이터 사용', controls:'내 광고 센터'
@@ -44,6 +45,7 @@ export const privacyCopy = {
     title:'Privacy and advertising', description:'How this game stores scores on your device, retrieves exchange rates and handles advertising and consent.',
     sections:[
       ['Game progress','Your browser saves matchups, choices, correct answers and streaks for this domain. Clearing site data removes that progress. The original Jeonsaengrok address and this domain use separate storage.'],
+      ['Language preference','On your first visit we use your browser’s language preferences. If none are available, we use the country of the connection. Selecting 한국어 or English saves that choice in a cookie on this site for one year.'],
       ['Photos and exchange rates','Photos load from this site. For approximate won amounts, your browser requests the European Central Bank’s USD/KRW reference rate from Frankfurter. The request contains no choices or scores.'],
       ['Advertising and consent','Public sale records and topic guides may display Google AdSense ads. Google and its partners may use IP addresses, cookies, device identifiers and browsing data to serve and measure advertising. Where a consent message applies, use Ad consent settings at the bottom of an ad-supported page to revisit your choice.']
     ], google:'How Google uses data on partner sites', controls:'My Ad Center'

@@ -59,7 +59,7 @@ async function renderEdition(standalone) {
     if (!archive) schema.mainEntity = {'@type':'VideoGame',name:w.brand,gamePlatform:'Web browser',applicationCategory:'Game',inLanguage:['ko','en'],isAccessibleForFree:true};
     return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title>
 <meta name="theme-color" content="#f6f5f0"><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${origin+page(lang)}">
-${['ko','en','x-default'].map(l=>`<link rel="alternate" hreflang="${l}" href="${origin+page(l==='en'?'en':'ko')}">`).join('\n')}
+${['ko','en','x-default'].map(l=>`<link rel="alternate" hreflang="${l}" href="${origin+page(l)}">`).join('\n')}
 <meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${origin+page(lang)}">
 ${standalone ? `<meta name="google-adsense-account" content="ca-pub-9112551758734193"><meta name="twitter:card" content="summary_large_image"><meta name="robots" content="max-image-preview:large"><script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script>` : ''}
 <meta property="og:image" content="${origin}/auction/media/mars.jpg"><meta property="og:image:alt" content="${lang==='ko'?'니제르에서 발견된 화성 운석 NWA 16788':'Martian meteorite NWA 16788, found in Niger'}">
@@ -67,7 +67,8 @@ ${standalone ? `<meta name="google-adsense-account" content="ca-pub-911255175873
 <link rel="stylesheet" href="/auction/game.css"><link rel="stylesheet" href="/game-links.css">${section?.privacy ? '' : archive ? '<script defer src="/public-ads.js"></script>' : '<script type="module" src="/auction/game.js"></script>'}</head>`;
   }
   function languages(lang, archive, slug) {
-    return `<nav id="languages" class="languages" aria-label="${lang==='ko'?'언어 선택':'Choose language'}">${['ko','en'].map(l=>`<a href="${slug ? auctionPagePath(l,slug) : route(l,archive)}" lang="${l}" hreflang="${l}"${l===lang?' aria-current="page"':''}>${l==='ko'?'한국어':'English'}</a>`).join('')}</nav>`;
+    const link = l => (slug ? auctionPagePath(l,slug) : route(l,archive)) + (standalone ? '?setlang=1' : '');
+    return `<nav id="languages" class="languages" aria-label="${lang==='ko'?'언어 선택':'Choose language'}">${['ko','en'].map(l=>`<a href="${link(l)}" lang="${l}" hreflang="${l}"${l===lang?' aria-current="page"':''}>${l==='ko'?'한국어':'English'}</a>`).join('')}</nav>`;
   }
   function footer(lang, archive) {
     const w=locales[lang];
@@ -150,7 +151,7 @@ ${lots.map(l=>entry(l,lang)).join('\n')}${footer(lang,true)}</main></body></html
   if (standalone) {
     for (const lot of lots) assert.equal(guides.filter(g=>g.categories.includes(lot.category)).length,1,lot.id);
     const urls=sitemapPages.map(({lang,slug})=>{
-      const alternatives=['ko','en','x-default'].map(code=>`<xhtml:link rel="alternate" hreflang="${code}" href="${origin}${auctionPagePath(code==='en'?'en':'ko',slug)}"/>`).join('');
+      const alternatives=['ko','en','x-default'].map(code=>`<xhtml:link rel="alternate" hreflang="${code}" href="${origin}${auctionPagePath(code,slug)}"/>`).join('');
       return `<url><loc>${origin}${auctionPagePath(lang,slug)}</loc>${alternatives}</url>`;
     });
     await writeFile(new URL('sitemap.xml',newRoot),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`);
