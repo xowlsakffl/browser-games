@@ -25,7 +25,11 @@ export async function serveAuction(request, env) {
     url.protocol = 'https:'; url.host = auctionHost; url.pathname = path;
     return Response.redirect(url.href, 308);
   }
-  if (['/ads.txt','/'+indexNowKey+'.txt','/public-ads.js','/game-links.css','/assets/scribe.jpg','/assets/seal.svg'].includes(path) ||
+  if (path === '/favicon.ico' || path === '/apple-touch-icon.png') {
+    url.pathname = '/auction' + path;
+    return env.ASSETS.fetch(new Request(url,request));
+  }
+  if (['/ads.txt','/'+indexNowKey+'.txt','/public-ads.js','/game-links.css','/assets/scribe.jpg','/auction/gavel.svg','/auction/favicon.ico','/auction/apple-touch-icon.png'].includes(path) ||
       /^\/auction\/(?:game\.(?:js|css)|deck\.mjs|lots\.json|media\/[\w-]+\.jpg)$/.test(path)) return env.ASSETS.fetch(request);
   if (path === '/robots.txt' || path === '/sitemap.xml') url.pathname = internalPrefix + path.slice(1);
   else if (/^\/(?:en\/)?(?:(?:privacy|records)(?:\/[a-z0-9-]+)?\/)?$/.test(path)) url.pathname = internalPrefix + path.slice(1) + 'index.html';

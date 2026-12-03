@@ -63,7 +63,8 @@ ${['ko','en','x-default'].map(l=>`<link rel="alternate" hreflang="${l}" href="${
 <meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${origin+page(lang)}">
 ${standalone ? `<meta name="google-adsense-account" content="ca-pub-9112551758734193"><meta name="twitter:card" content="summary_large_image"><meta name="robots" content="max-image-preview:large"><script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script>` : ''}
 <meta property="og:image" content="${origin}/auction/media/mars.jpg"><meta property="og:image:alt" content="${lang==='ko'?'니제르에서 발견된 화성 운석 NWA 16788':'Martian meteorite NWA 16788, found in Niger'}">
-<link rel="icon" href="/assets/seal.svg" type="image/svg+xml"><link rel="stylesheet" href="/auction/game.css"><link rel="stylesheet" href="/game-links.css">${section?.privacy ? '' : archive ? '<script defer src="/public-ads.js"></script>' : '<script type="module" src="/auction/game.js"></script>'}</head>`;
+<link rel="icon" href="/auction/favicon.ico" sizes="16x16 32x32 48x48 64x64"><link rel="icon" href="/auction/gavel.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="/auction/apple-touch-icon.png" sizes="180x180">
+<link rel="stylesheet" href="/auction/game.css"><link rel="stylesheet" href="/game-links.css">${section?.privacy ? '' : archive ? '<script defer src="/public-ads.js"></script>' : '<script type="module" src="/auction/game.js"></script>'}</head>`;
   }
   function languages(lang, archive, slug) {
     return `<nav id="languages" class="languages" aria-label="${lang==='ko'?'언어 선택':'Choose language'}">${['ko','en'].map(l=>`<a href="${slug ? auctionPagePath(l,slug) : route(l,archive)}" lang="${l}" hreflang="${l}"${l===lang?' aria-current="page"':''}>${l==='ko'?'한국어':'English'}</a>`).join('')}</nav>`;

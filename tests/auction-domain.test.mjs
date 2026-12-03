@@ -34,6 +34,8 @@ test('새 도메인의 사이트맵에 실린 모든 주소가 올바른 언어�
     assert.equal(html.includes('src="/public-ads.js"'),archive);
     assert.equal(html.includes('src="/auction/game.js"'),['/','/en/'].includes(url.pathname));
     assert.ok(html.includes('https://jeonsaengrok.com/#reading'));
+    assert.ok(html.includes('rel="icon" href="/auction/gavel.svg"'),page);
+    assert.ok(html.includes('rel="apple-touch-icon" href="/auction/apple-touch-icon.png"'),page);
     assert.ok(!html.includes('/_howmuch/'));
     const alternate=[...html.matchAll(/rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)];
     assert.equal(alternate.length,3);
@@ -45,6 +47,23 @@ test('새 도메인의 사이트맵에 실린 모든 주소가 올바른 언어�
     assert.equal(schema.url,page);
     for(const [,href] of html.matchAll(/href="(\/[^"#]*)(?:#[^"]*)?"/g)) {
       assert.equal((await visit(auctionOrigin+href,false,'HEAD')).status,200,href);
+    }
+  }
+});
+
+test('경매 도메인의 기본 아이콘과 모바일 아이콘이 경매 전용 파일을 제공한다',async()=>{
+  for(const name of ['favicon.ico','apple-touch-icon.png']){
+    const response=await visit(auctionOrigin+'/'+name);
+    assert.equal(response.status,200);
+    const file=Buffer.from(await response.arrayBuffer());
+    assert.deepEqual(file,await readFile(new URL('auction/'+name,web)));
+    if(name==='favicon.ico'){
+      assert.equal(file.readUInt16LE(2),1);
+      assert.equal(file.readUInt16LE(4),4);
+      assert.deepEqual([0,1,2,3].map(i=>file[6+i*16]),[16,32,48,64]);
+    }else{
+      assert.equal(file.readUInt32BE(16),180);
+      assert.equal(file.readUInt32BE(20),180);
     }
   }
 });
