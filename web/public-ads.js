@@ -13,7 +13,7 @@ if (location.origin === 'https://jeonsaengrok.com') {
             const button = document.createElement('button');
             button.type = 'button';
             button.dataset.consentSettings = '';
-            button.textContent = '광고 동의 설정';
+            button.textContent = document.documentElement.lang === 'en' ? 'Ad consent settings' : '광고 동의 설정';
             button.addEventListener('click', () => consent.showRevocationMessage());
             footer.append(button);
           });

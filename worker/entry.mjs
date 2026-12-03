@@ -7,7 +7,11 @@ export default {
       url.pathname = '/';
       return Response.redirect(url.toString(), 308);
     }
-    const pathname=url.pathname==='/'?'/index.html':url.pathname;
+    if (/^\/auction(?:\/en)?(?:\/index\.html)?$/.test(url.pathname)) {
+      url.pathname=url.pathname.replace(/\/index\.html$/, '')+'/';
+      return Response.redirect(url.toString(),308);
+    }
+    const pathname=['/','/auction/','/auction/en/'].includes(url.pathname)?url.pathname+'index.html':url.pathname;
     const entry=assets[pathname];
     if(!entry)return new Response('찾을 수 없는 페이지입니다.',{status:404});
     const [type,data]=entry;
