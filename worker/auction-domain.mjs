@@ -1,3 +1,5 @@
+import { recordAuctionProgress } from './auction-progress.mjs';
+
 export const auctionHost = 'howmuch.win';
 export const auctionOrigin = 'https://' + auctionHost;
 export const originalHost = 'jeonsaengrok.com';
@@ -37,6 +39,7 @@ export function legacyDestination(path) {
 
 export async function serveAuction(request, env) {
   const url = new URL(request.url);
+  if (url.origin === auctionOrigin && url.pathname === '/api/auction/progress') return recordAuctionProgress(request, env.DB);
   if (!['GET','HEAD'].includes(request.method)) return new Response(null,{status:405,headers:{Allow:'GET, HEAD'}});
   const alias = legacyDestination(url.pathname);
   let path = alias || url.pathname;
@@ -57,7 +60,7 @@ export async function serveAuction(request, env) {
     return env.ASSETS.fetch(new Request(url,request));
   }
   if (['/ads.txt','/'+indexNowKey+'.txt','/public-ads.js','/game-links.css','/assets/scribe.jpg','/auction/gavel.svg','/auction/favicon.ico','/auction/apple-touch-icon.png'].includes(path) ||
-      /^\/auction\/(?:game\.(?:js|css)|deck\.mjs|lots\.json|media\/[\w-]+\.jpg)$/.test(path)) return env.ASSETS.fetch(request);
+      /^\/auction\/(?:game\.(?:js|css)|(?:deck|challenge|progress)\.mjs|lots\.json|media\/[\w-]+\.jpg)$/.test(path)) return env.ASSETS.fetch(request);
   if (path === '/robots.txt' || path === '/sitemap.xml') url.pathname = internalPrefix + path.slice(1);
   else if (path === '/ko/' || /^\/(?:en\/)?(?:(?:privacy|records)(?:\/[a-z0-9-]+)?\/)?$/.test(path)) {
     if (url.searchParams.get('setlang') === '1') {

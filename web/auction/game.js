@@ -1,4 +1,6 @@
 import { buildDeck } from './deck.mjs';
+import { sharedPair, shareChallenge } from './challenge.mjs';
+import { browserProgress } from './progress.mjs';
 
 (async()=>{
 'use strict';
@@ -16,8 +18,8 @@ const result=get('result'),next=get('next'),pairBox=get('pair');
 const priceSide=ids=>byId.get(ids[0]).price>byId.get(ids[1]).price?0:1;
 const ids=lots.map(lot=>lot.id);
 const countRounds=ids.length/2;
-function fresh(previous){
- const deck=buildDeck(lots);
+function fresh(previous,avoid=[]){
+ const deck=buildDeck(lots,avoid);
  const keepScore=previous?.v===2&&hasScore(previous);
  return {v:2,deck,offset:0,pair:deck.slice(0,2),pick:null,answered:keepScore?previous.answered:0,correct:keepScore?previous.correct:0,streak:keepScore?previous.streak:0};
 }
@@ -48,9 +50,12 @@ function scorePick(s,chosen){
  if(chosen===priceSide(s.pair)){s.correct++;s.streak++;}else s.streak=0;
 }
 function read(k){try{return JSON.parse(localStorage.getItem(k));}catch{return null;}}
-function save(){try{localStorage.setItem(storeKey,JSON.stringify(state));}catch{}}
+function save(){try{localStorage.setItem(storeKey,JSON.stringify(normalGame));}catch{}}
 const saved=read(storeKey);
-let state=valid(saved)?saved:fresh(saved);
+let challenge=sharedPair(new URL(location.href),byId);
+let normalGame=valid(saved)?saved:fresh(saved,challenge || []);
+let state=challenge ? {pair:challenge,pick:null,answered:0,correct:0,streak:0} : normalGame;
+const tracker=browserProgress();
 save();
 const fxKey='auction-faceoff.ecb.usd-krw.v1';
 const rateUrl='https://api.frankfurter.dev/v2/rate/USD/KRW?providers=ECB';
@@ -61,6 +66,22 @@ const words={
 };
 const lang=locale;
 const t=k=>words[lang][k];
+const sharing=lang==='ko' ? {
+ button:'친구에게 이 대결 보내기', round:'친구가 보낸 대결', resume:'내 게임 이어하기',
+ copied:'대결 링크를 복사했어.', manual:'링크를 선택해 복사해 줘.', title:'어느 쪽이 더 비싸게 팔렸을까?'
+} : {
+ button:'Share this matchup', round:'A friend’s matchup', resume:'Continue my game',
+ copied:'Matchup link copied.', manual:'Select and copy the link.', title:'Which sold for more?'
+};
+
+function syncChallengeLinks(){
+ for(const link of get('languages').querySelectorAll('a')){
+  const target=new URL(link.href);
+  if(challenge)target.searchParams.set('duel',challenge.join('~'));
+  else target.searchParams.delete('duel');
+  link.href=target.href;
+ }
+}
 
 
 function itemText(lot){
@@ -161,7 +182,11 @@ function makeCard(id,side){
  btn.append(shot,body,tag);pairBox.append(btn);
  btn.addEventListener('click',()=>{
   if(state.pick!==null||cards.some(c=>c.status!=='ready'))return;
-  scorePick(state,side);save();paint();
+  scorePick(state,side);
+  if(!challenge)save();
+  const roundKey=challenge?'duel:'+challenge.slice().sort().join('~'):'round:'+state.answered;
+  void tracker?.answer(roundKey);
+  paint();
   get('question').focus({preventScroll:true});
   if(get('heading').getBoundingClientRect().top<0)get('heading').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
  });
@@ -174,11 +199,14 @@ function paint(){
  const heading=get('heading');if(done)heading.dataset.verdict=correct?'right':'wrong';else delete heading.dataset.verdict;
  const stamp=get('stamp');stamp.hidden=!done;stamp.textContent=correct?'✓':'✕';
  get('winning-item').hidden=!done;get('winning-item').textContent=done?t('winner')+' · '+winner.name:'';
- const round=state.offset/2+1;
- get('round').textContent=lang==='ko'?'대결 '+round+' / '+countRounds:'Round '+round+' of '+countRounds;
- next.textContent=t(lastRound(state)?'reshuffle':'next');
- get('skip').textContent=lastRound(state)?t('reshuffle'):t('skip');
- get('finish-note').hidden=!done||!lastRound(state);
+ const round=normalGame.offset/2+1;
+ get('round').textContent=challenge?sharing.round:lang==='ko'?'대결 '+round+' / '+countRounds:'Round '+round+' of '+countRounds;
+ const finished=!challenge&&lastRound(state);
+ next.textContent=challenge?sharing.resume:t(finished?'reshuffle':'next');
+ get('skip').textContent=challenge?sharing.resume:t(finished?'reshuffle':'skip');
+ get('finish-note').hidden=!done||!finished;
+ document.querySelector('.stats').hidden=Boolean(challenge);
+ document.querySelector('.play-intro').hidden=Boolean(challenge);
  get('score').textContent=state.correct+' / '+state.answered;get('streak').textContent=state.streak;
  result.hidden=!done;
  for(const [i,c] of cards.entries()){
@@ -213,6 +241,7 @@ function paint(){
 }
 function display(){
  const turn=++generation;pairBox.replaceChildren();
+ get('share-status').textContent='';get('share-url').hidden=true;
  cards=state.pair.map(makeCard);
  const credits=get('photo-credits');credits.replaceChildren();
  for(const [side,{lot}] of cards.entries()){
@@ -230,7 +259,12 @@ function display(){
  paint();for(const c of cards)fillPhoto(c,turn);
 }
 function nextPair(){
- draw(state);save();display();
+ if(challenge){
+  const url=new URL(location.href);url.searchParams.delete('duel');
+  history.replaceState(history.state,'',url);
+  challenge=null;state=normalGame;syncChallengeLinks();
+ }else{draw(state);save();}
+ display();
  get('question').focus({preventScroll:true});
  if(get('question').getBoundingClientRect().top<0)get('question').scrollIntoView({block:'start'});
 }
@@ -238,11 +272,23 @@ next.addEventListener('click',()=>{if(state.pick!==null)nextPair();});
 get('skip').addEventListener('click',()=>{if(state.pick===null&&cards.some(c=>c.status==='failed'))nextPair();});
 get('retry').addEventListener('click',()=>{for(const c of cards)if(c.status==='failed')fillPhoto(c,generation);availability();});
 get('fx-retry').addEventListener('click',()=>refreshRate(true));
+get('share-duel').textContent=sharing.button;
+get('share-url').setAttribute('aria-label',sharing.manual);
+get('share-duel').addEventListener('click',async()=>{
+ if(state.pick===null)return;
+ const turn=generation;
+ const title=cards.map(c=>itemText(c.lot).name).join(' vs. ')+' — '+sharing.title;
+ const outcome=await shareChallenge(state.pair,title,url=>{
+  if(turn!==generation)return;
+  const field=get('share-url');field.value=url;field.hidden=false;field.focus();field.select();
+ });
+ if(turn===generation)get('share-status').textContent=sharing[outcome] || '';
+});
 window.addEventListener('storage',e=>{
  if(e.key!==storeKey||!e.newValue)return;
- try{const s=JSON.parse(e.newValue);if(valid(s)){state=s;display();}}catch{}
+ try{const s=JSON.parse(e.newValue);if(valid(s)){normalGame=s;if(!challenge){state=s;display();}}}catch{}
 });
-translateShell();display();refreshRate();
+syncChallengeLinks();translateShell();display();refreshRate();
 window.setInterval(()=>{if(!document.hidden)refreshRate();},oneHour);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshRate();});
 })().catch(()=>{
