@@ -1,3 +1,5 @@
+import { buildDeck } from './deck.mjs';
+
 (async()=>{
 'use strict';
 const locale=document.documentElement.lang;
@@ -14,43 +16,15 @@ const result=get('result'),next=get('next'),pairBox=get('pair');
 const priceSide=ids=>byId.get(ids[0]).price>byId.get(ids[1]).price?0:1;
 const ids=lots.map(lot=>lot.id);
 const countRounds=ids.length/2;
-function shuffle(list){
- for(let i=list.length-1;i>0;i--){
-  const j=Math.floor(Math.random()*(i+1));
-  [list[i],list[j]]=[list[j],list[i]];
- }
- return list;
-}
-function buildPairs(pool){
- const items=shuffle([...pool]);
- const price=id=>byId.get(id).price;
- // Exchange partners when both randomly dealt items have the same sale price.
- for(let i=0;i<items.length;i+=2){
-  const tied=price(items[i]);
-  if(tied!==price(items[i+1]))continue;
-  const choices=[];
-  for(let j=0;j<items.length;j+=2){
-   if(price(items[j])!==tied&&price(items[j+1])!==tied)choices.push(j);
-  }
-  if(!choices.length)throw Error('Too many items share one sale price');
-  const j=choices[Math.floor(Math.random()*choices.length)]+Math.floor(Math.random()*2);
-  [items[i+1],items[j]]=[items[j],items[i+1]];
- }
- return items;
-}
-function fresh(){
- const deck=buildPairs(ids);
- return {v:2,deck,offset:0,pair:deck.slice(0,2),pick:null,answered:0,correct:0,streak:0};
+function fresh(previous){
+ const deck=buildDeck(lots);
+ const keepScore=previous?.v===2&&hasScore(previous);
+ return {v:2,deck,offset:0,pair:deck.slice(0,2),pick:null,answered:keepScore?previous.answered:0,correct:keepScore?previous.correct:0,streak:keepScore?previous.streak:0};
 }
 function lastRound(s){return s.offset+2===s.deck.length;}
 function draw(s){
  if(lastRound(s)){
-  const previous=s.pair;
-  s.deck=buildPairs(ids);
-  if(s.deck.slice(0,2).some(id=>previous.includes(id))){
-   const start=s.deck.findIndex((id,i)=>i%2===0&&!previous.includes(id)&&!previous.includes(s.deck[i+1]));
-   [s.deck[0],s.deck[1],s.deck[start],s.deck[start+1]]=[s.deck[start],s.deck[start+1],s.deck[0],s.deck[1]];
-  }
+  s.deck=buildDeck(lots,s.pair);
   s.offset=0;
  }else s.offset+=2;
  s.pair=s.deck.slice(s.offset,s.offset+2);
@@ -76,7 +50,7 @@ function scorePick(s,chosen){
 function read(k){try{return JSON.parse(localStorage.getItem(k));}catch{return null;}}
 function save(){try{localStorage.setItem(storeKey,JSON.stringify(state));}catch{}}
 const saved=read(storeKey);
-let state=valid(saved)?saved:fresh();
+let state=valid(saved)?saved:fresh(saved);
 save();
 const fxKey='auction-faceoff.ecb.usd-krw.v1';
 const rateUrl='https://api.frankfurter.dev/v2/rate/USD/KRW?providers=ECB';
@@ -179,6 +153,11 @@ function makeCard(id,side){
  const category=text('span','category',''),name=text('span','name',''),hint=text('span','hint','');
  const amount=text('span','money',''),saleYear=text('span','sale-year',''),line=text('span','amounts',''),won=text('small','won','');
  line.append(text('span','price',money(lot.price)),won);amount.append(saleYear,line);body.append(category,name,hint,amount);
+ if(lot.photoKind==='reference'){
+  const label=text('span','reference-label',lot.photoLabel?.[lang] || (lang==='ko'?'동일 모델 참고 사진':'Same-model reference photo'));
+  body.insertBefore(label,hint);
+  btn.setAttribute('aria-describedby','photo-note-'+side);
+ }
  btn.append(shot,body,tag);pairBox.append(btn);
  btn.addEventListener('click',()=>{
   if(state.pick!==null||cards.some(c=>c.status!=='ready'))return;
@@ -223,6 +202,7 @@ function paint(){
    const copy=itemText(lot),article=document.createElement('article');
    article.append(text('h3','',copy.name));
    if(copy.story)article.append(text('p','',copy.story));
+   if(lot.photoKind==='reference')article.append(text('p','photo-explanation',lot.photoNote[lang]));
    const refs=text('div','story-links','');
    link(refs,lot.source,t('record'));link(refs,lot.photoPage,t('photo')+' · '+lot.credit);link(refs,lot.rights.licenseUrl,lot.rights.license);
    if(lot.rights.creditUrl)link(refs,lot.rights.creditUrl,lot.rights.creditLabel||'CNG');
@@ -235,11 +215,16 @@ function display(){
  const turn=++generation;pairBox.replaceChildren();
  cards=state.pair.map(makeCard);
  const credits=get('photo-credits');credits.replaceChildren();
- for(const {lot} of cards){
+ for(const [side,{lot}] of cards.entries()){
   const credit=text('div','credit-line','');
+  if(lot.photoKind==='reference'){
+   const note=text('span','photo-explanation',lot.photoNote[lang]);
+   note.id='photo-note-'+side;credit.append(note);
+  }
   link(credit,lot.photoPage,t('photo')+' · '+lot.credit);
   link(credit,lot.rights.licenseUrl,lot.rights.license);
   if(lot.rights.creditUrl)link(credit,lot.rights.creditUrl,lot.rights.creditLabel||'CNG');
+  if(lot.rights.modifications?.[lang])credit.append(text('small','photo-edit',lot.rights.modifications[lang]));
   credits.append(credit);
  }
  paint();for(const c of cards)fillPhoto(c,turn);

@@ -8,9 +8,9 @@ const games = {
     en: ['Jeonsaengrok · Past Life', 'Discover your life in Korean history through nine choices. In Korean.']
   },
   auction: {
-    image: '/auction/media/getty-103JNH.jpg',
+    image: '/auction/media/nes-glove.jpg',
     ko: ['얼마에 팔렸게?', '실제 경매 물건 두 개 중 어느 쪽이 더 비싸게 팔렸을까?'],
-    en: ['What Did It Sell For?', 'Pick the higher-priced lot from two real auction photos.']
+    en: ['What Did It Sell For?', 'Which of these two objects fetched more at auction?']
   }
 };
 

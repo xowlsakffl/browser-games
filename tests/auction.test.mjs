@@ -3,10 +3,33 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import worker from '../worker/cloudflare.mjs';
+import { buildDeck } from '../web/auction/deck.mjs';
 
 const web = new URL('../web/', import.meta.url);
 const read = (path, encoding) => readFile(new URL(path, web), encoding);
 const lots = JSON.parse(await read('auction/lots.json', 'utf8'));
+
+test('each 50-round deck has unique lots, distinct prices and cross-category matchups', () => {
+  const byId = new Map(lots.map(lot => [lot.id, lot]));
+  const openings = new Set();
+  let previous = [];
+  for (let i = 0; i < 500; i++) {
+    const deck = buildDeck(lots, previous);
+    assert.equal(deck.length, 100);
+    assert.equal(new Set(deck).size, 100);
+    const first = deck.slice(0, 2);
+    assert.ok(first.every(id => !previous.includes(id)));
+    if (!previous.length) assert.ok(first.some(id => byId.get(id).openingPick));
+    for (const id of first) if (byId.get(id).openingPick) openings.add(id);
+    for (let j = 0; j < deck.length; j += 2) {
+      const [left, right] = deck.slice(j, j + 2).map(id => byId.get(id));
+      assert.notEqual(left.category, right.category);
+      assert.notEqual(left.price, right.price);
+    }
+    previous = deck.slice(-2);
+  }
+  assert.deepEqual([...openings].sort(), ['jobs-sandals', 'sealed-first-iphone', 'sealed-super-mario-64']);
+});
 
 test('each lot identifies a unique image, auction record and reuse terms', async () => {
   assert.equal(lots.length, 100);
@@ -36,11 +59,16 @@ test('the game and both static records pages are linked, translated and listed i
       assert.ok(sitemap.includes('<loc>'+canonical+'</loc>'));
       assert.match(html,/hreflang="ko"/);assert.match(html,/hreflang="en"/);
       assert.equal(html.includes('/public-ads.js'),file==='records.html');
+      if(file==='index.html') assert.match(html, /<script type="module" src="\/auction\/game\.js"><\/script>/);
       if(file==='records.html'){
         assert.equal((html.match(/<article /g)||[]).length,100);
         assert.equal((html.match(/itemprop="contentUrl"/g)||[]).length,100);
         assert.equal((html.match(/itemprop="license"/g)||[]).length,100);
         for(const lot of lots)assert.ok(html.includes('id="'+lot.id+'"'));
+        for(const lot of lots.filter(lot=>lot.photoKind==='reference')){
+          assert.ok(lot.photoNote[lang]);
+          assert.ok(html.includes(lot.photoNote[lang].replaceAll('&','&amp;').replaceAll("'",'&#39;').replaceAll('"','&quot;')),lot.id);
+        }
       }
     }
   }
