@@ -15,6 +15,13 @@ const assets={async fetch(request){
 }};
 const visit=(url, live=false, method='GET')=>worker.fetch(new Request(url,{method}),{ASSETS:assets, AUCTION_DOMAIN_LIVE:live?'1':'0'});
 
+test('예전에 공유한 대결의 물건 기록을 경매 도메인에서 읽는다',async()=>{
+  const response=await visit(auctionOrigin+'/auction/retired-lots.json',true);
+  assert.equal(response.status,200);
+  const archive=await response.json();
+  assert.ok(archive.some(lot=>lot.id==='among-us-nugget'));
+});
+
 test('대표 주소에서 직접 선택한 언어, 브라우저 선호 언어, 접속 국가 순으로 이동한다',async()=>{
   for (const [languages,cookie,country,expected] of [
     ['ko-KR, en-US;q=0.8','','US','ko'],

@@ -6,12 +6,13 @@ import { auctionOrigin, auctionPagePath, internalPrefix } from '../worker/auctio
 
 const dir = new URL('../web/auction/', import.meta.url);
 const lots = JSON.parse(await readFile(new URL('lots.json', dir), 'utf8'));
+const retired = JSON.parse(await readFile(new URL('retired-lots.json', dir), 'utf8'));
 const shell = await readFile(new URL('auction-shell.html', import.meta.url), 'utf8');
 const originalOrigin = 'https://jeonsaengrok.com';
 const locales = {
   ko: {
     site: '전생록', title: '얼마에 팔렸게? | 실제 경매 낙찰가 맞히기', catalog: '실제 경매 물건 100개의 낙찰가와 사진 출처',
-    description: '잡스가 신던 샌들, 미개봉 슈퍼 마리오 64, 어몽어스를 닮은 맥너겟. 실제 경매에 나온 물건 두 개 중 더 비싸게 팔린 쪽을 고르고, 낙찰가와 뒷이야기를 만나 보세요.',
+    description: '스티브 잡스가 신던 샌들과 주디 갈런드가 오즈의 마법사에서 신은 구두 중 어느 쪽이 더 비쌀까요? 실제 경매 물건 100개의 사진을 보고 낙찰가를 맞혀 보세요.',
     catalogDescription: '퀴즈에 등장한 실물의 경매 연도와 달러 금액, 물건의 사연을 확인하세요. 각 항목에 경매 기록과 사진의 작가·이용 조건을 함께 실었습니다.',
     rules: '두 물건 중 더 비싸게 팔린 쪽을 골라 봐. 50번의 대결 동안 {count}개가 한 번씩 등장해.',
     archiveLink: '낙찰 기록과 사진 이용 조건', privacy: '개인정보·광고 안내', back: '가격 맞히기',
@@ -23,7 +24,7 @@ const locales = {
   },
   en: {
     site: 'Jeonsaengrok', title: 'What Did It Sell For? | Guess the Auction Price', catalog: '100 auction sale prices, stories and photo credits',
-    description: 'Which sold for more? Compare Steve Jobs’s sandals, a sealed Super Mario 64 and a chicken nugget shaped like a crewmate. Discover the real auction prices and stories behind 100 objects.',
+    description: 'Which sold for more, Steve Jobs’s sandals or the ruby slippers Judy Garland wore in The Wizard of Oz? Compare photos and discover the auction prices behind 100 real objects.',
     catalogDescription: 'Explore the objects in the auction game, with their sale years, recorded dollar prices, stories, sources, image credits and reuse terms.',
     rules: 'Pick the object with the higher recorded dollar price. All {count} lots appear once per deck.',
     archiveLink: 'Auction records and image credits', privacy: 'Privacy and advertising', back: 'Play the price quiz',
@@ -101,7 +102,7 @@ ${standalone ? `<meta name="google-adsense-account" content="ca-pub-911255175873
     return `<article class="archive-item" id="${lot.id}" itemscope itemtype="https://schema.org/ImageObject"><img itemprop="contentUrl" loading="lazy" width="150" height="140" src="${esc(lot.photo)}" alt="${esc(l.alt||l.name)}">
 <meta itemprop="creditText" content="${esc(lot.credit)}">
 <div><h2>${name}</h2><p class="archive-price">${money.format(lot.price)} <span>· ${lot.year} · ${esc(lot.priceBasis[lang])}</span></p>
-<p>${esc(l.story)}</p>${note}<p class="story-links">${link(lot.source,w.record)} · ${link(lot.photoPage,w.image+' · '+lot.credit)} · ${link(lot.rights.licenseUrl,lot.rights.license,'license')}${extra}${edits?' · '+esc(edits):''}</p></div></article>`;
+<p>${esc(l.story)}</p>${note}<p class="story-links">${link(lot.source,w.record)}${lot.lotPage?' · '+link(lot.lotPage,lang==='ko'?'경매사 물건 설명':'Auction lot description'):''} · ${link(lot.photoPage,w.image+' · '+lot.credit)} · ${link(lot.rights.licenseUrl,lot.rights.license,'license')}${extra}${edits?' · '+esc(edits):''}</p></div></article>`;
   }
   const newRoot = new URL('../web' + internalPrefix, import.meta.url);
   const sitemapPages = [];
@@ -131,7 +132,8 @@ ${standalone ? `<meta name="google-adsense-account" content="ca-pub-911255175873
     await savePage(lang,'',head(lang,false)+'<body><main>'+markup(lang)+`<noscript><p>${w.js}</p></noscript>`+featuredRecords(lang)+topics+footer(lang,false)+'</main></body></html>\n');
     const archive=`<body><main><header><a class="brand" href="${route(lang,false)}">${w.brand}</a>${languages(lang,true)}</header><h1 class="archive-title">${w.catalog}</h1><p>${w.before} <a href="${route(lang,false)}">${w.back}</a></p>
 <section class="archive-guide"><h2>${w.price}</h2><p>${w.method}</p><h2>${w.rights}</h2><p>${w.note}</p></section>${topics}
-${lots.map(l=>entry(l,lang)).join('\n')}${footer(lang,true)}</main></body></html>\n`;
+${lots.map(l=>entry(l,lang)).join('\n')}
+<section class="archive-guide"><h2>${lang==='ko'?'이전 대결의 낙찰 기록':'Sales from earlier matchups'}</h2>${retired.map(lot=>`<p id="${esc(lot.id)}"><a href="${esc(lot.source)}">${esc(lang==='ko'?lot.name:lot.en.name)}</a> · ${lot.year} · ${money.format(lot.price)}</p>`).join('\n')}</section>${footer(lang,true)}</main></body></html>\n`;
     await savePage(lang,'records',head(lang,true)+archive);
     if (!standalone) continue;
     for (const guide of guides) {

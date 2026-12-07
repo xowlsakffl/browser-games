@@ -28,7 +28,21 @@ test('each 50-round deck has unique lots, distinct prices and cross-category mat
     }
     previous = deck.slice(-2);
   }
-  assert.deepEqual([...openings].sort(), ['jobs-sandals', 'sealed-first-iphone', 'sealed-super-mario-64']);
+  assert.deepEqual([...openings].sort(), lots.filter(lot=>lot.openingPick).map(lot=>lot.id).sort());
+});
+
+test('첫 대결에 낙찰 물건의 사진을 포함하고 과거에 공유한 두 물건도 읽을 수 있다', async () => {
+  const catalog=new Map(lots.map(lot=>[lot.id,lot]));
+  for(let i=0;i<100;i++){
+    const opening=buildDeck(lots).slice(0,2).map(id=>catalog.get(id));
+    assert.ok(opening.some(lot=>lot.photoKind!=='reference'));
+  }
+  const archived=JSON.parse(await read('auction/retired-lots.json','utf8'));
+  assert.deepEqual(archived.map(lot=>lot.id).sort(),['among-us-nugget','cheetozard']);
+  for(const lot of archived){
+    assert.ok(!catalog.has(lot.id));
+    assert.equal((await read(lot.photo.slice(1))).readUInt16BE(0),0xffd8);
+  }
 });
 
 test('each lot identifies a unique image, auction record and reuse terms', async () => {

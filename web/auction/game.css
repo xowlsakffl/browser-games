@@ -19,7 +19,8 @@ h1,h2,p{margin:0}h1{font-size:clamp(1.38rem,4.2vw,2.4rem);line-height:1.2;letter
 .shot img{display:block;position:absolute;width:100%;height:100%;object-fit:contain;inset:0}.shot small{padding:7px;color:#425650}
 .caption{padding:clamp(10px,2vw,19px);display:flex;flex:1;flex-direction:column;align-items:stretch;gap:5px;min-width:0}
 .category{color:var(--muted);font-size:.77rem;font-weight:600}
-.name{font-size:clamp(1rem,2.3vw,1.5rem);line-height:1.25;letter-spacing:-.045em;font-weight:750}
+.name{font-size:clamp(1.04rem,2.3vw,1.5rem);line-height:1.35;letter-spacing:-.035em;font-weight:750;word-break:keep-all;overflow-wrap:anywhere}
+.card-photo{position:relative;display:block}
 .hint,.sale-year{font-size:.84rem;color:var(--muted)}
 .tag{position:absolute;top:8px;left:8px;border-radius:4px;background:var(--ink);color:white;padding:3px 8px;font-size:.75rem;font-weight:700}
 .win .tag{background:var(--accent)}.missed .tag{background:var(--amber)}
@@ -70,6 +71,6 @@ h1,h2,p{margin:0}h1{font-size:clamp(1.38rem,4.2vw,2.4rem);line-height:1.2;letter
 .featured-records ul{padding-left:1.3rem;line-height:1.8}
 .topic-nav{margin:24px 0}.topic-nav h2,.policy-section h2{font-size:1.05rem}.topic-nav ul{display:flex;flex-wrap:wrap;gap:8px 18px;list-style:none;padding:0;margin:8px 0}.topic-nav a,.guide-sales a{text-underline-offset:3px}
 .guide-intro,.policy-section{max-width:72ch;line-height:1.65}.policy-section{margin-block:1.2rem}.guide-sales{padding:0;list-style:none;margin-block:1.25rem}.guide-sales li{padding:10px 0;border-top:1px solid var(--line)}.guide-sales p{font-size:.9rem;color:var(--muted)}
-.reference-label{align-self:flex-start;padding:3px 7px;border-radius:4px;background:var(--tint);color:var(--accent);font-size:.75rem;line-height:1.3;font-weight:650}
+.reference-label{position:absolute;inset:auto 5px 5px auto;max-width:calc(100% - 10px);padding:3px 7px;border-radius:4px;background:#17382f;color:#fff;font-size:.76rem;line-height:1.4;font-weight:650;overflow-wrap:anywhere}
 .credit-line .photo-explanation,.photo-edit{flex-basis:100%;font-size:.8rem;line-height:1.5;color:var(--muted)}
 .story-grid .photo-explanation,.archive-item .photo-explanation{font-size:.87rem;color:var(--muted);line-height:1.55;margin-top:6px}

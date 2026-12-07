@@ -21,8 +21,8 @@ export const guides = [
   },
   {
     slug: 'curiosities', categories: ['음식','우주','패션','자동차','장난감','코미디','자연사','기념품','건축'],
-    ko: ['뜻밖의 물건이 팔린 경매', '어몽어스 캐릭터를 닮은 맥너겟은 모양 때문에, 잡스가 신은 샌들은 누구의 발자국이 남았는지 때문에 경매에 나왔어. 달에 그대로 있는 탐사차처럼 소유권이 넘어가도 집으로 가져올 수 없는 물건도 있어.'],
-    en: ['Unusual things sold at auction', 'A chicken nugget went to auction because of its shape. A pair of sandals went because Steve Jobs had worn them. One buyer even acquired a rover that remains on the Moon. See the sale records behind these unlikely lots.']
+    ko: ['뜻밖의 물건이 팔린 경매', '스티브 잡스의 샌들에는 발 모양이 남았고, 소련의 달 탐사차는 바퀴 자국과 함께 달에 남았어. 한 사람은 닳은 신발을 샀고, 다른 사람은 지구로 가져올 수 없는 차를 샀지. 두 경매에서 실제로 거래된 물건을 살펴봐.'],
+    en: ['Unusual things sold at auction', 'Steve Jobs left the shape of his feet in a pair of sandals. A Soviet rover left tracks on the Moon. One bidder took home worn shoes and another bought a vehicle that is still on the lunar surface. See what changed hands in each sale.']
   },
   {
     slug: 'art-and-history', categories: ['미술','책','화폐'],

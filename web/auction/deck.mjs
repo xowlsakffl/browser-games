@@ -27,8 +27,8 @@ export function buildDeck(lots, previousPair = []) {
   }
   shuffle(pairs);
   const canOpen = pair => pair.every(lot => !previousPair.includes(lot.id));
-  const openers = pairs.filter(pair => canOpen(pair) && pair.some(lot => lot.openingPick));
-  const first = openers[0] || pairs.find(canOpen);
+  const openers = pairs.filter(pair => canOpen(pair) && pair.some(lot => lot.photoKind !== 'reference'));
+  const first = openers.find(pair => pair.some(lot => lot.openingPick)) || openers[0] || pairs.find(canOpen);
   const index = pairs.indexOf(first);
   [pairs[0], pairs[index]] = [pairs[index], pairs[0]];
   return pairs.flatMap(pair => shuffle(pair).map(lot => lot.id));

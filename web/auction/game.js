@@ -52,6 +52,14 @@ function scorePick(s,chosen){
 function read(k){try{return JSON.parse(localStorage.getItem(k));}catch{return null;}}
 function save(){try{localStorage.setItem(storeKey,JSON.stringify(normalGame));}catch{}}
 const saved=read(storeKey);
+// Saved decks and shared links keep the original matchup when a lot leaves rotation.
+const sharedIds=(new URL(location.href).searchParams.get('duel') || '').split('~').filter(Boolean);
+const pendingIds=Array.isArray(saved?.deck) ? sharedIds.concat(saved.deck) : sharedIds;
+if(pendingIds.some(id=>!byId.has(id))){
+ const archive=await fetch('/auction/retired-lots.json');
+ if(!archive.ok)throw new Error('Past matchups unavailable');
+ for(const lot of await archive.json())byId.set(lot.id,lot);
+}
 let challenge=sharedPair(new URL(location.href),byId);
 let normalGame=valid(saved)?saved:fresh(saved,challenge || []);
 let state=challenge ? {pair:challenge,pick:null,answered:0,correct:0,streak:0} : normalGame;
@@ -170,16 +178,17 @@ function fillPhoto(c,turn){
 }
 function makeCard(id,side){
  const lot=byId.get(id),btn=document.createElement('button');btn.type='button';btn.className='card';btn.disabled=true;
- const shot=text('span','shot',''),tag=text('span','tag',''),body=text('span','caption','');
+ const picture=text('span','card-photo',''),shot=text('span','shot',''),tag=text('span','tag',''),body=text('span','caption','');
+ picture.append(shot);
  const category=text('span','category',''),name=text('span','name',''),hint=text('span','hint','');
  const amount=text('span','money',''),saleYear=text('span','sale-year',''),line=text('span','amounts',''),won=text('small','won','');
- line.append(text('span','price',money(lot.price)),won);amount.append(saleYear,line);body.append(category,name,hint,amount);
+ line.append(text('span','price',money(lot.price)),won);amount.append(saleYear,line);body.append(name,hint,category,amount);
  if(lot.photoKind==='reference'){
   const label=text('span','reference-label',lot.photoLabel?.[lang] || (lang==='ko'?'동일 모델 참고 사진':'Same-model reference photo'));
-  body.insertBefore(label,hint);
+  picture.append(label);
   btn.setAttribute('aria-describedby','photo-note-'+side);
  }
- btn.append(shot,body,tag);pairBox.append(btn);
+ btn.append(picture,body,tag);pairBox.append(btn);
  btn.addEventListener('click',()=>{
   if(state.pick!==null||cards.some(c=>c.status!=='ready'))return;
   scorePick(state,side);
@@ -232,7 +241,9 @@ function paint(){
    if(copy.story)article.append(text('p','',copy.story));
    if(lot.photoKind==='reference')article.append(text('p','photo-explanation',lot.photoNote[lang]));
    const refs=text('div','story-links','');
-   link(refs,lot.source,t('record'));link(refs,lot.photoPage,t('photo')+' · '+lot.credit);link(refs,lot.rights.licenseUrl,lot.rights.license);
+   link(refs,lot.source,t('record'));
+   if(lot.lotPage)link(refs,lot.lotPage,lang==='ko'?'경매사 물건 설명':'Auction lot description');
+   link(refs,lot.photoPage,t('photo')+' · '+lot.credit);link(refs,lot.rights.licenseUrl,lot.rights.license);
    if(lot.rights.creditUrl)link(refs,lot.rights.creditUrl,lot.rights.creditLabel||'CNG');
    article.append(refs);stories.append(article);
   }
@@ -249,6 +260,7 @@ function display(){
   if(lot.photoKind==='reference'){
    const note=text('span','photo-explanation',lot.photoNote[lang]);
    note.id='photo-note-'+side;credit.append(note);
+   link(credit,lot.lotPage || lot.source,lang==='ko'?'실제 낙찰품 보기 (가격 공개)':'View the auctioned item (reveals price)');
   }
   link(credit,lot.photoPage,t('photo')+' · '+lot.credit);
   link(credit,lot.rights.licenseUrl,lot.rights.license);
