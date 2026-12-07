@@ -275,3 +275,29 @@ dialog p{font-size:.94rem;color:#595b51;margin-top:4px}
 #questionList {padding-left:1.5em}
 #questionList li {margin:12px 0}
 #questionList li p {margin:3px 0 0}
+
+.hero-paths {display:flex; flex-wrap:wrap; gap:8px 20px; margin-top:12px}
+.hero-paths a,.river-notes a {color:var(--deep); font-weight:700; text-decoration:underline; text-underline-offset:4px}
+.hero-paths a {padding:5px 0; font-size:.9rem}
+.river-scene {
+  display:grid; grid-template-columns:minmax(0,2fr) minmax(220px,1fr); gap:clamp(24px,5vw,64px);
+  margin-bottom:36px; padding:clamp(20px,4vw,44px); border-block:1px solid var(--line);
+  background:#f1eddf; scroll-margin-top:20px; word-break:keep-all; overflow-wrap:anywhere;
+}
+.river-story h2 {font:700 clamp(1.6rem,3vw,2.2rem)/1.35 var(--serif); margin:4px 0 12px}
+.river-story p,.river-notes p {line-height:1.8}
+.river-scene h3,.excavation h3 {font:700 1.12rem/1.5 var(--serif); color:#294438; margin:1.1em 0 .5em}
+.river-story details {margin-top:8px; border:1px solid #c8bfaa; border-radius:5px; background:var(--card)}
+.river-story summary {padding:12px 14px; cursor:pointer; font-weight:700; color:#294438}
+.river-story summary:focus-visible {outline:2px solid #365c49; outline-offset:2px}
+.river-story details[open] {border-color:#77866e}
+.river-story details p {padding:0 14px 14px}
+.river-notes {align-self:start; padding-left:22px; border-left:2px solid #c6bda6; font-size:.94rem}
+.river-notes h3 {margin-top:0}
+.river-notes a {display:block; width:fit-content; margin-top:12px}
+.excavation {margin-top:22px; border-top:1px solid var(--line); scroll-margin-top:20px}
+.excavation p {line-height:1.85; margin:.45em 0}
+@media(max-width:740px) {
+  .river-scene {grid-template-columns:1fr}
+  .river-notes {border-left:0; border-top:1px solid #c6bda6; padding:16px 0 0}
+}
