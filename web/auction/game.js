@@ -15,6 +15,7 @@ const money=value=>Number.isInteger(value)?dollar.format(value):cents.format(val
 const storeKey='jeonsaengrok.auction.public.v1';
 const get=id=>document.getElementById(id);
 const result=get('result'),next=get('next'),pairBox=get('pair');
+const intro=get('play-intro'),normalIntro=intro.textContent;
 const priceSide=ids=>byId.get(ids[0]).price>byId.get(ids[1]).price?0:1;
 const ids=lots.map(lot=>lot.id);
 const countRounds=ids.length/2;
@@ -186,9 +187,14 @@ function makeCard(id,side){
  const picture=text('span','card-photo',''),shot=text('span','shot',''),tag=text('span','tag',''),body=text('span','caption','');
  picture.append(shot);
  const category=text('span','category',''),name=text('span','name',''),hint=text('span','hint','');
+ const label=text('span','card-meta',''),letter=text('span','option-letter',side===0?'A':'B');
+ letter.setAttribute('aria-hidden','true');
+ label.append(letter,category);
+ const title=text('span','card-title',''),arrow=text('span','pick-arrow','→');
+ arrow.setAttribute('aria-hidden','true');title.append(name,arrow);
  const amount=text('span','money',''),saleYear=text('span','sale-year',''),line=text('span','amounts',''),won=text('small','won','');
- line.append(text('span','price',money(lot.price)),won);amount.append(saleYear,line);body.append(name,hint,category,amount);
- btn.append(picture,body,tag);pairBox.append(btn);
+ line.append(text('span','price',money(lot.price)),won);amount.append(line,saleYear);body.append(label,title,hint,amount);
+ picture.append(tag);btn.append(picture,body);pairBox.append(btn);
  btn.addEventListener('click',()=>{
   if(state.pick!==null||cards.some(c=>c.status!=='ready'))return;
   scorePick(state,side);
@@ -210,12 +216,17 @@ function paint(){
  get('winning-item').hidden=!done;get('winning-item').textContent=done?t('winner')+' · '+winner.name:'';
  const round=normalGame.offset/2+1;
  get('round').textContent=challenge?sharing.round:lang==='ko'?'대결 '+round+' / '+countRounds:'Round '+round+' of '+countRounds;
+ get('paddle-number').textContent=challenge?'VS':String(round).padStart(2,'0');
+ const progress=get('round-progress');progress.max=countRounds;progress.value=round;progress.hidden=Boolean(challenge);
+ pairBox.classList.toggle('answered',done);
  const finished=!challenge&&lastRound(state);
  next.textContent=challenge?sharing.resume:t(finished?'reshuffle':'next');
+ next.hidden=!done;
  get('skip').textContent=challenge?sharing.resume:t(finished?'reshuffle':'skip');
  get('finish-note').hidden=!done||!finished;
  document.querySelector('.stats').hidden=Boolean(challenge);
- document.querySelector('.play-intro').hidden=Boolean(challenge);
+ intro.hidden=done;intro.textContent=challenge?intro.dataset.shared:normalIntro;
+ get('resume').hidden=!challenge||done;
  get('score').textContent=state.correct+' / '+state.answered;get('streak').textContent=state.streak;
  result.hidden=!done;
  for(const [i,c] of cards.entries()){
@@ -279,7 +290,10 @@ function nextPair(){
  showRound();
 }
 const restart=get('restart');
+get('resume').textContent=sharing.resume;
+get('resume').addEventListener('click',()=>{if(challenge)nextPair();});
 restart.textContent=lang==='ko'?'처음부터 다시 하기':'Start over';
+restart.title=restart.textContent;
 restart.hidden=false;
 restart.addEventListener('click',()=>{
  const message=lang==='ko'?'점수와 연속 정답을 0으로 돌리고 새 대진으로 시작할까?':'Reset your score and streak and start with new matchups?';

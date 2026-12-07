@@ -14,7 +14,9 @@ const locales = {
     site: '전생록', title: '얼마에 팔렸게? | 실제 경매 낙찰가 맞히기', catalog: '실제 경매 물건 100개의 낙찰가와 사진 출처',
     description: '스티브 잡스가 신던 샌들과 주디 갈런드가 오즈의 마법사에서 신은 구두 중 어느 쪽이 더 비쌀까요? 실제 경매 물건 100개의 사진을 보고 낙찰가를 맞혀 보세요.',
     catalogDescription: '퀴즈에 등장한 실물의 경매 연도와 달러 금액, 물건의 사연을 확인하세요. 각 항목에 경매 기록과 사진의 작가·이용 조건을 함께 실었습니다.',
-    rules: '두 물건 중 더 비싸게 팔린 쪽을 골라 봐. 50번의 대결 동안 {count}개가 한 번씩 등장해.',
+    rules: '실제 경매에 나온 두 물건 중 하나를 골라 봐. 50번의 대결에서 물건 {count}개를 만날 수 있어.',
+    sharedRules: '두 사진을 보고 더 비싸게 팔린 물건을 골라 봐.',
+    gameNav: '가격 맞히기', recordsNav: '낙찰 기록', allRecords: '전체 기록', choices: '비싸게 팔린 물건 선택', result: '대결 결과',
     archiveLink: '낙찰 기록과 사진 이용 조건', privacy: '개인정보·광고 안내', back: '가격 맞히기',
     before: '이 페이지에는 게임의 정답이 나와요.', price: '가격을 읽는 법',
     method: '금액은 경매 당시 미국 달러 기준입니다. 다른 통화로 팔린 물건은 당시 달러 환산액을 쓰고, 해머가·수수료 포함가·반올림 여부는 개별 기록에 표시합니다. 물가 변동은 반영하지 않습니다. 게임의 원화 표시는 유럽중앙은행의 최근 기준환율을 적용한 참고값입니다.',
@@ -26,7 +28,9 @@ const locales = {
     site: 'Jeonsaengrok', title: 'What Did It Sell For? | Guess the Auction Price', catalog: '100 auction sale prices, stories and photo credits',
     description: 'Which sold for more, Steve Jobs’s sandals or the ruby slippers Judy Garland wore in The Wizard of Oz? Compare photos and discover the auction prices behind 100 real objects.',
     catalogDescription: 'Explore the objects in the auction game, with their sale years, recorded dollar prices, stories, sources, image credits and reuse terms.',
-    rules: 'Pick the object with the higher recorded dollar price. All {count} lots appear once per deck.',
+    rules: 'Pick the higher-priced lot. Play 50 matchups with {count} real auction finds.',
+    sharedRules: 'Choose the object you think fetched the higher price.',
+    gameNav: 'Play', recordsNav: 'Sale records', allRecords: 'All records', choices: 'Choose the item that sold for more', result: 'Round result',
     archiveLink: 'Auction records and image credits', privacy: 'Privacy and advertising', back: 'Play the price quiz',
     before: 'This page reveals the answers to the game.', price: 'How to read the prices',
     method: 'Prices use US dollars from the year of sale. Lots sold in other currencies use a contemporary dollar equivalent. Each entry gives the reported price basis, including any rounding or buyer’s premium where known. The optional won amounts use the latest available European Central Bank reference rate. Historical prices are unadjusted for inflation.',
@@ -61,7 +65,7 @@ async function renderEdition(standalone) {
       isPartOf:{'@type':'WebSite',url:origin+route(lang,false),name:w.brand}};
     if (!archive) schema.mainEntity = {'@type':'VideoGame',name:w.brand,gamePlatform:'Web browser',applicationCategory:'Game',inLanguage:['ko','en'],isAccessibleForFree:true};
     return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title>
-<meta name="theme-color" content="#f6f5f0"><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${origin+page(lang)}">
+<meta name="theme-color" content="#f7f7f0"><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${origin+page(lang)}">
 ${['ko','en','x-default'].map(l=>`<link rel="alternate" hreflang="${l}" href="${origin+page(l)}">`).join('\n')}
 <meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${origin+page(lang)}">
 ${standalone ? `<meta name="google-adsense-account" content="ca-pub-9112551758734193"><meta name="twitter:card" content="summary_large_image"><meta name="robots" content="max-image-preview:large"><script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script>` : ''}
@@ -78,6 +82,12 @@ ${standalone ? `<meta name="google-adsense-account" content="ca-pub-911255175873
     const privacy = standalone ? auctionPagePath(lang,'privacy') : '/privacy.html'+(lang==='en'?'#auction-privacy-en':'');
     return gameLinks(lang, archive ? 'auction-records' : 'auction-game', standalone) + `<footer><nav class="wrap game-footer"><a href="${route(lang,!archive)}">${archive?w.back:w.archiveLink}</a><a href="${privacy}">${w.privacy}</a></nav></footer>`;
   }
+  function masthead(lang, archive, slug) {
+    const w = locales[lang];
+    return `<header class="masthead"><a class="brand" href="${route(lang,false)}">${w.brand}</a>
+<nav class="site-nav" aria-label="${lang==='ko'?'주 메뉴':'Main navigation'}"><a href="${route(lang,false)}"${archive?'':' aria-current="page"'}>${w.gameNav}</a><a href="${route(lang,true)}"${archive&&!slug?' aria-current="page"':''}>${w.recordsNav}</a></nav>
+${languages(lang,archive,slug)}</header>`;
+  }
   function featuredRecords(lang) {
     const archive = route(lang, true);
     const links = lots.filter(lot => lot.openingPick).map(lot => `<li><a href="${archive}#${lot.id}">${esc(lang==='ko' ? lot.name : lot.en.name)}</a></li>`).join('');
@@ -86,13 +96,10 @@ ${standalone ? `<meta name="google-adsense-account" content="ca-pub-911255175873
   }
   function markup(lang) {
     const w=locales[lang];
-    return shell.replace(/<div class="languages".*?<\/div>/,languages(lang,false))
-      .replace(/data-copy="(\w+)">[^<]*/g,(_,k)=>`data-copy="${k}">${esc(w[k])}`)
-      .replace('어느 쪽이 더 비싸게 팔렸을까?',w.question)
-      .replace('aria-label="비싸게 팔린 물건 선택"',`aria-label="${esc(w.question)}"`)
-      .replace('aria-label="대결 결과"',`aria-label="${lang==='ko'?'대결 결과':'Round result'}"`)
-      .replace('id="next">다음 대결',`id="next">${w.next}`)
-      .replace('<div class="pair"',`<p class="play-intro">${w.rules.replace('{count}',lots.length)}</p>\n<div class="pair"`);
+    const copy={...w,intro:w.rules.replace('{count}',lots.length)};
+    return shell.replace('{{masthead}}',masthead(lang,false))
+      .replace(/\{\{(\w+)\}\}/g,(_,key)=>esc(copy[key]))
+      .replace(/data-copy="(\w+)">[^<]*/g,(_,key)=>`data-copy="${key}">${esc(w[key])}`);
   }
   function entry(lot, lang) {
     const w=locales[lang], l=lang==='ko'?lot:lot.en;
@@ -119,19 +126,25 @@ ${standalone ? `<meta name="google-adsense-account" content="ca-pub-911255175873
     await writeFile(new URL('index.html',folder),html);
     sitemapPages.push({lang,slug});
   }
-  function guideLinks(lang) {
+  function guideLinks(lang, showAll=false) {
     const title = lang==='ko'?'주제별 경매 기록':'Browse auction records by topic';
-    return `<nav class="topic-nav" aria-label="${title}"><h2>${title}</h2><ul>${guides.map(g=>`<li><a href="${auctionPagePath(lang,'records/'+g.slug)}">${esc(g[lang][0])}</a></li>`).join('')}</ul></nav>`;
+    const covers={'games-and-tech':'sealed-super-mario-64',film:'ruby-fbi',music:'music-173157565',sports:'jordan-last-dance-shoes',curiosities:'gold-lego','art-and-history':'getty-103JNH'};
+    const entries=guides.map(g=>{
+      const group=lots.filter(lot=>g.categories.includes(lot.category));
+      const cover=group.find(lot=>lot.id===covers[g.slug]);
+      assert.ok(cover,g.slug);
+      return `<li><a href="${auctionPagePath(lang,'records/'+g.slug)}"><img src="${esc(cover.photo)}" width="64" height="64" alt="" loading="lazy"><span><strong>${esc(g[lang][0])}</strong><small>${lang==='ko'?group.length+'건':group.length+' lots'}</small></span></a></li>`;
+    });
+    return `<nav class="topic-nav" aria-label="${title}"><div class="section-title"><h2>${title}</h2>${showAll?`<a href="${route(lang,true)}">${locales[lang].allRecords} <span aria-hidden="true">↗</span></a>`:''}</div><ul>${entries.join('')}</ul></nav>`;
   }
   function sectionPage(lang,section,body) {
-    const w = locales[lang];
-    return head(lang,true,section)+`<body><main><header><a class="brand" href="${route(lang,false)}">${w.brand}</a>${languages(lang,true,section.slug)}</header><h1 class="archive-title">${esc(section.title)}</h1>${body}${footer(lang,true)}</main></body></html>\n`;
+    return head(lang,true,section)+`<body><main>${masthead(lang,true,section.slug)}<h1 class="archive-title">${esc(section.title)}</h1>${body}${footer(lang,true)}</main></body></html>\n`;
   }
   for (const lang of ['ko','en']) {
     const w=locales[lang];
     const topics = standalone ? guideLinks(lang) : '';
-    await savePage(lang,'',head(lang,false)+'<body><main>'+markup(lang)+`<noscript><p>${w.js}</p></noscript>`+featuredRecords(lang)+topics+footer(lang,false)+'</main></body></html>\n');
-    const archive=`<body><main><header><a class="brand" href="${route(lang,false)}">${w.brand}</a>${languages(lang,true)}</header><h1 class="archive-title">${w.catalog}</h1><p>${w.before} <a href="${route(lang,false)}">${w.back}</a></p>
+    await savePage(lang,'',head(lang,false)+'<body><main>'+markup(lang)+`<noscript><p>${w.js}</p></noscript>`+(standalone?guideLinks(lang,true):'')+featuredRecords(lang)+footer(lang,false)+'</main></body></html>\n');
+    const archive=`<body><main>${masthead(lang,true)}<h1 class="archive-title">${w.catalog}</h1><p>${w.before} <a href="${route(lang,false)}">${w.back}</a></p>
 <section class="archive-guide"><h2>${w.price}</h2><p>${w.method}</p><h2>${w.rights}</h2><p>${w.note}</p></section>${topics}
 ${lots.map(l=>entry(l,lang)).join('\n')}
 <section class="archive-guide"><h2>${lang==='ko'?'이전 대결의 낙찰 기록':'Sales from earlier matchups'}</h2>${retired.map(lot=>`<p id="${esc(lot.id)}"><a href="${esc(lot.source)}">${esc(lang==='ko'?lot.name:lot.en.name)}</a> · ${lot.year} · ${money.format(lot.price)}</p>`).join('\n')}</section>${footer(lang,true)}</main></body></html>\n`;

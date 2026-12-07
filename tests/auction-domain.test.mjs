@@ -15,6 +15,13 @@ const assets={async fetch(request){
 }};
 const visit=(url, live=false, method='GET')=>worker.fetch(new Request(url,{method}),{ASSETS:assets, AUCTION_DOMAIN_LIVE:live?'1':'0'});
 
+test('홈페이지 스타일시트의 글꼴과 이미지가 경매 도메인에서 열린다',async()=>{
+  const css=await (await visit(auctionOrigin+'/auction/game.css')).text();
+  const urls=[...css.matchAll(/url\("(\/[^"]+)"\)/g)].map(match=>match[1]);
+  assert.ok(urls.some(url=>url.endsWith('.woff2')));
+  for(const url of new Set(urls))assert.equal((await visit(auctionOrigin+url,true,'HEAD')).status,200,url);
+});
+
 test('예전에 공유한 대결의 물건 기록을 경매 도메인에서 읽는다',async()=>{
   const response=await visit(auctionOrigin+'/auction/retired-lots.json',true);
   assert.equal(response.status,200);
