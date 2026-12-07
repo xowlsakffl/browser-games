@@ -193,7 +193,7 @@ function makeCard(id,side){
   if(state.pick!==null||cards.some(c=>c.status!=='ready'))return;
   scorePick(state,side);
   if(!challenge)save();
-  const roundKey=challenge?'duel:'+challenge.slice().sort().join('~'):'round:'+state.answered;
+  const roundKey=challenge?'duel:'+challenge.slice().sort().join('~'):(state.runId || 'round')+':'+state.answered;
   void tracker?.answer(roundKey);
   paint();
   get('question').focus({preventScroll:true});
@@ -270,16 +270,35 @@ function display(){
  }
  paint();for(const c of cards)fillPhoto(c,turn);
 }
-function nextPair(){
+function exitChallenge(){
  if(challenge){
   const url=new URL(location.href);url.searchParams.delete('duel');
   history.replaceState(history.state,'',url);
   challenge=null;state=normalGame;syncChallengeLinks();
- }else{draw(state);save();}
+ }
+}
+function showRound(){
  display();
  get('question').focus({preventScroll:true});
  if(get('question').getBoundingClientRect().top<0)get('question').scrollIntoView({block:'start'});
 }
+function nextPair(){
+ if(challenge)exitChallenge();
+ else{draw(state);save();}
+ showRound();
+}
+const restart=get('restart');
+restart.textContent=lang==='ko'?'처음부터 다시 하기':'Start over';
+restart.hidden=false;
+restart.addEventListener('click',()=>{
+ const message=lang==='ko'?'점수와 연속 정답을 0으로 돌리고 새 대진으로 시작할까?':'Reset your score and streak and start with new matchups?';
+ if((normalGame.answered>0||normalGame.offset>0)&&!window.confirm(message))return;
+ const avoid=[...normalGame.pair,...state.pair];
+ exitChallenge();
+ normalGame=fresh(null,avoid);
+ normalGame.runId=crypto.randomUUID();
+ state=normalGame;save();showRound();
+});
 next.addEventListener('click',()=>{if(state.pick!==null)nextPair();});
 get('skip').addEventListener('click',()=>{if(state.pick===null&&cards.some(c=>c.status==='failed'))nextPair();});
 get('retry').addEventListener('click',()=>{for(const c of cards)if(c.status==='failed')fillPhoto(c,generation);availability();});
