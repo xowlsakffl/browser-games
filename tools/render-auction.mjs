@@ -18,7 +18,7 @@ const locales = {
     archiveLink: '낙찰 기록과 사진 이용 조건', privacy: '개인정보·광고 안내', back: '가격 맞히기',
     before: '이 페이지에는 게임의 정답이 나와요.', price: '가격을 읽는 법',
     method: '금액은 경매 당시 미국 달러 기준입니다. 다른 통화로 팔린 물건은 당시 달러 환산액을 쓰고, 해머가·수수료 포함가·반올림 여부는 개별 기록에 표시합니다. 물가 변동은 반영하지 않습니다. 게임의 원화 표시는 유럽중앙은행의 최근 기준환율을 적용한 참고값입니다.',
-    record: '가격 출처', image: '이미지 원본', rights: '이미지 이용 조건', note: '낙찰품을 찍은 사진과 같은 모델·제품을 보여 주는 참고 사진을 사용합니다. 참고 사진에는 실제로 팔린 물건과의 차이를 적었습니다. 각 사진 아래에서 저작자, 원본, 이용 조건을 확인할 수 있습니다. 게임용 사본은 원본 비율을 유지하며, 별도 편집은 개별 항목에 표시합니다.',
+    record: '가격 출처', image: '사진 출처', rights: '사진 출처와 이용 조건', note: '각 물건 아래에 사진 제공자와 출처를 표시합니다. 공개 라이선스로 제공되는 사진에는 해당 이용 조건도 연결했습니다.',
     js: '플레이하려면 자바스크립트를 켜 주세요. 경매 기록은 바로 읽을 수 있어요.',
     question: '어느 쪽이 더 비싸게 팔렸을까?', brand:'얼마에 팔렸게?',score:'정답',streak:'연속',failed:'경매 사진을 불러오지 못했어.',retry:'사진 다시 불러오기',skip:'이 대결 건너뛰기',difference:'낙찰가 차이',next:'다음 대결',finished:'준비된 경매 물건을 모두 봤어.',retryRate:'환율 다시 조회',stories:'두 물건의 뒷이야기'
   },
@@ -30,7 +30,7 @@ const locales = {
     archiveLink: 'Auction records and image credits', privacy: 'Privacy and advertising', back: 'Play the price quiz',
     before: 'This page reveals the answers to the game.', price: 'How to read the prices',
     method: 'Prices use US dollars from the year of sale. Lots sold in other currencies use a contemporary dollar equivalent. Each entry gives the reported price basis, including any rounding or buyer’s premium where known. The optional won amounts use the latest available European Central Bank reference rate. Historical prices are unadjusted for inflation.',
-    record: 'Price source', image: 'Original image', rights: 'Image terms', note: 'The game uses photos of the auctioned objects and labeled reference photos. Each reference explains how the pictured object differs from the lot. The entries credit the creator, link the original and its reuse terms, and note specific edits. Display copies preserve the source proportions.',
+    record: 'Price source', image: 'Photo source', rights: 'Photo credits and reuse terms', note: 'Each entry credits the photo provider and links to its source. Photos with a published open license also link to its terms.',
     js: 'Enable JavaScript to play. The auction records are also available without it.',
     question:'Which sold for more?',brand:'What Did It Sell For?',score:'Correct',streak:'Streak',failed:'An auction photo couldn’t load.',retry:'Retry photos',skip:'Skip this matchup',difference:'Difference in sale prices',next:'Next matchup',finished:'You’ve seen every lot.',retryRate:'Retry rate',stories:'Behind the two lots'
   }
@@ -39,14 +39,16 @@ const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'
 const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 0, maximumFractionDigits: 2 });
 assert.equal(lots.length,100);
 for (const field of ['id', 'photo', 'name']) assert.equal(new Set(lots.map(l => l[field])).size, lots.length, field);
-for (const lot of lots) {
+for (const lot of [...lots,...retired]) {
   assert.match(lot.id,/^[a-z0-9_-]+$/i);
   assert.match(lot.photo,/^\/auction\/media\/[a-z0-9_-]+\.(jpg|webp|png)$/i);
   assert.ok(lot.price > 0 && Number.isInteger(lot.year));
-  for (const url of [lot.source, lot.photoPage, lot.rights?.licenseUrl, lot.rights?.evidence]) assert.equal(new URL(url).protocol,'https:');
-  assert.ok(lot.rights.creator && lot.rights.assetId && lot.rights.license && lot.priceBasis?.ko && lot.priceBasis?.en);
+  for (const url of [lot.source, lot.photoPage, lot.rights.evidence]) assert.equal(new URL(url).protocol,'https:');
+  assert.equal(Boolean(lot.rights.licenseUrl),Boolean(lot.rights.license),lot.id);
+  if(lot.rights.licenseUrl)assert.equal(new URL(lot.rights.licenseUrl).protocol,'https:');
+  assert.ok(lot.rights.creator && lot.rights.assetId && lot.priceBasis?.ko && lot.priceBasis?.en);
   assert.ok(lot.story && lot.en?.story && lot.en.name);
-  if (lot.photoKind === 'reference') assert.ok(lot.photoNote?.ko && lot.photoNote.en, lot.id);
+  assert.equal(lot.photoKind,'exact',lot.id);
 }
 async function renderEdition(standalone) {
   const origin = standalone ? auctionOrigin : originalOrigin;
@@ -96,13 +98,12 @@ ${standalone ? `<meta name="google-adsense-account" content="ca-pub-911255175873
     const w=locales[lang], l=lang==='ko'?lot:lot.en;
     const name=esc(l.name), link=(url,label,property='')=>`<a href="${esc(url)}" rel="external"${property ? ` itemprop="${property}"` : ''}>${esc(label)}</a>`;
     const extra=lot.rights.creditUrl?' · '+link(lot.rights.creditUrl,lot.rights.creditLabel||'CNG'):'';
-    const label=lot.photoLabel?.[lang] || (lang==='ko'?'동일 모델 참고 사진':'Same-model reference photo');
-    const note=lot.photoKind==='reference'?`<p class="photo-explanation"><strong>${esc(label)}</strong> · ${esc(lot.photoNote[lang])}</p>`:'';
+    const license=lot.rights.licenseUrl?' · '+link(lot.rights.licenseUrl,lot.rights.license,'license'):'';
     const edits=lot.rights.modifications?.[lang];
     return `<article class="archive-item" id="${lot.id}" itemscope itemtype="https://schema.org/ImageObject"><img itemprop="contentUrl" loading="lazy" width="150" height="140" src="${esc(lot.photo)}" alt="${esc(l.alt||l.name)}">
 <meta itemprop="creditText" content="${esc(lot.credit)}">
 <div><h2>${name}</h2><p class="archive-price">${money.format(lot.price)} <span>· ${lot.year} · ${esc(lot.priceBasis[lang])}</span></p>
-<p>${esc(l.story)}</p>${note}<p class="story-links">${link(lot.source,w.record)}${lot.lotPage?' · '+link(lot.lotPage,lang==='ko'?'경매사 물건 설명':'Auction lot description'):''} · ${link(lot.photoPage,w.image+' · '+lot.credit)} · ${link(lot.rights.licenseUrl,lot.rights.license,'license')}${extra}${edits?' · '+esc(edits):''}</p></div></article>`;
+<p>${esc(l.story)}</p><p class="story-links">${link(lot.source,w.record)}${lot.lotPage?' · '+link(lot.lotPage,lang==='ko'?'경매사 물건 설명':'Auction lot description'):''} · ${link(lot.photoPage,w.image+' · '+lot.credit)}${license}${extra}${edits?' · '+esc(edits):''}</p></div></article>`;
   }
   const newRoot = new URL('../web' + internalPrefix, import.meta.url);
   const sitemapPages = [];

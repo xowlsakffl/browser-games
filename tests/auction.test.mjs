@@ -31,13 +31,13 @@ test('each 50-round deck has unique lots, distinct prices and cross-category mat
   assert.deepEqual([...openings].sort(), lots.filter(lot=>lot.openingPick).map(lot=>lot.id).sort());
 });
 
-test('첫 대결에 낙찰 물건의 사진을 포함하고 과거에 공유한 두 물건도 읽을 수 있다', async () => {
+test('모든 대결과 과거 공유 대결에 실제 낙찰품 사진이 있다', async () => {
   const catalog=new Map(lots.map(lot=>[lot.id,lot]));
-  for(let i=0;i<100;i++){
-    const opening=buildDeck(lots).slice(0,2).map(id=>catalog.get(id));
-    assert.ok(opening.some(lot=>lot.photoKind!=='reference'));
-  }
   const archived=JSON.parse(await read('auction/retired-lots.json','utf8'));
+  for(const lot of [...lots,...archived]){
+    assert.equal(lot.photoKind,'exact',lot.id);
+    assert.ok(!lot.photoNote && !lot.photoLabel,lot.id);
+  }
   assert.deepEqual(archived.map(lot=>lot.id).sort(),['among-us-nugget','cheetozard']);
   for(const lot of archived){
     assert.ok(!catalog.has(lot.id));
@@ -45,7 +45,7 @@ test('첫 대결에 낙찰 물건의 사진을 포함하고 과거에 공유한 
   }
 });
 
-test('each lot identifies a unique image, auction record and reuse terms', async () => {
+test('each lot identifies a unique image and auction record, with a link for any stated license', async () => {
   assert.equal(lots.length, 100);
   const hashes = new Set();
   for (const lot of lots) {
@@ -54,7 +54,8 @@ test('each lot identifies a unique image, auction record and reuse terms', async
     hashes.add(createHash('sha256').update(photo).digest('hex'));
     assert.equal(new URL(lot.source).protocol,'https:');
     assert.ok(lot.price > 0 && lot.priceBasis.en && lot.priceBasis.ko);
-    for (const name of ['assetId','creator','evidence','license','licenseUrl']) assert.ok(lot.rights[name], lot.id+' '+name);
+    for (const name of ['assetId','creator','evidence']) assert.ok(lot.rights[name], lot.id+' '+name);
+    assert.equal(Boolean(lot.rights.licenseUrl),Boolean(lot.rights.license),lot.id);
   }
   assert.equal(hashes.size, lots.length);
   assert.equal(new Set(lots.map(l => l.rights.assetId)).size, lots.length);
@@ -77,12 +78,9 @@ test('the game and both static records pages are linked, translated and listed i
       if(file==='records.html'){
         assert.equal((html.match(/<article /g)||[]).length,100);
         assert.equal((html.match(/itemprop="contentUrl"/g)||[]).length,100);
-        assert.equal((html.match(/itemprop="license"/g)||[]).length,100);
+        assert.equal((html.match(/itemprop="license"/g)||[]).length,lots.filter(lot=>lot.rights.licenseUrl).length);
         for(const lot of lots)assert.ok(html.includes('id="'+lot.id+'"'));
-        for(const lot of lots.filter(lot=>lot.photoKind==='reference')){
-          assert.ok(lot.photoNote[lang]);
-          assert.ok(html.includes(lot.photoNote[lang].replaceAll('&','&amp;').replaceAll("'",'&#39;').replaceAll('"','&quot;')),lot.id);
-        }
+        assert.doesNotMatch(html,/원본 사진 그대로 사용|Original photograph, reproduced unchanged|class="photo-explanation"/i);
       }
     }
   }

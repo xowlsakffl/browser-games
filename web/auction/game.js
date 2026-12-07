@@ -157,6 +157,11 @@ function text(tag,css,value){
 function link(parent,url,label){
  const a=text('a','',label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';parent.append(a);
 }
+function photoLinks(parent,lot){
+ link(parent,lot.photoPage,t('photo')+' · '+lot.credit);
+ if(lot.rights.licenseUrl)link(parent,lot.rights.licenseUrl,lot.rights.license);
+ if(lot.rights.creditUrl)link(parent,lot.rights.creditUrl,lot.rights.creditLabel||'CNG');
+}
 let cards=[],generation=0;
 function availability(){
  const failed=cards.some(c=>c.status==='failed'),ready=cards.length===2&&cards.every(c=>c.status==='ready');
@@ -183,11 +188,6 @@ function makeCard(id,side){
  const category=text('span','category',''),name=text('span','name',''),hint=text('span','hint','');
  const amount=text('span','money',''),saleYear=text('span','sale-year',''),line=text('span','amounts',''),won=text('small','won','');
  line.append(text('span','price',money(lot.price)),won);amount.append(saleYear,line);body.append(name,hint,category,amount);
- if(lot.photoKind==='reference'){
-  const label=text('span','reference-label',lot.photoLabel?.[lang] || (lang==='ko'?'동일 모델 참고 사진':'Same-model reference photo'));
-  picture.append(label);
-  btn.setAttribute('aria-describedby','photo-note-'+side);
- }
  btn.append(picture,body,tag);pairBox.append(btn);
  btn.addEventListener('click',()=>{
   if(state.pick!==null||cards.some(c=>c.status!=='ready'))return;
@@ -239,12 +239,10 @@ function paint(){
    const copy=itemText(lot),article=document.createElement('article');
    article.append(text('h3','',copy.name));
    if(copy.story)article.append(text('p','',copy.story));
-   if(lot.photoKind==='reference')article.append(text('p','photo-explanation',lot.photoNote[lang]));
    const refs=text('div','story-links','');
    link(refs,lot.source,t('record'));
    if(lot.lotPage)link(refs,lot.lotPage,lang==='ko'?'경매사 물건 설명':'Auction lot description');
-   link(refs,lot.photoPage,t('photo')+' · '+lot.credit);link(refs,lot.rights.licenseUrl,lot.rights.license);
-   if(lot.rights.creditUrl)link(refs,lot.rights.creditUrl,lot.rights.creditLabel||'CNG');
+   photoLinks(refs,lot);
    article.append(refs);stories.append(article);
   }
  }else get('announcement').textContent='';
@@ -255,16 +253,9 @@ function display(){
  get('share-status').textContent='';get('share-url').hidden=true;
  cards=state.pair.map(makeCard);
  const credits=get('photo-credits');credits.replaceChildren();
- for(const [side,{lot}] of cards.entries()){
+ for(const {lot} of cards){
   const credit=text('div','credit-line','');
-  if(lot.photoKind==='reference'){
-   const note=text('span','photo-explanation',lot.photoNote[lang]);
-   note.id='photo-note-'+side;credit.append(note);
-   link(credit,lot.lotPage || lot.source,lang==='ko'?'실제 낙찰품 보기 (가격 공개)':'View the auctioned item (reveals price)');
-  }
-  link(credit,lot.photoPage,t('photo')+' · '+lot.credit);
-  link(credit,lot.rights.licenseUrl,lot.rights.license);
-  if(lot.rights.creditUrl)link(credit,lot.rights.creditUrl,lot.rights.creditLabel||'CNG');
+  photoLinks(credit,lot);
   if(lot.rights.modifications?.[lang])credit.append(text('small','photo-edit',lot.rights.modifications[lang]));
   credits.append(credit);
  }
