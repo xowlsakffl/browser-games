@@ -1,7 +1,7 @@
 import { prices, rateNote, referenceRate, watchRate } from './currency.mjs';
 import { copy } from './copy.mjs';
 import { browserFirstPicks, loadMatchupStats } from './first-picks.mjs';
-import { buildDeck, matchupKey, minimumResponses, refreshCatalogDeck, upgradeDeck } from './deck.mjs';
+import { buildDeck, matchupKey, minimumResponses } from './deck.mjs';
 import { sharedPair, shareChallenge } from './challenge.mjs';
 import { browserProgress } from './progress.mjs';
 
@@ -12,17 +12,14 @@ const [response,stats]=await Promise.all([fetch('/auction/products.json'),loadMa
 if(!response.ok)throw new Error('Catalog unavailable');
 const lots=await response.json();
 const byId=new Map(lots.map(item=>[item.id,item]));
-const storeKey='howmuch.products.game.v1';
 const get=id=>document.getElementById(id);
 const result=get('result'),next=get('next'),pairBox=get('pair');
 const intro=get('play-intro'),normalIntro=intro.textContent;
 const priceSide=ids=>byId.get(ids[0]).price>byId.get(ids[1]).price?0:1;
-const ids=lots.map(lot=>lot.id);
-const countRounds=ids.length/2;
-function fresh(previous,avoid=[]){
+const countRounds=lots.length/2;
+function fresh(avoid=[]){
  const deck=buildDeck(lots,avoid,stats);
- const keepScore=previous?.v===2&&hasScore(previous);
- return {v:2,schedule:2,runId:crypto.randomUUID(),deck,offset:0,pair:deck.slice(0,2),pick:null,answered:keepScore?previous.answered:0,correct:keepScore?previous.correct:0,streak:keepScore?previous.streak:0};
+ return {runId:crypto.randomUUID(),deck,offset:0,pair:deck.slice(0,2),pick:null,answered:0,correct:0,streak:0};
 }
 function lastRound(s){return s.offset+2===s.deck.length;}
 function draw(s){
@@ -33,26 +30,12 @@ function draw(s){
  s.pair=s.deck.slice(s.offset,s.offset+2);
  s.pick=null;
 }
-function playable(pair){
- return Array.isArray(pair)&&pair.length===2&&pair.every(id=>byId.has(id))&&byId.get(pair[0]).price!==byId.get(pair[1]).price;
-}
-function hasScore(s){
- const count=n=>Number.isSafeInteger(n)&&n>=0;
- return [null,0,1].includes(s.pick)&&count(s.answered)&&count(s.correct)&&count(s.streak)&&s.streak<=s.correct&&s.correct<=s.answered&&(s.pick===null||s.answered>0);
-}
-function valid(s){
- return s?.v===2&&playable(s.pair)&&hasScore(s)&&Array.isArray(s.deck)&&s.deck.length===ids.length&&
- new Set(s.deck).size===ids.length&&s.deck.every((id,i)=>byId.has(id)&&(i%2===1||playable(s.deck.slice(i,i+2))))&&
- Number.isInteger(s.offset)&&s.offset>=0&&s.offset<s.deck.length&&s.offset%2===0&&
- s.pair[0]===s.deck[s.offset]&&s.pair[1]===s.deck[s.offset+1];
-}
 function scorePick(s,chosen){
  s.pick=chosen;s.answered++;
  if(chosen===priceSide(s.pair)){s.correct++;s.streak++;}else s.streak=0;
 }
-function read(k){try{return JSON.parse(localStorage.getItem(k));}catch{return null;}}
-function save(){try{localStorage.setItem(storeKey,JSON.stringify(normalGame));}catch{}}
-const saved=refreshCatalogDeck(read(storeKey),lots,stats);
+// Discard progress saved by earlier releases. Current rounds live only in this page.
+try { localStorage.removeItem('howmuch.products.game.v1'); } catch {}
 let challenge=sharedPair(new URL(location.href),byId);
 const retiredChallenge = new URL(location.href);
 if (retiredChallenge.searchParams.has('duel') && !challenge) {
@@ -61,18 +44,17 @@ if (retiredChallenge.searchParams.has('duel') && !challenge) {
  get('previous-link').textContent=copy[locale].unavailableDuel;
  get('previous-link').hidden=false;
 }
-let normalGame=valid(saved)?upgradeDeck(saved,lots,stats):fresh(saved);
+let normalGame=fresh();
 let state=challenge ? {pair:challenge,pick:null,answered:0,correct:0,streak:0} : normalGame;
 const tracker=browserProgress();
 const firstPicks=browserFirstPicks();
-save();
 const lang=locale;
 const t=k=>copy[lang][k];
 const sharing=lang==='ko' ? {
- button:'친구에게 이 대결 보내기', round:'친구가 보낸 대결', resume:'내 게임 이어하기',
+ button:'친구에게 이 대결 보내기', round:'친구가 보낸 대결', resume:'50판 게임 시작',
  copied:'대결 링크를 복사했어.', manual:'링크를 선택해 복사해 줘.', title:'뭐가 더 비쌀까?'
 } : {
- button:'Share this matchup', round:'A friend’s matchup', resume:'Continue my game',
+ button:'Share this matchup', round:'A friend’s matchup', resume:'Start the 50-round game',
  copied:'Matchup link copied.', manual:'Select and copy the link.', title:'Which costs more?'
 };
 
@@ -153,8 +135,7 @@ function makeCard(id,side){
  btn.addEventListener('click',()=>{
   if(state.pick!==null||cards.some(c=>c.status!=='ready'))return;
   scorePick(state,side);
-  if(!challenge)save();
-  const roundKey=challenge?'duel:'+challenge.slice().sort().join('~'):(state.runId || 'round')+':'+state.answered;
+  const roundKey=challenge?'duel:'+challenge.slice().sort().join('~'):state.runId+':'+state.answered;
   void tracker?.answer(roundKey);
   if(cards[0].lot.matchup===cards[1].lot.matchup) void firstPicks?.record(matchupKey(state.pair),state.pair[side]);
   paint();
@@ -247,7 +228,7 @@ function showRound(){
 }
 function nextPair(){
  if(challenge)exitChallenge();
- else{draw(state);save();}
+ else draw(state);
  showRound();
 }
 const restart=get('restart');
@@ -261,8 +242,8 @@ restart.addEventListener('click',()=>{
  if((normalGame.answered>0||normalGame.offset>0)&&!window.confirm(message))return;
  const avoid=[...normalGame.pair,...state.pair];
  exitChallenge();
- normalGame=fresh(null,avoid);
- state=normalGame;save();showRound();
+ normalGame=fresh(avoid);
+ state=normalGame;showRound();
 });
 next.addEventListener('click',()=>{if(state.pick!==null)nextPair();});
 get('skip').addEventListener('click',()=>{if(state.pick===null&&cards.some(c=>c.status==='failed'))nextPair();});
@@ -279,10 +260,6 @@ get('share-duel').addEventListener('click',async()=>{
   const field=get('share-url');field.value=url;field.hidden=false;field.focus();field.select();
  });
  if(turn===generation)get('share-status').textContent=sharing[outcome] || '';
-});
-window.addEventListener('storage',e=>{
- if(e.key!==storeKey||!e.newValue)return;
- try{const s=JSON.parse(e.newValue);if(valid(s)){normalGame=upgradeDeck(s,lots,stats);if(!challenge){state=normalGame;display();}}}catch{}
 });
 syncChallengeLinks();translateShell();display();
 const retryRate=watchRate((current,failed)=>{fx=current;rateFailed=failed;paintFx();});

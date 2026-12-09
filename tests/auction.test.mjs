@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import worker from '../worker/cloudflare.mjs';
 import { prices } from '../web/auction/currency.mjs';
-import { buildDeck, matchupKey, expectedAccuracy, refreshCatalogDeck, upgradeDeck } from '../web/auction/deck.mjs';
+import { buildDeck, matchupKey, expectedAccuracy } from '../web/auction/deck.mjs';
 
 const web = new URL('../web/', import.meta.url);
 const read = (path, encoding) => readFile(new URL(path, web), encoding);
@@ -42,20 +42,11 @@ test('50판은 쉬운 첫 판, 3판 이내 반전, 완급을 둔 난이도 상�
   assert.ok(changes.size>1);
 });
 
-test('표본 30건부터 실제 첫 응답을 반영하며 이전 게임의 현재 대결과 점수를 유지한다', () => {
+test('대결 순서와 관계없이 표본 30건부터 실제 첫 응답을 반영한다', () => {
   const key=matchupKey(['mountain-stone','photo-toaster']);
   assert.equal(key,matchupKey(['photo-toaster','mountain-stone']));
   assert.equal(expectedAccuracy(1,{responses:29,correct:0}),expectedAccuracy(1));
   assert.ok(expectedAccuracy(1,{responses:100,correct:99})>expectedAccuracy(32));
-  const deck=lots.map(p=>p.id);
-  const old={deck,pair:deck.slice(16,18),offset:16,pick:1,correct:5,answered:9};
-  const next=upgradeDeck(old,lots,{});
-  assert.deepEqual(next.deck.slice(0,18),deck.slice(0,18));
-  assert.equal(new Set(next.deck).size,100);
-  assert.deepEqual(next.pair,old.pair);
-  assert.equal(next.correct,5);
-  assert.equal(upgradeDeck(next,lots,{}),next);
-  assert.ok(upgradeDeck({...old,offset:0,pick:null},lots,{}).pair.includes('clothespin-bench'));
 });
 
 test('언어에 따라 통화 순서가 바뀌고 환산 전 달러의 센트 단위를 보존한다', () => {
@@ -63,24 +54,6 @@ test('언어에 따라 통화 순서가 바뀌고 환산 전 달러의 센트 �
   assert.deepEqual(prices(382.46, 'ko', fx), {primary:'약 497,198원', secondary:'$382.46'});
   assert.deepEqual(prices(382.46, 'en', fx), {primary:'$382.46', secondary:'≈ ₩497,198'});
   assert.equal(prices(1500, 'en').primary, '$1,500');
-});
-
-test('교체된 상품의 저장 대결을 복원할 때 점수를 보존하고 이미 푼 문제를 다시 채점하지 않는다', () => {
-  const deck=lots.map(p=>p.id==='jobs-thread'?'four-leaf-clover':p.id==='bread-tag'?'bag-of-dirt':p.id);
-  // Use only the two changed slots and stable pairs to isolate the catalog transition.
-  const subset=lots.filter(p=>[1,2,13].includes(p.matchup));
-  const subsetIds=new Set(subset.map(p=>p.id).concat(['four-leaf-clover','bag-of-dirt']));
-  const oldDeck=deck.filter(id=>subsetIds.has(id));
-  const ordered=[...oldDeck.slice(-2),...oldDeck.slice(0,-2)];
-  const previous={v:2,deck:ordered,pair:ordered.slice(0,2),offset:0,pick:0,answered:8,correct:5,streak:2};
-  const advanced=refreshCatalogDeck(previous,subset,{});
-  assert.deepEqual(advanced.pair,ordered.slice(2,4));
-  assert.equal(advanced.offset,2);assert.equal(advanced.pick,null);
-  assert.deepEqual([advanced.answered,advanced.correct,advanced.streak],[8,5,2]);
-  const middle=[...ordered.slice(2,4),...ordered.slice(0,2),...ordered.slice(4)];
-  const waiting=refreshCatalogDeck({...previous,deck:middle,offset:2,pick:null},subset,{});
-  assert.equal(waiting.offset,2);assert.deepEqual(waiting.pair,['bread-tag','jobs-thread']);
-  assert.equal(refreshCatalogDeck(waiting,subset,{}),waiting);
 });
 
 test('100개 상품 모두 서로 다른 판매처 사진, 실제 판매 URL, 양국어 설명과 검증일을 갖는다', async () => {
