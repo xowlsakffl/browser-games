@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { gameLinks } from './game-links.mjs';
 import { guides, privacyCopy } from './auction-guides.mjs';
+import { saleFeatures } from './auction-features.mjs';
 import { auctionOrigin, auctionPagePath, internalPrefix } from '../worker/auction-domain.mjs';
 
 const dir = new URL('../web/auction/', import.meta.url);
@@ -11,10 +12,10 @@ const shell = await readFile(new URL('auction-shell.html', import.meta.url), 'ut
 const originalOrigin = 'https://jeonsaengrok.com';
 const locales = {
   ko: {
-    site: '전생록', title: '얼마에 팔렸게? | 실제 경매 낙찰가 맞히기', catalog: '실제 경매 물건 100개의 낙찰가와 사진 출처',
+    site: '전생록', title: '얼마에 팔렸게? | 사진으로 경매 가격 맞히기 게임', catalog: '실제 경매 물건 100개의 낙찰가와 사진 출처',
     description: '스티브 잡스가 신던 샌들과 주디 갈런드가 오즈의 마법사에서 신은 구두 중 어느 쪽이 더 비쌀까요? 실제 경매 물건 100개의 사진을 보고 낙찰가를 맞혀 보세요.',
     catalogDescription: '퀴즈에 등장한 실물의 경매 연도와 달러 금액, 물건의 사연을 확인하세요. 각 항목에 경매 기록과 사진의 작가·이용 조건을 함께 실었습니다.',
-    rules: '실제 경매에 나온 두 물건 중 하나를 골라 봐. 50번의 대결에서 물건 {count}개를 만날 수 있어.',
+    rules: '실제 경매 사진 두 장 중 더 비싸게 팔린 물건을 골라 봐. 물건 {count}개로 즐기는 50판의 가격 맞히기 게임이야.',
     sharedRules: '두 사진을 보고 더 비싸게 팔린 물건을 골라 봐.',
     gameNav: '가격 맞히기', recordsNav: '낙찰 기록', allRecords: '전체 기록', choices: '비싸게 팔린 물건 선택', result: '대결 결과',
     archiveLink: '낙찰 기록과 사진 이용 조건', privacy: '개인정보·광고 안내', back: '가격 맞히기',
@@ -25,10 +26,10 @@ const locales = {
     question: '어느 쪽이 더 비싸게 팔렸을까?', brand:'얼마에 팔렸게?',score:'정답',streak:'연속',failed:'경매 사진을 불러오지 못했어.',retry:'사진 다시 불러오기',skip:'이 대결 건너뛰기',difference:'낙찰가 차이',next:'다음 대결',finished:'준비된 경매 물건을 모두 봤어.',retryRate:'환율 다시 조회',stories:'두 물건의 뒷이야기'
   },
   en: {
-    site: 'Jeonsaengrok', title: 'What Did It Sell For? | Guess the Auction Price', catalog: '100 auction sale prices, stories and photo credits',
+    site: 'Jeonsaengrok', title: 'Guess the Auction Price Game | What Did It Sell For?', catalog: '100 auction sale prices, stories and photo credits',
     description: 'Which sold for more, Steve Jobs’s sandals or the ruby slippers Judy Garland wore in The Wizard of Oz? Compare photos and discover the auction prices behind 100 real objects.',
     catalogDescription: 'Explore the objects in the auction game, with their sale years, recorded dollar prices, stories, sources, image credits and reuse terms.',
-    rules: 'Pick the higher-priced lot. Play 50 matchups with {count} real auction finds.',
+    rules: 'Which auction price was higher? Pick from two photos in each of 50 rounds featuring {count} real auction finds.',
     sharedRules: 'Choose the object you think fetched the higher price.',
     gameNav: 'Play', recordsNav: 'Sale records', allRecords: 'All records', choices: 'Choose the item that sold for more', result: 'Round result',
     archiveLink: 'Auction records and image credits', privacy: 'Privacy and advertising', back: 'Play the price quiz',
@@ -41,6 +42,9 @@ const locales = {
 };
 const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
 const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 0, maximumFractionDigits: 2 });
+const lotsById = new Map(lots.map(lot => [lot.id, lot]));
+const featurePath = (lang, feature) => auctionPagePath(lang, 'records/' + feature.slug);
+const externalLink = (url, label, property='') => `<a href="${esc(url)}" rel="external"${property ? ` itemprop="${property}"` : ''}>${esc(label)}</a>`;
 assert.equal(lots.length,100);
 for (const field of ['id', 'photo', 'name']) assert.equal(new Set(lots.map(l => l[field])).size, lots.length, field);
 for (const lot of [...lots,...retired]) {
@@ -57,19 +61,26 @@ for (const lot of [...lots,...retired]) {
 async function renderEdition(standalone) {
   const origin = standalone ? auctionOrigin : originalOrigin;
   const route = (lang, archive) => standalone ? auctionPagePath(lang, archive ? 'records' : '') : '/auction/' + (lang === 'en' ? 'en/' : '') + (archive ? 'records.html' : '');
+  const recordLink = (lang, lot) => standalone && saleFeatures[lot.id] ? featurePath(lang,saleFeatures[lot.id]) : route(lang,true)+'#'+lot.id;
   function head(lang, archive, section) {
     const w = locales[lang], title = section ? section.title+' | '+w.brand : archive ? w.catalog+' | '+w.brand : w.title;
     const desc = section?.description || (archive ? w.catalogDescription : w.description);
     const page = language => section ? auctionPagePath(language,section.slug) : route(language,archive);
-    const schema = {'@context':'https://schema.org','@type':section?.privacy?'WebPage':archive?'CollectionPage':'WebPage',url:origin+page(lang),name:title,description:desc,inLanguage:lang,
+    const image = section?.lot?.photo || '/auction/media/mars.jpg';
+    const imageAlt = section?.lot ? (lang==='ko'?section.lot:section.lot.en).alt : lang==='ko'?'니제르에서 발견된 화성 운석 NWA 16788':'Martian meteorite NWA 16788, found in Niger';
+    const schema = {'@context':'https://schema.org','@type':archive && !section?.privacy && !section?.lot?'CollectionPage':'WebPage',url:origin+page(lang),name:title,description:desc,inLanguage:lang,
       isPartOf:{'@type':'WebSite',url:origin+route(lang,false),name:w.brand}};
+    if (section?.lot) {
+      schema.primaryImageOfPage = {'@type':'ImageObject',contentUrl:origin+image,caption:imageAlt};
+      schema.breadcrumb = {'@type':'BreadcrumbList',itemListElement:section.trail.map(([name,path],i)=>({'@type':'ListItem',position:i+1,name,item:origin+path}))};
+    }
     if (!archive) schema.mainEntity = {'@type':'VideoGame',name:w.brand,gamePlatform:'Web browser',applicationCategory:'Game',inLanguage:['ko','en'],isAccessibleForFree:true};
     return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title>
 <meta name="theme-color" content="#f7f7f0"><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${origin+page(lang)}">
 ${['ko','en','x-default'].map(l=>`<link rel="alternate" hreflang="${l}" href="${origin+page(l)}">`).join('\n')}
 <meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${origin+page(lang)}">
 ${standalone ? `<meta name="google-adsense-account" content="ca-pub-9112551758734193"><meta name="twitter:card" content="summary_large_image"><meta name="robots" content="max-image-preview:large"><script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script>` : ''}
-<meta property="og:image" content="${origin}/auction/media/mars.jpg"><meta property="og:image:alt" content="${lang==='ko'?'니제르에서 발견된 화성 운석 NWA 16788':'Martian meteorite NWA 16788, found in Niger'}">
+<meta property="og:image" content="${origin}${image}"><meta property="og:image:alt" content="${esc(imageAlt)}">
 <link rel="icon" href="/auction/favicon.ico" sizes="16x16 32x32 48x48 64x64"><link rel="icon" href="/auction/gavel.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="/auction/apple-touch-icon.png" sizes="180x180">
 <link rel="stylesheet" href="/auction/game.css"><link rel="stylesheet" href="/game-links.css">${section?.privacy ? '' : archive ? '<script defer src="/public-ads.js"></script>' : '<script type="module" src="/auction/game.js"></script>'}</head>`;
   }
@@ -89,8 +100,8 @@ ${standalone ? `<meta name="google-adsense-account" content="ca-pub-911255175873
 ${languages(lang,archive,slug)}</header>`;
   }
   function featuredRecords(lang) {
-    const archive = route(lang, true);
-    const links = lots.filter(lot => lot.openingPick).map(lot => `<li><a href="${archive}#${lot.id}">${esc(lang==='ko' ? lot.name : lot.en.name)}</a></li>`).join('');
+    const picks = standalone ? Object.keys(saleFeatures).map(id=>lotsById.get(id)) : lots.filter(lot => lot.openingPick);
+    const links = picks.map(lot => `<li><a href="${recordLink(lang,lot)}">${esc(lang==='ko' ? lot.name : lot.en.name)}</a></li>`).join('');
     const title = lang === 'ko' ? '경매 기록 미리 보기 (가격 공개)' : 'Explore a sale record (reveals prices)';
     return `<details class="featured-records"><summary>${title}</summary><ul>${links}</ul></details>`;
   }
@@ -101,16 +112,38 @@ ${languages(lang,archive,slug)}</header>`;
       .replace(/\{\{(\w+)\}\}/g,(_,key)=>esc(copy[key]))
       .replace(/data-copy="(\w+)">[^<]*/g,(_,key)=>`data-copy="${key}">${esc(w[key])}`);
   }
+  function photoCredit(lot, lang) {
+    const extra=lot.rights.creditUrl?' · '+externalLink(lot.rights.creditUrl,lot.rights.creditLabel||'CNG'):'';
+    const license=lot.rights.licenseUrl?' · '+externalLink(lot.rights.licenseUrl,lot.rights.license,'license'):'';
+    const edits=lot.rights.modifications?.[lang];
+    return externalLink(lot.photoPage,locales[lang].image+' · '+lot.credit)+license+extra+(edits?' · '+esc(edits):'');
+  }
   function entry(lot, lang) {
     const w=locales[lang], l=lang==='ko'?lot:lot.en;
-    const name=esc(l.name), link=(url,label,property='')=>`<a href="${esc(url)}" rel="external"${property ? ` itemprop="${property}"` : ''}>${esc(label)}</a>`;
-    const extra=lot.rights.creditUrl?' · '+link(lot.rights.creditUrl,lot.rights.creditLabel||'CNG'):'';
-    const license=lot.rights.licenseUrl?' · '+link(lot.rights.licenseUrl,lot.rights.license,'license'):'';
-    const edits=lot.rights.modifications?.[lang];
+    const name=standalone && saleFeatures[lot.id] ? `<a href="${recordLink(lang,lot)}">${esc(l.name)}</a>` : esc(l.name);
     return `<article class="archive-item" id="${lot.id}" itemscope itemtype="https://schema.org/ImageObject"><img itemprop="contentUrl" loading="lazy" width="150" height="140" src="${esc(lot.photo)}" alt="${esc(l.alt||l.name)}">
 <meta itemprop="creditText" content="${esc(lot.credit)}">
 <div><h2>${name}</h2><p class="archive-price">${money.format(lot.price)} <span>· ${lot.year} · ${esc(lot.priceBasis[lang])}</span></p>
-<p>${esc(l.story)}</p><p class="story-links">${link(lot.source,w.record)}${lot.lotPage?' · '+link(lot.lotPage,lang==='ko'?'경매사 물건 설명':'Auction lot description'):''} · ${link(lot.photoPage,w.image+' · '+lot.credit)}${license}${extra}${edits?' · '+esc(edits):''}</p></div></article>`;
+<p>${esc(l.story)}</p><p class="story-links">${externalLink(lot.source,w.record)}${lot.lotPage?' · '+externalLink(lot.lotPage,lang==='ko'?'경매사 물건 설명':'Auction lot description'):''} · ${photoCredit(lot,lang)}</p></div></article>`;
+  }
+  function salePage(lang, lot, feature) {
+    const w=locales[lang], ko=lang==='ko', copy=feature[lang], item=ko?lot:lot.en;
+    const topic=guides.find(g=>g.categories.includes(lot.category));
+    const amount=Number.isInteger(lot.price)?money.format(lot.price):lot.price.toLocaleString('en-US',{style:'currency',currency:'USD'});
+    const description=ko ? `${copy.subject}. ${lot.year}년 경매 낙찰가는 ${amount.slice(1)}달러였다. ${copy.heading}`
+      : `${copy.subject} fetched ${amount} at auction in ${lot.year}. ${copy.heading}`;
+    const trail=[[w.recordsNav,route(lang,true)],[topic[lang][0],auctionPagePath(lang,'records/'+topic.slug)],[copy.subject,featurePath(lang,feature)]];
+    const slug='records/'+feature.slug;
+    const crumbs=trail.slice(0,-1).map(([name,path])=>`<a href="${path}">${esc(name)}</a>`).join(' <span aria-hidden="true">›</span> ');
+    return head(lang,true,{slug,title:copy.title,description,lot,trail})+`<body><main>${masthead(lang,true,slug)}
+<nav class="sale-crumbs" aria-label="${ko?'현재 위치':'Breadcrumb'}">${crumbs}</nav>
+<article class="sale-feature"><h1 class="archive-title">${esc(copy.title)}</h1><div class="sale-spread">
+<figure itemscope itemtype="https://schema.org/ImageObject"><img itemprop="contentUrl" src="${esc(lot.photo)}" alt="${esc(item.alt)}" width="580" height="400"><figcaption>${photoCredit(lot,lang)}</figcaption></figure>
+<div><p>${esc(copy.subject)}</p><p class="sale-amount">${amount}</p><p class="sale-basis">${lot.year} · USD · ${esc(lot.priceBasis[lang])}</p><p>${esc(item.story)}</p>
+<h2>${esc(copy.heading)}</h2><p>${esc(copy.detail)}</p>
+<p class="story-links">${externalLink(lot.source,ko?'경매 낙찰 기록':'Auction sale record')}${feature.extraSource?' · '+externalLink(feature.extraSource,copy.extraLabel):''}</p>
+<a class="sale-play" href="${route(lang,false)}">${ko?'다른 물건 가격 맞히기':'Play the auction price game'} →</a></div></div></article>
+${footer(lang,true)}</main></body></html>\n`;
   }
   const newRoot = new URL('../web' + internalPrefix, import.meta.url);
   const sitemapPages = [];
@@ -154,10 +187,13 @@ ${lots.map(l=>entry(l,lang)).join('\n')}
       const [title,description]=guide[lang], slug='records/'+guide.slug;
       const entries=lots.filter(lot=>guide.categories.includes(lot.category)).map(lot=>{
         const copy=lang==='ko'?lot:lot.en;
-        return `<li><a href="${route(lang,true)}#${lot.id}">${esc(copy.name)}</a><p>${esc(copy.hint)} · ${lot.year} · ${money.format(lot.price)}</p></li>`;
+        return `<li><a href="${recordLink(lang,lot)}">${esc(copy.name)}</a><p>${esc(copy.hint)} · ${lot.year} · ${money.format(lot.price)}</p></li>`;
       });
       const body=`<p class="guide-intro">${esc(description)}</p><ul class="guide-sales">${entries.join('')}</ul><a href="${route(lang,true)}">${w.archiveLink}</a>`;
       await savePage(lang,slug,sectionPage(lang,{slug,title,description},body));
+    }
+    for (const [id, feature] of Object.entries(saleFeatures)) {
+      await savePage(lang,'records/'+feature.slug,salePage(lang,lotsById.get(id),feature));
     }
     const policy=privacyCopy[lang];
     const body=policy.sections.map(([title,copy])=>`<section class="policy-section"><h2>${esc(title)}</h2><p>${esc(copy)}</p></section>`).join('')+

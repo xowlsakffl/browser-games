@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import worker from '../worker/cloudflare.mjs';
 import { auctionOrigin, originalHost } from '../worker/auction-domain.mjs';
+import { saleFeatures } from '../tools/auction-features.mjs';
 
 const web=new URL('../web/',import.meta.url);
 const old='https://'+originalHost;
@@ -72,7 +73,8 @@ test('언어 버튼은 선택을 저장하고 같은 페이지로 돌아가며 �
 test('새 도메인의 사이트맵에 실린 모든 주소가 올바른 언어와 광고 설정으로 열린다',async()=>{
   const sitemap=await (await visit(auctionOrigin+'/sitemap.xml')).text();
   const pages=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
-  assert.equal(new Set(pages).size,18);
+  assert.equal(new Set(pages).size,18+2*Object.keys(saleFeatures).length);
+  assert.equal(pages.length,new Set(pages).size);
   const entries=new Set(pages);
   assert.match(await (await visit(auctionOrigin+'/robots.txt')).text(), /Sitemap: https:\/\/howmuch\.win\/sitemap\.xml/);
   const file=await (await visit(auctionOrigin+'/ads.txt')).text();
@@ -106,6 +108,29 @@ test('새 도메인의 사이트맵에 실린 모든 주소가 올바른 언어�
         assert.equal(response.status,303,href);
         assert.equal(response.headers.get('location'),auctionOrigin+href.split('?')[0]);
       } else assert.equal(response.status,200,href);
+    }
+  }
+});
+
+test('물건별 검색 페이지가 낙찰품 데이터와 일치하고 홈 및 목록에서 발견된다',async()=>{
+  const lots=JSON.parse(await readFile(new URL('auction/lots.json',web),'utf8'));
+  const sitemap=await (await visit(auctionOrigin+'/sitemap.xml')).text();
+  for(const lang of ['ko','en']){
+    const prefix=lang==='en'?'/en':'';
+    const home=await (await visit(auctionOrigin+'/'+lang+'/')).text();
+    const archive=await (await visit(auctionOrigin+prefix+'/records/')).text();
+    for(const [id,feature] of Object.entries(saleFeatures)){
+      const lot=lots.find(item=>item.id===id);
+      const path=prefix+'/records/'+feature.slug+'/';
+      for(const parent of [home,archive])assert.ok(parent.includes('href="'+path+'"'),path);
+      assert.ok(sitemap.includes('<loc>'+auctionOrigin+path+'</loc>'));
+      const html=await (await visit(auctionOrigin+path)).text();
+      assert.ok(html.includes('src="'+lot.photo+'"') && html.includes('href="'+lot.source.replaceAll('&','&amp;')+'"'),id);
+      assert.ok(html.includes(lot.price.toLocaleString('en-US',{style:'currency',currency:'USD',minimumFractionDigits:Number.isInteger(lot.price)?0:2})),id);
+      const schema=JSON.parse(html.match(/application\/ld\+json">([^<]+)</)[1]);
+      assert.equal(schema.primaryImageOfPage.contentUrl,auctionOrigin+lot.photo);
+      const topic=schema.breadcrumb.itemListElement[1].item;
+      assert.ok((await (await visit(topic)).text()).includes('href="'+path+'"'),topic);
     }
   }
 });

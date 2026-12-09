@@ -195,6 +195,20 @@ main .game-discovery .discovery-card { background: var(--surface); }
 .guide-intro, .policy-section { max-width: 75ch; line-height: 1.7; }
 .guide-sales { list-style: none; padding: 0; margin: 22px 0; }
 .guide-sales li { border-block-start: 1px solid var(--line); padding: 12px 0; }
+.sale-crumbs { margin-top: 24px; color: var(--muted); font-size: .87rem; }
+.sale-crumbs span { padding: 0 .35em; }
+.sale-feature { margin: 0 0 42px; }
+.sale-feature .archive-title { max-width: 35ch; margin: 18px 0 26px; line-height: 1.15; }
+.sale-spread { display: grid; grid-template-columns: minmax(0,.95fr) minmax(0,1fr); align-items: start; gap: clamp(20px,4vw,52px); }
+.sale-spread figure { margin: 0; }
+.sale-spread img { width: 100%; height: auto; aspect-ratio: 1.45; display: block; object-fit: contain; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.sale-spread figcaption, .sale-basis { color: var(--muted); font-size: .85rem; }
+.sale-spread figcaption { margin-top: 8px; }
+.sale-amount { color: var(--green); font-size: clamp(2.2rem,5vw,4rem); font-weight: 840; line-height: 1.14; }
+.sale-basis { margin: 4px 0 18px; }
+.sale-spread h2 { font-size: 1.2rem; line-height: 1.4; margin: 20px 0 6px; }
+.sale-spread .story-links { margin-top: 14px; }
+.sale-play { display: inline-block; margin-top: 22px; font-weight: 780; }
 
 @media (max-width: 760px) {
   .masthead { min-height: 64px; gap: 22px; }
@@ -211,6 +225,8 @@ main .game-discovery .discovery-card { background: var(--surface); }
   .pair:not(:empty):not(.answered)::after { top: clamp(97px, 16.5vh, 130px); }
 }
 @media (max-width: 570px) {
+  .sale-spread { grid-template-columns: 1fr; }
+  .sale-spread img { max-height: 240px; }
   .masthead { flex-wrap: wrap; column-gap: 12px; row-gap: 0; padding-top: 9px; }
   .brand { min-height: 38px; }
   .brand::before { width: 28px; height: 28px; }

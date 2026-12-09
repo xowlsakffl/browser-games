@@ -6,8 +6,8 @@ export const guides = [
   },
   {
     slug: 'film', categories: ['영화'],
-    ko: ['영화 의상과 소품 경매', '007의 로터스는 겉모습이 같은 촬영 소품이 여러 대였어. 그중 경매에 나온 차는 실제로 잠수했지. 도로시의 구두도 영화 한 편에 여러 켤레가 쓰였어. 사진에 보이는 소품과 어느 장면에 쓰인 물건이 팔렸는지 함께 읽어 봐.'],
-    en: ['Movie costume and prop auctions', 'Several Lotus submarine props were built for James Bond. The one that sold could actually dive. More than one pair of ruby slippers was made for Dorothy, too. Match each sale to the particular prop, costume or vehicle used in filming.']
+    ko: ['영화 소품·의상 경매 낙찰가', '톰 행크스가 영화 《빅》에서 입은 턱시도와 도로시의 빨간 구두는 각각 얼마에 팔렸을까? 어느 장면에 등장한 물건인지, 실물 사진과 경매 연도별 낙찰가를 함께 확인해 봐.'],
+    en: ['Movie prop and screen-worn costume auction prices', 'Look up the white tuxedo Tom Hanks wore in Big, Dorothy’s ruby slippers from The Wizard of Oz and the Lotus submarine from James Bond. Find the movie, the specific prop or costume, its sale year and the recorded auction price.']
   },
   {
     slug: 'music', categories: ['음악'],
