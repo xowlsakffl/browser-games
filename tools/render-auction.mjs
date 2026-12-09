@@ -15,7 +15,7 @@ const locales = {
     site: '전생록', title: '얼마에 팔렸게? | 사진으로 경매 가격 맞히기 게임', catalog: '실제 경매 물건 100개의 낙찰가와 사진 출처',
     description: '스티브 잡스가 신던 샌들과 주디 갈런드가 오즈의 마법사에서 신은 구두 중 어느 쪽이 더 비쌀까요? 실제 경매 물건 100개의 사진을 보고 낙찰가를 맞혀 보세요.',
     catalogDescription: '퀴즈에 등장한 실물의 경매 연도와 달러 금액, 물건의 사연을 확인하세요. 각 항목에 경매 기록과 사진의 작가·이용 조건을 함께 실었습니다.',
-    rules: '실제 경매 사진 두 장 중 더 비싸게 팔린 물건을 골라 봐. 물건 {count}개로 즐기는 50판의 가격 맞히기 게임이야.',
+    rules: '실제 경매 사진 두 장, 선택은 한 번. 더 비싼 물건을 골라 봐.',
     sharedRules: '두 사진을 보고 더 비싸게 팔린 물건을 골라 봐.',
     gameNav: '가격 맞히기', recordsNav: '낙찰 기록', allRecords: '전체 기록', choices: '비싸게 팔린 물건 선택', result: '대결 결과',
     archiveLink: '낙찰 기록과 사진 이용 조건', privacy: '개인정보·광고 안내', back: '가격 맞히기',
@@ -29,7 +29,7 @@ const locales = {
     site: 'Jeonsaengrok', title: 'Guess the Auction Price Game | What Did It Sell For?', catalog: '100 auction sale prices, stories and photo credits',
     description: 'Which sold for more, Steve Jobs’s sandals or the ruby slippers Judy Garland wore in The Wizard of Oz? Compare photos and discover the auction prices behind 100 real objects.',
     catalogDescription: 'Explore the objects in the auction game, with their sale years, recorded dollar prices, stories, sources, image credits and reuse terms.',
-    rules: 'Which auction price was higher? Pick from two photos in each of 50 rounds featuring {count} real auction finds.',
+    rules: 'Two real auction lots. Pick the one with the higher price.',
     sharedRules: 'Choose the object you think fetched the higher price.',
     gameNav: 'Play', recordsNav: 'Sale records', allRecords: 'All records', choices: 'Choose the item that sold for more', result: 'Round result',
     archiveLink: 'Auction records and image credits', privacy: 'Privacy and advertising', back: 'Play the price quiz',
@@ -107,7 +107,7 @@ ${languages(lang,archive,slug)}</header>`;
   }
   function markup(lang) {
     const w=locales[lang];
-    const copy={...w,intro:w.rules.replace('{count}',lots.length)};
+    const copy={...w,intro:w.rules};
     return shell.replace('{{masthead}}',masthead(lang,false))
       .replace(/\{\{(\w+)\}\}/g,(_,key)=>esc(copy[key]))
       .replace(/data-copy="(\w+)">[^<]*/g,(_,key)=>`data-copy="${key}">${esc(w[key])}`);

@@ -1,30 +1,28 @@
 {{masthead}}
 <div class="game-space">
-<section class="heading" id="heading" aria-labelledby="question">
-  <div class="hero-copy">
-    <div class="round-line"><p class="round" id="round"></p><progress id="round-progress" value="1" max="50" aria-hidden="true"></progress></div>
-    <div class="verdict-title"><span class="stamp" id="stamp" aria-hidden="true" hidden></span><h1 id="question" tabindex="-1">{{question}}</h1></div>
-    <p class="play-intro" id="play-intro" data-shared="{{sharedRules}}">{{intro}}</p>
-    <p class="winning-item" id="winning-item" hidden></p>
-  </div>
-  <div class="paddles" aria-hidden="true">
-    <span class="paddle paddle-back"></span>
-    <span class="paddle paddle-front"><span id="paddle-number">01</span></span>
-  </div>
-</section>
+<div class="auction-stage">
 <div class="game-bar">
+  <div class="round-line"><p class="round" id="round"></p><progress id="round-progress" value="1" max="50" aria-hidden="true"></progress></div>
   <div class="stats">
     <span><span class="stat-icon correct-icon" aria-hidden="true">✓</span><span data-copy="score">정답</span> <strong id="score">0 / 0</strong></span>
     <span><span class="stat-icon streak-icon" aria-hidden="true">ϟ</span><span data-copy="streak">연속</span> <strong id="streak">0</strong></span>
   </div>
   <button type="button" id="resume" class="text-button" hidden></button>
   <button type="button" id="restart" class="text-button" hidden></button>
-  <button type="button" class="next" id="next" hidden>{{next}}</button>
 </div>
+<section class="heading" id="heading" aria-labelledby="question">
+  <div class="hero-copy">
+    <div class="verdict-title"><span class="stamp" id="stamp" aria-hidden="true" hidden></span><h1 id="question" tabindex="-1">{{question}}</h1></div>
+    <p class="play-intro" id="play-intro" data-shared="{{sharedRules}}">{{intro}}</p>
+    <p class="winning-item" id="winning-item" hidden></p>
+  </div>
+  <button type="button" class="next" id="next" hidden>{{next}}</button>
+</section>
 <div class="pair" id="pair" role="group" aria-label="{{choices}}"></div>
-<div class="photo-credits" id="photo-credits"></div>
 <p class="sr-only" role="status" id="loading"></p>
 <div class="recovery" id="recovery" hidden><span data-copy="failed"></span><button type="button" id="retry" data-copy="retry"></button><button type="button" id="skip" data-copy="skip"></button></div>
+</div>
+<div class="photo-credits" id="photo-credits"></div>
 <section class="result" id="result" hidden aria-label="{{result}}">
   <div class="result-summary">
     <div class="result-top">

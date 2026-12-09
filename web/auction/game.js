@@ -187,13 +187,11 @@ function makeCard(id,side){
  const picture=text('span','card-photo',''),shot=text('span','shot',''),tag=text('span','tag',''),body=text('span','caption','');
  picture.append(shot);
  const category=text('span','category',''),name=text('span','name',''),hint=text('span','hint','');
- const label=text('span','card-meta',''),letter=text('span','option-letter',side===0?'A':'B');
- letter.setAttribute('aria-hidden','true');
- label.append(letter,category);
- const title=text('span','card-title',''),arrow=text('span','pick-arrow','→');
- arrow.setAttribute('aria-hidden','true');title.append(name,arrow);
+ const letter=side===0?'A':'B';
+ const action=text('span','pick-action',lang==='ko'?letter+' 선택':'Choose '+letter);
+ action.setAttribute('aria-hidden','true');
  const amount=text('span','money',''),saleYear=text('span','sale-year',''),line=text('span','amounts',''),won=text('small','won','');
- line.append(text('span','price',money(lot.price)),won);amount.append(line,saleYear);body.append(label,title,hint,amount);
+ line.append(text('span','price',money(lot.price)),won);amount.append(line,saleYear);body.append(category,name,hint,amount,action);
  picture.append(tag);btn.append(picture,body);pairBox.append(btn);
  btn.addEventListener('click',()=>{
   if(state.pick!==null||cards.some(c=>c.status!=='ready'))return;
@@ -215,8 +213,7 @@ function paint(){
  const stamp=get('stamp');stamp.hidden=!done;stamp.textContent=correct?'✓':'✕';
  get('winning-item').hidden=!done;get('winning-item').textContent=done?t('winner')+' · '+winner.name:'';
  const round=normalGame.offset/2+1;
- get('round').textContent=challenge?sharing.round:lang==='ko'?'대결 '+round+' / '+countRounds:'Round '+round+' of '+countRounds;
- get('paddle-number').textContent=challenge?'VS':String(round).padStart(2,'0');
+ get('round').textContent=challenge?sharing.round:(lang==='ko'?'라운드 ':'ROUND ')+String(round).padStart(2,'0')+' / '+countRounds;
  const progress=get('round-progress');progress.max=countRounds;progress.value=round;progress.hidden=Boolean(challenge);
  pairBox.classList.toggle('answered',done);
  const finished=!challenge&&lastRound(state);
@@ -228,6 +225,7 @@ function paint(){
  intro.hidden=done;intro.textContent=challenge?intro.dataset.shared:normalIntro;
  get('resume').hidden=!challenge||done;
  get('score').textContent=state.correct+' / '+state.answered;get('streak').textContent=state.streak;
+ get('streak').parentElement.classList.toggle('on-streak',state.streak>=2);
  result.hidden=!done;
  for(const [i,c] of cards.entries()){
   const isWinner=done&&i===win,isPick=done&&i===state.pick;
@@ -236,7 +234,8 @@ function paint(){
   const copy=itemText(c.lot);
   c.category.textContent=copy.category;c.name.textContent=copy.name;c.hint.textContent=copy.hint;
   c.saleYear.textContent=(lang==='ko'?c.lot.year+'년 경매':'Sold in '+c.lot.year)+' · USD · '+c.lot.priceBasis[lang];
-  c.btn.setAttribute('aria-label',done?copy.name+' · '+money(c.lot.price)+(c.tag.hidden?'':' · '+c.tag.textContent):lang==='ko'?copy.name+' 선택':'Choose '+copy.name);
+  const choice=i===0?'A':'B';
+  c.btn.setAttribute('aria-label',done?copy.name+' · '+money(c.lot.price)+(c.tag.hidden?'':' · '+c.tag.textContent):(lang==='ko'?choice+' 선택':'Choose '+choice)+' · '+copy.name);
   const img=c.shot.querySelector('img');if(img)img.alt=copy.alt;
   const err=c.shot.querySelector('small');if(err)err.textContent=t('failed');
  }

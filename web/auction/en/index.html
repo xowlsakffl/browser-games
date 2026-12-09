@@ -11,31 +11,29 @@
 <nav class="site-nav" aria-label="Main navigation"><a href="/auction/en/" aria-current="page">Play</a><a href="/auction/en/records.html">Sale records</a></nav>
 <nav id="languages" class="languages" aria-label="Choose language"><a href="/auction/" lang="ko" hreflang="ko">한국어</a><a href="/auction/en/" lang="en" hreflang="en" aria-current="page">English</a></nav></header>
 <div class="game-space">
-<section class="heading" id="heading" aria-labelledby="question">
-  <div class="hero-copy">
-    <div class="round-line"><p class="round" id="round"></p><progress id="round-progress" value="1" max="50" aria-hidden="true"></progress></div>
-    <div class="verdict-title"><span class="stamp" id="stamp" aria-hidden="true" hidden></span><h1 id="question" tabindex="-1">Which sold for more?</h1></div>
-    <p class="play-intro" id="play-intro" data-shared="Choose the object you think fetched the higher price.">Which auction price was higher? Pick from two photos in each of 50 rounds featuring 100 real auction finds.</p>
-    <p class="winning-item" id="winning-item" hidden></p>
-  </div>
-  <div class="paddles" aria-hidden="true">
-    <span class="paddle paddle-back"></span>
-    <span class="paddle paddle-front"><span id="paddle-number">01</span></span>
-  </div>
-</section>
+<div class="auction-stage">
 <div class="game-bar">
+  <div class="round-line"><p class="round" id="round"></p><progress id="round-progress" value="1" max="50" aria-hidden="true"></progress></div>
   <div class="stats">
     <span><span class="stat-icon correct-icon" aria-hidden="true">✓</span><span data-copy="score">Correct</span> <strong id="score">0 / 0</strong></span>
     <span><span class="stat-icon streak-icon" aria-hidden="true">ϟ</span><span data-copy="streak">Streak</span> <strong id="streak">0</strong></span>
   </div>
   <button type="button" id="resume" class="text-button" hidden></button>
   <button type="button" id="restart" class="text-button" hidden></button>
-  <button type="button" class="next" id="next" hidden>Next matchup</button>
 </div>
+<section class="heading" id="heading" aria-labelledby="question">
+  <div class="hero-copy">
+    <div class="verdict-title"><span class="stamp" id="stamp" aria-hidden="true" hidden></span><h1 id="question" tabindex="-1">Which sold for more?</h1></div>
+    <p class="play-intro" id="play-intro" data-shared="Choose the object you think fetched the higher price.">Two real auction lots. Pick the one with the higher price.</p>
+    <p class="winning-item" id="winning-item" hidden></p>
+  </div>
+  <button type="button" class="next" id="next" hidden>Next matchup</button>
+</section>
 <div class="pair" id="pair" role="group" aria-label="Choose the item that sold for more"></div>
-<div class="photo-credits" id="photo-credits"></div>
 <p class="sr-only" role="status" id="loading"></p>
 <div class="recovery" id="recovery" hidden><span data-copy="failed">An auction photo couldn’t load.</span><button type="button" id="retry" data-copy="retry">Retry photos</button><button type="button" id="skip" data-copy="skip">Skip this matchup</button></div>
+</div>
+<div class="photo-credits" id="photo-credits"></div>
 <section class="result" id="result" hidden aria-label="Round result">
   <div class="result-summary">
     <div class="result-top">

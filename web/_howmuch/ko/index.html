@@ -11,31 +11,29 @@
 <nav class="site-nav" aria-label="주 메뉴"><a href="/ko/" aria-current="page">가격 맞히기</a><a href="/records/">낙찰 기록</a></nav>
 <nav id="languages" class="languages" aria-label="언어 선택"><a href="/ko/?setlang=1" lang="ko" hreflang="ko" aria-current="page">한국어</a><a href="/en/?setlang=1" lang="en" hreflang="en">English</a></nav></header>
 <div class="game-space">
-<section class="heading" id="heading" aria-labelledby="question">
-  <div class="hero-copy">
-    <div class="round-line"><p class="round" id="round"></p><progress id="round-progress" value="1" max="50" aria-hidden="true"></progress></div>
-    <div class="verdict-title"><span class="stamp" id="stamp" aria-hidden="true" hidden></span><h1 id="question" tabindex="-1">어느 쪽이 더 비싸게 팔렸을까?</h1></div>
-    <p class="play-intro" id="play-intro" data-shared="두 사진을 보고 더 비싸게 팔린 물건을 골라 봐.">실제 경매 사진 두 장 중 더 비싸게 팔린 물건을 골라 봐. 물건 100개로 즐기는 50판의 가격 맞히기 게임이야.</p>
-    <p class="winning-item" id="winning-item" hidden></p>
-  </div>
-  <div class="paddles" aria-hidden="true">
-    <span class="paddle paddle-back"></span>
-    <span class="paddle paddle-front"><span id="paddle-number">01</span></span>
-  </div>
-</section>
+<div class="auction-stage">
 <div class="game-bar">
+  <div class="round-line"><p class="round" id="round"></p><progress id="round-progress" value="1" max="50" aria-hidden="true"></progress></div>
   <div class="stats">
     <span><span class="stat-icon correct-icon" aria-hidden="true">✓</span><span data-copy="score">정답</span> <strong id="score">0 / 0</strong></span>
     <span><span class="stat-icon streak-icon" aria-hidden="true">ϟ</span><span data-copy="streak">연속</span> <strong id="streak">0</strong></span>
   </div>
   <button type="button" id="resume" class="text-button" hidden></button>
   <button type="button" id="restart" class="text-button" hidden></button>
-  <button type="button" class="next" id="next" hidden>다음 대결</button>
 </div>
+<section class="heading" id="heading" aria-labelledby="question">
+  <div class="hero-copy">
+    <div class="verdict-title"><span class="stamp" id="stamp" aria-hidden="true" hidden></span><h1 id="question" tabindex="-1">어느 쪽이 더 비싸게 팔렸을까?</h1></div>
+    <p class="play-intro" id="play-intro" data-shared="두 사진을 보고 더 비싸게 팔린 물건을 골라 봐.">실제 경매 사진 두 장, 선택은 한 번. 더 비싼 물건을 골라 봐.</p>
+    <p class="winning-item" id="winning-item" hidden></p>
+  </div>
+  <button type="button" class="next" id="next" hidden>다음 대결</button>
+</section>
 <div class="pair" id="pair" role="group" aria-label="비싸게 팔린 물건 선택"></div>
-<div class="photo-credits" id="photo-credits"></div>
 <p class="sr-only" role="status" id="loading"></p>
 <div class="recovery" id="recovery" hidden><span data-copy="failed">경매 사진을 불러오지 못했어.</span><button type="button" id="retry" data-copy="retry">사진 다시 불러오기</button><button type="button" id="skip" data-copy="skip">이 대결 건너뛰기</button></div>
+</div>
+<div class="photo-credits" id="photo-credits"></div>
 <section class="result" id="result" hidden aria-label="대결 결과">
   <div class="result-summary">
     <div class="result-top">
