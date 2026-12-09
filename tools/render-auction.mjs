@@ -43,6 +43,14 @@ const locales = {
 const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
 const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 0, maximumFractionDigits: 2 });
 const lotsById = new Map(lots.map(lot => [lot.id, lot]));
+const topicCovers = {
+  'games-and-tech': {id:'sealed-super-mario-64',ko:'게임·테크',en:'Games & tech'},
+  film: {id:'ruby-fbi',ko:'영화 소품',en:'Movie props'},
+  music: {id:'music-173157565',ko:'음악',en:'Music'},
+  sports: {id:'jordan-last-dance-shoes',ko:'스포츠',en:'Sports'},
+  curiosities: {id:'gold-lego',ko:'별난 소장품',en:'Curiosities'},
+  'art-and-history': {id:'getty-103JNH',ko:'미술·역사',en:'Art & history'}
+};
 const featurePath = (lang, feature) => auctionPagePath(lang, 'records/' + feature.slug);
 const externalLink = (url, label, property='') => `<a href="${esc(url)}" rel="external"${property ? ` itemprop="${property}"` : ''}>${esc(label)}</a>`;
 assert.equal(lots.length,100);
@@ -91,17 +99,17 @@ ${standalone ? `<meta name="google-adsense-account" content="ca-pub-911255175873
   function footer(lang, archive) {
     const w=locales[lang];
     const privacy = standalone ? auctionPagePath(lang,'privacy') : '/privacy.html'+(lang==='en'?'#auction-privacy-en':'');
-    return gameLinks(lang, archive ? 'auction-records' : 'auction-game', standalone) + `<footer><nav class="wrap game-footer"><a href="${route(lang,!archive)}">${archive?w.back:w.archiveLink}</a><a href="${privacy}">${w.privacy}</a></nav></footer>`;
+    return gameLinks(lang, archive ? 'auction-records' : 'auction-game', standalone) + `<footer><nav class="wrap game-footer" aria-label="${lang==='ko'?'하단 메뉴':'Footer'}"><a class="footer-brand" href="${route(lang,false)}">${w.brand}</a><a href="${route(lang,!archive)}">${archive?w.back:w.archiveLink}</a><a href="${privacy}">${w.privacy}</a></nav></footer>`;
   }
   function masthead(lang, archive, slug) {
     const w = locales[lang];
     return `<header class="masthead"><a class="brand" href="${route(lang,false)}">${w.brand}</a>
-<nav class="site-nav" aria-label="${lang==='ko'?'주 메뉴':'Main navigation'}"><a href="${route(lang,false)}"${archive?'':' aria-current="page"'}>${w.gameNav}</a><a href="${route(lang,true)}"${archive&&!slug?' aria-current="page"':''}>${w.recordsNav}</a></nav>
+<nav class="site-nav" aria-label="${lang==='ko'?'주 메뉴':'Main navigation'}"><a href="${route(lang,false)}"${archive?'':' aria-current="page"'}>${w.gameNav}</a><a href="${route(lang,true)}"${archive && slug!=='privacy' ? ' aria-current="'+(slug?'location':'page')+'"' : ''}>${w.recordsNav}</a></nav>
 ${languages(lang,archive,slug)}</header>`;
   }
   function featuredRecords(lang) {
     const picks = standalone ? Object.keys(saleFeatures).map(id=>lotsById.get(id)) : lots.filter(lot => lot.openingPick);
-    const links = picks.map(lot => `<li><a href="${recordLink(lang,lot)}">${esc(lang==='ko' ? lot.name : lot.en.name)}</a></li>`).join('');
+    const links = picks.map(lot => `<li><a href="${recordLink(lang,lot)}"><img src="${esc(lot.photo)}" alt="" loading="lazy" width="64" height="54"><span>${esc(lang==='ko' ? lot.name : lot.en.name)}</span></a></li>`).join('');
     const title = lang === 'ko' ? '경매 기록 미리 보기 (가격 공개)' : 'Explore a sale record (reveals prices)';
     return `<details class="featured-records"><summary>${title}</summary><ul>${links}</ul></details>`;
   }
@@ -123,8 +131,8 @@ ${languages(lang,archive,slug)}</header>`;
     const name=standalone && saleFeatures[lot.id] ? `<a href="${recordLink(lang,lot)}">${esc(l.name)}</a>` : esc(l.name);
     return `<article class="archive-item" id="${lot.id}" itemscope itemtype="https://schema.org/ImageObject"><img itemprop="contentUrl" loading="lazy" width="150" height="140" src="${esc(lot.photo)}" alt="${esc(l.alt||l.name)}">
 <meta itemprop="creditText" content="${esc(lot.credit)}">
-<div><h2>${name}</h2><p class="archive-price">${money.format(lot.price)} <span>· ${lot.year} · ${esc(lot.priceBasis[lang])}</span></p>
-<p>${esc(l.story)}</p><p class="story-links">${externalLink(lot.source,w.record)}${lot.lotPage?' · '+externalLink(lot.lotPage,lang==='ko'?'경매사 물건 설명':'Auction lot description'):''} · ${photoCredit(lot,lang)}</p></div></article>`;
+<div><h3>${name}</h3><p class="archive-price">${money.format(lot.price)} <span>${lot.year} · ${esc(lot.priceBasis[lang])}</span></p>
+<p>${esc(l.story)}</p><details class="sources"><summary>${lang==='ko'?'기록·사진 출처':'Sale & photo sources'}</summary><p class="story-links">${externalLink(lot.source,w.record)}${lot.lotPage?' · '+externalLink(lot.lotPage,lang==='ko'?'경매사 물건 설명':'Auction lot description'):''} · ${photoCredit(lot,lang)}</p></details></div></article>`;
   }
   function salePage(lang, lot, feature) {
     const w=locales[lang], ko=lang==='ko', copy=feature[lang], item=ko?lot:lot.en;
@@ -139,7 +147,7 @@ ${languages(lang,archive,slug)}</header>`;
 <nav class="sale-crumbs" aria-label="${ko?'현재 위치':'Breadcrumb'}">${crumbs}</nav>
 <article class="sale-feature"><h1 class="archive-title">${esc(copy.title)}</h1><div class="sale-spread">
 <figure itemscope itemtype="https://schema.org/ImageObject"><img itemprop="contentUrl" src="${esc(lot.photo)}" alt="${esc(item.alt)}" width="580" height="400"><figcaption>${photoCredit(lot,lang)}</figcaption></figure>
-<div><p>${esc(copy.subject)}</p><p class="sale-amount">${amount}</p><p class="sale-basis">${lot.year} · USD · ${esc(lot.priceBasis[lang])}</p><p>${esc(item.story)}</p>
+<div class="sale-copy"><div class="sale-ticket"><p>${ko?'낙찰가':'Sale price'}</p><p class="sale-amount">${amount}</p><p class="sale-basis">${lot.year} · USD · ${esc(lot.priceBasis[lang])}</p></div><p>${esc(item.story)}</p>
 <h2>${esc(copy.heading)}</h2><p>${esc(copy.detail)}</p>
 <p class="story-links">${externalLink(lot.source,ko?'경매 낙찰 기록':'Auction sale record')}${feature.extraSource?' · '+externalLink(feature.extraSource,copy.extraLabel):''}</p>
 <a class="sale-play" href="${route(lang,false)}">${ko?'다른 물건 가격 맞히기':'Play the auction price game'} →</a></div></div></article>
@@ -161,43 +169,50 @@ ${footer(lang,true)}</main></body></html>\n`;
   }
   function guideLinks(lang, showAll=false) {
     const title = lang==='ko'?'주제별 경매 기록':'Browse auction records by topic';
-    const covers={'games-and-tech':'sealed-super-mario-64',film:'ruby-fbi',music:'music-173157565',sports:'jordan-last-dance-shoes',curiosities:'gold-lego','art-and-history':'getty-103JNH'};
     const entries=guides.map(g=>{
+      const tile=topicCovers[g.slug];
       const group=lots.filter(lot=>g.categories.includes(lot.category));
-      const cover=group.find(lot=>lot.id===covers[g.slug]);
+      const cover=group.find(lot=>lot.id===tile.id);
       assert.ok(cover,g.slug);
-      return `<li><a href="${auctionPagePath(lang,'records/'+g.slug)}"><img src="${esc(cover.photo)}" width="64" height="64" alt="" loading="lazy"><span><strong>${esc(g[lang][0])}</strong><small>${lang==='ko'?group.length+'건':group.length+' lots'}</small></span></a></li>`;
+      return `<li data-topic="${g.slug}"><a href="${auctionPagePath(lang,'records/'+g.slug)}"><span><strong>${esc(tile[lang])}</strong><small>${lang==='ko'?'낙찰 기록 '+group.length+'건':group.length+' sale records'}</small></span><img src="${esc(cover.photo)}" width="128" height="100" alt="" loading="lazy"></a></li>`;
     });
     return `<nav class="topic-nav" aria-label="${title}"><div class="section-title"><h2>${title}</h2>${showAll?`<a href="${route(lang,true)}">${locales[lang].allRecords} <span aria-hidden="true">↗</span></a>`:''}</div><ul>${entries.join('')}</ul></nav>`;
   }
+  function collectionHeading(lang,title,description,count,topic) {
+    return `<header class="collection-heading"${topic?' data-topic="'+esc(topic)+'"':''}><div><h1 class="archive-title">${esc(title)}</h1><p>${esc(description)}</p></div><div class="collection-count"><strong>${count}</strong><span>${lang==='ko'?'경매 물건':'auction lots'}</span></div></header>`;
+  }
   function sectionPage(lang,section,body) {
-    return head(lang,true,section)+`<body><main>${masthead(lang,true,section.slug)}<h1 class="archive-title">${esc(section.title)}</h1>${body}${footer(lang,true)}</main></body></html>\n`;
+    return head(lang,true,section)+`<body><main>${masthead(lang,true,section.slug)}${body}${footer(lang,true)}</main></body></html>\n`;
   }
   for (const lang of ['ko','en']) {
     const w=locales[lang];
     const topics = standalone ? guideLinks(lang) : '';
     await savePage(lang,'',head(lang,false)+'<body><main>'+markup(lang)+`<noscript><p>${w.js}</p></noscript>`+(standalone?guideLinks(lang,true):'')+featuredRecords(lang)+footer(lang,false)+'</main></body></html>\n');
-    const archive=`<body><main>${masthead(lang,true)}<h1 class="archive-title">${w.catalog}</h1><p>${w.before} <a href="${route(lang,false)}">${w.back}</a></p>
-<section class="archive-guide"><h2>${w.price}</h2><p>${w.method}</p><h2>${w.rights}</h2><p>${w.note}</p></section>${topics}
-${lots.map(l=>entry(l,lang)).join('\n')}
+    const archive=`<body><main>${masthead(lang,true)}${collectionHeading(lang,w.recordsNav,w.catalogDescription+' '+w.before,lots.length)}
+${topics}<section class="catalog-list"><div class="section-title"><h2>${lang==='ko'?'모든 경매 물건':'All auction lots'}</h2></div>
+<details class="archive-guide"><summary>${w.price} · ${w.rights}</summary><p>${w.method}</p><p>${w.note}</p></details>
+<div class="archive-grid">${lots.map(l=>entry(l,lang)).join('\n')}</div></section>
 <section class="archive-guide"><h2>${lang==='ko'?'이전 대결의 낙찰 기록':'Sales from earlier matchups'}</h2>${retired.map(lot=>`<p id="${esc(lot.id)}"><a href="${esc(lot.source)}">${esc(lang==='ko'?lot.name:lot.en.name)}</a> · ${lot.year} · ${money.format(lot.price)}</p>`).join('\n')}</section>${footer(lang,true)}</main></body></html>\n`;
     await savePage(lang,'records',head(lang,true)+archive);
     if (!standalone) continue;
     for (const guide of guides) {
       const [title,description]=guide[lang], slug='records/'+guide.slug;
-      const entries=lots.filter(lot=>guide.categories.includes(lot.category)).map(lot=>{
+      const group=lots.filter(lot=>guide.categories.includes(lot.category));
+      const entries=group.map(lot=>{
         const copy=lang==='ko'?lot:lot.en;
-        return `<li><a href="${recordLink(lang,lot)}">${esc(copy.name)}</a><p>${esc(copy.hint)} · ${lot.year} · ${money.format(lot.price)}</p></li>`;
+        return `<li itemscope itemtype="https://schema.org/ImageObject"><meta itemprop="creditText" content="${esc(lot.credit)}"><a class="gallery-card" href="${recordLink(lang,lot)}"><img itemprop="contentUrl" src="${esc(lot.photo)}" alt="" width="400" height="240" loading="lazy"><div class="gallery-copy"><h2>${esc(copy.name)}</h2><p>${esc(copy.hint)}</p><div class="gallery-price"><strong>${money.format(lot.price)}</strong><span>${lot.year} · USD</span></div></div></a><details class="sources"><summary>${w.image}</summary><p class="story-links">${photoCredit(lot,lang)}</p></details></li>`;
       });
-      const body=`<p class="guide-intro">${esc(description)}</p><ul class="guide-sales">${entries.join('')}</ul><a href="${route(lang,true)}">${w.archiveLink}</a>`;
+      const body=`<nav class="sale-crumbs" aria-label="${lang==='ko'?'현재 위치':'Breadcrumb'}"><a href="${route(lang,true)}">${w.recordsNav}</a></nav>${collectionHeading(lang,title,description,group.length,guide.slug)}<ul class="guide-sales">${entries.join('')}</ul><a class="back-link" href="${route(lang,true)}">${w.archiveLink}</a>`;
       await savePage(lang,slug,sectionPage(lang,{slug,title,description},body));
     }
     for (const [id, feature] of Object.entries(saleFeatures)) {
       await savePage(lang,'records/'+feature.slug,salePage(lang,lotsById.get(id),feature));
     }
     const policy=privacyCopy[lang];
-    const body=policy.sections.map(([title,copy])=>`<section class="policy-section"><h2>${esc(title)}</h2><p>${esc(copy)}</p></section>`).join('')+
-      `<p class="story-links"><a href="https://policies.google.com/technologies/partner-sites?hl=${lang}">${policy.google}</a><a href="https://myadcenter.google.com/">${policy.controls}</a></p><a href="${route(lang,true)}">${w.archiveLink}</a>`;
+    const contents=policy.sections.map(([title],i)=>`<a href="#policy-${i+1}">${esc(title)}</a>`).join('');
+    const body=`<header class="policy-heading"><h1 class="archive-title">${esc(policy.title)}</h1><p>${esc(policy.description)}</p></header><div class="policy-layout"><nav aria-label="${lang==='ko'?'안내 목차':'On this page'}">${contents}</nav><div class="policy-text">`+
+      policy.sections.map(([title,copy],i)=>`<section class="policy-section" id="policy-${i+1}"><h2>${esc(title)}</h2><p>${esc(copy)}</p></section>`).join('')+
+      `<p class="story-links"><a href="https://policies.google.com/technologies/partner-sites?hl=${lang}">${policy.google}</a><a href="https://myadcenter.google.com/">${policy.controls}</a></p></div></div><a class="back-link" href="${route(lang,true)}">${w.archiveLink}</a>`;
     await savePage(lang,'privacy',sectionPage(lang,{...policy,slug:'privacy',privacy:true},body));
   }
   if (standalone) {
