@@ -17,11 +17,14 @@ test('추천 대결 50판은 상품이 겹치지 않고 가격이 다르며 첫 
     const deck=buildDeck(lots);
     assert.equal(deck.length,100);
     assert.equal(new Set(deck).size,100);
+    let affordableRounds=0;
     for (let j=0; j<deck.length; j+=2) {
       const [a,b]=deck.slice(j,j+2).map(id=>byId.get(id));
       assert.equal(a.matchup,b.matchup);
       assert.notEqual(a.price,b.price);
       if(j<10) assert.equal(a.matchup,j/2+1);
+      affordableRounds=Math.max(a.price,b.price)<150 ? affordableRounds+1 : 0;
+      assert.ok(affordableRounds<=6, '저가 상품끼리만 일곱 판 연속 나오지 않아야 한다');
     }
     changes.add(deck.slice(10).join('~'));
     const previous=deck.slice(-2);

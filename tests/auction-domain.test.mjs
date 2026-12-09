@@ -123,7 +123,7 @@ test('추천 대결의 검색 페이지에는 두 상품의 사진, 판매 링�
       const path=prefix+'/matchups/'+slug+'/';
       for(const page of [home,catalog])assert.ok(page.includes('href="'+path+'"'));
       const html=await (await visit(auctionOrigin+path)).text();
-      const pair=items.filter(p=>p.matchup===feature.matchup);
+      const pair=feature.products.map(id=>items.find(p=>p.id===id));
       assert.ok(html.includes('?duel='+pair.map(p=>p.id).join('~')));
       for(const p of pair) {
         assert.ok(html.includes('src="'+p.photo+'"'));

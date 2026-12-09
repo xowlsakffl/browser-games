@@ -57,4 +57,3 @@ export function watchRate(update) {
   document.addEventListener('visibilitychange', () => { if (!document.hidden) void refresh(); });
   return () => refresh(true);
 }
-

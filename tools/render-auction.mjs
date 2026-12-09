@@ -74,7 +74,7 @@ async function edition(lang, standalone) {
   }
   function featureLinks() {
     if(!standalone)return '';
-    return '<details class="featured-records"><summary>'+(ko?'추천 대결 미리 보기 (가격 공개)':'Explore featured matchups (reveals prices)')+'</summary><ul>'+Object.entries(features).map(([slug,f])=>'<li><a href="'+href('matchups/'+slug)+'"><img width="64" height="54" loading="lazy" alt="" src="'+items.find(p=>p.matchup===f.matchup).photo+'"><span>'+f[lang]+'</span></a></li>').join('')+'</ul></details>';
+    return '<details class="featured-records"><summary>'+(ko?'추천 대결 미리 보기 (가격 공개)':'Explore featured matchups (reveals prices)')+'</summary><ul>'+Object.entries(features).map(([slug,f])=>'<li><a href="'+href('matchups/'+slug)+'"><img width="64" height="54" loading="lazy" alt="" src="'+byId.get(f.products[0]).photo+'"><span>'+f[lang]+'</span></a></li>').join('')+'</ul></details>';
   }
   function heading(title,desc,count) {
     return '<header class="collection-heading"><div><h1 class="archive-title">'+esc(title)+'</h1><p>'+esc(desc)+'</p></div><div class="collection-count"><strong>'+count+'</strong><span>'+(ko?'개 상품':'products')+'</span></div></header>';
@@ -97,7 +97,7 @@ async function edition(lang, standalone) {
     await save('products/'+slug,g[lang]+' | '+w.brand,g.intro[lang],heading(g[lang],g.intro[lang],list.length)+priceGuide(lang)+grid(list)+back);
   }
   for(const [slug,f] of Object.entries(features)){
-    const pair=items.filter(p=>p.matchup===f.matchup);assert.equal(pair.length,2);
+    const pair=f.products.map(id=>byId.get(id));assert.ok(pair.length===2 && pair.every(Boolean), slug);
     const play=href('')+'?duel='+pair.map(p=>p.id).join('~');
     const body='<nav class="sale-crumbs"><a href="'+href('products')+'">'+w.recordsNav+'</a></nav>'+heading(f[lang],f.detail[lang],2)+grid(pair)+'<a class="sale-play" href="'+play+'">'+(ko?'이 대결 직접 해보기':'Play this matchup')+' →</a>'+priceGuide(lang)+back;
     await save('matchups/'+slug,f[lang]+' | '+w.brand,f.detail[lang],body,'feature',pair[0]);
