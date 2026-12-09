@@ -9,7 +9,7 @@
     "directory": "./web",
     "binding": "ASSETS",
     "html_handling": "none",
-    "run_worker_first": ["/", "/*.html", "/ko", "/ko/*", "/en", "/en/*", "/privacy", "/privacy/*", "/records", "/records/*", "/auction", "/auction/", "/auction/en", "/auction/en/", "/robots.txt", "/sitemap.xml", "/_howmuch/*", "/api/*"]
+    "run_worker_first": ["/", "/*.html", "/ko", "/ko/*", "/en", "/en/*", "/privacy", "/privacy/*", "/records", "/records/*", "/products", "/products/*", "/matchups", "/matchups/*", "/favicon.ico", "/apple-touch-icon.png", "/auction", "/auction/", "/auction/en", "/auction/en/", "/robots.txt", "/sitemap.xml", "/_howmuch/*", "/api/*"]
   },
   "d1_databases": [{
     "binding": "DB",

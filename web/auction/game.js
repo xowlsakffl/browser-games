@@ -1,3 +1,4 @@
+import { copy } from './copy.mjs';
 import { buildDeck } from './deck.mjs';
 import { sharedPair, shareChallenge } from './challenge.mjs';
 import { browserProgress } from './progress.mjs';
@@ -5,14 +6,14 @@ import { browserProgress } from './progress.mjs';
 (async()=>{
 'use strict';
 const locale=document.documentElement.lang;
-const response=await fetch('/auction/lots.json');
+const response=await fetch('/auction/products.json');
 if(!response.ok)throw new Error('Catalog unavailable');
 const lots=await response.json();
 const byId=new Map(lots.map(item=>[item.id,item]));
 const dollar=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:2,minimumFractionDigits:0});
 const cents=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'});
 const money=value=>Number.isInteger(value)?dollar.format(value):cents.format(value);
-const storeKey='jeonsaengrok.auction.public.v1';
+const storeKey='howmuch.products.game.v1';
 const get=id=>document.getElementById(id);
 const result=get('result'),next=get('next'),pairBox=get('pair');
 const intro=get('play-intro'),normalIntro=intro.textContent;
@@ -22,7 +23,7 @@ const countRounds=ids.length/2;
 function fresh(previous,avoid=[]){
  const deck=buildDeck(lots,avoid);
  const keepScore=previous?.v===2&&hasScore(previous);
- return {v:2,deck,offset:0,pair:deck.slice(0,2),pick:null,answered:keepScore?previous.answered:0,correct:keepScore?previous.correct:0,streak:keepScore?previous.streak:0};
+ return {v:2,runId:crypto.randomUUID(),deck,offset:0,pair:deck.slice(0,2),pick:null,answered:keepScore?previous.answered:0,correct:keepScore?previous.correct:0,streak:keepScore?previous.streak:0};
 }
 function lastRound(s){return s.offset+2===s.deck.length;}
 function draw(s){
@@ -53,34 +54,28 @@ function scorePick(s,chosen){
 function read(k){try{return JSON.parse(localStorage.getItem(k));}catch{return null;}}
 function save(){try{localStorage.setItem(storeKey,JSON.stringify(normalGame));}catch{}}
 const saved=read(storeKey);
-// Saved decks and shared links keep the original matchup when a lot leaves rotation.
-const sharedIds=(new URL(location.href).searchParams.get('duel') || '').split('~').filter(Boolean);
-const pendingIds=Array.isArray(saved?.deck) ? sharedIds.concat(saved.deck) : sharedIds;
-if(pendingIds.some(id=>!byId.has(id))){
- const archive=await fetch('/auction/retired-lots.json');
- if(!archive.ok)throw new Error('Past matchups unavailable');
- for(const lot of await archive.json())byId.set(lot.id,lot);
-}
 let challenge=sharedPair(new URL(location.href),byId);
-let normalGame=valid(saved)?saved:fresh(saved,challenge || []);
+const retiredChallenge = new URL(location.href);
+if (retiredChallenge.searchParams.has('duel') && !challenge) {
+ retiredChallenge.searchParams.delete('duel');
+ history.replaceState(history.state, '', retiredChallenge);
+ get('previous-link').textContent=copy[locale].unavailableDuel;
+ get('previous-link').hidden=false;
+}
+let normalGame=valid(saved)?saved:fresh(saved);
 let state=challenge ? {pair:challenge,pick:null,answered:0,correct:0,streak:0} : normalGame;
 const tracker=browserProgress();
 save();
 const fxKey='auction-faceoff.ecb.usd-krw.v1';
 const rateUrl='https://api.frankfurter.dev/v2/rate/USD/KRW?providers=ECB';
-const categories={'기념품':'Memorabilia','테크':'Technology','책':'Books','게임':'Games','스포츠':'Sports','미술':'Art','자연사':'Natural history','영화':'Film','시계':'Watches','디자인':'Design','음악':'Music','카드':'Trading cards'};
-const words={
- ko:{brand:'얼마에 팔렸게?',title:'얼마에 팔렸게? · 경매 사진 대결',score:'정답',streak:'연속',question:'어느 쪽이 더 비싸게 팔렸을까?',right:'정답!',wrong:'오답!',winner:'더 비싸게 팔린 물건',correctPick:'✓ 내 선택 · 정답',miss:'✕ 내 선택 · 오답',answer:'✓ 정답',lang:'언어 선택',choices:'비싸게 팔린 물건 선택',result:'대결 결과',difference:'낙찰가 차이',next:'다음 대결',stories:'두 물건의 뒷이야기',finished:'준비된 경매 물건을 모두 봤어. 다시 섞어서 한 번 더 할 수 있어.',combinedSource:'경매 기록과 사진',reshuffle:'다시 섞기',record:'낙찰 기록',photo:'사진',failed:'경매 사진을 불러오지 못했어.',retry:'사진 다시 불러오기',skip:'이 대결 건너뛰기',ready:'두 경매 사진을 불러왔습니다.',loading:'경매 사진을 불러오는 중입니다.',fxLoading:'원화 환산에 쓸 기준환율 조회 중…',fxFailed:'환율을 불러오지 못했어.',retryRate:'환율 다시 조회',fxCached:'저장된 기준환율',fxDate:'기준환율'},
- en:{brand:'What Did It Sell For?',title:'What Did It Sell For? · Auction Faceoff',score:'Correct',streak:'Streak',question:'Which sold for more?',right:'Correct!',wrong:'Incorrect!',winner:'Higher sale price',correctPick:'✓ Your pick · Correct',miss:'✕ Your pick · Incorrect',answer:'✓ Correct answer',lang:'Choose a language',choices:'Choose the item that sold for more',result:'Round result',difference:'Difference in sale prices',next:'Next matchup',stories:'Behind the two lots',finished:'You’ve seen every lot. Reshuffle to play again.',combinedSource:'Sale record and photo',reshuffle:'Shuffle again',record:'Auction record',photo:'Photo',failed:'An auction photo couldn’t load.',retry:'Retry photos',skip:'Skip this matchup',ready:'Both auction photos are ready.',loading:'Loading auction photos.',fxLoading:'Getting the USD/KRW rate…',fxFailed:'The exchange rate is unavailable.',retryRate:'Retry rate',fxCached:'Saved reference rate',fxDate:'Reference rate'}
-};
 const lang=locale;
-const t=k=>words[lang][k];
+const t=k=>copy[lang][k];
 const sharing=lang==='ko' ? {
  button:'친구에게 이 대결 보내기', round:'친구가 보낸 대결', resume:'내 게임 이어하기',
- copied:'대결 링크를 복사했어.', manual:'링크를 선택해 복사해 줘.', title:'어느 쪽이 더 비싸게 팔렸을까?'
+ copied:'대결 링크를 복사했어.', manual:'링크를 선택해 복사해 줘.', title:'뭐가 더 비쌀까?'
 } : {
  button:'Share this matchup', round:'A friend’s matchup', resume:'Continue my game',
- copied:'Matchup link copied.', manual:'Select and copy the link.', title:'Which sold for more?'
+ copied:'Matchup link copied.', manual:'Select and copy the link.', title:'Which costs more?'
 };
 
 function syncChallengeLinks(){
@@ -94,8 +89,7 @@ function syncChallengeLinks(){
 
 
 function itemText(lot){
- if(lang==='ko')return lot;
- return {...lot.en,alt:lot.en.alt||('Auction photograph of '+lot.en.name),category:lot.en.category||categories[lot.category]||'Collectibles'};
+ return lang==='ko' ? lot : lot.en;
 }
 function translateShell(){
  for(const node of document.querySelectorAll('[data-copy]'))node.textContent=t(node.dataset.copy);
@@ -158,11 +152,6 @@ function text(tag,css,value){
 function link(parent,url,label){
  const a=text('a','',label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';parent.append(a);
 }
-function photoLinks(parent,lot){
- link(parent,lot.photoPage,t('photo')+' · '+lot.credit);
- if(lot.rights.licenseUrl)link(parent,lot.rights.licenseUrl,lot.rights.license);
- if(lot.rights.creditUrl)link(parent,lot.rights.creditUrl,lot.rights.creditLabel||'CNG');
-}
 let cards=[],generation=0;
 function availability(){
  const failed=cards.some(c=>c.status==='failed'),ready=cards.length===2&&cards.every(c=>c.status==='ready');
@@ -172,7 +161,7 @@ function availability(){
 }
 function fillPhoto(c,turn){
  c.status='loading';const img=new Image();
- img.referrerPolicy='no-referrer';img.alt=itemText(c.lot).alt;img.decoding='async';
+ img.referrerPolicy='no-referrer';img.alt=itemText(c.lot).name;img.decoding='async';
  c.shot.replaceChildren(img);
  const update=ok=>{
   if(turn!==generation||!c.shot.contains(img))return;
@@ -232,11 +221,11 @@ function paint(){
   c.btn.classList.toggle('win',isWinner);c.btn.classList.toggle('missed',isPick&&!isWinner);c.amount.hidden=!done;c.tag.hidden=!(isWinner||isPick);
   c.tag.textContent=t(isWinner&&isPick?'correctPick':isWinner?'answer':'miss');
   const copy=itemText(c.lot);
-  c.category.textContent=copy.category;c.name.textContent=copy.name;c.hint.textContent=copy.hint;
-  c.saleYear.textContent=(lang==='ko'?c.lot.year+'년 경매':'Sold in '+c.lot.year)+' · USD · '+c.lot.priceBasis[lang];
+  c.category.textContent=copy.category;c.name.textContent=copy.name;c.hint.textContent=c.lot.option[lang];
+  c.saleYear.textContent=t(c.lot.priceType)+' · '+c.lot.checked;
   const choice=i===0?'A':'B';
   c.btn.setAttribute('aria-label',done?copy.name+' · '+money(c.lot.price)+(c.tag.hidden?'':' · '+c.tag.textContent):(lang==='ko'?choice+' 선택':'Choose '+choice)+' · '+copy.name);
-  const img=c.shot.querySelector('img');if(img)img.alt=copy.alt;
+  const img=c.shot.querySelector('img');if(img)img.alt=copy.name;
   const err=c.shot.querySelector('small');if(err)err.textContent=t('failed');
  }
  if(done){
@@ -250,9 +239,10 @@ function paint(){
    article.append(text('h3','',copy.name));
    if(copy.story)article.append(text('p','',copy.story));
    const refs=text('div','story-links','');
-   link(refs,lot.source,t('record'));
-   if(lot.lotPage)link(refs,lot.lotPage,lang==='ko'?'경매사 물건 설명':'Auction lot description');
-   photoLinks(refs,lot);
+   link(refs,lot.source,t('record')+' ↗');
+   refs.firstElementChild.className='seller-link';
+   refs.append(text('small','seller-name',lot.seller));
+   link(refs,lot.photoSource,t('photo'));
    article.append(refs);stories.append(article);
   }
  }else get('announcement').textContent='';
@@ -262,13 +252,6 @@ function display(){
  const turn=++generation;pairBox.replaceChildren();
  get('share-status').textContent='';get('share-url').hidden=true;
  cards=state.pair.map(makeCard);
- const credits=get('photo-credits');credits.replaceChildren();
- for(const {lot} of cards){
-  const credit=text('div','credit-line','');
-  photoLinks(credit,lot);
-  if(lot.rights.modifications?.[lang])credit.append(text('small','photo-edit',lot.rights.modifications[lang]));
-  credits.append(credit);
- }
  paint();for(const c of cards)fillPhoto(c,turn);
 }
 function exitChallenge(){
@@ -300,7 +283,6 @@ restart.addEventListener('click',()=>{
  const avoid=[...normalGame.pair,...state.pair];
  exitChallenge();
  normalGame=fresh(null,avoid);
- normalGame.runId=crypto.randomUUID();
  state=normalGame;save();showRound();
 });
 next.addEventListener('click',()=>{if(state.pick!==null)nextPair();});
@@ -329,5 +311,5 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshRat
 })().catch(()=>{
  const loading=document.getElementById('loading');
  loading.classList.remove('sr-only');
- loading.textContent=document.documentElement.lang==='ko'?'경매 목록을 불러오지 못했어. 새로고침하거나 아래 물건 기록을 열어 봐.':'The lots could not load. Reload the game or open the auction records below.';
+ loading.textContent=document.documentElement.lang==='ko'?'상품을 불러오지 못했어. 새로고침하거나 상품 도감을 열어 봐.':'The products could not load. Reload or open the product guide.';
 });

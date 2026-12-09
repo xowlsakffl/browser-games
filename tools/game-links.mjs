@@ -9,9 +9,9 @@ const games = {
     en: ['Jeonsaengrok · Past Life', 'Discover your life in Korean history through nine choices. In Korean.']
   },
   auction: {
-    image: '/auction/media/nes-glove.jpg',
-    ko: ['얼마에 팔렸게?', '실제 경매 물건 두 개 중 어느 쪽이 더 비싸게 팔렸을까?'],
-    en: ['What Did It Sell For?', 'Which of these two objects fetched more at auction?']
+    image: '/auction/price-tag.svg',
+    ko: ['뭐가 더 비쌀까?', '공룡 똥 화석과 오리 모양 과자처럼 별난 상품의 실제 가격을 맞혀 봐.'],
+    en: ['Which Costs More?', 'Compare the prices of 100 real products, from fossilized poop to a banana phone.']
   }
 };
 

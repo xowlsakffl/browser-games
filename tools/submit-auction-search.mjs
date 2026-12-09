@@ -15,7 +15,7 @@ const pages = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match =>
 const changed = process.argv.slice(2);
 const urlList = changed.length ? [...new Set(changed.map(path => new URL(path,auctionOrigin).href))] : [...pages];
 if (!urlList.length || urlList.some(url => new URL(url).origin !== auctionOrigin || !pages.has(url))) {
-  throw new Error('공개 사이트맵에 있는 경매 주소만 제출할 수 있습니다.');
+  throw new Error('공개 사이트맵에 있는 게임 주소만 제출할 수 있습니다.');
 }
 const response = await fetch('https://api.indexnow.org/indexnow',{
   method:'POST',headers:{'Content-Type':'application/json; charset=utf-8'},

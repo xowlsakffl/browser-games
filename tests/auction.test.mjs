@@ -7,58 +7,42 @@ import { buildDeck } from '../web/auction/deck.mjs';
 
 const web = new URL('../web/', import.meta.url);
 const read = (path, encoding) => readFile(new URL(path, web), encoding);
-const lots = JSON.parse(await read('auction/lots.json', 'utf8'));
+const lots = JSON.parse(await read('auction/products.json', 'utf8'));
 
-test('each 50-round deck has unique lots, distinct prices and cross-category matchups', () => {
-  const byId = new Map(lots.map(lot => [lot.id, lot]));
-  const openings = new Set();
-  let previous = [];
-  for (let i = 0; i < 500; i++) {
-    const deck = buildDeck(lots, previous);
-    assert.equal(deck.length, 100);
-    assert.equal(new Set(deck).size, 100);
-    const first = deck.slice(0, 2);
-    assert.ok(first.every(id => !previous.includes(id)));
-    if (!previous.length) assert.ok(first.some(id => byId.get(id).openingPick));
-    for (const id of first) if (byId.get(id).openingPick) openings.add(id);
-    for (let j = 0; j < deck.length; j += 2) {
-      const [left, right] = deck.slice(j, j + 2).map(id => byId.get(id));
-      assert.notEqual(left.category, right.category);
-      assert.notEqual(left.price, right.price);
+test('추천 대결 50판은 상품이 겹치지 않고 가격이 다르며 첫 게임은 추천 순서로 시작한다', () => {
+  const byId = new Map(lots.map(p => [p.id,p]));
+  const changes = new Set();
+  for (let i=0; i<150; i++) {
+    const deck=buildDeck(lots);
+    assert.equal(deck.length,100);
+    assert.equal(new Set(deck).size,100);
+    for (let j=0; j<deck.length; j+=2) {
+      const [a,b]=deck.slice(j,j+2).map(id=>byId.get(id));
+      assert.equal(a.matchup,b.matchup);
+      assert.notEqual(a.price,b.price);
+      if(j<10) assert.equal(a.matchup,j/2+1);
     }
-    previous = deck.slice(-2);
+    changes.add(deck.slice(10).join('~'));
+    const previous=deck.slice(-2);
+    assert.ok(buildDeck(lots,previous).slice(0,2).every(id=>!previous.includes(id)));
   }
-  assert.deepEqual([...openings].sort(), lots.filter(lot=>lot.openingPick).map(lot=>lot.id).sort());
+  assert.ok(changes.size>1);
 });
 
-test('모든 대결과 과거 공유 대결에 실제 낙찰품 사진이 있다', async () => {
-  const catalog=new Map(lots.map(lot=>[lot.id,lot]));
-  const archived=JSON.parse(await read('auction/retired-lots.json','utf8'));
-  for(const lot of [...lots,...archived]){
-    assert.equal(lot.photoKind,'exact',lot.id);
-    assert.ok(!lot.photoNote && !lot.photoLabel,lot.id);
-  }
-  assert.deepEqual(archived.map(lot=>lot.id).sort(),['among-us-nugget','cheetozard']);
-  for(const lot of archived){
-    assert.ok(!catalog.has(lot.id));
-    assert.equal((await read(lot.photo.slice(1))).readUInt16BE(0),0xffd8);
-  }
-});
-
-test('each lot identifies a unique image and auction record, with a link for any stated license', async () => {
-  assert.equal(lots.length, 100);
-  const hashes = new Set();
-  for (const lot of lots) {
-    const photo = await read(lot.photo.slice(1));
-    assert.equal(photo.readUInt16BE(0), 0xffd8);
+test('100개 상품 모두 서로 다른 판매처 사진, 실제 판매 URL, 양국어 설명과 검증일을 갖는다', async () => {
+  assert.equal(lots.length,100);
+  const hashes=new Set();
+  for (const p of lots) {
+    const photo=await read(p.photo.slice(1));
+    assert.equal(photo.readUInt16BE(0),0xffd8);
     hashes.add(createHash('sha256').update(photo).digest('hex'));
-    assert.equal(new URL(lot.source).protocol,'https:');
-    assert.ok(lot.price > 0 && lot.priceBasis.en && lot.priceBasis.ko);
-    for (const name of ['assetId','creator','evidence']) assert.ok(lot.rights[name], lot.id+' '+name);
-    assert.equal(Boolean(lot.rights.licenseUrl),Boolean(lot.rights.license),lot.id);
+    for (const url of [p.source,p.photoSource]) assert.equal(new URL(url).protocol,'https:');
+    assert.ok(p.name && p.en.name && p.story && p.en.story && p.price>0);
+    assert.match(p.checked,/^\d{4}-\d{2}-\d{2}$/);
+    assert.ok(['asking','retail'].includes(p.priceType));
   }
-  assert.equal(hashes.size, lots.length);
-  assert.equal(new Set(lots.map(l => l.rights.assetId)).size, lots.length);
+  assert.equal(hashes.size,100);
+  for (const k of ['id','photoSource','source']) assert.equal(new Set(lots.map(p=>p[k])).size,100,k);
 });
 
 test('the game and both static records pages are linked, translated and listed in the sitemap', async () => {
@@ -77,8 +61,7 @@ test('the game and both static records pages are linked, translated and listed i
       if(file==='index.html') assert.match(html, /<script type="module" src="\/auction\/game\.js"><\/script>/);
       if(file==='records.html'){
         assert.equal((html.match(/<article /g)||[]).length,100);
-        assert.equal((html.match(/itemprop="contentUrl"/g)||[]).length,100);
-        assert.equal((html.match(/itemprop="license"/g)||[]).length,lots.filter(lot=>lot.rights.licenseUrl).length);
+        assert.equal((html.match(/class="seller-link"/g)||[]).length,100);
         for(const lot of lots)assert.ok(html.includes('id="'+lot.id+'"'));
         assert.doesNotMatch(html,/원본 사진 그대로 사용|Original photograph, reproduced unchanged|class="photo-explanation"/i);
       }

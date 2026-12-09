@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Price tag">
+  <rect width="64" height="64" rx="15" fill="#29233e"/>
+  <path d="M17 18 34 10 56 32 32 56 10 34Z" fill="#e4f379"/>
+  <circle cx="22" cy="23" r="3.3" fill="#29233e"/>
+  <path d="M29 29c2-5 10-6 13-2 4 5-2 8-3 10" fill="none" stroke="#29233e" stroke-width="4.7" stroke-linecap="round"/>
+  <circle cx="37" cy="43" r="2.6" fill="#29233e"/>
+</svg>

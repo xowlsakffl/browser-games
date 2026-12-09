@@ -38,7 +38,7 @@ a { color: var(--accent); text-underline-offset: .2em; }
 
 .masthead { display: flex; align-items: center; gap: clamp(18px, 4vw, 54px); min-height: 76px; border-bottom: 1px solid var(--line); }
 .brand { display: inline-flex; align-items: center; gap: 9px; color: var(--ink); font-weight: 890; font-size: clamp(1.1rem, 2.05vw, 1.55rem); letter-spacing: -.055em; text-decoration: none; line-height: 1.05; flex-shrink: 0; }
-.brand::before { content: ""; width: 34px; height: 34px; background: url("/auction/gavel.svg") center/contain no-repeat; }
+.brand::before { content: ""; width: 34px; height: 34px; background: url("/auction/price-tag.svg") center/contain no-repeat; }
 .site-nav, .languages { display: flex; align-items: center; }
 .site-nav { align-self: center; padding: 3px; gap: 2px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); }
 .site-nav a { display: grid; place-items: center; min-height: 32px; padding: 2px 13px; border-radius: 6px; color: var(--muted); text-decoration: none; font-size: .86rem; font-weight: 730; }
@@ -377,3 +377,13 @@ section.archive-guide { margin-top: 26px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
 }
+
+.story-links .seller-link, .sources .seller-link {
+  display: inline-flex; align-items: center; min-height: 40px; padding: 5px 13px;
+  background: var(--edge); color: white; border-radius: 8px; text-decoration: none; font-weight: 750;
+}
+.seller-link:hover { text-decoration: underline; }
+.seller-name { font-size: .78rem; color: var(--muted); overflow-wrap: anywhere; }
+#previous-link { margin-top: 12px; color: var(--muted); }
+.hint:empty { display: none; }
+.pair:not(.answered) .hint:empty + .money + .pick-action { margin-top: 12px; }

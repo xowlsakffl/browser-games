@@ -1,35 +1,25 @@
 function shuffle(values) {
-  for (let end = values.length - 1; end > 0; end--) {
-    const index = Math.floor(Math.random() * (end + 1));
-    [values[index], values[end]] = [values[end], values[index]];
+  for (let i = values.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [values[i], values[j]] = [values[j], values[i]];
   }
   return values;
 }
 
-export function buildDeck(lots, previousPair = []) {
-  const groups = new Map();
-  for (const lot of lots) {
-    if (!groups.has(lot.category)) groups.set(lot.category, []);
-    groups.get(lot.category).push(lot);
+export function buildDeck(products, previousPair = []) {
+  const byMatchup = new Map();
+  for (const product of products) {
+    if (!byMatchup.has(product.matchup)) byMatchup.set(product.matchup, []);
+    byMatchup.get(product.matchup).push(product);
   }
-  const half = lots.length / 2;
-  // In a circle of 100, two positions 50 apart cannot belong to the same
-  // contiguous category when no category has more than 50 entries.
-  const circle = shuffle([...groups.values()]).flatMap(group => shuffle(group));
-  const pairs = circle.slice(0, half).map((lot, i) => [lot, circle[i + half]]);
-  for (const pair of pairs) {
-    if (pair[0].price !== pair[1].price) continue;
-    const partner = pairs.find(([left, right]) =>
-      left.price !== pair[0].price && right.price !== pair[0].price &&
-      left.category !== pair[1].category && right.category !== pair[0].category);
-    if (!partner) throw new Error('Cannot pair the catalog without a tie');
-    [pair[1], partner[1]] = [partner[1], pair[1]];
+  const pairs = [...byMatchup.entries()].sort(([a], [b]) => a - b).map(([, pair]) => {
+    if (pair.length !== 2 || pair[0].price === pair[1].price) throw new Error('Invalid product matchup');
+    return shuffle(pair.map(product => product.id));
+  });
+  const deck = previousPair.length ? shuffle(pairs) : [...pairs.slice(0, 5), ...shuffle(pairs.slice(5))];
+  if (previousPair.length) {
+    const index = deck.findIndex(pair => pair.every(id => !previousPair.includes(id)));
+    if (index > 0) [deck[0], deck[index]] = [deck[index], deck[0]];
   }
-  shuffle(pairs);
-  const canOpen = pair => pair.every(lot => !previousPair.includes(lot.id));
-  const openers = pairs.filter(canOpen);
-  const first = openers.find(pair => pair.some(lot => lot.openingPick)) || openers[0];
-  const index = pairs.indexOf(first);
-  [pairs[0], pairs[index]] = [pairs[index], pairs[0]];
-  return pairs.flatMap(pair => shuffle(pair).map(lot => lot.id));
+  return deck.flat();
 }

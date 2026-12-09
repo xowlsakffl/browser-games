@@ -34,7 +34,7 @@ function preferredLanguage(request) {
 
 export function legacyDestination(path) {
   const match = /^\/auction(?:\/(en))?(?:\/(?:index\.html|(records\.html))?)?$/.exec(path);
-  return match ? auctionPagePath(match[1], match[2] ? 'records' : '') : null;
+  return match ? auctionPagePath(match[1], match[2] ? 'products' : '') : null;
 }
 
 export async function serveAuction(request, env) {
@@ -43,8 +43,20 @@ export async function serveAuction(request, env) {
   if (!['GET','HEAD'].includes(request.method)) return new Response(null,{status:405,headers:{Allow:'GET, HEAD'}});
   const alias = legacyDestination(url.pathname);
   let path = alias || url.pathname;
+  const oldGuide = /^\/(en\/)?records(?:\/([a-z0-9-]+))?(?:\/index\.html|\/)?$/.exec(path);
+  if (oldGuide) {
+    const prefix = oldGuide[1] ? '/en/' : '/';
+    const slug = oldGuide[2];
+    if (!slug) path = prefix + 'products/';
+    else if (slug === 'curiosities') path = prefix + 'products/specimens/';
+    else if (['games-and-tech','film','music','sports','art-and-history','wizard-of-oz-ruby-slippers','tom-hanks-big-tuxedo','steve-jobs-birkenstock-sandals','shohei-ohtani-50-50-home-run-ball','sealed-super-mario-64','sealed-first-generation-iphone'].includes(slug)) {
+      const locale = oldGuide[1] ? 'en' : 'ko';
+      const text = locale === 'en' ? 'This auction page has retired. Play Which Costs More?' : '이 경매 페이지는 종료됐어요. 뭐가 더 비쌀까? 게임하기';
+      return new Response('<!doctype html><html lang="'+locale+'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+text+'</title><p><a href="'+auctionPagePath(locale)+'">'+text+'</a></p></html>',{status:410,headers:{'Content-Type':'text/html; charset=utf-8'}});
+    } else return new Response(null,{status:404});
+  }
   if (path.endsWith('/index.html')) path = path.slice(0, -10);
-  if (/^\/(?:ko|en|(?:en\/)?(?:privacy|records)(?:\/[a-z0-9-]+)?)$/.test(path)) path += '/';
+  if (/^\/(?:ko|en|(?:en\/)?(?:privacy|products|matchups)(?:\/[a-z0-9-]+)?)$/.test(path)) path += '/';
   if (path !== url.pathname || url.hostname !== auctionHost || url.protocol !== 'https:') {
     url.protocol = 'https:'; url.host = auctionHost; url.pathname = path;
     return Response.redirect(url.href, 308);
@@ -59,10 +71,10 @@ export async function serveAuction(request, env) {
     url.pathname = '/auction' + path;
     return env.ASSETS.fetch(new Request(url,request));
   }
-  if (['/ads.txt','/'+indexNowKey+'.txt','/public-ads.js','/game-links.css','/assets/scribe.jpg','/assets/sans.woff2','/auction/gavel.svg','/auction/favicon.ico','/auction/apple-touch-icon.png'].includes(path) ||
-      /^\/auction\/(?:game\.(?:js|css)|(?:deck|challenge|progress)\.mjs|(?:retired-)?lots\.json|media\/[\w-]+\.jpg)$/.test(path)) return env.ASSETS.fetch(request);
+  if (['/ads.txt','/'+indexNowKey+'.txt','/public-ads.js','/game-links.css','/assets/scribe.jpg','/assets/sans.woff2','/auction/price-tag.svg','/auction/share-ko.jpg','/auction/share-en.jpg','/auction/favicon.ico','/auction/apple-touch-icon.png'].includes(path) ||
+      /^\/auction\/(?:game\.(?:js|css)|(?:copy|deck|challenge|progress)\.mjs|products\.json|products\/[\w-]+\.jpg)$/.test(path)) return env.ASSETS.fetch(request);
   if (path === '/robots.txt' || path === '/sitemap.xml') url.pathname = internalPrefix + path.slice(1);
-  else if (path === '/ko/' || /^\/(?:en\/)?(?:(?:privacy|records)(?:\/[a-z0-9-]+)?\/)?$/.test(path)) {
+  else if (path === '/ko/' || /^\/(?:en\/)?(?:(?:privacy|products|matchups)(?:\/[a-z0-9-]+)?\/)?$/.test(path)) {
     if (url.searchParams.get('setlang') === '1') {
       url.searchParams.delete('setlang');
       const lang = path.startsWith('/en/') ? 'en' : 'ko';

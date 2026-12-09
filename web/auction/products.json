@@ -1,0 +1,2402 @@
+[
+  {
+    "id": "t-rex-rock",
+    "matchup": 1,
+    "group": "specimens",
+    "category": "닮은꼴 돌",
+    "name": "입을 벌린 티라노 머리를 닮은 돌",
+    "story": "입처럼 벌어진 홈과 튀어나온 콧등 때문에 판매자가 티라노를 떠올렸대. 사진 속 돌 한 점에 붙인 즉시구매가야.",
+    "en": {
+      "name": "A rock that looks like a roaring T. rex",
+      "story": "The seller saw an open jaw and a snout in this piece of coral rock. The price is the Buy It Now listing for this particular stone.",
+      "category": "Found objects"
+    },
+    "price": 20,
+    "priceType": "asking",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "사진 속 돌 1점",
+      "en": "One pictured stone"
+    },
+    "photo": "/auction/products/t-rex-rock.jpg",
+    "photoSource": "https://i.ebayimg.com/images/g/I6wAAeSwggtotjYt/s-l1600.webp",
+    "source": "https://www.ebay.com/itm/157334631482",
+    "seller": "ebay.com"
+  },
+  {
+    "id": "dinosaur-poop",
+    "matchup": 1,
+    "group": "specimens",
+    "category": "표본",
+    "name": "공룡 똥 화석 한 조각",
+    "story": "미국 유타에서 나온 공룡 배설물 화석이야. 작은 조각을 표본 상자에 담아 팔아.",
+    "en": {
+      "name": "A fossilized piece of dinosaur poop",
+      "story": "This small piece of fossilized dung comes from Utah’s Morrison Formation and arrives in a display case.",
+      "category": "Specimens"
+    },
+    "price": 19,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "소형",
+      "en": "Small"
+    },
+    "photo": "/auction/products/dinosaur-poop.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0709/1715/products/add-on-dino-dung-01-1000_9c421f0f-d11b-4e99-be1e-fdea1545ab66.jpg?v=1675293202",
+    "source": "https://shop.minimuseum.com/products/dinosaur-dung-coprolite?variant=40513343193171&currency=USD&country=US",
+    "seller": "shop.minimuseum.com"
+  },
+  {
+    "id": "croissant-lamp",
+    "matchup": 2,
+    "group": "home",
+    "category": "조명·가구",
+    "name": "진짜 크루아상을 파내서 만든 조명",
+    "story": "일본 작가 유키코 모리타가 진짜 크루아상 속을 파내고 조명을 넣었어. 겉은 코팅해서 빵 껍질의 결을 살렸어.",
+    "en": {
+      "name": "A lamp made from a real croissant",
+      "story": "Japanese artist Yukiko Morita hollows out a real croissant, coats the crust and lights it from within.",
+      "category": "Lighting & furniture"
+    },
+    "price": 97.2,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/croissant-lamp.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0533/4473/1294/files/croissant_on-Vpa8KazY-6_large_19267295-6e97-4131-8309-c9a1f068c6e7.jpg?v=1796742052",
+    "source": "https://akimorishop.com/products/pampshade-bread-lamp-croissant?variant=68345592217758&currency=USD&country=US",
+    "seller": "akimorishop.com"
+  },
+  {
+    "id": "banana-phone",
+    "matchup": 2,
+    "group": "home",
+    "category": "전자기기",
+    "name": "귀에 대고 진짜 통화하는 바나나",
+    "story": "스마트폰에 블루투스로 연결하는 바나나 모양 수화기야. 바나나를 귀에 대고 전화를 받으면 돼.",
+    "en": {
+      "name": "A banana you can actually call someone on",
+      "story": "Pair the banana with your smartphone over Bluetooth and take the call on the fruit-shaped handset.",
+      "category": "Gadgets"
+    },
+    "price": 39.99,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/banana-phone.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0013/4286/5502/products/Website_Carousell8_a94c36f3-2904-4555-ae6a-22ad6063ab1b.png?v=1607550539",
+    "source": "https://bananaphone.io/products/banana-phone?variant=37260159287484&currency=USD&country=US",
+    "seller": "bananaphone.io"
+  },
+  {
+    "id": "bob-ross-planter",
+    "matchup": 3,
+    "group": "home",
+    "category": "재배",
+    "name": "물을 주면 밥 로스의 곱슬머리가 자라는 화분",
+    "story": "밥 로스 머리에 치아씨를 바르고 물을 주면 새싹이 자라 곱슬머리 실루엣을 채워.",
+    "en": {
+      "name": "Bob Ross with a head of living curls",
+      "story": "Spread chia seeds over the planter and water them. The sprouts fill in Bob Ross’s famous curls.",
+      "category": "Planters"
+    },
+    "price": 22.99,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/bob-ross-planter.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0573/5949/9373/files/JE01086_Bob_Ross_Red_shirt.png?v=1760734864",
+    "source": "https://www.chia.com/products/bob-ross-with-red-shirt-chia-pet?variant=43557736579181&currency=USD&country=US",
+    "seller": "chia.com"
+  },
+  {
+    "id": "van-gogh-doll",
+    "matchup": 3,
+    "group": "play",
+    "category": "장난감",
+    "name": "한쪽 귀를 뗐다 붙이는 반 고흐 인형",
+    "story": "인형으로 만든 반 고흐에는 떼었다가 다시 붙일 수 있는 귀가 달렸어.",
+    "en": {
+      "name": "Van Gogh with a detachable ear",
+      "story": "The painter’s portrait comes in plush form, complete with an ear you can remove and put back.",
+      "category": "Toys"
+    },
+    "price": 24.95,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/van-gogh-doll.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/2256/1635/products/vincent-van-gogh-plush-doll.jpg?v=1666730213",
+    "source": "https://philosophersguild.com/products/vincent-van-gogh-little-thinker?variant=4659266682915&currency=USD&country=US",
+    "seller": "philosophersguild.com"
+  },
+  {
+    "id": "duck-cheeto",
+    "matchup": 4,
+    "group": "specimens",
+    "category": "닮은꼴 과자",
+    "name": "정면을 보는 오리처럼 생긴 치토스 한 알",
+    "story": "판매자는 이 치토스에서 정면을 보는 오리를 발견했대. 봉지째 가격이 아니라 사진 속 한 알의 즉시구매가야.",
+    "en": {
+      "name": "One Cheeto shaped like a duck",
+      "story": "The seller spotted a duck looking straight ahead. The Buy It Now price is for the single puff pictured.",
+      "category": "Food lookalikes"
+    },
+    "price": 100,
+    "priceType": "asking",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "사진 속 과자 1개",
+      "en": "One pictured puff"
+    },
+    "photo": "/auction/products/duck-cheeto.jpg",
+    "photoSource": "https://i.ebayimg.com/images/g/EbgAAOSwN5VmLHHI/s-l1600.webp",
+    "source": "https://www.ebay.com/itm/135035806004",
+    "seller": "ebay.com"
+  },
+  {
+    "id": "moon-meteorite",
+    "matchup": 4,
+    "group": "specimens",
+    "category": "표본",
+    "name": "지구로 떨어진 달 운석 표본",
+    "story": "달의 고지대에서 유래한 운석 물질을 상자에 담은 표본이야. 지구에서 발견한 달 조각이지.",
+    "en": {
+      "name": "A piece of the Moon that fell to Earth",
+      "story": "This display holds lunar highlands material recovered on Earth as a meteorite.",
+      "category": "Specimens"
+    },
+    "price": 69,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/moon-meteorite.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0709/1715/products/lunar-highlands-MAIN-002_3818fe4b-e27f-40e1-a70e-0280f7cfa477.jpg?v=1670341951",
+    "source": "https://shop.minimuseum.com/products/lunar-highlands-classic-riker-box-specimens?variant=40450204172371&currency=USD&country=US",
+    "seller": "shop.minimuseum.com"
+  },
+  {
+    "id": "tungsten-cube",
+    "matchup": 5,
+    "group": "specimens",
+    "category": "과학",
+    "name": "한 변이 약 10cm인데 무게는 약 19kg인 텅스텐 큐브",
+    "story": "한 변 10.16cm짜리 텅스텐 합금 큐브의 무게가 18.88kg이야. 같은 판매 페이지에서도 크기에 따라 가격이 크게 달라져.",
+    "en": {
+      "name": "A four-inch cube that weighs 42 pounds",
+      "story": "The four-inch tungsten alloy cube weighs 41.62 lb. The seller lists several sizes, each with its own price.",
+      "category": "Science"
+    },
+    "price": 19999.99,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "4인치",
+      "en": "4 inches"
+    },
+    "photo": "/auction/products/tungsten-cube.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0663/7286/2054/files/1092_source_1607973748.jpg?v=1792442402",
+    "source": "https://www.tungsten.com/products/tungsten-cube?variant=45519250784358&currency=USD&country=US",
+    "seller": "tungsten.com"
+  },
+  {
+    "id": "horse-lamp",
+    "matchup": 5,
+    "group": "home",
+    "category": "조명·가구",
+    "name": "실물 크기 말 머리 위에 갓을 씌운 스탠드",
+    "story": "디자인 그룹 Front가 만든 실물 크기 말 조명이야. 조그만 탁상등처럼 보이지만 갓까지 높이가 2m를 넘어.",
+    "en": {
+      "name": "A life-size horse with a lampshade on its head",
+      "story": "Front designed this life-size horse for Moooi. The lampshade on its head takes the whole fixture over two metres tall.",
+      "category": "Lighting & furniture"
+    },
+    "price": 12711,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/horse-lamp.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0012/2005/1002/products/Horse_Lamp_01.jpg?v=1791988769",
+    "source": "https://aplusrstore.com/products/moooi-horse-lamp?variant=39260596076602&currency=USD&country=US",
+    "seller": "aplusrstore.com"
+  },
+  {
+    "id": "sea-monkey-diploma",
+    "matchup": 6,
+    "group": "animals",
+    "category": "이상한 자격증",
+    "name": "내 이름으로 받는 씨몽키 ‘갑각류 대학’ 졸업장",
+    "story": "씨몽키 회사에 이름을 보내면 ‘씨몽키 과학자’라고 적은 기념 졸업장을 발급해 줘.",
+    "en": {
+      "name": "A Crustacean College diploma in your name",
+      "story": "Give the Sea-Monkeys company a name and it prints a novelty diploma recognizing the recipient as a Sea-Monkey scientist.",
+      "category": "Novelty diplomas"
+    },
+    "price": 22,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/sea-monkey-diploma.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0928/7781/6108/files/133-crustacean-college-diploma-b.jpg?v=1744663084",
+    "source": "https://www.sea-monkeys.com/products/crustacean-college-diploma?variant=50937885294892&currency=USD&country=US",
+    "seller": "sea-monkeys.com"
+  },
+  {
+    "id": "tube-of-ants",
+    "matchup": 6,
+    "group": "animals",
+    "category": "반려동물",
+    "name": "살아 있는 개미 25마리가 든 튜브",
+    "story": "개미 관찰통을 이미 가진 사람을 위한 살아 있는 수확개미 25마리야. 이 가격은 개미가 든 튜브 기준이야.",
+    "en": {
+      "name": "A tube of 25 live ants",
+      "story": "This refill for an ant habitat contains 25 living harvester ants. The habitat is sold separately.",
+      "category": "Pets"
+    },
+    "price": 8.99,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/tube-of-ants.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0075/6983/4020/files/insect-lore-tube-of-25-live-ants-1225748973.png?v=1772746630",
+    "source": "https://insectlore.com/products/tube-of-25-harvester-ants-for-ant-hill?variant=32625687592996&currency=USD&country=US",
+    "seller": "insectlore.com"
+  },
+  {
+    "id": "jerky-bouquet",
+    "matchup": 7,
+    "group": "food",
+    "category": "먹거리",
+    "name": "꽃잎까지 소고기 육포로 만든 꽃다발",
+    "story": "소고기 육포를 꽃 모양으로 잘라 줄기에 꽂았어. 게임에 나온 것은 여러 맛을 섞은 여덟 송이야.",
+    "en": {
+      "name": "A bouquet with beef jerky petals",
+      "story": "The petals are cut from beef jerky. This arrangement has eight stems in a mix of flavours.",
+      "category": "Food & drink"
+    },
+    "price": 74,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "혼합 맛 8송이",
+      "en": "8 stems, mixed"
+    },
+    "photo": "/auction/products/jerky-bouquet.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/1762/4231/files/Beef_Jerky_Flower_Bouquet_Pint.jpg?v=1756322840",
+    "source": "https://manlymanco.com/products/flowers?variant=41291447369925&currency=USD&country=US",
+    "seller": "manlymanco.com"
+  },
+  {
+    "id": "bacon-wrapping-paper",
+    "matchup": 7,
+    "group": "food",
+    "category": "향기",
+    "name": "베이컨 냄새가 나는 선물 포장지",
+    "story": "선물을 베이컨 무늬 종이로 싸면 냄새까지 나. 8피트 길이 포장지 한 롤 기준이야.",
+    "en": {
+      "name": "Gift wrap that smells like bacon",
+      "story": "Even before the parcel is opened, this bacon-print wrapping paper smells like bacon. The roll is eight feet long.",
+      "category": "Fragrance"
+    },
+    "price": 19.95,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "폭 30인치 · 길이 8피트",
+      "en": "30 inches × 8 feet"
+    },
+    "photo": "/auction/products/bacon-wrapping-paper.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/1762/4231/products/bacon-scented-gift-wrapping-paper-30-x-8-manly-man-co-28531539247203.png?v=1762525691",
+    "source": "https://manlymanco.com/products/bacon-scented-wrapping-paper?variant=31173224300627&currency=USD&country=US",
+    "seller": "manlymanco.com"
+  },
+  {
+    "id": "potato-mail",
+    "matchup": 8,
+    "group": "play",
+    "category": "선물",
+    "name": "감자 한 알에 메시지 써서 보내기",
+    "story": "최대 130자로 하고 싶은 말을 보내면 감자 껍질에 적어서 미국 내 수신자에게 보내 줘.",
+    "en": {
+      "name": "A message mailed on an actual potato",
+      "story": "The seller writes a message of up to 130 characters on a real potato and mails it to a US recipient.",
+      "category": "Gifts"
+    },
+    "price": 21.99,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/potato-mail.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/1017/2183/files/potato-parcel-potato-parcel-30360035393621.png?v=1685017699",
+    "source": "https://potatoparcel.com/products/potato-parcel?variant=8770412867&currency=USD&country=US",
+    "seller": "potatoparcel.com"
+  },
+  {
+    "id": "brick-mail",
+    "matchup": 8,
+    "group": "play",
+    "category": "선물",
+    "name": "하고 싶은 말을 적어 보내는 진짜 벽돌",
+    "story": "벽돌에 문구를 적어서 우편으로 보내 줘. 판매가에는 미국 내 우편료까지 들어 있어.",
+    "en": {
+      "name": "A personal message mailed on a brick",
+      "story": "Your message goes on a real brick. The listed price includes its US postage.",
+      "category": "Gifts"
+    },
+    "price": 19.99,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "메시지 1개 · 미국 배송 포함",
+      "en": "One message, US postage included"
+    },
+    "photo": "/auction/products/brick-mail.jpg",
+    "photoSource": "https://funkydelivery.com/wp-content/uploads/2016/01/YOU-ARE-BEAUTIFUL-BRICK-e1492458882526.jpg",
+    "source": "https://funkydelivery.com/product/mail-a-brick/",
+    "seller": "funkydelivery.com"
+  },
+  {
+    "id": "elephant-coffee",
+    "matchup": 9,
+    "group": "food",
+    "category": "먹거리",
+    "name": "코끼리가 먹고 배설한 커피 열매로 만든 원두 40g",
+    "story": "코끼리가 먹고 배설한 커피 열매에서 원두를 골라 씻고 말려. 여기서는 블랙 아이보리 원두 40g의 가격을 비교했어.",
+    "en": {
+      "name": "40 grams of elephant-processed coffee",
+      "story": "Black Ivory collects coffee beans after the cherries pass through elephants, then washes and dries them. This box contains 40 g.",
+      "category": "Food & drink"
+    },
+    "price": 170,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "원두 40g",
+      "en": "40 g"
+    },
+    "photo": "/auction/products/elephant-coffee.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/2460/5613/files/40g_BIC_reduced_size_20260501.jpg?v=1777706010",
+    "source": "https://blackivorycoffee.com/products/the-treasure-400-grams?variant=52498072207633&currency=USD&country=US",
+    "seller": "blackivorycoffee.com"
+  },
+  {
+    "id": "elephant-poo-journal",
+    "matchup": 9,
+    "group": "play",
+    "category": "문구",
+    "name": "코끼리 똥에서 얻은 섬유로 만든 공책",
+    "story": "코끼리 배설물에 남은 식물 섬유를 골라 종이로 만들었어. 펼치면 실제로 글을 쓸 수 있는 공책이야.",
+    "en": {
+      "name": "A notebook made with elephant dung",
+      "story": "The paper maker recovers plant fibres from elephant dung and turns them into writable journal pages.",
+      "category": "Stationery"
+    },
+    "price": 22,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/elephant-poo-journal.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0284/0304/0334/products/Elephant_POOPOOPAPER_Two-Toned_Eco-friendly_Journal_-_Bark.jpg?v=1728211441",
+    "source": "https://poopoopaper.com/products/two-tone-bark-elephant-poopoopaper-journal?variant=31833587843150&currency=USD&country=US",
+    "seller": "poopoopaper.com"
+  },
+  {
+    "id": "mammoth-muscle",
+    "matchup": 10,
+    "group": "specimens",
+    "category": "표본",
+    "name": "시베리아 털매머드의 근육 한 조각",
+    "story": "시베리아 털매머드에서 나온 근육 조직을 보존한 전시용 표본이야.",
+    "en": {
+      "name": "A sliver of woolly mammoth muscle",
+      "story": "This display specimen preserves a small piece of muscle tissue from a Siberian woolly mammoth.",
+      "category": "Specimens"
+    },
+    "price": 29,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/mammoth-muscle.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0709/1715/files/mammoth-meat-MAIN-001.jpg?v=1760037381",
+    "source": "https://shop.minimuseum.com/products/mammoth-meat?variant=31880989147219&currency=USD&country=US",
+    "seller": "shop.minimuseum.com"
+  },
+  {
+    "id": "tumbleweed",
+    "matchup": 10,
+    "group": "specimens",
+    "category": "야외",
+    "name": "서부극에서 굴러가는 마른 풀 한 포기",
+    "story": "지름 약 46~61cm짜리 마른 풀 한 포기야. 서부극에서 바람 타고 굴러가는 바로 그 소품을 주문할 수 있어.",
+    "en": {
+      "name": "A real Western tumbleweed",
+      "story": "The listing is for one dried tumbleweed, 18 to 24 inches across, ready for its Western close-up.",
+      "category": "Outdoors"
+    },
+    "price": 50,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "한 포기",
+      "en": "Single plant"
+    },
+    "photo": "/auction/products/tumbleweed.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0645/0135/0620/files/OIP_6.webp?v=1778526566",
+    "source": "https://www.drieddecor.com/products/giant-western-tumbleweed?variant=46410376610012&currency=USD&country=US",
+    "seller": "drieddecor.com"
+  },
+  {
+    "id": "squirrel-horse-head",
+    "matchup": 11,
+    "group": "animals",
+    "category": "반려동물",
+    "name": "다람쥐가 밥 먹는 순간 말이 되는 급식기",
+    "story": "머리 안에 먹이를 넣어 매달아 둬. 다람쥐가 얼굴을 파묻는 동안 말 머리를 쓴 것처럼 보여.",
+    "en": {
+      "name": "A feeder that gives squirrels a horse head",
+      "story": "Hang the hollow horse head and put nuts inside. A squirrel reaching for a snack appears to be wearing the mask.",
+      "category": "Pets"
+    },
+    "price": 20.95,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/squirrel-horse-head.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/1365/2497/products/horse_head_squirrel_feeder.jpg?v=1665807641",
+    "source": "https://mcphee.com/products/horse-head-squirrel-feeder?variant=24764738243&currency=USD&country=US",
+    "seller": "mcphee.com"
+  },
+  {
+    "id": "cat-unicorn-horn",
+    "matchup": 11,
+    "group": "animals",
+    "category": "반려동물",
+    "name": "고양이 이마에 씌우는 풍선 유니콘 뿔",
+    "story": "바람을 넣은 뿔을 고양이 이마에 걸쳐서 유니콘으로 만드는 소품이야.",
+    "en": {
+      "name": "An inflatable unicorn horn for cats",
+      "story": "Inflate the horn and its strap holds it in place as a tiny unicorn costume.",
+      "category": "Pets"
+    },
+    "price": 5.95,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/cat-unicorn-horn.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/1365/2497/products/inflatable_unicorn_horn_for_cats.jpg?v=1520512195",
+    "source": "https://mcphee.com/products/inflatable-unicorn-horn-for-cats?variant=24764441667&currency=USD&country=US",
+    "seller": "mcphee.com"
+  },
+  {
+    "id": "chicken-diaper",
+    "matchup": 12,
+    "group": "animals",
+    "category": "반려동물",
+    "name": "집 안에서 닭이 차는 빨아 쓰는 기저귀",
+    "story": "집 안에서 지내거나 회복 중인 닭을 위한 기저귀야. 세탁 가능한 안감이 있는 소형 가격이야.",
+    "en": {
+      "name": "A washable diaper for a house chicken",
+      "story": "For a chicken staying indoors, this small diaper snaps on and has a washable liner.",
+      "category": "Pets"
+    },
+    "price": 15.99,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "소형",
+      "en": "Small"
+    },
+    "photo": "/auction/products/chicken-diaper.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0601/9550/4282/files/pampered-poultry-chicken-diaper-with-buff-orpington-chicken.jpg?v=1735938980",
+    "source": "https://www.mypetchicken.com/products/chicken-diaper-washable-liner?variant=44577290715290&currency=USD&country=US",
+    "seller": "mypetchicken.com"
+  },
+  {
+    "id": "bigfoot-underpants",
+    "matchup": 12,
+    "group": "wearables",
+    "category": "패션",
+    "name": "허리둘레가 약 2m인 빅풋 팬티",
+    "story": "빅풋이 벗어 두고 간 것처럼 연출할 수 있는 면 팬티야. 허리둘레가 약 203cm야.",
+    "en": {
+      "name": "Underpants with an 80-inch waist",
+      "story": "These cotton underpants have Bigfoot’s name on the waistband. The waist measures a full 80 inches.",
+      "category": "Accessories"
+    },
+    "price": 24.95,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/bigfoot-underpants.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/1365/2497/files/Bigfoot-Underpants.jpg?v=1694624691",
+    "source": "https://mcphee.com/products/bigfoot-underpants?variant=40599608164425&currency=USD&country=US",
+    "seller": "mcphee.com"
+  },
+  {
+    "id": "bag-of-dirt",
+    "matchup": 13,
+    "group": "play",
+    "category": "우편",
+    "name": "흙 한 봉지를 우편으로 보내 주는 서비스",
+    "story": "받는 사람에게 흙 한 봉지와 ‘dirtbag’이라는 영어 말장난 카드를 보내 줘.",
+    "en": {
+      "name": "A bag of dirt sent through the mail",
+      "story": "The recipient gets actual dirt and a card delivering the punchline to the word “dirtbag.”",
+      "category": "Mail"
+    },
+    "price": 11.99,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/bag-of-dirt.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0748/6277/products/dirtbag.jpg?v=1503961491",
+    "source": "https://www.ruindays.com/products/dirt-bag?variant=45357755471&currency=USD&country=US",
+    "seller": "ruindays.com"
+  },
+  {
+    "id": "four-leaf-clover",
+    "matchup": 13,
+    "group": "specimens",
+    "category": "표본",
+    "name": "눌러 보존한 네잎클로버 한 장",
+    "story": "행운의 상징인 네잎클로버 한 장을 눌러 말려서 파는 상품이야.",
+    "en": {
+      "name": "One real pressed four-leaf clover",
+      "story": "A single four-leaf clover is pressed and preserved so its four leaves stay visible.",
+      "category": "Specimens"
+    },
+    "price": 2,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/four-leaf-clover.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0675/2491/9599/files/53.jpg?v=1795203496",
+    "source": "https://sugarbooandco.com/products/pressed-four-leaf-clovers-singles?variant=52891167228207&currency=USD&country=US",
+    "seller": "sugarbooandco.com"
+  },
+  {
+    "id": "photo-toaster",
+    "matchup": 14,
+    "group": "home",
+    "category": "가전",
+    "name": "가족사진을 띄우는 터치스크린 토스터",
+    "story": "빵을 굽지 않을 때 앞면 터치스크린이 디지털 액자가 돼. 주방에서 가족사진을 보여 줄 수 있어.",
+    "en": {
+      "name": "A toaster that displays family photos",
+      "story": "Between rounds of toast, its touchscreen turns into a digital picture frame for your family photos.",
+      "category": "Appliances"
+    },
+    "price": 382.46,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/photo-toaster.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0564/6457/2611/files/REVCOOK_R180CP_DOG.jpg?v=1770387403",
+    "source": "https://www.revcook.com/products/r180-connect-plus-smart-toaster?variant=51640750539118&currency=USD&country=US",
+    "seller": "revcook.com"
+  },
+  {
+    "id": "tiny-pizza-oven",
+    "matchup": 14,
+    "group": "play",
+    "category": "미니어처",
+    "name": "미니 벽돌을 쌓아 만드는 피자 화덕 키트",
+    "story": "작은 벽돌과 모르타르를 받아 직접 쌓는 1:12 모형 화덕이야. 주방용 가전처럼 보여도 조립 키트 가격이야.",
+    "en": {
+      "name": "A pizza oven you build in miniature",
+      "story": "Build this 1:12 scale model by laying miniature bricks with mortar. The listing is for the construction kit.",
+      "category": "Miniatures"
+    },
+    "price": 50,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/tiny-pizza-oven.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0652/8105/files/112-scale-brick-pizza-oven-kit-182406.jpg?v=1712747929",
+    "source": "https://minimaterials.com/products/1-12-scale-brick-pizza-oven-kit?variant=40811914920021&currency=USD&country=US",
+    "seller": "minimaterials.com"
+  },
+  {
+    "id": "human-dog-bed",
+    "matchup": 15,
+    "group": "home",
+    "category": "가구",
+    "name": "사람이 들어가서 자는 개 침대",
+    "story": "사람이 테두리에 머리를 기대고 웅크려 잘 수 있게 개 침대를 키웠어. 표준 크기 회색 모델이야.",
+    "en": {
+      "name": "A dog bed big enough for a human",
+      "story": "Plufl scaled up a bolstered dog bed so a person can curl up in it. This is the standard grey version.",
+      "category": "Furniture"
+    },
+    "price": 299,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "표준 · 회색",
+      "en": "Standard, Arctic Grey"
+    },
+    "photo": "/auction/products/human-dog-bed.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0650/9068/3106/files/PL-OG-AG_PDP_Image_1_rounded_shopify.png?v=1783107577",
+    "source": "https://weareplufl.com/products/plufl-the-dog-bed-for-humans?variant=43193966067938&currency=USD&country=US",
+    "seller": "weareplufl.com"
+  },
+  {
+    "id": "sea-monkey-suite",
+    "matchup": 15,
+    "group": "animals",
+    "category": "반려동물",
+    "name": "씨몽키가 사는 임원용 스위트룸 수조 세트",
+    "story": "씨몽키 임원용이라는 이름이 붙은 수조 세트야. 유리 수조와 알, 먹이, 공기 펌프가 들어 있어.",
+    "en": {
+      "name": "An executive suite for Sea-Monkeys",
+      "story": "The executive package houses brine shrimp in a glass aquarium and includes eggs, food and an air pump.",
+      "category": "Pets"
+    },
+    "price": 84.99,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/sea-monkey-suite.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0928/7781/6108/files/executive-pk-11162023.jpg?v=1744662851",
+    "source": "https://www.sea-monkeys.com/products/sea-monkey®-executive-super-sized-suite-usa-only?variant=50937872384300&currency=USD&country=US",
+    "seller": "sea-monkeys.com"
+  },
+  {
+    "id": "toilet-timer",
+    "matchup": 16,
+    "group": "home",
+    "category": "생활",
+    "name": "회사 화장실에서 5분을 재는 모래시계",
+    "story": "회사 화장실에서 시간이 얼마나 흘렀는지 알려 주는 모래시계야. 한 번 돌리면 약 5분이야.",
+    "en": {
+      "name": "A five-minute office toilet timer",
+      "story": "Give the timer a turn to start a five-minute countdown for an office bathroom break.",
+      "category": "Home"
+    },
+    "price": 16.99,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/toilet-timer.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/2727/0972/products/ToiletTimerbyKatamco1femaleholdingtoilettimerinhandTTGEN.png?v=1646062265",
+    "source": "https://katamco.com/products/toilet-timer-office?variant=39635797278814&currency=USD&country=US",
+    "seller": "katamco.com"
+  },
+  {
+    "id": "head-nap-pillow",
+    "matchup": 16,
+    "group": "home",
+    "category": "생활",
+    "name": "머리와 양손을 집어넣는 낮잠 베개",
+    "story": "머리 전체를 넣고 책상에 엎드리는 베개야. 양쪽 구멍에는 손도 넣을 수 있어.",
+    "en": {
+      "name": "A nap pillow you put your head inside",
+      "story": "Slip your head into the cushioned hood, rest on your desk and tuck your hands into the side openings.",
+      "category": "Home"
+    },
+    "price": 99,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "블루",
+      "en": "Sleepy Blue"
+    },
+    "photo": "/auction/products/head-nap-pillow.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0614/5831/7524/files/originalinsleepyblue.jpg?v=1782444908",
+    "source": "https://ostrichpillow.com/products/original-napping-pillow?variant=43216196239572&currency=USD&country=US",
+    "seller": "ostrichpillow.com"
+  },
+  {
+    "id": "schrodinger-mugs",
+    "matchup": 17,
+    "group": "home",
+    "category": "주방",
+    "name": "뜨거운 물을 부으면 고양이의 생사가 드러나는 컵 2개",
+    "story": "겉이 똑같은 컵 두 개에 뜨거운 물을 부으면 서로 다른 고양이 상태가 나타나.",
+    "en": {
+      "name": "Two mugs that reveal Schrödinger’s cat",
+      "story": "The two mugs start out looking alike. Hot water changes their pictures and reveals which one holds the living cat.",
+      "category": "Kitchen"
+    },
+    "price": 32.5,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/schrodinger-mugs.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/2256/1635/products/4565_l_8bcc28b1-b903-4413-b14f-ad39350b9738.gif?v=1540496837",
+    "source": "https://philosophersguild.com/products/schrodingers-cat-mug-set?variant=4659219202083&currency=USD&country=US",
+    "seller": "philosophersguild.com"
+  },
+  {
+    "id": "cat-wine",
+    "matchup": 17,
+    "group": "animals",
+    "category": "반려동물",
+    "name": "고양이 잔에 따르는 무알코올 와인 ‘피노 야옹’",
+    "story": "와인처럼 이름을 붙였지만 물과 캣닙으로 만든 고양이용 무알코올 음료야.",
+    "en": {
+      "name": "Pinot Meow, a bottle of cat wine",
+      "story": "The pun is on pinot. Inside the bottle is a nonalcoholic drink made with catnip and water.",
+      "category": "Pets"
+    },
+    "price": 12.95,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/cat-wine.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0020/1621/5085/products/pinotmeow.png?v=1767206755",
+    "source": "https://petwineshop.com/products/pinot-meow-cat-wine?variant=39603153338427&currency=USD&country=US",
+    "seller": "petwineshop.com"
+  },
+  {
+    "id": "fingerboard-table",
+    "matchup": 18,
+    "group": "play",
+    "category": "미니어처",
+    "name": "손가락 스케이트보드 전용 피크닉 테이블",
+    "story": "사람이 앉는 탁자처럼 만들었지만 길이는 약 25cm야. 손가락 보드로 모서리를 타는 장애물이야.",
+    "en": {
+      "name": "A picnic table for finger skateboards",
+      "story": "At about ten inches long, the picnic table serves as a grind obstacle for miniature skateboards.",
+      "category": "Miniatures"
+    },
+    "price": 32,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "길이 약 25cm",
+      "en": "9.875 inches"
+    },
+    "photo": "/auction/products/fingerboard-table.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0114/3819/4746/files/PicnicTable7.jpg?v=1778873442",
+    "source": "https://www.teaktuning.com/products/tkramppicnicbench?variant=19062109339706&currency=USD&country=US",
+    "seller": "teaktuning.com"
+  },
+  {
+    "id": "mini-cinder-blocks",
+    "matchup": 18,
+    "group": "play",
+    "category": "미니어처",
+    "name": "손바닥 크기 팔레트에 실린 미니 콘크리트 블록 24장",
+    "story": "실제 시멘트로 만든 1:18 블록 24장을 작은 나무 팔레트에 쌓았어.",
+    "en": {
+      "name": "24 tiny cement blocks on a pallet",
+      "story": "Two dozen 1:18 scale blocks are cast from real cement and stacked on a little wooden pallet.",
+      "category": "Miniatures"
+    },
+    "price": 16,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "24장",
+      "en": "24 blocks"
+    },
+    "photo": "/auction/products/mini-cinder-blocks.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0652/8105/files/118-scale-mini-cinder-block-pallet-24pk-368245.jpg?v=1720619583",
+    "source": "https://minimaterials.com/products/1-18-scale-mini-cinder-block-pallet-72pk-copy?variant=40867098951765&currency=USD&country=US",
+    "seller": "minimaterials.com"
+  },
+  {
+    "id": "scorpion-lollipop",
+    "matchup": 19,
+    "group": "food",
+    "category": "먹거리",
+    "name": "진짜 전갈 한 마리가 든 막대사탕",
+    "story": "투명한 사탕 한가운데에 실제 전갈 한 마리가 들어 있어. 한 개 가격이야.",
+    "en": {
+      "name": "A lollipop with a real scorpion inside",
+      "story": "Each clear Hotlix sucker has one real scorpion suspended inside the candy.",
+      "category": "Food & drink"
+    },
+    "price": 6.49,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/scorpion-lollipop.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0269/2121/products/SCORPION_SUCKERS.jpg?v=1571708627",
+    "source": "https://www.candycarrollton.com/products/scorpion-sucker?variant=380489516&currency=USD&country=US",
+    "seller": "candycarrollton.com"
+  },
+  {
+    "id": "grass-soda",
+    "matchup": 19,
+    "group": "food",
+    "category": "먹거리",
+    "name": "잔디 맛 탄산음료 한 병",
+    "story": "풀맛이 난다는 탄산음료야. 초록빛 음료가 들어 있는 12온스 유리병 한 병 기준이야.",
+    "en": {
+      "name": "A bottle of grass-flavoured soda",
+      "story": "This green soft drink is sold as grass-flavoured soda, in a 12-ounce glass bottle.",
+      "category": "Food & drink"
+    },
+    "price": 3.19,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/grass-soda.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0269/2121/products/Grass_Soda_bcab1b34-5c3e-4dc7-a165-b6c12574bd9c.jpg?v=1585864895",
+    "source": "https://www.candycarrollton.com/products/grass-soda?variant=20487248321&currency=USD&country=US",
+    "seller": "candycarrollton.com"
+  },
+  {
+    "id": "kitten-perfume",
+    "matchup": 20,
+    "group": "food",
+    "category": "향기",
+    "name": "아기 고양이 털 냄새 향수",
+    "story": "새끼 고양이 털에 얼굴을 묻을 때의 향을 재현한 향수야. 1온스 스프레이 가격이야.",
+    "en": {
+      "name": "Perfume that smells like kitten fur",
+      "story": "Demeter set out to bottle the smell of warm kitten fur. This is the one-ounce spray.",
+      "category": "Fragrance"
+    },
+    "price": 27,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "1온스",
+      "en": "1 oz"
+    },
+    "photo": "/auction/products/kitten-perfume.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0709/3449/5507/products/Kitten_Fur_Cologne_Spray.png?v=1762198247",
+    "source": "https://demeterfragrance.com/products/kitten-fur-cologne-spray?variant=44451430203667&currency=USD&country=US",
+    "seller": "demeterfragrance.com"
+  },
+  {
+    "id": "fart-candle",
+    "matchup": 20,
+    "group": "play",
+    "category": "선물",
+    "name": "소나무 향에서 방귀 냄새로 바뀌는 양초",
+    "story": "처음에는 크리스마스 소나무 향이 나. 양초가 타 내려가면 숨겨 둔 방귀 냄새가 나기 시작해.",
+    "en": {
+      "name": "A pine candle that turns into a fart",
+      "story": "At first the candle smells like Christmas pine. As it burns down, the prank scent takes over.",
+      "category": "Gifts"
+    },
+    "price": 13.99,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/fart-candle.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/1017/2183/products/prank-candle-christmas-pine-to-fart-joker-greeting-28710833487957.png?v=1638993515",
+    "source": "https://potatoparcel.com/products/prank-candle-christmas-pine-to-fart?variant=39665536991317&currency=USD&country=US",
+    "seller": "potatoparcel.com"
+  },
+  {
+    "id": "laundry-chair",
+    "matchup": 21,
+    "group": "home",
+    "category": "가구",
+    "name": "한 번 입었지만 빨기엔 이른 옷을 거는 의자",
+    "story": "한 번 입은 옷을 등받이에 던져 두는 습관에서 나온 의자야. 옷을 걸 수 있도록 레일이 움직여.",
+    "en": {
+      "name": "A chair for clothes too clean to wash",
+      "story": "A sliding rail gives worn-but-still-clean clothes a place on the chair until their next outing.",
+      "category": "Furniture"
+    },
+    "price": 1100,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "초록색",
+      "en": "Green"
+    },
+    "photo": "/auction/products/laundry-chair.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0910/8029/4710/files/Laundry-Chair-Loading_960x1280_compressed_0567a36e-f4f4-421a-b20e-d3d13585a97d.gif?v=1770944060",
+    "source": "https://yetch.store/products/laundry-chair?variant=54003126698294&currency=USD&country=US",
+    "seller": "yetch.store"
+  },
+  {
+    "id": "newton-the",
+    "matchup": 21,
+    "group": "specimens",
+    "category": "표본",
+    "name": "아이작 뉴턴이 직접 쓴 단어 ‘The’",
+    "story": "뉴턴이 손으로 쓴 원고에서 단어 한 개를 떼어 보존한 상품이야. 여러 옵션 중 ‘The’가 적힌 조각 가격이야.",
+    "en": {
+      "name": "The word “The” in Isaac Newton’s handwriting",
+      "story": "A single word was cut from Newton’s handwritten manuscript and encapsulated. This listing option is the word “The.”",
+      "category": "Specimens"
+    },
+    "price": 600,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "The (3번)",
+      "en": "The (#3)"
+    },
+    "photo": "/auction/products/newton-the.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0709/1715/files/IMG_0219.jpg?v=1792629685",
+    "source": "https://shop.minimuseum.com/products/isaac-newton-beckett-encapsulated-handwriting-removed-from-an-autograph-manuscript?variant=56513186955636&currency=USD&country=US",
+    "seller": "shop.minimuseum.com"
+  },
+  {
+    "id": "miracle-berry",
+    "matchup": 22,
+    "group": "food",
+    "category": "먹거리",
+    "name": "레몬을 달게 느끼게 하는 미라클베리 정제",
+    "story": "혀 위에서 미라클베리 정제를 녹이면 신 음식의 맛이 한동안 달게 느껴져. 열 알 한 팩이야.",
+    "en": {
+      "name": "Tablets that make lemons taste sweet",
+      "story": "Let one tablet dissolve on your tongue before trying sour food. The pack contains ten miracle-fruit tablets.",
+      "category": "Food & drink"
+    },
+    "price": 18.99,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/miracle-berry.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0408/3325/3530/files/mberry_Miracle_Fruit_Tablets.png?v=1789678123",
+    "source": "https://mberry.us/products/mberry-miracle-fruit-tablets?variant=34720871415962&currency=USD&country=US",
+    "seller": "mberry.us"
+  },
+  {
+    "id": "ramen-candy-canes",
+    "matchup": 22,
+    "group": "food",
+    "category": "먹거리",
+    "name": "새우 라면 맛 지팡이 사탕",
+    "story": "빨간 줄무늬 지팡이 사탕인데 새우 라면 맛이 나. 한 상자에 여섯 개가 들어 있어.",
+    "en": {
+      "name": "Shrimp ramen candy canes",
+      "story": "The red stripes look festive, but the flavour is shrimp ramen. Six canes come in the box.",
+      "category": "Food & drink"
+    },
+    "price": 9.5,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/ramen-candy-canes.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/1365/2497/files/13197_shrimp_canes.jpg?v=1790887053",
+    "source": "https://mcphee.com/products/shrimp-ramen-candy-canes?variant=67600357261385&currency=USD&country=US",
+    "seller": "mcphee.com"
+  },
+  {
+    "id": "black-hole-bowls",
+    "matchup": 23,
+    "group": "home",
+    "category": "주방",
+    "name": "식탁에 올리는 블랙홀 그릇 세트",
+    "story": "밥이나 간식을 담는 그릇에 블랙홀 디자인을 입혔어. 그릇을 세트로 파는 가격이야.",
+    "en": {
+      "name": "A set of black hole bowls",
+      "story": "Kurzgesagt put its black hole artwork on a set of bowls meant for everyday meals and snacks.",
+      "category": "Kitchen"
+    },
+    "price": 49.9,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/black-hole-bowls.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0254/0516/1520/files/01_BowlSet_Front.jpg?v=1790600722",
+    "source": "https://shop-us.kurzgesagt.org/products/bowl-set?variant=42708274905136&currency=USD&country=US",
+    "seller": "shop-us.kurzgesagt.org"
+  },
+  {
+    "id": "space-ice-cream",
+    "matchup": 23,
+    "group": "food",
+    "category": "먹거리",
+    "name": "냉동실이 필요 없는 민트 아이스크림 샌드위치",
+    "story": "민트초코 아이스크림 샌드위치를 동결건조했어. 실온에서 바삭하게 먹는 낱개 가격이야.",
+    "en": {
+      "name": "Ice cream that needs no freezer",
+      "story": "Freeze-drying turns the mint chocolate chip ice cream sandwich into a crisp snack you can keep at room temperature.",
+      "category": "Food & drink"
+    },
+    "price": 4.99,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "1개",
+      "en": "One sandwich"
+    },
+    "photo": "/auction/products/space-ice-cream.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/2087/1621/files/ICS.MintCC.Product.Main.jpg?v=1796402992",
+    "source": "https://astronautfoods.com/products/freeze-dried-mint-chocolate-chip-ice-cream-sandwich?variant=40397903429712&currency=USD&country=US",
+    "seller": "astronautfoods.com"
+  },
+  {
+    "id": "frog-ramp",
+    "matchup": 24,
+    "group": "animals",
+    "category": "반려동물",
+    "name": "수영장에 빠진 개구리가 걸어 나오는 경사로",
+    "story": "물에 빠진 작은 동물이 떠 있는 발판에 올라 그물 경사로를 따라 나와. 무게추용 자갈이 포함된 모델이야.",
+    "en": {
+      "name": "A swimming pool escape ramp for frogs",
+      "story": "A floating platform leads small animals up a mesh ramp and out of the pool. This version includes gravel for the anchor.",
+      "category": "Pets"
+    },
+    "price": 26.99,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/frog-ramp.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/2347/1923/products/img-froglog1_e5ef35a4-0e4b-4963-abd2-d850feb4f323.jpg?v=1672920974",
+    "source": "https://www.froglog.us/products/the-original-froglog-ready-to-use?variant=42350480687297&currency=USD&country=US",
+    "seller": "froglog.us"
+  },
+  {
+    "id": "cat-bridge",
+    "matchup": 24,
+    "group": "animals",
+    "category": "반려동물",
+    "name": "고양이가 건너는 벽걸이 구름다리",
+    "story": "벽 사이에 고양이가 다닐 수 있는 공중 통로를 내는 제품이야. 길이 34인치 모델을 골랐어.",
+    "en": {
+      "name": "A suspension bridge for your cat",
+      "story": "Mounted on a wall, this bridge gives a cat an elevated crossing. The listed bamboo model spans 34 inches.",
+      "category": "Pets"
+    },
+    "price": 183,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "밤색 대나무 · 34인치",
+      "en": "Chestnut bamboo, 34 inches"
+    },
+    "photo": "/auction/products/cat-bridge.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0772/7779/0504/files/RD11ENCY_GalleryWCat_Bridge_34IN_Inset.jpg?v=1770757406",
+    "source": "https://www.catastrophicreations.com/products/wall-mounted-cat-bridge?variant=47637780627752&currency=USD&country=US",
+    "seller": "catastrophicreations.com"
+  },
+  {
+    "id": "cat-turntable",
+    "matchup": 25,
+    "group": "animals",
+    "category": "반려동물",
+    "name": "고양이가 발톱으로 돌리는 DJ 턴테이블",
+    "story": "발톱을 가는 골판지 판이 고양이 발을 따라 돌아가. 옆의 톤암까지 움직이는 모형이야.",
+    "en": {
+      "name": "A DJ turntable for scratching cats",
+      "story": "The cardboard record spins when a cat paws it, and the turntable even has a movable tonearm.",
+      "category": "Pets"
+    },
+    "price": 34,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "골판지 1세트",
+      "en": "One cardboard deck"
+    },
+    "photo": "/auction/products/cat-turntable.jpg",
+    "photoSource": "https://www.suck.uk.com/binary_data/110411_cat-deck-square-grey.jpg",
+    "source": "https://www.suck.uk.com/products/catscratch/",
+    "seller": "suck.uk.com"
+  },
+  {
+    "id": "yodelling-pickle",
+    "matchup": 25,
+    "group": "play",
+    "category": "소리",
+    "name": "요들송을 부르는 전자 피클",
+    "story": "초록 피클 옆면에 난 버튼을 누르면 전자 요들송이 나와.",
+    "en": {
+      "name": "A pickle that yodels",
+      "story": "Press the button on the side of the green plastic pickle to hear it yodel.",
+      "category": "Sound toys"
+    },
+    "price": 15,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/yodelling-pickle.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/1365/2497/files/yodelling-pickle.jpg?v=1762361236",
+    "source": "https://mcphee.com/products/yodelling-pickle?variant=24763893763&currency=USD&country=US",
+    "seller": "mcphee.com"
+  },
+  {
+    "id": "edge-piece-puzzle",
+    "matchup": 26,
+    "group": "play",
+    "category": "장난감",
+    "name": "테두리 조각만 279개인 500조각 퍼즐",
+    "story": "500조각 가운데 테두리가 279개야. 보통처럼 테두리부터 맞추려고 하면 그게 퍼즐의 절반을 넘어.",
+    "en": {
+      "name": "A jigsaw with 279 edge pieces",
+      "story": "Starting with the edges means sorting more than half the puzzle. Of the 500 pieces, 279 have an edge.",
+      "category": "Toys"
+    },
+    "price": 34.99,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/edge-piece-puzzle.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0910/8029/4710/files/YTCH_2026-11_MIS_01-v2.jpg?v=1795235953",
+    "source": "https://yetch.store/products/edge-piece-puzzle-mischief-on-the-mountain?variant=68184729649462&currency=USD&country=US",
+    "seller": "yetch.store"
+  },
+  {
+    "id": "no-umm",
+    "matchup": 26,
+    "group": "play",
+    "category": "게임",
+    "name": "‘음…’이라고 말하면 걸리는 보드게임",
+    "story": "카드의 단어를 설명하다가 ‘음…’ 같은 추임새를 내면 걸려. 진행할수록 말하기 규칙이 추가돼.",
+    "en": {
+      "name": "A game where you can’t say “umm”",
+      "story": "Players describe words while avoiding fillers such as “umm.” More speech rules are added as the game goes on.",
+      "category": "Games"
+    },
+    "price": 24.99,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "기본판",
+      "en": "Base game"
+    },
+    "photo": "/auction/products/no-umm.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0525/4565/0856/files/YCSU_DTC.png?v=1789554311",
+    "source": "https://www.bigpotato.com/products/you-cant-say-umm?variant=57214056104317&currency=USD&country=US",
+    "seller": "bigpotato.com"
+  },
+  {
+    "id": "floating-planter",
+    "matchup": 27,
+    "group": "home",
+    "category": "조명·가구",
+    "name": "화분째 공중에 떠서 돌아가는 화초 받침",
+    "story": "자석 받침이 화분을 공중에 띄워서 천천히 돌게 해. 화분과 받침이 한 세트이고 식물은 별도야.",
+    "en": {
+      "name": "A planter that floats and spins",
+      "story": "A magnetic base suspends the spinning planter above it. The set includes the pot and base, with the plant sold separately.",
+      "category": "Lighting & furniture"
+    },
+    "price": 299,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "검은색",
+      "en": "Black"
+    },
+    "photo": "/auction/products/floating-planter.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/1274/1065/products/Levitating_planter_Lyfe_by_Flyte_available_in_US_2-01.jpg?v=1677575910",
+    "source": "https://flyte.se/products/lyfe-levitating-planter?variant=39343713288295&currency=USD&country=US",
+    "seller": "flyte.se"
+  },
+  {
+    "id": "scissor-lamp",
+    "matchup": 27,
+    "group": "home",
+    "category": "가구",
+    "name": "가위를 벌리면 불이 켜지는 책상 램프",
+    "story": "나무와 스테인리스로 만든 가위 조명이야. 날을 벌리면 불이 들어오고 닫으면 꺼져.",
+    "en": {
+      "name": "Giant scissors that turn on a light",
+      "story": "Open the wooden and stainless steel scissors to switch the desk light on. Close the blades to switch it off.",
+      "category": "Furniture"
+    },
+    "price": 375,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/scissor-lamp.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0910/8029/4710/files/260716_Scissor_Lamp_WebsiteHero--2_960x1280_a3b64e06-b230-4601-8998-fd11b10634f9.jpg?v=1787706931",
+    "source": "https://yetch.store/products/scissor-lamp?variant=54427027669302&currency=USD&country=US",
+    "seller": "yetch.store"
+  },
+  {
+    "id": "endless-yodel-card",
+    "matchup": 28,
+    "group": "play",
+    "category": "선물",
+    "name": "요들송이 계속 나오는 축하 카드",
+    "story": "카드를 열어 노래가 시작되면 닫아도 멈추지 않아. 배터리가 닳을 때까지 축하 요들송이 이어져.",
+    "en": {
+      "name": "A greeting card that won’t stop yodelling",
+      "story": "Opening the card starts a congratulatory yodel that keeps going after the card is shut, until its battery runs down.",
+      "category": "Gifts"
+    },
+    "price": 12.99,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/endless-yodel-card.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0847/7862/files/Congrats-Yodel.png?v=1782852724",
+    "source": "https://jokergreeting.com/products/endless-yodel-congrats-with-glitter?variant=53165950468463&currency=USD&country=US",
+    "seller": "jokergreeting.com"
+  },
+  {
+    "id": "monkey-sound-button",
+    "matchup": 28,
+    "group": "play",
+    "category": "소리",
+    "name": "비상용 원숭이 소리 발생기",
+    "story": "갑자기 원숭이 울음소리가 필요할 때 버튼을 누르는 휴대용 소리 장난감이야.",
+    "en": {
+      "name": "An emergency monkey-sound machine",
+      "story": "The handheld noisemaker puts monkey calls on demand, for whatever might qualify as a monkey emergency.",
+      "category": "Sound toys"
+    },
+    "price": 13.75,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/monkey-sound-button.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/1365/2497/files/emergency-monkey.jpg?v=1690996980",
+    "source": "https://mcphee.com/products/emergency-monkey-sounds?variant=40566052716617&currency=USD&country=US",
+    "seller": "mcphee.com"
+  },
+  {
+    "id": "chicken-hotdog",
+    "matchup": 29,
+    "group": "play",
+    "category": "게임",
+    "name": "고무 닭과 핫도그를 던져 세우는 게임",
+    "story": "닭과 핫도그 장난감을 손에 들고 카드에 나온 던지기 묘기에 도전해.",
+    "en": {
+      "name": "A game of flipping chickens and hot dogs",
+      "story": "Teams flip chicken and hot dog toys to try the challenges printed on the cards.",
+      "category": "Games"
+    },
+    "price": 21.99,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "기본판",
+      "en": "Base game"
+    },
+    "photo": "/auction/products/chicken-hotdog.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0525/4565/0856/files/Heading_-_2026-09-09T121443.678.png?v=1788952497",
+    "source": "https://www.bigpotato.com/products/chicken-vs-hotdog?variant=57214085497213&currency=USD&country=US",
+    "seller": "bigpotato.com"
+  },
+  {
+    "id": "throw-burrito",
+    "matchup": 29,
+    "group": "play",
+    "category": "장난감",
+    "name": "폭신한 부리토를 서로 던지는 피구 카드게임",
+    "story": "카드로 점수를 모으다가 말랑한 부리토를 상대에게 던지는 순간이 찾아오는 게임이야.",
+    "en": {
+      "name": "A dodgeball game played with burritos",
+      "story": "Players collect cards for points until a battle sends the soft burritos flying across the room.",
+      "category": "Toys"
+    },
+    "price": 19.99,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "영어판",
+      "en": "English edition"
+    },
+    "photo": "/auction/products/throw-burrito.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0345/9180/1483/files/01TTB-COREAngled.png?v=1741121608",
+    "source": "https://explodingkittens.com/products/throw-throw-burrito-original-edition?variant=40147523469451&currency=USD&country=US",
+    "seller": "explodingkittens.com"
+  },
+  {
+    "id": "pacman-instrument",
+    "matchup": 30,
+    "group": "play",
+    "category": "소리",
+    "name": "손으로 입을 벌려 연주하는 팩맨 전자악기",
+    "story": "팩맨 얼굴이 달린 오타마톤이야. 음을 짚으면서 얼굴을 눌러 입을 열면 소리가 달라져.",
+    "en": {
+      "name": "A Pac-Man instrument with a squeezeable mouth",
+      "story": "Slide your finger along the Otamatone’s stem to find a note. Squeezing Pac-Man’s mouth changes its sound.",
+      "category": "Sound toys"
+    },
+    "price": 49.99,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/pacman-instrument.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0741/2319/files/Otamatone_Regular_PAC-MAN_PAC-MAN_01.jpg?v=1767738937",
+    "source": "https://www.hamee.com/products/otamatone-pac-man?variant=47750775668984&currency=USD&country=US",
+    "seller": "hamee.com"
+  },
+  {
+    "id": "opera-corn",
+    "matchup": 30,
+    "group": "play",
+    "category": "소리",
+    "name": "오페라를 부르는 옥수수",
+    "story": "버튼을 누르면 옥수수가 다섯 가지 오페라 소리 중 하나를 들려줘.",
+    "en": {
+      "name": "An ear of corn that sings opera",
+      "story": "Press the corn’s button for one of five operatic sounds.",
+      "category": "Sound toys"
+    },
+    "price": 15,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/opera-corn.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/1365/2497/files/opera-corn.jpg?v=1737407124",
+    "source": "https://mcphee.com/products/opera-corn?variant=42015606964297&currency=USD&country=US",
+    "seller": "mcphee.com"
+  },
+  {
+    "id": "phage-plush",
+    "matchup": 31,
+    "group": "play",
+    "category": "장난감",
+    "name": "세균을 감염시키는 바이러스 봉제 인형",
+    "story": "세균을 감염시키는 바이러스인 박테리오파지의 머리와 다리 모양을 푹신한 인형으로 옮겼어.",
+    "en": {
+      "name": "A cuddly virus that infects bacteria",
+      "story": "A bacteriophage is a virus that infects bacteria. This one has its distinctive head and legs in plush form.",
+      "category": "Toys"
+    },
+    "price": 44.9,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/phage-plush.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0254/0516/1520/files/01_Bacteriophage_Plushie_Front_a37b9488-316e-4a19-a62a-196ad036f3a7.jpg?v=1750078324",
+    "source": "https://shop-us.kurzgesagt.org/products/bacteriophage-plushie?variant=40580777312304&currency=USD&country=US",
+    "seller": "shop-us.kurzgesagt.org"
+  },
+  {
+    "id": "sponge-brain",
+    "matchup": 31,
+    "group": "home",
+    "category": "주방",
+    "name": "수세미가 뇌가 되는 수세미 거치대",
+    "story": "사람 머리처럼 생긴 거치대야. 윗부분에 설거지 수세미를 넣으면 뇌가 들어간 얼굴이 돼.",
+    "en": {
+      "name": "A sponge holder with a removable brain",
+      "story": "A dish sponge fits into the top of the head and completes the face as its removable brain.",
+      "category": "Kitchen"
+    },
+    "price": 14.99,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/sponge-brain.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/2653/1666/products/Peleg-Brain-Drain_18_3206ce09-06d8-49cb-b27a-312f01aaa9ec.jpg?v=1642687296",
+    "source": "https://www.peleg-design.com/products/brain-drain?variant=39813398134827&currency=USD&country=US",
+    "seller": "peleg-design.com"
+  },
+  {
+    "id": "shakespeare-insults",
+    "matchup": 32,
+    "group": "home",
+    "category": "주방",
+    "name": "셰익스피어 작품 속 욕설을 모은 행주",
+    "story": "설거지 뒤 그릇을 닦으면서 셰익스피어 작품 속 모욕적인 표현을 읽을 수 있는 행주야.",
+    "en": {
+      "name": "A tea towel of Shakespearean insults",
+      "story": "Dry the dishes while reading an assortment of insults drawn from Shakespeare’s works.",
+      "category": "Kitchen"
+    },
+    "price": 14.95,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/shakespeare-insults.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/2256/1635/files/ShakespeareanInsults_towel-5897.jpg?v=1715097026",
+    "source": "https://philosophersguild.com/products/shakespearean-insults-towel?variant=44933395906787&currency=USD&country=US",
+    "seller": "philosophersguild.com"
+  },
+  {
+    "id": "dumpster-fire",
+    "matchup": 32,
+    "group": "play",
+    "category": "문구",
+    "name": "불타는 쓰레기통 모양 펜꽂이",
+    "story": "미니 쓰레기통 안의 불꽃이 보이도록 만들었어. 책상 위에 놓고 펜을 꽂아 두는 용도야.",
+    "en": {
+      "name": "A dumpster fire for your desk",
+      "story": "This miniature dumpster fire earns a place on a desk by holding pens and other small supplies.",
+      "category": "Stationery"
+    },
+    "price": 13.5,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/dumpster-fire.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0265/8936/4279/files/Desk-Dumpster-NoPencil.jpg?v=1793719696",
+    "source": "https://www.genuinefred.com/products/desk-dumpster?variant=37931865047232&currency=USD&country=US",
+    "seller": "genuinefred.com"
+  },
+  {
+    "id": "chick-jungle-gym",
+    "matchup": 33,
+    "group": "animals",
+    "category": "반려동물",
+    "name": "병아리가 올라타는 정글짐",
+    "story": "병아리가 올라가고 뛰어내리고 앉아서 쉴 수 있는 놀이터야. 직접 조립하는 소형 키트 가격이야.",
+    "en": {
+      "name": "A jungle gym for baby chicks",
+      "story": "The small DIY playground gives chicks places to hop, perch and rest. It arrives as a kit.",
+      "category": "Pets"
+    },
+    "price": 9.99,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "소형 조립 키트",
+      "en": "Small unfinished kit"
+    },
+    "photo": "/auction/products/chick-jungle-gym.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0601/9550/4282/products/93643142.jpg?v=1738163594",
+    "source": "https://www.mypetchicken.com/products/chick-jungle-gym-kit?variant=42746022658202&currency=USD&country=US",
+    "seller": "mypetchicken.com"
+  },
+  {
+    "id": "pet-golf-cover",
+    "matchup": 33,
+    "group": "animals",
+    "category": "반려동물",
+    "name": "우리 집 반려동물 얼굴 모양 골프채 커버",
+    "story": "반려동물 사진을 보내면 털색과 얼굴 생김새를 참고해 골프채 헤드커버를 손으로 만들어 줘.",
+    "en": {
+      "name": "Your pet’s head as a golf club cover",
+      "story": "Send photos of your pet and the maker recreates its face as a custom golf club headcover.",
+      "category": "Pets"
+    },
+    "price": 249.99,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/pet-golf-cover.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0528/6176/3740/files/golfheadcoverhero.png?v=1795111157",
+    "source": "https://cuddleclones.com/products/custom-golf-headcovers?variant=40112143597724&currency=USD&country=US",
+    "seller": "cuddleclones.com"
+  },
+  {
+    "id": "egg-apron",
+    "matchup": 34,
+    "group": "wearables",
+    "category": "입는 물건",
+    "name": "달걀 14개를 하나씩 넣는 앞치마",
+    "story": "닭장에서 달걀을 모을 때 두 손을 비워 둘 수 있어. 달걀끼리 부딪히지 않도록 칸을 따로 냈어.",
+    "en": {
+      "name": "An apron with 14 individual egg pockets",
+      "story": "Fourteen separate pockets let a keeper collect eggs hands-free without piling them on top of one another.",
+      "category": "Wearables"
+    },
+    "price": 29.99,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "성인용",
+      "en": "Adult"
+    },
+    "photo": "/auction/products/egg-apron.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0601/9550/4282/files/Black-Denim-Egg-Apron-with-Chicken-Print-Pockets-14-Pockets-Hand-Sewn.jpg?v=1792071982",
+    "source": "https://www.mypetchicken.com/products/black-denim-egg-apron-with-chicken-print-pockets-14-pockets-hand-sewn?variant=67689671164269&currency=USD&country=US",
+    "seller": "mypetchicken.com"
+  },
+  {
+    "id": "screwdriver-ring",
+    "matchup": 34,
+    "group": "wearables",
+    "category": "공구",
+    "name": "나사를 돌릴 수 있는 반지",
+    "story": "손가락에 끼는 장신구를 실제 드라이버로 쓸 수 있게 만들었어. 미국 5호 옵션을 기준으로 했어.",
+    "en": {
+      "name": "A ring that turns screws",
+      "story": "The ring doubles as a working screwdriver. This price is for US ring size 5.",
+      "category": "Tools"
+    },
+    "price": 64.99,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "미국 5호",
+      "en": "US size 5"
+    },
+    "photo": "/auction/products/screwdriver-ring.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0910/8029/4710/files/Screwdriver_ring_thumbnail_13731940-45cc-445f-937d-b4b4906d2794.jpg?v=1750233462",
+    "source": "https://yetch.store/products/screwdriver-ring?variant=51583751553334&currency=USD&country=US",
+    "seller": "yetch.store"
+  },
+  {
+    "id": "chicken-saddle",
+    "matchup": 35,
+    "group": "animals",
+    "category": "반려동물",
+    "name": "닭의 등 깃털을 보호하는 안장",
+    "story": "등을 쪼이거나 깃털이 빠지는 닭을 보호하는 덧옷이야. 면 플란넬 안감을 댄 작은 사이즈야.",
+    "en": {
+      "name": "A protective saddle for a chicken",
+      "story": "Also called a hen apron, the flannel-lined saddle helps protect a chicken’s back feathers. This is the small size.",
+      "category": "Pets"
+    },
+    "price": 14.99,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "소형",
+      "en": "Small"
+    },
+    "photo": "/auction/products/chicken-saddle.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0601/9550/4282/files/94640613.1679420523620.jpg?v=1735938726",
+    "source": "https://www.mypetchicken.com/products/chicken-saddle?variant=45154093531290&currency=USD&country=US",
+    "seller": "mypetchicken.com"
+  },
+  {
+    "id": "mackerel-slippers",
+    "matchup": 35,
+    "group": "wearables",
+    "category": "패션",
+    "name": "고등어 한 쌍을 발에 신는 슬리퍼",
+    "story": "은빛 고등어 두 마리를 신는 슬리퍼야. 한 마리가 한 짝이야.",
+    "en": {
+      "name": "A pair of mackerel for your feet",
+      "story": "Each silver mackerel is a slip-on shoe. The listing covers both fish.",
+      "category": "Accessories"
+    },
+    "price": 25.99,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "미국 남성 5–6 / 여성 7–8",
+      "en": "US men’s 5–6 / women’s 7–8"
+    },
+    "photo": "/auction/products/mackerel-slippers.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0020/1755/8579/files/30._Coddies218504-min.jpg?v=1765985988",
+    "source": "https://coddies.com/products/silver-mackerel-flops?variant=49908390035670&currency=USD&country=US",
+    "seller": "coddies.com"
+  },
+  {
+    "id": "gummy-python",
+    "matchup": 36,
+    "group": "food",
+    "category": "먹거리",
+    "name": "체리와 블루라즈베리 맛 11kg짜리 비단뱀 젤리",
+    "story": "체리와 블루라즈베리 두 맛을 넣었어. 한 마리 무게가 25파운드, 약 11.3kg이야.",
+    "en": {
+      "name": "A 25-pound gummy python",
+      "story": "One cherry and blue raspberry gummy snake weighs 25 pounds, about 11.3 kilograms.",
+      "category": "Food & drink"
+    },
+    "price": 149.99,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "25파운드 · 체리와 블루라즈베리",
+      "en": "25 lb, cherry and blue raspberry"
+    },
+    "photo": "/auction/products/gummy-python.jpg",
+    "photoSource": "https://giantgummybears.com/images/products/display/2100_partyPython_cherry_blueRaspberry.jpg",
+    "source": "https://giantgummybears.com/giant-25lb-party-python-cherry-blue-raspberry.aspx",
+    "seller": "giantgummybears.com"
+  },
+  {
+    "id": "megalodon-tooth",
+    "matchup": 36,
+    "group": "specimens",
+    "category": "표본",
+    "name": "메갈로돈 이빨 화석 한 개",
+    "story": "멸종한 거대 상어의 이빨 화석 한 점이야. 판매자가 잰 가장 긴 변은 약 7.9cm야.",
+    "en": {
+      "name": "One fossilized megalodon tooth",
+      "story": "This complete fossil tooth belonged to an extinct giant shark. The seller measures its longest edge at 3.096 inches.",
+      "category": "Specimens"
+    },
+    "price": 229,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/megalodon-tooth.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0709/1715/files/30960MEGTN260918-MAIN-057.jpg?v=1792165889",
+    "source": "https://shop.minimuseum.com/products/megalodon-tooth-3-096-natural?variant=56459584307572&currency=USD&country=US",
+    "seller": "shop.minimuseum.com"
+  },
+  {
+    "id": "inflatable-turkey",
+    "matchup": 37,
+    "group": "play",
+    "category": "장난감",
+    "name": "입으로 바람을 넣는 통칠면조 구이",
+    "story": "먹음직스럽게 구운 칠면조 모양으로 부풀리는 모형이야. 공기를 빼면 다시 보관할 수 있어.",
+    "en": {
+      "name": "An inflatable roast turkey",
+      "story": "The centrepiece looks oven-roasted, but air gives this turkey its shape. Deflate it after dinner.",
+      "category": "Toys"
+    },
+    "price": 16.25,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/inflatable-turkey.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/1365/2497/products/inflatable-turkey.jpg?v=1665807399",
+    "source": "https://mcphee.com/products/inflatable-turkey?variant=24763948291&currency=USD&country=US",
+    "seller": "mcphee.com"
+  },
+  {
+    "id": "chicken-chocolate",
+    "matchup": 37,
+    "group": "food",
+    "category": "먹거리",
+    "name": "닭다리 튀김처럼 생긴 초콜릿 과자",
+    "story": "튀김옷을 입힌 닭다리처럼 만든 초콜릿 과자야. 포장까지 치킨 메뉴처럼 꾸몄어.",
+    "en": {
+      "name": "Chocolate disguised as fried chicken",
+      "story": "This chocolate treat takes the shape of a breaded drumstick and comes in fried-chicken-style packaging.",
+      "category": "Food & drink"
+    },
+    "price": 6.99,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/chicken-chocolate.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0828/9543/8110/files/MisketsChocolateChicken_8d0d8e23-e2c5-4d20-b306-58dc10be0088.webp?v=1794265413",
+    "source": "https://itsugar.com/products/miskets-chicken-drumstick?variant=60936234696990&currency=USD&country=US",
+    "seller": "itsugar.com"
+  },
+  {
+    "id": "lobster-perfume",
+    "matchup": 38,
+    "group": "food",
+    "category": "향기",
+    "name": "바닷가재 냄새 휴대용 향수",
+    "story": "바다와 바닷가재 냄새를 재현한 데메테르 향수야. 휴대용 미니 스프레이 한 개 기준이야.",
+    "en": {
+      "name": "Lobster perfume for your purse",
+      "story": "Demeter blends a seaside scent with a lobster note. The price is for its mini purse spray.",
+      "category": "Fragrance"
+    },
+    "price": 9,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/lobster-perfume.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0709/3449/5507/files/Lobster-MiniPurseSpray-.17oz.jpg?v=1762199935",
+    "source": "https://demeterfragrance.com/products/lobster-mini-purse-spray?variant=44488770617619&currency=USD&country=US",
+    "seller": "demeterfragrance.com"
+  },
+  {
+    "id": "moose-poop-earrings",
+    "matchup": 38,
+    "group": "wearables",
+    "category": "패션",
+    "name": "무스 똥으로 만든 귀걸이 한 쌍",
+    "story": "실제 무스 배설물에 래커를 입혀 단단하게 만든 뒤 귀걸이 고리를 달았어.",
+    "en": {
+      "name": "Earrings made from real moose droppings",
+      "story": "Real moose droppings are lacquered until hard and mounted on earring wires as a pair.",
+      "category": "Accessories"
+    },
+    "price": 7.99,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/moose-poop-earrings.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/1108/2990/files/MooseDroppingEarrings800.png?v=1743519732",
+    "source": "https://mooseville.com/products/moose-dropping-moose-poop-earrings?variant=44890129432737&currency=USD&country=US",
+    "seller": "mooseville.com"
+  },
+  {
+    "id": "car-paint",
+    "matchup": 39,
+    "group": "specimens",
+    "category": "표본",
+    "name": "자동차 공장 페인트가 층층이 굳은 덩어리",
+    "story": "자동차 공장에서 덧칠한 페인트가 굳어 생긴 덩어리야. 잘라서 연마하면 서로 다른 색이 지층처럼 보여.",
+    "en": {
+      "name": "A polished chunk of car factory paint",
+      "story": "Built-up layers of automotive paint harden together. Cutting and polishing the material exposes stripes from different coats.",
+      "category": "Specimens"
+    },
+    "price": 189,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/car-paint.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0709/1715/files/83235CORV261030-MAIN-009.jpg?v=1796759715",
+    "source": "https://shop.minimuseum.com/products/polished-corvettite-8-323-piece?variant=57287087784308&currency=USD&country=US",
+    "seller": "shop.minimuseum.com"
+  },
+  {
+    "id": "shuttle-tire",
+    "matchup": 39,
+    "group": "specimens",
+    "category": "표본",
+    "name": "우주왕복선 컬럼비아호 앞바퀴 타이어 단면",
+    "story": "컬럼비아 우주왕복선 앞바퀴에 실제로 쓰인 타이어의 단면이야. 길이 약 11.3cm인 조각이야.",
+    "en": {
+      "name": "A slice of a Space Shuttle tire",
+      "story": "This 4.449-inch section comes from a flown nose landing gear tire from Space Shuttle Columbia.",
+      "category": "Specimens"
+    },
+    "price": 229,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/shuttle-tire.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0709/1715/files/44490CST261119-MAIN-032.jpg?v=1795647490",
+    "source": "https://shop.minimuseum.com/products/space-shuttle-columbia-4-449-flown-nose-landing-gear-tire-section?variant=57051069743476&currency=USD&country=US",
+    "seller": "shop.minimuseum.com"
+  },
+  {
+    "id": "titanic-coal",
+    "matchup": 40,
+    "group": "specimens",
+    "category": "표본",
+    "name": "타이타닉호에서 건진 석탄 조각 카드",
+    "story": "타이타닉호 잔해에서 수거한 석탄의 작은 조각을 설명 카드에 넣은 표본이야.",
+    "en": {
+      "name": "Coal recovered from the Titanic",
+      "story": "A display card holds a small fragment of coal recovered from the Titanic wreck site.",
+      "category": "Specimens"
+    },
+    "price": 19,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/titanic-coal.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0709/1715/files/instagram-image-ed78a478-8e6c-415a-83cd-c81938f60e43.jpg?v=1789574416",
+    "source": "https://shop.minimuseum.com/products/titanic-coal-display-card?variant=53456788947316&currency=USD&country=US",
+    "seller": "shop.minimuseum.com"
+  },
+  {
+    "id": "fog-globe",
+    "matchup": 40,
+    "group": "home",
+    "category": "생활",
+    "name": "눈 대신 안개가 내려오는 금문교 글로브",
+    "story": "흔들면 눈송이 대신 반짝이는 안개가 금문교 사이로 흘러가. 샌프란시스코의 날씨를 담은 기념품이야.",
+    "en": {
+      "name": "A San Francisco fog globe",
+      "story": "Shake the globe and glittering fog flows around the Golden Gate Bridge, just where snow would fall in a snow globe.",
+      "category": "Home"
+    },
+    "price": 45,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/fog-globe.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0274/6368/0098/products/1_O-SGBR_0.jpg?v=1592177472",
+    "source": "https://shop.famsf.org/products/golden-gate-bridge-fog-globe?variant=31737411469410&currency=USD&country=US",
+    "seller": "shop.famsf.org"
+  },
+  {
+    "id": "earwax-candle-box",
+    "matchup": 41,
+    "group": "play",
+    "category": "선물",
+    "name": "귀지 양초 제조기 그림이 그려진 빈 선물 상자",
+    "story": "겉에는 귀지로 양초를 만드는 기계가 그려져 있어. 실제 상품은 진짜 선물을 숨겨 놓을 빈 상자야.",
+    "en": {
+      "name": "An empty box for an earwax candle maker",
+      "story": "The box advertises a fictional machine that turns earwax into candles. Its empty interior is for the real present.",
+      "category": "Gifts"
+    },
+    "price": 9.99,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/earwax-candle-box.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0326/2657/3448/files/TRIMMED_0030_PP.Hero_Standard_FLIPPED_Earwax.HR.pngcopy.webp?v=1762271211",
+    "source": "https://pranko.com/products/earwax-candle-kit?variant=33328655794312&currency=USD&country=US",
+    "seller": "pranko.com"
+  },
+  {
+    "id": "emergency-underpants",
+    "matchup": 41,
+    "group": "wearables",
+    "category": "패션",
+    "name": "작은 깡통에 든 비상용 팬티",
+    "story": "주머니에 넣을 만한 작은 통 안에 남녀 공용 일회용 속옷 한 장을 접어 넣었어.",
+    "en": {
+      "name": "Emergency underpants in a tin",
+      "story": "A pocket-sized tin holds one folded pair of disposable unisex underwear.",
+      "category": "Accessories"
+    },
+    "price": 6.95,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/emergency-underpants.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/1365/2497/products/uh_oh_emergency_underwear.jpg?v=1665807413",
+    "source": "https://mcphee.com/products/uh-oh-emergency-underpants?variant=24763986691&currency=USD&country=US",
+    "seller": "mcphee.com"
+  },
+  {
+    "id": "useless-box",
+    "matchup": 42,
+    "group": "play",
+    "category": "장난감",
+    "name": "켜면 팔이 나와 자기 스위치를 끄는 상자",
+    "story": "스위치를 켜면 나무 상자 속에서 팔이 나와 바로 그 스위치를 다시 내려.",
+    "en": {
+      "name": "A box that turns itself off",
+      "story": "Flip the switch on and an arm pops out of the wooden box to switch it off again.",
+      "category": "Toys"
+    },
+    "price": 18,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/useless-box.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0804/2630/3793/files/61TBPByCPSL._AC_SL1200.jpg?v=1713171568",
+    "source": "https://www.ttpen.com/products/useless-box-turns-itself-off-in-wooden-storage-box?variant=48846873297201&currency=USD&country=US",
+    "seller": "ttpen.com"
+  },
+  {
+    "id": "vanishing-board",
+    "matchup": 42,
+    "group": "play",
+    "category": "문구",
+    "name": "물로 그리면 그림이 저절로 사라지는 화판",
+    "story": "물로 그림을 그리는 화판이야. 물이 마르면서 그림도 차츰 사라져 다시 쓸 수 있어.",
+    "en": {
+      "name": "A board that erases your paintings",
+      "story": "Paint with water and the picture gradually disappears as the surface dries, leaving it ready for another drawing.",
+      "category": "Stationery"
+    },
+    "price": 39.95,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/vanishing-board.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0494/7997/5062/files/OBB_Hero.jpg?v=1768077778",
+    "source": "https://www.buddhaboard.com/products/original-buddha-board?variant=36438501982358&currency=USD&country=US",
+    "seller": "buddhaboard.com"
+  },
+  {
+    "id": "dehydrated-water",
+    "matchup": 43,
+    "group": "play",
+    "category": "선물",
+    "name": "물만 부으면 된다는 ‘말린 물’ 장난 상품",
+    "story": "‘물만 넣으면 된다’는 농담을 실제 포장에 담아 파는 상품이야. 한 캔 기준이야.",
+    "en": {
+      "name": "A can of dehydrated water",
+      "story": "The gag is the instruction to add water to make water. The listing is for one novelty can.",
+      "category": "Gifts"
+    },
+    "price": 10,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "한 캔",
+      "en": "One can"
+    },
+    "photo": "/auction/products/dehydrated-water.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0720/6269/7730/files/dehydratedwater__1.jpg?v=1731754985",
+    "source": "https://edietshop.com/products/dehydrated-water?variant=45591255515394&currency=USD&country=US",
+    "seller": "edietshop.com"
+  },
+  {
+    "id": "candy-hot-pot",
+    "matchup": 43,
+    "group": "food",
+    "category": "먹거리",
+    "name": "훠궈처럼 차려 먹는 사탕 키트",
+    "story": "작은 훠궈 냄비와 재료처럼 보이게 꾸민 사탕 키트야. 간식을 골라 담는 재미가 있어.",
+    "en": {
+      "name": "A miniature candy hot pot",
+      "story": "The little sweets imitate hot-pot ingredients, with a miniature pot for assembling the snack.",
+      "category": "Food & drink"
+    },
+    "price": 3.99,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/candy-hot-pot.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0828/9543/8110/files/HotpotCandy_Stacked_Picture_1.png?v=1779915820",
+    "source": "https://itsugar.com/products/candy-hot-pot-kokos?variant=51904343310622&currency=USD&country=US",
+    "seller": "itsugar.com"
+  },
+  {
+    "id": "beer-belly-bag",
+    "matchup": 44,
+    "group": "wearables",
+    "category": "패션",
+    "name": "맥주배를 두르는 허리 가방",
+    "story": "허리에 차면 배가 불룩 나온 것처럼 보여. 털 난 배 디자인의 지퍼를 열면 소지품을 넣을 수 있어.",
+    "en": {
+      "name": "A waist bag that gives you a beer belly",
+      "story": "Strap on the hairy-belly version and unzip the paunch to store your things.",
+      "category": "Accessories"
+    },
+    "price": 29.99,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "털 난 배 무늬",
+      "en": "Hairy Belly"
+    },
+    "photo": "/auction/products/beer-belly-bag.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/1017/2183/files/beer-belly-fanny-pack-funny-dad-bod-waist-bag-hairy-belly-the-best-gift-ever-1256819757.png?v=1788373418",
+    "source": "https://potatoparcel.com/products/beer-belly-fanny-pack-funny-dad-bod-waist-bag?variant=42939063861333&currency=USD&country=US",
+    "seller": "potatoparcel.com"
+  },
+  {
+    "id": "tactical-baby-carrier",
+    "matchup": 44,
+    "group": "wearables",
+    "category": "입는 물건",
+    "name": "전술 장비처럼 몸에 두르는 아기띠",
+    "story": "전술 장비처럼 보이는 끈과 웨빙이 달렸지만 안에 태우는 건 아기야. 갈색 모델 기준이야.",
+    "en": {
+      "name": "A tactical-style baby carrier",
+      "story": "The coyote-brown carrier uses padded straps and tactical-style webbing to carry a baby.",
+      "category": "Wearables"
+    },
+    "price": 179,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "코요테 브라운",
+      "en": "Coyote Brown"
+    },
+    "photo": "/auction/products/tactical-baby-carrier.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/1141/8380/files/Tactical-Baby-Carrier-Left-Three-Quarter-Coyote-Brown.jpg?v=1709165324",
+    "source": "https://tacticalbabygear.com/products/tactical-baby-carrier?variant=39247441133658&currency=USD&country=US",
+    "seller": "tacticalbabygear.com"
+  },
+  {
+    "id": "glowing-celery",
+    "matchup": 45,
+    "group": "play",
+    "category": "장난감",
+    "name": "어두운 데서 빛나는 미니 셀러리 여덟 개",
+    "story": "어두워지면 빛나는 셀러리 모형 여덟 개를 한 봉지에 담았어.",
+    "en": {
+      "name": "Eight tiny pieces of glow-in-the-dark celery",
+      "story": "One bag contains eight miniature celery stalks that glow in the dark.",
+      "category": "Toys"
+    },
+    "price": 8.75,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/glowing-celery.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/1365/2497/files/Itty-Bitty-Celery.jpg?v=1710173818",
+    "source": "https://mcphee.com/products/glow-in-the-dark-itty-bitty-celery-bag-of-8?variant=40956137898057&currency=USD&country=US",
+    "seller": "mcphee.com"
+  },
+  {
+    "id": "garlic-vampire",
+    "matchup": 45,
+    "group": "home",
+    "category": "주방",
+    "name": "마늘을 으깨는 드라큘라 백작",
+    "story": "드라큘라 백작 모양 도구 안에 마늘을 넣고 비틀어 으깨. 흡혈귀에게 맡기기 묘한 일이야.",
+    "en": {
+      "name": "A vampire who crushes garlic",
+      "story": "Load garlic into Count Gracula and twist. Crushing garlic is an unusual job for a vampire.",
+      "category": "Kitchen"
+    },
+    "price": 16.95,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/garlic-vampire.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0888/0266/files/Gracula1_36d6ca15-dfc9-4ea9-952c-0c49aab5b359.webp?v=1699870965",
+    "source": "https://ototodesign.com/products/gracula-garlic-twist-crusher?variant=45772881414&currency=USD&country=US",
+    "seller": "ototodesign.com"
+  },
+  {
+    "id": "runaway-alarm",
+    "matchup": 46,
+    "group": "home",
+    "category": "생활",
+    "name": "알람이 울리면 바퀴로 도망가는 시계",
+    "story": "알람이 울릴 때 바퀴로 달아나서 침대 밖으로 나와 잡게 만들어. 검은색 모델이야.",
+    "en": {
+      "name": "An alarm clock that runs away",
+      "story": "When the alarm goes off, the black Clocky can roll away, making you get out of bed to catch it.",
+      "category": "Home"
+    },
+    "price": 31.99,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "검은색",
+      "en": "Black"
+    },
+    "photo": "/auction/products/runaway-alarm.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0555/7529/files/1.png?v=1741902865",
+    "source": "https://clocky.com/products/clocky?variant=13822296588390&currency=USD&country=US",
+    "seller": "clocky.com"
+  },
+  {
+    "id": "racing-feet",
+    "matchup": 46,
+    "group": "play",
+    "category": "장난감",
+    "name": "바퀴가 달린 맨발 경주 장난감 두 개",
+    "story": "맨발 모형의 발바닥마다 바퀴가 달렸어. 뒤로 당겼다 놓으면 두 발끼리 경주할 수 있어.",
+    "en": {
+      "name": "Two disembodied feet that race",
+      "story": "Each bare plastic foot has wheels underneath. Pull both back, release and watch them race.",
+      "category": "Toys"
+    },
+    "price": 11.25,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/racing-feet.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/1365/2497/files/foot-race-M.jpg?v=1757521405",
+    "source": "https://mcphee.com/products/foot-race?variant=54706916622409&currency=USD&country=US",
+    "seller": "mcphee.com"
+  },
+  {
+    "id": "pancake-mask",
+    "matchup": 47,
+    "group": "wearables",
+    "category": "패션",
+    "name": "버터 얹은 팬케이크 얼굴 가면",
+    "story": "버터 한 조각을 얹은 팬케이크 더미 모양의 폼 가면이야.",
+    "en": {
+      "name": "A stack of pancakes you wear on your face",
+      "story": "A pat of butter tops the stack of pancakes on this foam face mask.",
+      "category": "Accessories"
+    },
+    "price": 7.95,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/pancake-mask.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/1365/2497/products/Pancake-mask.jpg?v=1672857350",
+    "source": "https://mcphee.com/products/pancake-mask?variant=40439970103369&currency=USD&country=US",
+    "seller": "mcphee.com"
+  },
+  {
+    "id": "bread-slippers",
+    "matchup": 47,
+    "group": "wearables",
+    "category": "패션",
+    "name": "발에 신는 식빵 한 켤레",
+    "story": "갈색 빵 껍질처럼 구워진 두 덩어리에 발을 하나씩 넣는 실내화야.",
+    "en": {
+      "name": "Bread loaves you can wear as slippers",
+      "story": "Each slipper looks like a browned loaf, with a foot opening where the bread would be sliced.",
+      "category": "Accessories"
+    },
+    "price": 29.99,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "소형",
+      "en": "Small"
+    },
+    "photo": "/auction/products/bread-slippers.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0020/1755/8579/files/Coddies_-Bread-Loafers-Coddies-129822130.jpg?v=1700664454",
+    "source": "https://coddies.com/products/coddies-loafers?variant=46279951548630&currency=USD&country=US",
+    "seller": "coddies.com"
+  },
+  {
+    "id": "salty-trophy",
+    "matchup": 48,
+    "group": "play",
+    "category": "우편",
+    "name": "사소한 일에 발끈한 사람에게 주는 트로피",
+    "story": "영어에서 발끈한 사람을 ‘salty’하다고 하는 데서 나온 상이야. 소금통 뚜껑은 배송 중 쏟아지지 않게 막았어.",
+    "en": {
+      "name": "A salt-shaker trophy for being salty",
+      "story": "A salt shaker crowns this prize for the person acting particularly salty. The cap is plugged for shipping.",
+      "category": "Mail"
+    },
+    "price": 17.99,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/salty-trophy.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0748/6277/products/imageedit_1_7144236609.png?v=1567977639",
+    "source": "https://www.ruindays.com/products/salty-award-trophy?variant=18058463510599&currency=USD&country=US",
+    "seller": "ruindays.com"
+  },
+  {
+    "id": "microwave-dragon",
+    "matchup": 48,
+    "group": "home",
+    "category": "주방",
+    "name": "김을 내뿜는 전자레인지 청소용 용",
+    "story": "전자레인지 안에서 증기를 내뿜는 용 모양 청소 도구야. 수증기로 내부를 닦기 쉽게 해.",
+    "en": {
+      "name": "A dragon that steams the microwave",
+      "story": "This little dragon releases steam in the microwave to help loosen grime before wiping.",
+      "category": "Kitchen"
+    },
+    "price": 19.95,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/microwave-dragon.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0888/0266/files/Dracowave1_2fff9414-0c72-4851-99fc-dce144208d62.webp?v=1732711505",
+    "source": "https://ototodesign.com/products/dracowave-1?variant=40979264110672&currency=USD&country=US",
+    "seller": "ototodesign.com"
+  },
+  {
+    "id": "cat-cult",
+    "matchup": 49,
+    "group": "play",
+    "category": "장난감",
+    "name": "제단에 모인 고양이 비밀 교단 피규어",
+    "story": "로브를 입은 고양이 여섯 마리와 작은 제단, 새 모형이 들어 있는 피규어 세트야.",
+    "en": {
+      "name": "A secret society of cats around an altar",
+      "story": "Six robed cat figures gather around a tiny altar with a miniature bird to complete the scene.",
+      "category": "Toys"
+    },
+    "price": 16.25,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/cat-cult.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/1365/2497/files/Cat-Cult.jpg?v=1730912431",
+    "source": "https://mcphee.com/products/secret-cat-cult?variant=41841870897225&currency=USD&country=US",
+    "seller": "mcphee.com"
+  },
+  {
+    "id": "finger-squirrel",
+    "matchup": 49,
+    "group": "play",
+    "category": "장난감",
+    "name": "손 하나를 다람쥐로 바꾸는 손가락 인형",
+    "story": "네 손가락에 발 네 개를, 남은 손가락에 머리를 끼우면 손 전체가 다람쥐가 돼.",
+    "en": {
+      "name": "Five finger puppets that make one squirrel",
+      "story": "Four paw puppets and one head fit over the five fingers of one hand to assemble a squirrel.",
+      "category": "Toys"
+    },
+    "price": 4.75,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/finger-squirrel.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/1365/2497/products/handisquirrel-Box.jpg?v=1665808093",
+    "source": "https://mcphee.com/products/handisquirrel?variant=37441680206&currency=USD&country=US",
+    "seller": "mcphee.com"
+  },
+  {
+    "id": "blind-wombats",
+    "matchup": 50,
+    "group": "play",
+    "category": "장난감",
+    "name": "눈 감고 탑을 쌓는 웜뱃 게임",
+    "story": "눈을 감고 탑 세 개를 쌓는 동안 숨어 있는 방해꾼이 탑을 무너뜨리려 해.",
+    "en": {
+      "name": "A wombat game played with your eyes shut",
+      "story": "Players try to build three towers with their eyes shut while a secret saboteur tries to undo their work.",
+      "category": "Toys"
+    },
+    "price": 12.99,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "영어판",
+      "en": "English edition"
+    },
+    "photo": "/auction/products/blind-wombats.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0345/9180/1483/files/01WMBT-COREFront_1400.png?v=1760389545",
+    "source": "https://explodingkittens.com/products/hand-to-hand-wombat?variant=41391551283339&currency=USD&country=US",
+    "seller": "explodingkittens.com"
+  },
+  {
+    "id": "fridge-word-game",
+    "matchup": 50,
+    "group": "play",
+    "category": "게임",
+    "name": "냉장고 문에서 하는 단어 게임",
+    "story": "냉장고 문이 게임판이야. 붙여 둔 말을 보면서 주방에 들를 때마다 단어 게임을 이어갈 수 있어.",
+    "en": {
+      "name": "A word game you play on the fridge",
+      "story": "The fridge door becomes the board, so a visit to the kitchen can double as a turn in the word game.",
+      "category": "Games"
+    },
+    "price": 19.99,
+    "priceType": "retail",
+    "checked": "2026-12-09",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/fridge-word-game.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0525/4565/0856/files/FRIDGE_GAME.png?v=1789554526",
+    "source": "https://www.bigpotato.com/products/the-fridge-game?variant=58594574795133&currency=USD&country=US",
+    "seller": "bigpotato.com"
+  }
+]
