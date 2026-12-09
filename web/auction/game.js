@@ -1,13 +1,14 @@
 import { prices, rateNote, referenceRate, watchRate } from './currency.mjs';
 import { copy } from './copy.mjs';
-import { buildDeck } from './deck.mjs';
+import { browserFirstPicks, loadMatchupStats } from './first-picks.mjs';
+import { buildDeck, matchupKey, minimumResponses, upgradeDeck } from './deck.mjs';
 import { sharedPair, shareChallenge } from './challenge.mjs';
 import { browserProgress } from './progress.mjs';
 
 (async()=>{
 'use strict';
 const locale=document.documentElement.lang;
-const response=await fetch('/auction/products.json');
+const [response,stats]=await Promise.all([fetch('/auction/products.json'),loadMatchupStats()]);
 if(!response.ok)throw new Error('Catalog unavailable');
 const lots=await response.json();
 const byId=new Map(lots.map(item=>[item.id,item]));
@@ -19,14 +20,14 @@ const priceSide=ids=>byId.get(ids[0]).price>byId.get(ids[1]).price?0:1;
 const ids=lots.map(lot=>lot.id);
 const countRounds=ids.length/2;
 function fresh(previous,avoid=[]){
- const deck=buildDeck(lots,avoid);
+ const deck=buildDeck(lots,avoid,stats);
  const keepScore=previous?.v===2&&hasScore(previous);
- return {v:2,runId:crypto.randomUUID(),deck,offset:0,pair:deck.slice(0,2),pick:null,answered:keepScore?previous.answered:0,correct:keepScore?previous.correct:0,streak:keepScore?previous.streak:0};
+ return {v:2,schedule:2,runId:crypto.randomUUID(),deck,offset:0,pair:deck.slice(0,2),pick:null,answered:keepScore?previous.answered:0,correct:keepScore?previous.correct:0,streak:keepScore?previous.streak:0};
 }
 function lastRound(s){return s.offset+2===s.deck.length;}
 function draw(s){
  if(lastRound(s)){
-  s.deck=buildDeck(lots,s.pair);
+  s.deck=buildDeck(lots,s.pair,stats);
   s.offset=0;
  }else s.offset+=2;
  s.pair=s.deck.slice(s.offset,s.offset+2);
@@ -60,9 +61,10 @@ if (retiredChallenge.searchParams.has('duel') && !challenge) {
  get('previous-link').textContent=copy[locale].unavailableDuel;
  get('previous-link').hidden=false;
 }
-let normalGame=valid(saved)?saved:fresh(saved);
+let normalGame=valid(saved)?upgradeDeck(saved,lots,stats):fresh(saved);
 let state=challenge ? {pair:challenge,pick:null,answered:0,correct:0,streak:0} : normalGame;
 const tracker=browserProgress();
+const firstPicks=browserFirstPicks();
 save();
 const lang=locale;
 const t=k=>copy[lang][k];
@@ -154,6 +156,7 @@ function makeCard(id,side){
   if(!challenge)save();
   const roundKey=challenge?'duel:'+challenge.slice().sort().join('~'):(state.runId || 'round')+':'+state.answered;
   void tracker?.answer(roundKey);
+  if(cards[0].lot.matchup===cards[1].lot.matchup) void firstPicks?.record(matchupKey(state.pair),state.pair[side]);
   paint();
   get('question').focus({preventScroll:true});
   if(get('heading').getBoundingClientRect().top<0)get('heading').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
@@ -169,6 +172,8 @@ function paint(){
  get('winning-item').hidden=!done;get('winning-item').textContent=done?t('winner')+' · '+winner.name:'';
  const round=normalGame.offset/2+1;
  get('round').textContent=challenge?sharing.round:(lang==='ko'?'라운드 ':'ROUND ')+String(round).padStart(2,'0')+' / '+countRounds;
+ const stage=get('stage');stage.hidden=Boolean(challenge);
+ stage.textContent=(lang==='ko'?['입문','도전','고난도']:['Warm-up','Challenge','Expert'])[round<=5?0:round<=20?1:2];
  const progress=get('round-progress');progress.max=countRounds;progress.value=round;progress.hidden=Boolean(challenge);
  pairBox.classList.toggle('answered',done);
  const finished=!challenge&&lastRound(state);
@@ -203,6 +208,9 @@ function paint(){
    const n=ratio.toLocaleString(lang==='ko'?'ko-KR':'en-US',{maximumFractionDigits:1});
    multiple.textContent=lang==='ko'?'약 '+n+'배 차이':'About '+n+'× the price';
   }
+  const sample=stats[matchupKey(state.pair)], accuracy=get('first-accuracy');
+  accuracy.hidden=!(sample?.responses>=minimumResponses);
+  if(!accuracy.hidden) accuracy.textContent=lang==='ko'?'첫 응답 정답률 '+sample.accuracyPct+'% · '+sample.responses+'회 기준':'First-try accuracy '+sample.accuracyPct+'% · '+sample.responses+' responses';
   paintFx();
   const stories=get('stories-body');stories.replaceChildren();
   for(const {lot} of cards){
@@ -274,7 +282,7 @@ get('share-duel').addEventListener('click',async()=>{
 });
 window.addEventListener('storage',e=>{
  if(e.key!==storeKey||!e.newValue)return;
- try{const s=JSON.parse(e.newValue);if(valid(s)){normalGame=s;if(!challenge){state=s;display();}}}catch{}
+ try{const s=JSON.parse(e.newValue);if(valid(s)){normalGame=upgradeDeck(s,lots,stats);if(!challenge){state=normalGame;display();}}}catch{}
 });
 syncChallengeLinks();translateShell();display();
 const retryRate=watchRate((current,failed)=>{fx=current;rateFailed=failed;paintFx();});

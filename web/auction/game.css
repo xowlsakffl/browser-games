@@ -62,6 +62,8 @@ h1 { font-size: clamp(2rem, 4.2vw, 3.55rem); line-height: 1.11; letter-spacing: 
 }
 .game-bar { display: flex; align-items: center; gap: clamp(10px, 2vw, 24px); min-height: 51px; margin-inline: calc(-1 * var(--stage-pad)); padding: 4px var(--stage-pad); border-radius: 15px 15px 0 0; border-bottom: 1px solid #575769; background: #151621; }
 .round-line { display: flex; align-items: center; gap: 11px; margin-inline-end: auto; }
+.round-caption { display: flex; align-items: baseline; gap: 7px; }
+#stage { color: #d0c9e7; font-size: .75rem; }
 .round { color: #efe887; font: 800 .85rem/1.35 SUIT, system-ui, sans-serif; font-variant-numeric: tabular-nums; letter-spacing: .035em; white-space: nowrap; }
 #round-progress { width: clamp(40px, 7vw, 90px); height: 6px; appearance: none; border: 0; background: #434254; border-radius: 0; color: #efe887; }
 #round-progress::-webkit-progress-bar { background: #434254; }
@@ -303,6 +305,8 @@ section.archive-guide { margin-top: 26px; }
   .auction-stage { --stage-pad: 10px; --shot-height: clamp(121px,37vw,198px); margin: 12px -5px 3px; border-radius: 12px; }
   .game-bar { gap: 8px; min-height: 40px; border-radius: 10px 10px 0 0; }
   .round-line { gap: 5px; }
+  .round-caption { flex-direction: column; gap: 0; }
+  #stage { font-size: .64rem; }
   .round { font-size: .7rem; }
   #round-progress { width: 24px; height: 4px; }
   .stats { gap: 8px; }

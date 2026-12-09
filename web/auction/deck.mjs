@@ -1,39 +1,83 @@
-function shuffle(values) {
-  for (let i = values.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [values[i], values[j]] = [values[j], values[i]];
+// These tiers estimate how readily the pricier item can be recognized from its card.
+const tiers = [
+  [32,44,50,7,11,15,16,23,24,28,30,36,46],
+  [2,6,9,13,14,17,19,21,22,31,34,35,37,40],
+  [1,3,8,10,12,18,20,26,33,41,43,48,49],
+  [4,5,25,27,29,38,39,42,45,47]
+];
+const priors = new Map(tiers.flatMap((ids, i) => ids.map(id => [id, [.85,.68,.52,.36][i]])));
+export const minimumResponses = 30;
+const openers = [32,44,50,24];
+const surprises = [1,3,5];
+
+function shuffle(list) {
+  for (let i=list.length-1; i>0; i--) {
+    const j=Math.floor(Math.random()*(i+1));
+    [list[i],list[j]]=[list[j],list[i]];
   }
-  return values;
+  return list;
 }
 
-// Give each stretch of play a higher-priced listing while varying its position.
-function mixRounds(pairs) {
-  const highlights = [], others = [];
-  for (const pair of shuffle(pairs)) {
-    (pair.some(p => p.price >= 150) ? highlights : others).push(pair);
-  }
-  if (!highlights.length) return others;
-  return highlights.flatMap((highlight, i) => {
-    const start = Math.floor(i * others.length / highlights.length);
-    const end = Math.floor((i + 1) * others.length / highlights.length);
-    return shuffle([highlight, ...others.slice(start, end)]);
-  });
+export function matchupKey(ids) {
+  return [...ids].sort().join('~');
 }
 
-export function buildDeck(products, previousPair = []) {
-  const byMatchup = new Map();
-  for (const product of products) {
-    if (!byMatchup.has(product.matchup)) byMatchup.set(product.matchup, []);
-    byMatchup.get(product.matchup).push(product);
+export function expectedAccuracy(number, stats) {
+  const prior=priors.get(number);
+  if (prior===undefined) throw new Error('Missing difficulty for matchup '+number);
+  if (!stats || !Number.isSafeInteger(stats.responses) || stats.responses<minimumResponses ||
+      !Number.isSafeInteger(stats.correct) || stats.correct<0 || stats.correct>stats.responses) return prior;
+  return (stats.correct+20*prior)/(stats.responses+20);
+}
+
+export function buildDeck(products, previousPair=[], stats={}) {
+  const groups=new Map();
+  for (const item of products) {
+    if (!groups.has(item.matchup)) groups.set(item.matchup,[]);
+    groups.get(item.matchup).push(item);
   }
-  const pairs = [...byMatchup.entries()].sort(([a], [b]) => a - b).map(([, pair]) => {
-    if (pair.length !== 2 || pair[0].price === pair[1].price) throw new Error('Invalid product matchup');
-    return shuffle(pair);
-  });
-  const deck = previousPair.length ? mixRounds(pairs) : [...pairs.slice(0, 5), ...mixRounds(pairs.slice(5))];
-  if (previousPair.length) {
-    const index = deck.findIndex(pair => pair.every(item => !previousPair.includes(item.id)));
-    if (index > 0) [deck[0], deck[index]] = [deck[index], deck[0]];
+  const pool=[];
+  for (const [number,items] of groups) {
+    if (items.length!==2 || items[0].price===items[1].price) throw new Error('Invalid matchup '+number);
+    const ids=shuffle(items.map(p=>p.id));
+    const score=expectedAccuracy(number,stats[matchupKey(ids)]) + (Math.random()-.5)*.10;
+    pool.push({number,ids,score,high:items.some(p=>p.price>=150)});
   }
-  return deck.flat().map(item => item.id);
+  pool.sort((a,b)=>b.score-a.score);
+  function take(number) {
+    const index=pool.findIndex(p=>p.number===number);
+    if (index<0) throw new Error('Missing matchup '+number);
+    return pool.splice(index,1)[0];
+  }
+  const starts=previousPair.length ? shuffle([...openers]) : openers;
+  const first=take(starts.find(n=>pool.find(p=>p.number===n).ids.every(id=>!previousPair.includes(id))));
+  const twist=take(previousPair.length ? shuffle([...surprises])[0] : surprises[0]);
+  const opening=[first,...pool.splice(0,3)];
+  opening.splice(1+Math.floor(Math.random()*2),0,twist);
+
+  // Save three approachable matchups for the longer final stage.
+  const breathers=pool.filter(p=>!p.high).slice(0,3).map(p=>take(p.number));
+  // Spread the expensive objects across the nine remaining five-round blocks.
+  const high=pool.filter(p=>p.high);
+  const anchors=Array.from({length:9},(_,i)=>take(high[Math.floor((i+.5)*high.length/9)].number));
+  const rounds=[...opening];
+  for(let block=0; block<9; block++){
+    const rest=block===3 || block===5 || block===7 ? breathers.shift() : null;
+    const group=pool.splice(0,rest?3:4);
+    if(rest) group.push(rest);
+    shuffle(group);
+    group.splice(1+Math.floor(Math.random()*3),0,anchors[block]);
+    rounds.push(...group);
+  }
+  if(rounds.length!==50 || pool.length) throw new Error('Incomplete difficulty schedule');
+  return rounds.flatMap(p=>p.ids);
+}
+
+// Keep the visible round and completed choices when an older saved run is upgraded.
+export function upgradeDeck(state, products, stats) {
+  if(state.schedule===2) return state;
+  const keep=state.offset===0 && state.pick===null ? [] : state.deck.slice(0,state.offset+2);
+  const used=new Set(keep);
+  const deck=[...keep,...buildDeck(products,[],stats).filter(id=>!used.has(id))];
+  return {...state,schedule:2,deck,pair:deck.slice(state.offset,state.offset+2)};
 }

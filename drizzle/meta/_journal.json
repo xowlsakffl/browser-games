@@ -15,6 +15,13 @@
       "when": 1796289103547,
       "tag": "0001_auction_progress",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1796796608626,
+      "tag": "0002_matchup_first_picks",
+      "breakpoints": true
     }
   ]
 }

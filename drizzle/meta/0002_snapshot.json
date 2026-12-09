@@ -1,0 +1,237 @@
+{
+  "version": "6",
+  "dialect": "sqlite",
+  "id": "24daf989-b14e-4313-b74d-0d5e96f46989",
+  "prevId": "d9775b65-81d0-4b93-8fff-862828ae0aea",
+  "tables": {
+    "auction_progress": {
+      "name": "auction_progress",
+      "columns": {
+        "browser_id": {
+          "name": "browser_id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "milestone": {
+          "name": "milestone",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "auction_progress_milestone": {
+          "name": "auction_progress_milestone",
+          "value": "\"auction_progress\".\"milestone\" IN (1, 5, 10)"
+        }
+      }
+    },
+    "reading_attempts": {
+      "name": "reading_attempts",
+      "columns": {
+        "day": {
+          "name": "day",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "request_id": {
+          "name": "request_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "actor": {
+          "name": "actor",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "reading_attempts_day_actor": {
+          "name": "reading_attempts_day_actor",
+          "columns": [
+            "day",
+            "actor"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {
+        "reading_attempts_day_request_id_pk": {
+          "columns": [
+            "day",
+            "request_id"
+          ],
+          "name": "reading_attempts_day_request_id_pk"
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
+    "reading_days": {
+      "name": "reading_days",
+      "columns": {
+        "day": {
+          "name": "day",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "salt": {
+          "name": "salt",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
+    "matchup_first_picks": {
+      "name": "matchup_first_picks",
+      "columns": {
+        "matchup": {
+          "name": "matchup",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "token": {
+          "name": "token",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "correct": {
+          "name": "correct",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {
+        "matchup_first_picks_matchup_token_pk": {
+          "columns": [
+            "matchup",
+            "token"
+          ],
+          "name": "matchup_first_picks_matchup_token_pk"
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "matchup_first_correct": {
+          "name": "matchup_first_correct",
+          "value": "\"matchup_first_picks\".\"correct\" IN (0, 1)"
+        }
+      }
+    },
+    "matchup_totals": {
+      "name": "matchup_totals",
+      "columns": {
+        "matchup": {
+          "name": "matchup",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "responses": {
+          "name": "responses",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "correct": {
+          "name": "correct",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    }
+  },
+  "views": {
+    "auction_retention": {
+      "columns": {
+        "first_round": {
+          "name": "first_round",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "fifth_round": {
+          "name": "fifth_round",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "tenth_round": {
+          "name": "tenth_round",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "fifth_pct": {
+          "name": "fifth_pct",
+          "type": "real",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "tenth_pct": {
+          "name": "tenth_pct",
+          "type": "real",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        }
+      },
+      "name": "auction_retention",
+      "isExisting": false,
+      "definition": "SELECT\n  COUNT(*) AS first_round,\n  COUNT(*) FILTER (WHERE milestone >= 5) AS fifth_round,\n  COUNT(*) FILTER (WHERE milestone = 10) AS tenth_round,\n  ROUND(100.0 * COUNT(*) FILTER (WHERE milestone >= 5) / NULLIF(COUNT(*), 0), 1) AS fifth_pct,\n  ROUND(100.0 * COUNT(*) FILTER (WHERE milestone = 10) / NULLIF(COUNT(*), 0), 1) AS tenth_pct\nFROM auction_progress"
+    }
+  },
+  "enums": {},
+  "_meta": {
+    "schemas": {},
+    "tables": {},
+    "columns": {}
+  },
+  "internal": {
+    "indexes": {}
+  }
+}

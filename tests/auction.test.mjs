@@ -4,13 +4,13 @@ import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import worker from '../worker/cloudflare.mjs';
 import { prices } from '../web/auction/currency.mjs';
-import { buildDeck } from '../web/auction/deck.mjs';
+import { buildDeck, matchupKey, expectedAccuracy, upgradeDeck } from '../web/auction/deck.mjs';
 
 const web = new URL('../web/', import.meta.url);
 const read = (path, encoding) => readFile(new URL(path, web), encoding);
 const lots = JSON.parse(await read('auction/products.json', 'utf8'));
 
-test('추천 대결 50판은 상품이 겹치지 않고 가격이 다르며 첫 게임은 추천 순서로 시작한다', () => {
+test('50판은 쉬운 첫 판, 3판 이내 반전, 완급을 둔 난이도 상승과 중복 없는 대진을 보장한다', () => {
   const byId = new Map(lots.map(p => [p.id,p]));
   const changes = new Set();
   for (let i=0; i<150; i++) {
@@ -22,15 +22,40 @@ test('추천 대결 50판은 상품이 겹치지 않고 가격이 다르며 첫 
       const [a,b]=deck.slice(j,j+2).map(id=>byId.get(id));
       assert.equal(a.matchup,b.matchup);
       assert.notEqual(a.price,b.price);
-      if(j<10) assert.equal(a.matchup,j/2+1);
+      if(j===0) assert.equal(a.matchup,32);
       affordableRounds=Math.max(a.price,b.price)<150 ? affordableRounds+1 : 0;
       assert.ok(affordableRounds<=6, '저가 상품끼리만 일곱 판 연속 나오지 않아야 한다');
     }
+    const matchups=deck.filter((_,index)=>index%2===0).map(id=>byId.get(id).matchup);
+    assert.ok(matchups.slice(1,3).includes(1));
+    const mean=ns=>ns.reduce((a,n)=>a+expectedAccuracy(n),0)/ns.length;
+    assert.ok(mean(matchups.slice(0,5))>mean(matchups.slice(5,20)));
+    assert.ok(mean(matchups.slice(5,20))>mean(matchups.slice(20)));
+    for(const start of [20,30,40]) assert.ok(matchups.slice(start,start+5).some(n=>expectedAccuracy(n)===.85));
     changes.add(deck.slice(10).join('~'));
     const previous=deck.slice(-2);
-    assert.ok(buildDeck(lots,previous).slice(0,2).every(id=>!previous.includes(id)));
+    const replay=buildDeck(lots,previous);
+    assert.ok(replay.slice(0,2).every(id=>!previous.includes(id)));
+    assert.ok([32,44,50,24].includes(byId.get(replay[0]).matchup));
+    assert.ok(replay.slice(2,6).some(id=>[1,3,5].includes(byId.get(id).matchup)));
   }
   assert.ok(changes.size>1);
+});
+
+test('표본 30건부터 실제 첫 응답을 반영하며 이전 게임의 현재 대결과 점수를 유지한다', () => {
+  const key=matchupKey(['mountain-stone','photo-toaster']);
+  assert.equal(key,matchupKey(['photo-toaster','mountain-stone']));
+  assert.equal(expectedAccuracy(1,{responses:29,correct:0}),expectedAccuracy(1));
+  assert.ok(expectedAccuracy(1,{responses:100,correct:99})>expectedAccuracy(32));
+  const deck=lots.map(p=>p.id);
+  const old={deck,pair:deck.slice(16,18),offset:16,pick:1,correct:5,answered:9};
+  const next=upgradeDeck(old,lots,{});
+  assert.deepEqual(next.deck.slice(0,18),deck.slice(0,18));
+  assert.equal(new Set(next.deck).size,100);
+  assert.deepEqual(next.pair,old.pair);
+  assert.equal(next.correct,5);
+  assert.equal(upgradeDeck(next,lots,{}),next);
+  assert.ok(upgradeDeck({...old,offset:0,pick:null},lots,{}).pair.includes('clothespin-bench'));
 });
 
 test('언어에 따라 통화 순서가 바뀌고 환산 전 달러의 센트 단위를 보존한다', () => {

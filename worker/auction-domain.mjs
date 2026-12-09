@@ -1,3 +1,4 @@
+import { matchupStats } from './matchup-stats.mjs';
 import { recordAuctionProgress } from './auction-progress.mjs';
 
 export const auctionHost = 'howmuch.win';
@@ -39,6 +40,7 @@ export function legacyDestination(path) {
 
 export async function serveAuction(request, env) {
   const url = new URL(request.url);
+  if (url.origin === auctionOrigin && url.pathname === '/api/auction/matchups') return matchupStats(request, env.DB);
   if (url.origin === auctionOrigin && url.pathname === '/api/auction/progress') return recordAuctionProgress(request, env.DB);
   if (!['GET','HEAD'].includes(request.method)) return new Response(null,{status:405,headers:{Allow:'GET, HEAD'}});
   const alias = legacyDestination(url.pathname);
@@ -72,7 +74,7 @@ export async function serveAuction(request, env) {
     return env.ASSETS.fetch(new Request(url,request));
   }
   if (['/ads.txt','/'+indexNowKey+'.txt','/public-ads.js','/game-links.css','/assets/scribe.jpg','/assets/sans.woff2','/auction/price-tag.svg','/auction/share-ko.jpg','/auction/share-en.jpg','/auction/favicon.ico','/auction/apple-touch-icon.png'].includes(path) ||
-      /^\/auction\/(?:game\.(?:js|css)|(?:copy|deck|challenge|progress|currency|guide-currency)\.mjs|products\.json|products\/[\w-]+\.jpg)$/.test(path)) return env.ASSETS.fetch(request);
+      /^\/auction\/(?:game\.(?:js|css)|(?:copy|deck|challenge|progress|currency|guide-currency|first-picks)\.mjs|products\.json|products\/[\w-]+\.jpg)$/.test(path)) return env.ASSETS.fetch(request);
   if (path === '/robots.txt' || path === '/sitemap.xml') url.pathname = internalPrefix + path.slice(1);
   else if (path === '/ko/' || /^\/(?:en\/)?(?:(?:privacy|products|matchups)(?:\/[a-z0-9-]+)?\/)?$/.test(path)) {
     if (url.searchParams.get('setlang') === '1') {

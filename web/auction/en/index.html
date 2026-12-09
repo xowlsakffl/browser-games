@@ -3,7 +3,7 @@
 <div class="game-space">
 <div class="auction-stage">
 <div class="game-bar">
-  <div class="round-line"><p class="round" id="round"></p><progress id="round-progress" value="1" max="50" aria-hidden="true"></progress></div>
+  <div class="round-line"><div class="round-caption"><p class="round" id="round"></p><span id="stage" hidden></span></div><progress id="round-progress" value="1" max="50" aria-hidden="true"></progress></div>
   <div class="stats">
     <span><span class="stat-icon correct-icon" aria-hidden="true">✓</span><span data-copy="score">Correct</span> <strong id="score">0 / 0</strong></span>
     <span><span class="stat-icon streak-icon" aria-hidden="true">ϟ</span><span data-copy="streak">Streak</span> <strong id="streak">0</strong></span>
@@ -30,6 +30,7 @@
       <div><p class="outcome" id="outcome" data-copy="difference">Price difference</p><h2 id="gap"><span id="gap-primary"></span><small class="secondary-price" id="gap-secondary"></small></h2><p id="price-multiple" hidden></p></div>
       <div class="share-row"><button type="button" id="share-duel"></button><span id="share-status" role="status"></span><input type="url" id="share-url" readonly hidden></div>
     </div>
+    <p class="finish-note" id="first-accuracy" hidden></p>
     <p class="finish-note" id="finish-note" hidden data-copy="finished">That’s all 100 products. Shuffle for another run!</p>
     <div class="rate-note"><span id="rate-note"></span> <a id="rate-source" href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" target="_blank" rel="noopener noreferrer">ECB</a><button type="button" id="fx-retry" data-copy="retryRate" hidden></button></div>
   </div>

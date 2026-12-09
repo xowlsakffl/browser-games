@@ -11,6 +11,21 @@ export const auctionProgress = sqliteTable('auction_progress', {
   milestone: integer('milestone').notNull(),
 }, table => [check('auction_progress_milestone', sql`${table.milestone} IN (1, 5, 10)`)]);
 
+export const matchupFirstPicks = sqliteTable('matchup_first_picks', {
+  matchup: text('matchup').notNull(),
+  token: text('token').notNull(),
+  correct: integer('correct').notNull(),
+}, table => [
+  primaryKey({columns:[table.matchup,table.token]}),
+  check('matchup_first_correct', sql`${table.correct} IN (0, 1)`),
+]);
+
+export const matchupTotals = sqliteTable('matchup_totals', {
+  matchup: text('matchup').primaryKey().notNull(),
+  responses: integer('responses').notNull(),
+  correct: integer('correct').notNull(),
+});
+
 export const auctionRetention = sqliteView('auction_retention', {
   firstRound: integer('first_round'), fifthRound: integer('fifth_round'), tenthRound: integer('tenth_round'),
   fifthPct: real('fifth_pct'), tenthPct: real('tenth_pct'),
