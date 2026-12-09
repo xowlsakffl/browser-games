@@ -180,8 +180,8 @@ function makeCard(id,side){
  const action=text('span','pick-action',lang==='ko'?letter+' 선택':'Choose '+letter);
  action.setAttribute('aria-hidden','true');
  const amount=text('span','money',''),saleYear=text('span','sale-year',''),line=text('span','amounts',''),won=text('small','won','');
- line.append(text('span','price',money(lot.price)),won);amount.append(line,saleYear);body.append(category,name,hint,amount,action);
- picture.append(tag);btn.append(picture,body);pairBox.append(btn);
+ line.append(text('span','price',money(lot.price)),won);amount.append(line,saleYear);body.append(category,name,hint,amount);
+ picture.append(tag);btn.append(picture,body,action);pairBox.append(btn);
  btn.addEventListener('click',()=>{
   if(state.pick!==null||cards.some(c=>c.status!=='ready'))return;
   scorePick(state,side);
