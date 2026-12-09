@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import worker from '../worker/cloudflare.mjs';
 import { auctionOrigin, originalHost } from '../worker/auction-domain.mjs';
+import { prices } from '../web/auction/currency.mjs';
 import { features, groups } from '../tools/product-guides.mjs';
 
 const web=new URL('../web/',import.meta.url);
@@ -127,7 +128,8 @@ test('추천 대결의 검색 페이지에는 두 상품의 사진, 판매 링�
       for(const p of pair) {
         assert.ok(html.includes('src="'+p.photo+'"'));
         assert.ok(html.includes('href="'+p.source.replaceAll('&','&amp;')+'"'));
-        assert.ok(html.includes(p.price.toLocaleString('en-US',{style:'currency',currency:'USD',minimumFractionDigits:Number.isInteger(p.price)?0:2})));
+        const {primary,secondary}=prices(p.price,lang);
+        assert.ok(html.includes('<strong>'+primary+'</strong> <small class="secondary-price">'+secondary+'</small>'));
       }
     }
   }

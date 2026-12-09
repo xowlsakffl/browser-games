@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import worker from '../worker/cloudflare.mjs';
+import { prices } from '../web/auction/currency.mjs';
 import { buildDeck } from '../web/auction/deck.mjs';
 
 const web = new URL('../web/', import.meta.url);
@@ -29,6 +30,13 @@ test('추천 대결 50판은 상품이 겹치지 않고 가격이 다르며 첫 
   assert.ok(changes.size>1);
 });
 
+test('언어에 따라 통화 순서가 바뀌고 환산 전 달러의 센트 단위를 보존한다', () => {
+  const fx = {rate: 1300};
+  assert.deepEqual(prices(382.46, 'ko', fx), {primary:'약 497,198원', secondary:'$382.46'});
+  assert.deepEqual(prices(382.46, 'en', fx), {primary:'$382.46', secondary:'≈ ₩497,198'});
+  assert.equal(prices(1500, 'en').primary, '$1,500');
+});
+
 test('100개 상품 모두 서로 다른 판매처 사진, 실제 판매 URL, 양국어 설명과 검증일을 갖는다', async () => {
   assert.equal(lots.length,100);
   const hashes=new Set();
@@ -39,7 +47,7 @@ test('100개 상품 모두 서로 다른 판매처 사진, 실제 판매 URL, �
     for (const url of [p.source,p.photoSource]) assert.equal(new URL(url).protocol,'https:');
     assert.ok(p.name && p.en.name && p.story && p.en.story && p.price>0);
     assert.match(p.checked,/^\d{4}-\d{2}-\d{2}$/);
-    assert.ok(['asking','retail'].includes(p.priceType));
+    assert.ok(['asking','dealer','retail'].includes(p.priceType));
   }
   assert.equal(hashes.size,100);
   for (const k of ['id','photoSource','source']) assert.equal(new Set(lots.map(p=>p[k])).size,100,k);

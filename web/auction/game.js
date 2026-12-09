@@ -1,3 +1,4 @@
+import { prices, rateNote, referenceRate, watchRate } from './currency.mjs';
 import { copy } from './copy.mjs';
 import { buildDeck } from './deck.mjs';
 import { sharedPair, shareChallenge } from './challenge.mjs';
@@ -10,9 +11,6 @@ const response=await fetch('/auction/products.json');
 if(!response.ok)throw new Error('Catalog unavailable');
 const lots=await response.json();
 const byId=new Map(lots.map(item=>[item.id,item]));
-const dollar=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:2,minimumFractionDigits:0});
-const cents=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'});
-const money=value=>Number.isInteger(value)?dollar.format(value):cents.format(value);
 const storeKey='howmuch.products.game.v1';
 const get=id=>document.getElementById(id);
 const result=get('result'),next=get('next'),pairBox=get('pair');
@@ -66,8 +64,6 @@ let normalGame=valid(saved)?saved:fresh(saved);
 let state=challenge ? {pair:challenge,pick:null,answered:0,correct:0,streak:0} : normalGame;
 const tracker=browserProgress();
 save();
-const fxKey='auction-faceoff.ecb.usd-krw.v1';
-const rateUrl='https://api.frankfurter.dev/v2/rate/USD/KRW?providers=ECB';
 const lang=locale;
 const t=k=>copy[lang][k];
 const sharing=lang==='ko' ? {
@@ -96,51 +92,21 @@ function translateShell(){
  get('languages').setAttribute('aria-label',t('lang'));pairBox.setAttribute('aria-label',t('choices'));result.setAttribute('aria-label',t('result'));
 
 }
-function rateValid(r){
- if(!Number.isFinite(r?.rate)||r.rate<=0||!/^\d{4}-\d{2}-\d{2}$/.test(r.date))return false;
- const date=new Date(r.date+'T00:00:00Z');return !Number.isNaN(date.valueOf())&&date.toISOString().slice(0,10)===r.date;
-}
-const cachedRate=read(fxKey);
-let fx=rateValid(cachedRate)?cachedRate:null,fxStatus='idle',busy=false,lastAttempt=0;
-const oneHour=60*60*1000;
-const compactWon={
- ko:new Intl.NumberFormat('ko-KR',{notation:'compact',maximumFractionDigits:2}),
- en:new Intl.NumberFormat('en-US',{notation:'compact',maximumFractionDigits:2})
-};
-function renderWon(node,usd){
- node.hidden=!fx;
- if(!fx){node.textContent='';node.removeAttribute('title');node.removeAttribute('aria-label');return;}
- const won=Math.round(usd*fx.rate);
- const short=lang==='ko'&&won>=1000000&&won<100000000
-  ?Math.round(won/10000).toLocaleString('ko-KR')+'만'
-  :compactWon[lang].format(won);
- node.textContent=lang==='ko'?'약 '+short+' 원':'≈ ₩'+short;
- const full=won.toLocaleString(lang==='ko'?'ko-KR':'en-US');node.title=lang==='ko'?'약 '+full+'원':'Approximately '+full+' South Korean won';node.setAttribute('aria-label',node.title);
-}
+let fx = referenceRate, rateFailed = false;
 function paintFx(){
  if(state.pick===null)return;
- for(const c of cards)renderWon(c.won,c.lot.price);
- renderWon(get('gap-krw'),gapAmount());
- const note=get('rate-note');get('fx-retry').hidden=fxStatus!=='failed';get('rate-source').hidden=!fx;
- if(!fx){note.textContent=t(fxStatus==='failed'?'fxFailed':'fxLoading');return;}
- const date=new Intl.DateTimeFormat(lang==='ko'?'ko-KR':'en-US',{year:'numeric',month:'short',day:'numeric',timeZone:'UTC'}).format(new Date(fx.date+'T00:00:00Z'));
- const quote=fx.rate.toLocaleString(lang==='ko'?'ko-KR':'en-US',{maximumFractionDigits:5});
- note.textContent=t(fxStatus==='failed'?'fxCached':'fxDate')+' · '+date+' · 1 USD ≈ '+(lang==='ko'?quote+'원':'₩'+quote)+' · ';
-}
-async function refreshRate(force=false){
- if(busy)return;
- const now=Date.now(),age=now-(fx?.checkedAt||0);
- if(!force&&((age>=0&&age<oneHour)||(now-lastAttempt<300000)))return;
- busy=true;lastAttempt=now;fxStatus='loading';paintFx();
- const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),8000);
- try{
-  const response=await fetch(rateUrl,{signal:controller.signal,cache:'no-store',credentials:'omit'});
-  if(!response.ok)throw Error('FX');
-  const r=await response.json();if(r.base!=='USD'||r.quote!=='KRW'||!rateValid(r)||(fx&&r.date<fx.date))throw Error('FX');
-  fx={date:r.date,rate:r.rate,checkedAt:Date.now()};fxStatus='ok';
-  try{localStorage.setItem(fxKey,JSON.stringify(fx));}catch{}
- }catch{fxStatus='failed';}
- finally{clearTimeout(timeout);busy=false;paintFx();}
+ for(const c of cards){
+  const value=prices(c.lot.price,lang,fx);
+  c.primary.textContent=value.primary;
+  c.secondary.textContent=value.secondary;
+  c.btn.setAttribute('aria-label',[itemText(c.lot).name,value.primary,value.secondary,c.tag.hidden?'':c.tag.textContent].filter(Boolean).join(' · '));
+ }
+ const gap=prices(gapAmount(),lang,fx);
+ get('gap-primary').textContent=gap.primary;
+ get('gap-secondary').textContent=gap.secondary;
+ get('rate-note').textContent=rateNote(lang,fx)+' · ';
+ get('fx-retry').hidden=!rateFailed;
+ get('announcement').textContent=get('question').textContent+' '+get('winning-item').textContent+'. '+t('difference')+' '+gap.primary;
 }
 function gapAmount(){
  const [a,b]=state.pair.map(id=>Math.round(byId.get(id).price*100));
@@ -179,8 +145,8 @@ function makeCard(id,side){
  const letter=side===0?'A':'B';
  const action=text('span','pick-action',lang==='ko'?letter+' 선택':'Choose '+letter);
  action.setAttribute('aria-hidden','true');
- const amount=text('span','money',''),saleYear=text('span','sale-year',''),line=text('span','amounts',''),won=text('small','won','');
- line.append(text('span','price',money(lot.price)),won);amount.append(line,saleYear);body.append(category,name,hint,amount);
+ const amount=text('span','money',''),saleYear=text('span','sale-year',''),line=text('span','amounts',''),primary=text('strong','price',''),secondary=text('small','secondary-price','');
+ line.append(primary,secondary);amount.append(line,saleYear);body.append(category,name,hint,amount);
  picture.append(tag);btn.append(picture,body,action);pairBox.append(btn);
  btn.addEventListener('click',()=>{
   if(state.pick!==null||cards.some(c=>c.status!=='ready'))return;
@@ -192,7 +158,7 @@ function makeCard(id,side){
   get('question').focus({preventScroll:true});
   if(get('heading').getBoundingClientRect().top<0)get('heading').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
  });
- return {lot,btn,shot,amount,tag,won,saleYear,category,name,hint,status:'loading'};
+ return {lot,btn,shot,amount,tag,primary,secondary,saleYear,category,name,hint,status:'loading'};
 }
 function paint(){
  const done=state.pick!==null,win=priceSide(state.pair),correct=state.pick===win;
@@ -224,14 +190,19 @@ function paint(){
   c.category.textContent=copy.category;c.name.textContent=copy.name;c.hint.textContent=c.lot.option[lang];
   c.saleYear.textContent=t(c.lot.priceType)+' · '+c.lot.checked;
   const choice=i===0?'A':'B';
-  c.btn.setAttribute('aria-label',done?copy.name+' · '+money(c.lot.price)+(c.tag.hidden?'':' · '+c.tag.textContent):(lang==='ko'?choice+' 선택':'Choose '+choice)+' · '+copy.name);
+  if(!done)c.btn.setAttribute('aria-label',(lang==='ko'?choice+' 선택':'Choose '+choice)+' · '+copy.name);
   const img=c.shot.querySelector('img');if(img)img.alt=copy.name;
   const err=c.shot.querySelector('small');if(err)err.textContent=t('failed');
  }
  if(done){
   result.dataset.correct=String(correct);
-  get('gap-usd').textContent=money(gapAmount());
-  get('announcement').textContent=verdict+' '+get('winning-item').textContent+'. '+t('difference')+' '+money(gapAmount());
+  const ratio=byId.get(state.pair[win]).price / byId.get(state.pair[1-win]).price;
+  const multiple=get('price-multiple');
+  multiple.hidden=ratio<3;
+  if(!multiple.hidden){
+   const n=ratio.toLocaleString(lang==='ko'?'ko-KR':'en-US',{maximumFractionDigits:1});
+   multiple.textContent=lang==='ko'?'약 '+n+'배 차이':'About '+n+'× the price';
+  }
   paintFx();
   const stories=get('stories-body');stories.replaceChildren();
   for(const {lot} of cards){
@@ -288,7 +259,7 @@ restart.addEventListener('click',()=>{
 next.addEventListener('click',()=>{if(state.pick!==null)nextPair();});
 get('skip').addEventListener('click',()=>{if(state.pick===null&&cards.some(c=>c.status==='failed'))nextPair();});
 get('retry').addEventListener('click',()=>{for(const c of cards)if(c.status==='failed')fillPhoto(c,generation);availability();});
-get('fx-retry').addEventListener('click',()=>refreshRate(true));
+
 get('share-duel').textContent=sharing.button;
 get('share-url').setAttribute('aria-label',sharing.manual);
 get('share-duel').addEventListener('click',async()=>{
@@ -305,9 +276,9 @@ window.addEventListener('storage',e=>{
  if(e.key!==storeKey||!e.newValue)return;
  try{const s=JSON.parse(e.newValue);if(valid(s)){normalGame=s;if(!challenge){state=s;display();}}}catch{}
 });
-syncChallengeLinks();translateShell();display();refreshRate();
-window.setInterval(()=>{if(!document.hidden)refreshRate();},oneHour);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshRate();});
+syncChallengeLinks();translateShell();display();
+const retryRate=watchRate((current,failed)=>{fx=current;rateFailed=failed;paintFx();});
+get('fx-retry').addEventListener('click',retryRate);
 })().catch(()=>{
  const loading=document.getElementById('loading');
  loading.classList.remove('sr-only');

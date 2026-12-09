@@ -72,7 +72,7 @@ export async function serveAuction(request, env) {
     return env.ASSETS.fetch(new Request(url,request));
   }
   if (['/ads.txt','/'+indexNowKey+'.txt','/public-ads.js','/game-links.css','/assets/scribe.jpg','/assets/sans.woff2','/auction/price-tag.svg','/auction/share-ko.jpg','/auction/share-en.jpg','/auction/favicon.ico','/auction/apple-touch-icon.png'].includes(path) ||
-      /^\/auction\/(?:game\.(?:js|css)|(?:copy|deck|challenge|progress)\.mjs|products\.json|products\/[\w-]+\.jpg)$/.test(path)) return env.ASSETS.fetch(request);
+      /^\/auction\/(?:game\.(?:js|css)|(?:copy|deck|challenge|progress|currency|guide-currency)\.mjs|products\.json|products\/[\w-]+\.jpg)$/.test(path)) return env.ASSETS.fetch(request);
   if (path === '/robots.txt' || path === '/sitemap.xml') url.pathname = internalPrefix + path.slice(1);
   else if (path === '/ko/' || /^\/(?:en\/)?(?:(?:privacy|products|matchups)(?:\/[a-z0-9-]+)?\/)?$/.test(path)) {
     if (url.searchParams.get('setlang') === '1') {

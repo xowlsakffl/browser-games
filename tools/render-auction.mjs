@@ -3,6 +3,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { gameLinks } from './game-links.mjs';
 import { groups, features } from './product-guides.mjs';
 import { privacyCopy } from './product-privacy.mjs';
+import { prices, rateNote, referenceRate } from '../web/auction/currency.mjs';
 import { copy } from '../web/auction/copy.mjs';
 import { auctionOrigin, auctionPagePath, internalPrefix } from '../worker/auction-domain.mjs';
 
@@ -12,7 +13,6 @@ const items = JSON.parse(await readFile(new URL('products.json', dir), 'utf8'));
 const shell = await readFile(new URL('auction-shell.html', import.meta.url), 'utf8');
 const byId = new Map(items.map(p => [p.id, p]));
 const esc = text => String(text).replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
-const price = n => n.toLocaleString('en-US', {style:'currency', currency:'USD', minimumFractionDigits:Number.isInteger(n) ? 0 : 2});
 const words = (p, lang) => lang === 'ko' ? p : p.en;
 const legacyOrigin = 'https://jeonsaengrok.com';
 const published = [];
@@ -25,12 +25,12 @@ for (const p of items) {
 }
 const seller = (p,lang) => '<a class="seller-link" href="'+esc(p.source)+'" rel="external noopener noreferrer" target="_blank">'+copy[lang].record+' ↗</a>';
 function product(p, lang) {
-  const w=copy[lang], l=words(p,lang);
-  return '<article class="archive-item" id="'+p.id+'"><img loading="lazy" width="150" height="140" src="'+p.photo+'" alt="'+esc(l.name)+'"><div><h3>'+esc(l.name)+'</h3><p class="archive-price">'+price(p.price)+' <span>'+esc([w[p.priceType],p.option[lang]].filter(Boolean).join(' · '))+'</span></p><p>'+esc(l.story)+'</p><div class="story-links">'+seller(p,lang)+'<small class="seller-name">'+esc(p.seller)+'</small><a href="'+esc(p.photoSource)+'" rel="external">'+w.photo+'</a></div></div></article>';
+  const w=copy[lang], l=words(p,lang), value=prices(p.price,lang);
+  return '<article class="archive-item" id="'+p.id+'"><img loading="lazy" width="150" height="140" src="'+p.photo+'" alt="'+esc(l.name)+'"><div><h3>'+esc(l.name)+'</h3><p class="archive-price" data-usd="'+p.price+'"><strong>'+value.primary+'</strong> <small class="secondary-price">'+value.secondary+'</small><span class="price-basis">'+esc([w[p.priceType],p.option[lang]].filter(Boolean).join(' · '))+'</span></p><p>'+esc(l.story)+'</p><div class="story-links">'+seller(p,lang)+'<small class="seller-name">'+esc(p.seller)+'</small><a href="'+esc(p.photoSource)+'" rel="external">'+w.photo+'</a></div></div></article>';
 }
 function priceGuide(lang) {
   const w=copy[lang];
-  return '<details class="archive-guide"><summary>'+(lang==='ko'?'어떤 가격을 비교하나요?':'Which prices does the game use?')+'</summary><p>'+w.method+'</p></details>';
+  return '<details class="archive-guide"><summary>'+(lang==='ko'?'어떤 가격을 비교하나요?':'Which prices does the game use?')+'</summary><p>'+w.method+'</p><p><span class="guide-rate">'+rateNote(lang,referenceRate)+'</span> · <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html">ECB</a></p></details>';
 }
 async function edition(lang, standalone) {
   const w=copy[lang], ko=lang==='ko';
@@ -57,7 +57,7 @@ async function edition(lang, standalone) {
       meta('name','robots','max-image-preview:large')+(standalone?meta('name','google-adsense-account','ca-pub-9112551758734193'):'')+
       '<script type="application/ld+json">'+JSON.stringify(schema).replaceAll('<','\\u003c')+'</script>'+
       '<link rel="icon" href="/auction/price-tag.svg" type="image/svg+xml" sizes="any"><link rel="icon" href="/auction/favicon.ico" sizes="16x16 32x32 48x48 64x64"><link rel="apple-touch-icon" href="/auction/apple-touch-icon.png" sizes="180x180">'+
-      '<link rel="stylesheet" href="/auction/game.css"><link rel="stylesheet" href="/game-links.css">'+(kind==='game'?'<script type="module" src="/auction/game.js"></script>':kind==='privacy'?'':'<script defer src="/public-ads.js"></script>')+'</head>';
+      '<link rel="stylesheet" href="/auction/game.css"><link rel="stylesheet" href="/game-links.css">'+(kind==='game'?'<script type="module" src="/auction/game.js"></script>':kind==='privacy'?'':'<script type="module" src="/auction/guide-currency.mjs"></script><script defer src="/public-ads.js"></script>')+'</head>';
   }
   function masthead(slug) {
     return '<header class="masthead"><a class="brand" href="'+href('')+'">'+w.brand+'</a><nav class="site-nav" aria-label="'+(ko?'주 메뉴':'Main navigation')+'"><a href="'+href('')+'"'+(!slug?' aria-current="page"':'')+'>'+w.gameNav+'</a><a href="'+href('products')+'"'+(slug==='products'?' aria-current="page"':'')+'>'+w.recordsNav+'</a></nav><nav id="languages" class="languages" aria-label="'+w.lang+'">'+['ko','en'].map(l=>'<a href="'+route(l,slug)+(standalone?'?setlang=1':'')+'" hreflang="'+l+'" lang="'+l+'"'+(l===lang?' aria-current="page"':'')+'>'+(l==='ko'?'한국어':'English')+'</a>').join('')+'</nav></header>';
