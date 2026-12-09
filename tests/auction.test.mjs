@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import worker from '../worker/cloudflare.mjs';
 import { prices } from '../web/auction/currency.mjs';
-import { buildDeck, matchupKey, expectedAccuracy, upgradeDeck } from '../web/auction/deck.mjs';
+import { buildDeck, matchupKey, expectedAccuracy, refreshCatalogDeck, upgradeDeck } from '../web/auction/deck.mjs';
 
 const web = new URL('../web/', import.meta.url);
 const read = (path, encoding) => readFile(new URL(path, web), encoding);
@@ -27,7 +27,7 @@ test('50판은 쉬운 첫 판, 3판 이내 반전, 완급을 둔 난이도 상�
       assert.ok(affordableRounds<=6, '저가 상품끼리만 일곱 판 연속 나오지 않아야 한다');
     }
     const matchups=deck.filter((_,index)=>index%2===0).map(id=>byId.get(id).matchup);
-    assert.ok(matchups.slice(1,3).includes(1));
+    assert.ok(matchups.slice(1,3).includes(16));
     const mean=ns=>ns.reduce((a,n)=>a+expectedAccuracy(n),0)/ns.length;
     assert.ok(mean(matchups.slice(0,5))>mean(matchups.slice(5,20)));
     assert.ok(mean(matchups.slice(5,20))>mean(matchups.slice(20)));
@@ -37,7 +37,7 @@ test('50판은 쉬운 첫 판, 3판 이내 반전, 완급을 둔 난이도 상�
     const replay=buildDeck(lots,previous);
     assert.ok(replay.slice(0,2).every(id=>!previous.includes(id)));
     assert.ok([32,44,50,24].includes(byId.get(replay[0]).matchup));
-    assert.ok(replay.slice(2,6).some(id=>[1,3,5].includes(byId.get(id).matchup)));
+    assert.ok(replay.slice(2,6).some(id=>[16,29,21,36].includes(byId.get(id).matchup)));
   }
   assert.ok(changes.size>1);
 });
@@ -63,6 +63,24 @@ test('언어에 따라 통화 순서가 바뀌고 환산 전 달러의 센트 �
   assert.deepEqual(prices(382.46, 'ko', fx), {primary:'약 497,198원', secondary:'$382.46'});
   assert.deepEqual(prices(382.46, 'en', fx), {primary:'$382.46', secondary:'≈ ₩497,198'});
   assert.equal(prices(1500, 'en').primary, '$1,500');
+});
+
+test('교체된 상품의 저장 대결을 복원할 때 점수를 보존하고 이미 푼 문제를 다시 채점하지 않는다', () => {
+  const deck=lots.map(p=>p.id==='jobs-thread'?'four-leaf-clover':p.id==='bread-tag'?'bag-of-dirt':p.id);
+  // Use only the two changed slots and stable pairs to isolate the catalog transition.
+  const subset=lots.filter(p=>[1,2,13].includes(p.matchup));
+  const subsetIds=new Set(subset.map(p=>p.id).concat(['four-leaf-clover','bag-of-dirt']));
+  const oldDeck=deck.filter(id=>subsetIds.has(id));
+  const ordered=[...oldDeck.slice(-2),...oldDeck.slice(0,-2)];
+  const previous={v:2,deck:ordered,pair:ordered.slice(0,2),offset:0,pick:0,answered:8,correct:5,streak:2};
+  const advanced=refreshCatalogDeck(previous,subset,{});
+  assert.deepEqual(advanced.pair,ordered.slice(2,4));
+  assert.equal(advanced.offset,2);assert.equal(advanced.pick,null);
+  assert.deepEqual([advanced.answered,advanced.correct,advanced.streak],[8,5,2]);
+  const middle=[...ordered.slice(2,4),...ordered.slice(0,2),...ordered.slice(4)];
+  const waiting=refreshCatalogDeck({...previous,deck:middle,offset:2,pick:null},subset,{});
+  assert.equal(waiting.offset,2);assert.deepEqual(waiting.pair,['bread-tag','jobs-thread']);
+  assert.equal(refreshCatalogDeck(waiting,subset,{}),waiting);
 });
 
 test('100개 상품 모두 서로 다른 판매처 사진, 실제 판매 URL, 양국어 설명과 검증일을 갖는다', async () => {

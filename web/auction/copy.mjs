@@ -1,8 +1,8 @@
 export const copy = {
   ko: {
     brand:'뭐가 더 비쌀까?', title:'뭐가 더 비쌀까? | 실제 상품 가격 맞히기 게임', catalog:'세상에 이런 상품 100개 · 가격과 판매처',
-    description:'산맥을 닮은 돌과 가족사진을 띄우는 토스터 중 뭐가 더 비쌀까? 실제로 파는 별난 상품 100개의 사진을 보고 가격을 맞히는 무료 웹게임.',
-    catalogDescription:'산맥 모양 돌부터 손톱만 한 아폴로 11호 필름까지, 상품 100개의 사진과 원화 환산가, 달러 표시가, 판매처를 모았어요.',
+    description:'가죽 케이스에 든 변기솔과 우주왕복선 타이어 중 뭐가 더 비쌀까? 실제 상품 100개의 사진을 보고 더 비싼 쪽을 고르는 50판 가격 맞히기 게임.',
+    catalogDescription:'핫도그 핸드백, 샹들리에를 문 기린, 스티브 잡스의 목폴라 조각까지. 게임에 나오는 상품 100개의 사진과 원화 환산가, 달러 판매가, 판매처를 확인해 보세요.',
     rules:'상품 사진 두 장을 보고 더 비싼 쪽을 골라 봐. 100개 상품으로 50번의 대결!',
     sharedRules:'친구가 고른 상품 두 개야. 더 비싸다고 생각하는 쪽을 골라 봐.',
     question:'뭐가 더 비쌀까?', gameNav:'게임하기', recordsNav:'상품 도감', allRecords:'전체 상품', choices:'더 비싼 상품 고르기', result:'대결 결과',
@@ -17,8 +17,8 @@ export const copy = {
   },
   en: {
     brand:'Which Costs More?',title:'Which Costs More? | Guess the Price of Real Products', catalog:'100 strange products, prices and sellers',
-    description:'A mountain-shaped stone or a toaster that displays family photos? Compare real product photos in a free, 50-round price guessing game.',
-    catalogDescription:'Explore the 100 unusual products in the game, from a real croissant lamp to a Crustacean College diploma. See photos, US dollar prices and original listings.',
+    description:'A leather-wrapped toilet brush or a tire from a space shuttle? Guess which costs more in 50 rounds featuring photos of 100 real products.',
+    catalogDescription:'A hot dog handbag, a giraffe holding a chandelier and a piece of Steve Jobs’s turtleneck. Browse all 100 game items with photos, US dollar prices and seller links.',
     rules:'Two real products. Pick the pricier one. Play 50 matchups without seeing an item twice.',
     sharedRules:'Your friend picked this matchup. Which product do you think costs more?',
     question:'Which costs more?',gameNav:'Play',recordsNav:'Product guide',allRecords:'All products',choices:'Choose the more expensive product',result:'Round result',

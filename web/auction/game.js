@@ -1,7 +1,7 @@
 import { prices, rateNote, referenceRate, watchRate } from './currency.mjs';
 import { copy } from './copy.mjs';
 import { browserFirstPicks, loadMatchupStats } from './first-picks.mjs';
-import { buildDeck, matchupKey, minimumResponses, upgradeDeck } from './deck.mjs';
+import { buildDeck, matchupKey, minimumResponses, refreshCatalogDeck, upgradeDeck } from './deck.mjs';
 import { sharedPair, shareChallenge } from './challenge.mjs';
 import { browserProgress } from './progress.mjs';
 
@@ -52,7 +52,7 @@ function scorePick(s,chosen){
 }
 function read(k){try{return JSON.parse(localStorage.getItem(k));}catch{return null;}}
 function save(){try{localStorage.setItem(storeKey,JSON.stringify(normalGame));}catch{}}
-const saved=read(storeKey);
+const saved=refreshCatalogDeck(read(storeKey),lots,stats);
 let challenge=sharedPair(new URL(location.href),byId);
 const retiredChallenge = new URL(location.href);
 if (retiredChallenge.searchParams.has('duel') && !challenge) {

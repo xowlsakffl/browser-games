@@ -196,10 +196,10 @@
     "matchup": 5,
     "group": "specimens",
     "category": "돌 조각",
-    "name": "9.74g짜리 검은 돌멩이",
+    "name": "1969년 호주에 떨어진 9.74g짜리 검은 돌",
     "story": "10g도 안 되는 이 조각의 몸값은 어디서 왔는지에 달렸어. 1969년 호주 머치슨에 떨어진 운석의 일부야. 이 운석에서는 아미노산도 발견됐어.",
     "en": {
-      "name": "A dark pebble weighing less than 10 grams",
+      "name": "A 9.74 g black stone that fell in Australia in 1969",
       "story": "This fragment came from the Murchison meteorite that fell in Australia in 1969. Scientists found amino acids in material from that fall. The shop priced this individual 9.74 g fragment.",
       "category": "Rock specimens"
     },
@@ -264,28 +264,28 @@
     "seller": "sea-monkeys.com"
   },
   {
-    "id": "tube-of-ants",
+    "id": "dinosaur-poop",
     "matchup": 6,
-    "group": "animals",
-    "category": "반려동물",
-    "name": "튜브에 담긴 살아 있는 개미 25마리",
-    "story": "개미 관찰통을 이미 가진 사람을 위한 살아 있는 수확개미 25마리야. 이 가격은 개미가 든 튜브 기준이야.",
+    "group": "specimens",
+    "category": "표본",
+    "name": "화석이 된 공룡 똥 한 조각",
+    "story": "미국 유타에서 나온 공룡 배설물 화석이야. 작은 조각을 표본 상자에 담아 팔아.",
     "en": {
-      "name": "A tube of 25 live ants",
-      "story": "This refill for an ant habitat contains 25 living harvester ants. The habitat is sold separately.",
-      "category": "Pets"
+      "name": "A fossilized piece of dinosaur poop",
+      "story": "This small piece of fossilized dung comes from Utah’s Morrison Formation and arrives in a display case.",
+      "category": "Specimens"
     },
-    "price": 8.99,
+    "price": 19,
     "priceType": "retail",
     "checked": "2026-12-09",
     "option": {
-      "ko": "",
-      "en": ""
+      "ko": "소형",
+      "en": "Small"
     },
-    "photo": "/auction/products/tube-of-ants.jpg",
-    "photoSource": "https://cdn.shopify.com/s/files/1/0075/6983/4020/files/insect-lore-tube-of-25-live-ants-1225748973.png?v=1772746630",
-    "source": "https://insectlore.com/products/tube-of-25-harvester-ants-for-ant-hill?variant=32625687592996&currency=USD&country=US",
-    "seller": "insectlore.com"
+    "photo": "/auction/products/dinosaur-poop.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0709/1715/products/add-on-dino-dung-01-1000_9c421f0f-d11b-4e99-be1e-fdea1545ab66.jpg?v=1675293202",
+    "source": "https://shop.minimuseum.com/products/dinosaur-dung-coprolite?variant=40513343193171&currency=USD&country=US",
+    "seller": "shop.minimuseum.com"
   },
   {
     "id": "jerky-bouquet",
@@ -576,52 +576,52 @@
     "seller": "mcphee.com"
   },
   {
-    "id": "bag-of-dirt",
+    "id": "bread-tag",
     "matchup": 13,
-    "group": "play",
-    "category": "우편",
-    "name": "우편으로 선물하는 흙 한 봉지",
-    "story": "받는 사람에게 흙 한 봉지와 ‘dirtbag’이라는 영어 말장난 카드를 보내 줘.",
+    "group": "wearables",
+    "category": "귀걸이",
+    "name": "식빵 봉지 묶는 클립을 닮은 귀걸이 한 짝",
+    "story": "마트 식빵 봉투에서 본 그 홈까지 있어. 스튜디오컬트가 스테인리스강으로 만든 귀걸이야. 사진 속 은색 모델 한 짝이 이 가격이야.",
     "en": {
-      "name": "A bag of dirt sent through the mail",
-      "story": "The recipient gets actual dirt and a card delivering the punchline to the word “dirtbag.”",
-      "category": "Mail"
+      "name": "One earring shaped like a bread bag clip",
+      "story": "The notch looks just like the one on a supermarket bread tag. STUDIOCULT makes this version in stainless steel. The price is for one silver-colored earring.",
+      "category": "Jewelry"
     },
-    "price": 11.99,
+    "price": 40,
     "priceType": "retail",
     "checked": "2026-12-09",
     "option": {
-      "ko": "",
-      "en": ""
+      "ko": "은색 · 한 짝",
+      "en": "Silver finish · one earring"
     },
-    "photo": "/auction/products/bag-of-dirt.jpg",
-    "photoSource": "https://cdn.shopify.com/s/files/1/0748/6277/products/dirtbag.jpg?v=1503961491",
-    "source": "https://www.ruindays.com/products/dirt-bag?variant=45357755471&currency=USD&country=US",
-    "seller": "ruindays.com"
+    "photo": "/auction/products/bread-tag.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/2128/8929/files/JER0120S_R2.jpg?v=1775224417&width=900",
+    "source": "https://studiocult.co/products/bread-tag-earring?variant=46559047057633&currency=USD&country=US",
+    "seller": "STUDIOCULT"
   },
   {
-    "id": "four-leaf-clover",
+    "id": "jobs-thread",
     "matchup": 13,
     "group": "specimens",
-    "category": "표본",
-    "name": "눌러 말린 네잎클로버 한 장",
-    "story": "행운의 상징인 네잎클로버 한 장을 눌러 말려서 파는 상품이야.",
+    "category": "의류 표본",
+    "name": "스티브 잡스가 입던 목폴라에서 자른 천 조각",
+    "story": "검은 네모는 스티브 잡스가 1991년 행사에서 입었던 목폴라의 일부야. 미니 뮤지엄은 옷감을 1cm 정사각형으로 나눠 작은 전시 상자에 담아 팔아.",
     "en": {
-      "name": "One real pressed four-leaf clover",
-      "story": "A single four-leaf clover is pressed and preserved so its four leaves stay visible.",
-      "category": "Specimens"
+      "name": "A square cut from Steve Jobs’s black turtleneck",
+      "story": "That black square came from the turtleneck Jobs wore to the 1991 PC Forum. Mini Museum cut the fabric into 1 cm squares and sells each one in a display case.",
+      "category": "Clothing specimen"
     },
-    "price": 2,
+    "price": 29,
     "priceType": "retail",
     "checked": "2026-12-09",
     "option": {
-      "ko": "",
-      "en": ""
+      "ko": "1×1cm · 전시 상자 포함",
+      "en": "1 × 1 cm, display case included"
     },
-    "photo": "/auction/products/four-leaf-clover.jpg",
-    "photoSource": "https://cdn.shopify.com/s/files/1/0675/2491/9599/files/53.jpg?v=1795203496",
-    "source": "https://sugarbooandco.com/products/pressed-four-leaf-clovers-singles?variant=52891167228207&currency=USD&country=US",
-    "seller": "sugarbooandco.com"
+    "photo": "/auction/products/jobs-thread.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0709/1715/products/add-on-steve-jobs-1000.jpg?v=1559679355&width=900",
+    "source": "https://shop.minimuseum.com/products/steve-jobs-turtleneck?variant=14882099626019&currency=USD&country=US",
+    "seller": "Mini Museum"
   },
   {
     "id": "croissant-lamp",
@@ -672,28 +672,28 @@
     "seller": "bananaphone.io"
   },
   {
-    "id": "dumpster-fire",
+    "id": "turtle-bookcase",
     "matchup": 15,
-    "group": "play",
-    "category": "문구",
-    "name": "불타는 쓰레기통 모양 연필꽂이",
-    "story": "미니 쓰레기통 안의 불꽃이 보이도록 만들었어. 책상 위에 놓고 펜을 꽂아 두는 용도야.",
+    "group": "home",
+    "category": "책장",
+    "name": "등껍질에 책을 쌓아 주는 거북이 책장",
+    "story": "검은 거북이 등에서 금속 선반 세 단이 올라와. 책을 놓으면 선반이 가려져서 거북이가 혼자 책더미를 짊어진 것처럼 보여.",
     "en": {
-      "name": "A pencil holder shaped like a dumpster fire",
-      "story": "This miniature dumpster fire earns a place on a desk by holding pens and other small supplies.",
-      "category": "Stationery"
+      "name": "A tortoise that carries a stack of books",
+      "story": "Three metal shelves rise from the tortoise’s shell. Stack them with books and the supports disappear, leaving the little tortoise to carry what looks like the entire pile.",
+      "category": "Bookcase"
     },
-    "price": 13.5,
+    "price": 718,
     "priceType": "retail",
     "checked": "2026-12-09",
     "option": {
-      "ko": "",
-      "en": ""
+      "ko": "검은색 · 책 제외",
+      "en": "Black · books not included"
     },
-    "photo": "/auction/products/dumpster-fire.jpg",
-    "photoSource": "https://cdn.shopify.com/s/files/1/0265/8936/4279/files/Desk-Dumpster-NoPencil.jpg?v=1793719696",
-    "source": "https://www.genuinefred.com/products/desk-dumpster?variant=37931865047232&currency=USD&country=US",
-    "seller": "genuinefred.com"
+    "photo": "/auction/products/turtle-bookcase.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0265/0083/files/qeeboo-turtle-carry-bookcase-color-black.jpg?v=1785323116&width=900",
+    "source": "https://www.2modern.com/products/turtle-carry-bookcase?variant=67177358688301&currency=USD&country=US",
+    "seller": "2Modern"
   },
   {
     "id": "sea-monkey-suite",
@@ -720,28 +720,28 @@
     "seller": "sea-monkeys.com"
   },
   {
-    "id": "toilet-timer",
+    "id": "toilet-brush",
     "matchup": 16,
     "group": "home",
-    "category": "생활",
-    "name": "화장실에서 쓰는 5분 모래시계",
-    "story": "회사 화장실에서 시간이 얼마나 흘렀는지 알려 주는 모래시계야. 한 번 돌리면 약 5분이야.",
+    "category": "욕실용품",
+    "name": "송아지가죽 케이스에 꽂아 두는 변기솔",
+    "story": "솔을 뽑으면 안쪽 통을 꺼내 씻을 수 있어. 조바냐라는 이탈리아에서 황동 몸체를 만들고 그 위를 송아지가죽으로 감쌌어. 솔과 통을 합친 가격이야.",
     "en": {
-      "name": "A five-minute office toilet timer",
-      "story": "Give the timer a turn to start a five-minute countdown for an office bathroom break.",
-      "category": "Home"
+      "name": "A toilet brush with a calfskin-covered holder",
+      "story": "The liner lifts out for cleaning, like the one in an ordinary brush holder. Giobagnara makes the body from solid brass in Italy and wraps it in calfskin. The price includes the brush and holder.",
+      "category": "Bathroom"
     },
-    "price": 16.99,
+    "price": 1023,
     "priceType": "retail",
     "checked": "2026-12-09",
     "option": {
-      "ko": "",
-      "en": ""
+      "ko": "변기솔과 케이스 한 세트",
+      "en": "Brush and holder set"
     },
-    "photo": "/auction/products/toilet-timer.jpg",
-    "photoSource": "https://cdn.shopify.com/s/files/1/2727/0972/products/ToiletTimerbyKatamco1femaleholdingtoilettimerinhandTTGEN.png?v=1646062265",
-    "source": "https://katamco.com/products/toilet-timer-office?variant=39635797278814&currency=USD&country=US",
-    "seller": "katamco.com"
+    "photo": "/auction/products/toilet-brush.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0265/0083/files/giobagnara-positano-toilet-brush.jpg?v=1756197006&width=900",
+    "source": "https://www.2modern.com/products/positano-toilet-brush?variant=44118310813741&currency=USD&country=US",
+    "seller": "2Modern"
   },
   {
     "id": "shuttle-tire",
@@ -772,11 +772,11 @@
     "matchup": 17,
     "group": "home",
     "category": "주방",
-    "name": "뜨거운 물에 고양이 그림이 나타나는 머그잔 세트",
-    "story": "겉이 똑같은 컵 두 개에 뜨거운 물을 부으면 서로 다른 고양이 상태가 나타나.",
+    "name": "뜨거운 물을 부으면 고양이의 생사가 갈리는 머그잔 두 개",
+    "story": "식었을 때는 똑같은 두 잔이야. 뜨거운 물을 부으면 한쪽에는 살아 있는 고양이, 다른 쪽에는 죽은 고양이가 나타나. 슈뢰딩거의 고양이 실험을 머그잔으로 옮겼어.",
     "en": {
-      "name": "Two mugs that reveal Schrödinger’s cat when hot",
-      "story": "The two mugs start out looking alike. Hot water changes their pictures and reveals which one holds the living cat.",
+      "name": "Two mugs that reveal which cat is alive when you add hot water",
+      "story": "The two mugs look alike when cold. Add hot water and one reveals a live cat, the other a dead one. It’s Schrödinger’s thought experiment over a cup of tea.",
       "category": "Kitchen"
     },
     "price": 32.5,
@@ -984,28 +984,28 @@
     "seller": "shop.minimuseum.com"
   },
   {
-    "id": "head-nap-pillow",
+    "id": "toothbrush-cup",
     "matchup": 21,
     "group": "home",
-    "category": "생활",
-    "name": "머리와 두 손을 넣고 자는 낮잠 베개",
-    "story": "머리 전체를 넣고 책상에 엎드리는 베개야. 양쪽 구멍에는 손도 넣을 수 있어.",
+    "category": "욕실용품",
+    "name": "가죽에 다이아몬드 무늬를 누빈 칫솔꽂이",
+    "story": "반짝이는 윗부분은 칫솔을 나눠 꽂는 칸막이야. 이탈리아에서 가죽을 마름모꼴로 누벼 몸통을 감쌌어. 아이보리색 칫솔꽂이 한 개 가격이야.",
     "en": {
-      "name": "A nap pillow you put your head inside",
-      "story": "Slip your head into the cushioned hood, rest on your desk and tuck your hands into the side openings.",
-      "category": "Home"
+      "name": "A quilted leather cup for your toothbrush",
+      "story": "The polished divider at the top keeps toothbrushes apart. Under it sits a body wrapped in padded leather quilted by hand in Italy. This is the ivory holder with chrome trim.",
+      "category": "Bathroom"
     },
-    "price": 99,
+    "price": 762.3,
     "priceType": "retail",
     "checked": "2026-12-09",
     "option": {
-      "ko": "블루",
-      "en": "Sleepy Blue"
+      "ko": "아이보리 · 크롬 마감",
+      "en": "Ivory · chrome finish"
     },
-    "photo": "/auction/products/head-nap-pillow.jpg",
-    "photoSource": "https://cdn.shopify.com/s/files/1/0614/5831/7524/files/originalinsleepyblue.jpg?v=1782444908",
-    "source": "https://ostrichpillow.com/products/original-napping-pillow?variant=43216196239572&currency=USD&country=US",
-    "seller": "ostrichpillow.com"
+    "photo": "/auction/products/toothbrush-cup.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0265/0083/files/giobagnara-giobagnara-x-riviere-alghero-diamonds-toothbrush-holder-leather-color-finish-rv06-ivory-chrome.jpg?v=1761892251&width=900",
+    "source": "https://www.2modern.com/products/giobagnara-x-riviere-alghero-diamonds-toothbrush-holder?variant=44126591516717&currency=USD&country=US",
+    "seller": "2Modern"
   },
   {
     "id": "miracle-berry",
@@ -1032,52 +1032,52 @@
     "seller": "mberry.us"
   },
   {
-    "id": "ramen-candy-canes",
+    "id": "pill-weight",
     "matchup": 22,
-    "group": "food",
-    "category": "먹거리",
-    "name": "새우 라면 맛이 나는 지팡이 사탕",
-    "story": "빨간 줄무늬 지팡이 사탕인데 새우 라면 맛이 나. 한 상자에 여섯 개가 들어 있어.",
+    "group": "home",
+    "category": "문진",
+    "name": "책상 위 종이를 눌러 두는 29cm짜리 알약",
+    "story": "옆면에는 약처럼 ‘500 mg’이라고 새겨 놓고, 정작 실제 길이는 30cm 자와 맞먹어. 조너선 애들러가 통아크릴로 만든 책상 장식 겸 문진이야.",
     "en": {
-      "name": "Shrimp ramen candy canes",
-      "story": "The red stripes look festive, but the flavour is shrimp ramen. Six canes come in the box.",
-      "category": "Food & drink"
+      "name": "A 29 cm pill that holds your papers down",
+      "story": "The side says “500 mg,” but the capsule is 11.5 inches long. Jonathan Adler makes it from solid acrylic to sit on a desk and hold papers down.",
+      "category": "Paperweight"
     },
-    "price": 9.5,
+    "price": 325,
     "priceType": "retail",
     "checked": "2026-12-09",
     "option": {
-      "ko": "",
-      "en": ""
+      "ko": "보라색 · 대형",
+      "en": "Purple · large"
     },
-    "photo": "/auction/products/ramen-candy-canes.jpg",
-    "photoSource": "https://cdn.shopify.com/s/files/1/1365/2497/files/13197_shrimp_canes.jpg?v=1790887053",
-    "source": "https://mcphee.com/products/shrimp-ramen-candy-canes?variant=67600357261385&currency=USD&country=US",
-    "seller": "mcphee.com"
+    "photo": "/auction/products/pill-weight.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0270/1082/6274/files/acrylic_pill_lav_500mg_a.jpg?v=1757477341&width=900",
+    "source": "https://jonathanadler.com/products/large-acrylic-pill?variant=31491428057122&currency=USD&country=US",
+    "seller": "Jonathan Adler"
   },
   {
-    "id": "black-hole-bowls",
+    "id": "gold-popcorn",
     "matchup": 23,
-    "group": "home",
-    "category": "주방",
-    "name": "블랙홀 무늬 그릇 세트",
-    "story": "밥이나 간식을 담는 그릇에 블랙홀 디자인을 입혔어. 그릇을 세트로 파는 가격이야.",
+    "group": "food",
+    "category": "팝콘",
+    "name": "먹는 금가루를 입힌 캐러멜 팝콘 한 통",
+    "story": "캐러멜 팝콘에 덴마크 레쇠섬 소금을 뿌리고 먹을 수 있는 23캐럿 금 조각을 입혔어. 작은 봉지와 큰 통의 값이 달라서 사진 속 오너스 틴 하나로 비교했어.",
     "en": {
-      "name": "A set of black hole bowls",
-      "story": "Kurzgesagt put its black hole artwork on a set of bowls meant for everyday meals and snacks.",
-      "category": "Kitchen"
+      "name": "A tin of caramel popcorn dusted with edible gold",
+      "story": "Berco’s seasons its caramel corn with salt from the Danish island of Læsø, then adds flakes of edible 23-karat gold. This is the Owner’s Tin pictured here.",
+      "category": "Popcorn"
     },
-    "price": 49.9,
+    "price": 250,
     "priceType": "retail",
     "checked": "2026-12-09",
     "option": {
-      "ko": "",
-      "en": ""
+      "ko": "오너스 틴 한 통",
+      "en": "One Owner’s Tin"
     },
-    "photo": "/auction/products/black-hole-bowls.jpg",
-    "photoSource": "https://cdn.shopify.com/s/files/1/0254/0516/1520/files/01_BowlSet_Front.jpg?v=1790600722",
-    "source": "https://shop-us.kurzgesagt.org/products/bowl-set?variant=42708274905136&currency=USD&country=US",
-    "seller": "shop-us.kurzgesagt.org"
+    "photo": "/auction/products/gold-popcorn.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0871/9315/7917/files/Billion_Dollar_Popcorn_Owner_s_tin-1-1-square.jpg?v=1774207251&width=900",
+    "source": "https://www.bercospopcorn.com/products/billion-dollar-popcorn-1?variant=49310408900893&currency=USD&country=US",
+    "seller": "Berco’s Popcorn"
   },
   {
     "id": "space-ice-cream",
@@ -1252,10 +1252,10 @@
     "matchup": 27,
     "group": "specimens",
     "category": "필름 조각",
-    "name": "가로세로 1cm짜리 금빛 단열 필름",
+    "name": "우주선에서 떼어 낸 1cm짜리 금빛 단열재",
     "story": "가로세로 1cm인 이 필름은 아폴로 11호 사령선 컬럼비아의 겉을 감쌌어. 달까지 다녀와 바다에 착수한 뒤 회수한 단열재를 잘라 전시 상자에 담은 거야.",
     "en": {
-      "name": "A fingernail-sized square of gold-colored film",
+      "name": "A 1 cm square of gold-colored spacecraft insulation",
       "story": "This 1 cm square of Kapton film covered the Apollo 11 command module Columbia. The insulation was recovered after splashdown. The seller supplies this larger cut in a display case.",
       "category": "Film fragments"
     },
@@ -1344,52 +1344,52 @@
     "seller": "suck.uk.com"
   },
   {
-    "id": "chicken-hotdog",
+    "id": "hot-dog-bag",
     "matchup": 29,
-    "group": "play",
-    "category": "게임",
-    "name": "고무 닭과 핫도그를 던져 세우는 놀이",
-    "story": "닭과 핫도그 장난감을 손에 들고 카드에 나온 던지기 묘기에 도전해.",
+    "group": "wearables",
+    "category": "핸드백",
+    "name": "겨자까지 뿌린 핫도그 모양 핸드백",
+    "story": "분홍 냅킨처럼 접힌 부분까지 가방이야. 주디스 리버가 빵과 토핑을 크리스털과 에나멜로 표현했어. 윗부분을 눌러 열면 가죽 안감이 나와.",
     "en": {
-      "name": "A game of flipping chickens and hot dogs",
-      "story": "Teams flip chicken and hot dog toys to try the challenges printed on the cards.",
-      "category": "Games"
+      "name": "A hot dog handbag with a squiggle of mustard",
+      "story": "Even the folded pink napkin is part of the bag. Judith Leiber uses crystals and enamel for the bun and toppings. Press the clasp and the hot dog opens onto a leather-lined interior.",
+      "category": "Handbag"
     },
-    "price": 21.99,
+    "price": 6995,
     "priceType": "retail",
     "checked": "2026-12-09",
     "option": {
-      "ko": "기본판",
-      "en": "Base game"
+      "ko": "길이 약 20cm · 체인 포함",
+      "en": "About 20 cm long · chain included"
     },
-    "photo": "/auction/products/chicken-hotdog.jpg",
-    "photoSource": "https://cdn.shopify.com/s/files/1/0525/4565/0856/files/Heading_-_2026-09-09T121443.678.png?v=1788952497",
-    "source": "https://www.bigpotato.com/products/chicken-vs-hotdog?variant=57214085497213&currency=USD&country=US",
-    "seller": "bigpotato.com"
+    "photo": "/auction/products/hot-dog-bag.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0036/8594/1366/files/HotDog_Pink_3-4.jpg?v=1717601968&width=900",
+    "source": "https://judithleiber.com/products/hot-dog-glizzy?variant=41105601134710&currency=USD&country=US",
+    "seller": "Judith Leiber Couture"
   },
   {
-    "id": "throw-burrito",
+    "id": "giraffe-chandelier",
     "matchup": 29,
-    "group": "play",
-    "category": "장난감",
-    "name": "말랑한 부리토를 던지는 피구 카드 게임",
-    "story": "카드로 점수를 모으다가 말랑한 부리토를 상대에게 던지는 순간이 찾아오는 게임이야.",
+    "group": "home",
+    "category": "조명",
+    "name": "샹들리에를 입에 문 2.65m 기린 조명",
+    "story": "샹들리에를 천장에 달 필요가 없어. 이 기린은 뒷다리에 무게를 실어서 입에 등을 물고 서 있어. 같은 판매 페이지의 4m 모델과 가격이 달라서 검은색 2.65m로 비교했어.",
     "en": {
-      "name": "A dodgeball game played with burritos",
-      "story": "Players collect cards for points until a battle sends the soft burritos flying across the room.",
-      "category": "Toys"
+      "name": "A 2.65 m giraffe holding a chandelier in its mouth",
+      "story": "The chandelier hangs from the giraffe instead of the ceiling. Weighted hind legs steady it. This price is for the black 104.3-inch model, one size down from the four-meter version.",
+      "category": "Lighting"
     },
-    "price": 19.99,
+    "price": 6240,
     "priceType": "retail",
     "checked": "2026-12-09",
     "option": {
-      "ko": "영어판",
-      "en": "English edition"
+      "ko": "검은색 · 높이 265cm",
+      "en": "Black · 104.3 in tall"
     },
-    "photo": "/auction/products/throw-burrito.jpg",
-    "photoSource": "https://cdn.shopify.com/s/files/1/0345/9180/1483/files/01TTB-COREAngled.png?v=1741121608",
-    "source": "https://explodingkittens.com/products/throw-throw-burrito-original-edition?variant=40147523469451&currency=USD&country=US",
-    "seller": "explodingkittens.com"
+    "photo": "/auction/products/giraffe-chandelier.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0265/0083/files/qeeboo-giraffe-in-love-floor-lamp-color-black.jpg?v=1785299629&width=900",
+    "source": "https://www.2modern.com/products/giraffe-in-love-floor-lamp?variant=67175315570733&currency=USD&country=US",
+    "seller": "2Modern"
   },
   {
     "id": "pacman-instrument",
@@ -1416,52 +1416,52 @@
     "seller": "hamee.com"
   },
   {
-    "id": "opera-corn",
+    "id": "monster-game",
     "matchup": 30,
     "group": "play",
-    "category": "소리",
-    "name": "오페라를 부르는 옥수수 장난감",
-    "story": "버튼을 누르면 옥수수가 다섯 가지 오페라 소리 중 하나를 들려줘.",
+    "category": "삼목 놀이",
+    "name": "도깨비처럼 생긴 황동 말로 두는 삼목 놀이",
+    "story": "종이에 줄 네 개만 그어도 할 수 있는 게임이야. 이 세트는 판을 자개로 꾸미고, 아홉 칸에 놓을 황동 말의 모양을 하나씩 빚었어.",
     "en": {
-      "name": "A toy ear of corn that sings opera",
-      "story": "Press the corn’s button for one of five operatic sounds.",
-      "category": "Sound toys"
+      "name": "Tic-tac-toe with little brass creatures",
+      "story": "Four lines on a scrap of paper are enough to play. The Haas Brothers version has a mother-of-pearl board and individually sculpted brass pieces for its nine squares.",
+      "category": "Tic-tac-toe"
     },
-    "price": 15,
+    "price": 1150,
     "priceType": "retail",
     "checked": "2026-12-09",
     "option": {
-      "ko": "",
-      "en": ""
+      "ko": "자개 판과 황동 말 세트",
+      "en": "Mother-of-pearl board and brass pieces"
     },
-    "photo": "/auction/products/opera-corn.jpg",
-    "photoSource": "https://cdn.shopify.com/s/files/1/1365/2497/files/opera-corn.jpg?v=1737407124",
-    "source": "https://mcphee.com/products/opera-corn?variant=42015606964297&currency=USD&country=US",
-    "seller": "mcphee.com"
+    "photo": "/auction/products/monster-game.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0509/5315/8812/files/haas-tic-tac-toe-l-objet-1.jpg?v=1752761821&width=900",
+    "source": "https://www.l-objet.com/products/haas-tic-tac-toe?variant=41350545899676&currency=USD&country=US",
+    "seller": "L’OBJET"
   },
   {
-    "id": "phage-plush",
+    "id": "horn-smoke",
     "matchup": 31,
-    "group": "play",
-    "category": "장난감",
-    "name": "세균을 감염시키는 바이러스 인형",
-    "story": "세균을 감염시키는 바이러스인 박테리오파지의 머리와 다리 모양을 푹신한 인형으로 옮겼어.",
+    "group": "home",
+    "category": "향로",
+    "name": "두 뿔에서 향 연기를 뿜는 도자기 괴물",
+    "story": "괴물의 배 아래에 향을 피우면 연기가 몸통을 지나 두 뿔로 나와. 북슬북슬 털처럼 보이는 겉면도 하나하나 모양을 낸 도자기야.",
     "en": {
-      "name": "A plush toy shaped like a bacteria-infecting virus",
-      "story": "A bacteriophage is a virus that infects bacteria. This one has its distinctive head and legs in plush form.",
-      "category": "Toys"
+      "name": "A porcelain monster that blows incense smoke through its horns",
+      "story": "Burn incense under the belly and the smoke comes out through the two brass horns. Even the shaggy-looking coat is sculpted porcelain.",
+      "category": "Incense burner"
     },
-    "price": 44.9,
+    "price": 1400,
     "priceType": "retail",
     "checked": "2026-12-09",
     "option": {
-      "ko": "",
-      "en": ""
+      "ko": "흰색 · 황동 뿔",
+      "en": "White porcelain · brass horns"
     },
-    "photo": "/auction/products/phage-plush.jpg",
-    "photoSource": "https://cdn.shopify.com/s/files/1/0254/0516/1520/files/01_Bacteriophage_Plushie_Front_a37b9488-316e-4a19-a62a-196ad036f3a7.jpg?v=1750078324",
-    "source": "https://shop-us.kurzgesagt.org/products/bacteriophage-plushie?variant=40580777312304&currency=USD&country=US",
-    "seller": "shop-us.kurzgesagt.org"
+    "photo": "/auction/products/horn-smoke.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0509/5315/8812/files/haas-monster-incense-burner-l-objet-1_88d5a0a5-2fe5-424b-b7ae-0c669c5cc2b1.jpg?v=1761306976&width=900",
+    "source": "https://www.l-objet.com/products/haas-monster-incense-burner-white?variant=39935340609692&currency=USD&country=US",
+    "seller": "L’OBJET"
   },
   {
     "id": "sponge-brain",
@@ -1632,28 +1632,28 @@
     "seller": "yetch.store"
   },
   {
-    "id": "chicken-saddle",
+    "id": "moose-poop-earrings",
     "matchup": 35,
-    "group": "animals",
-    "category": "반려동물",
-    "name": "닭의 등 깃털을 보호하는 안장",
-    "story": "등을 쪼이거나 깃털이 빠지는 닭을 보호하는 덧옷이야. 면 플란넬 안감을 댄 작은 사이즈야.",
+    "group": "wearables",
+    "category": "패션",
+    "name": "사슴 똥으로 만든 귀걸이",
+    "story": "실제 무스 배설물에 래커를 입혀 단단하게 만든 뒤 귀걸이 고리를 달았어.",
     "en": {
-      "name": "A protective saddle for a chicken",
-      "story": "Also called a hen apron, the flannel-lined saddle helps protect a chicken’s back feathers. This is the small size.",
-      "category": "Pets"
+      "name": "Earrings made from real moose droppings",
+      "story": "Real moose droppings are lacquered until hard and mounted on earring wires as a pair.",
+      "category": "Accessories"
     },
-    "price": 14.99,
+    "price": 7.99,
     "priceType": "retail",
     "checked": "2026-12-09",
     "option": {
-      "ko": "소형",
-      "en": "Small"
+      "ko": "",
+      "en": ""
     },
-    "photo": "/auction/products/chicken-saddle.jpg",
-    "photoSource": "https://cdn.shopify.com/s/files/1/0601/9550/4282/files/94640613.1679420523620.jpg?v=1735938726",
-    "source": "https://www.mypetchicken.com/products/chicken-saddle?variant=45154093531290&currency=USD&country=US",
-    "seller": "mypetchicken.com"
+    "photo": "/auction/products/moose-poop-earrings.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/1108/2990/files/MooseDroppingEarrings800.png?v=1743519732",
+    "source": "https://mooseville.com/products/moose-dropping-moose-poop-earrings?variant=44890129432737&currency=USD&country=US",
+    "seller": "mooseville.com"
   },
   {
     "id": "mackerel-slippers",
@@ -1680,28 +1680,28 @@
     "seller": "coddies.com"
   },
   {
-    "id": "vanishing-board",
+    "id": "cardboard-chair",
     "matchup": 36,
-    "group": "play",
-    "category": "문구",
-    "name": "물이 마르면 그림이 사라지는 화판",
-    "story": "물로 그림을 그리는 화판이야. 물이 마르면서 그림도 차츰 사라져 다시 쓸 수 있어.",
+    "group": "home",
+    "category": "의자",
+    "name": "택배 상자에 쓰는 골판지를 겹쳐 만든 의자",
+    "story": "옆에서 보이는 물결무늬가 전부 골판지 층이야. 건축가 프랭크 게리가 결의 방향을 번갈아 붙여 사람이 앉을 수 있게 만든 1972년 디자인이야.",
     "en": {
-      "name": "A board that erases your paintings",
-      "story": "Paint with water and the picture gradually disappears as the surface dries, leaving it ready for another drawing.",
-      "category": "Stationery"
+      "name": "A chair made of stacked corrugated cardboard",
+      "story": "The wavy edge exposes the layers of corrugated cardboard. For his 1972 design, architect Frank Gehry alternated the direction of the layers so the chair could support a person.",
+      "category": "Chair"
     },
-    "price": 39.95,
+    "price": 1392,
     "priceType": "retail",
     "checked": "2026-12-09",
     "option": {
-      "ko": "",
-      "en": ""
+      "ko": "비트라 위글 의자 한 개",
+      "en": "One Vitra Wiggle Side Chair"
     },
-    "photo": "/auction/products/vanishing-board.jpg",
-    "photoSource": "https://cdn.shopify.com/s/files/1/0494/7997/5062/files/OBB_Hero.jpg?v=1768077778",
-    "source": "https://www.buddhaboard.com/products/original-buddha-board?variant=36438501982358&currency=USD&country=US",
-    "seller": "buddhaboard.com"
+    "photo": "/auction/products/cardboard-chair.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0508/7988/9594/files/VTA-Wiggle-side-chair-1_1200x1200_0e1d2c0f-8206-45f3-bfd3-8f75e9c43fe2.jpg?v=1754835910&width=900",
+    "source": "https://luminaire.com/products/wiggle-side-chair-frank-gehry?variant=39572809351354&currency=USD&country=US",
+    "seller": "Luminaire"
   },
   {
     "id": "megalodon-tooth",
@@ -1800,28 +1800,28 @@
     "seller": "demeterfragrance.com"
   },
   {
-    "id": "moose-poop-earrings",
+    "id": "lobster-cabbage",
     "matchup": 38,
-    "group": "wearables",
-    "category": "패션",
-    "name": "사슴 똥으로 만든 귀걸이",
-    "story": "실제 무스 배설물에 래커를 입혀 단단하게 만든 뒤 귀걸이 고리를 달았어.",
+    "group": "home",
+    "category": "도자기 그릇",
+    "name": "바닷가재가 양배추를 들고 있는 그릇",
+    "story": "초록 잎사귀가 안쪽 그릇이고, 가장자리에 매달린 빨간 바닷가재가 다리 역할을 해. 보르달루 피녜이루가 포르투갈에서 만든 식탁용 도자기야.",
     "en": {
-      "name": "Earrings made from real moose droppings",
-      "story": "Real moose droppings are lacquered until hard and mounted on earring wires as a pair.",
-      "category": "Accessories"
+      "name": "A cabbage bowl carried by lobsters",
+      "story": "The cabbage leaves form the bowl and the red lobsters around the rim hold it up. Bordallo Pinheiro makes the glazed earthenware centerpiece in Portugal.",
+      "category": "Earthenware"
     },
-    "price": 7.99,
+    "price": 2950,
     "priceType": "retail",
     "checked": "2026-12-09",
     "option": {
-      "ko": "",
-      "en": ""
+      "ko": "포르투갈 도자기 · 장식 그릇 한 점",
+      "en": "Portuguese earthenware · one centerpiece"
     },
-    "photo": "/auction/products/moose-poop-earrings.jpg",
-    "photoSource": "https://cdn.shopify.com/s/files/1/1108/2990/files/MooseDroppingEarrings800.png?v=1743519732",
-    "source": "https://mooseville.com/products/moose-dropping-moose-poop-earrings?variant=44890129432737&currency=USD&country=US",
-    "seller": "mooseville.com"
+    "photo": "/auction/products/lobster-cabbage.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0265/0083/files/bordallo-pinheiro-cabbage-with-lobsters-centerpiece.jpg?v=1785738784&width=900",
+    "source": "https://www.2modern.com/products/cabbage-with-lobsters-centerpiece?variant=67206132432941&currency=USD&country=US",
+    "seller": "2Modern"
   },
   {
     "id": "tungsten-cube",
@@ -1872,52 +1872,52 @@
     "seller": "aplusrstore.com"
   },
   {
-    "id": "bread-slippers",
+    "id": "cash-bag",
     "matchup": 40,
     "group": "wearables",
-    "category": "패션",
-    "name": "통식빵 모양 실내화 한 켤레",
-    "story": "갈색 빵 껍질처럼 구워진 두 덩어리에 발을 하나씩 넣는 실내화야.",
+    "category": "클러치백",
+    "name": "돈을 넣으려고 여는 지폐 다발 핸드백",
+    "story": "달러 기호가 붙은 띠까지 지폐 묶음처럼 꾸몄어. 윗잠금쇠를 누르면 열리는 크리스털 클러치야. 안쪽은 가죽이고 길게 맬 체인도 들어 있어.",
     "en": {
-      "name": "Slippers shaped like loaves of bread",
-      "story": "Each slipper looks like a browned loaf, with a foot opening where the bread would be sliced.",
-      "category": "Accessories"
+      "name": "A stack of bills that opens up to hold your money",
+      "story": "The dollar-sign band is part of the design. Press the clasp on the stack and a leather-lined crystal clutch opens up. It comes with a removable shoulder chain.",
+      "category": "Clutch bag"
     },
-    "price": 29.99,
+    "price": 7295,
     "priceType": "retail",
     "checked": "2026-12-09",
     "option": {
-      "ko": "소형",
-      "en": "Small"
+      "ko": "길이 약 21cm · 체인 포함",
+      "en": "About 21 cm long · chain included"
     },
-    "photo": "/auction/products/bread-slippers.jpg",
-    "photoSource": "https://cdn.shopify.com/s/files/1/0020/1755/8579/files/Coddies_-Bread-Loafers-Coddies-129822130.jpg?v=1700664454",
-    "source": "https://coddies.com/products/coddies-loafers?variant=46279951548630&currency=USD&country=US",
-    "seller": "coddies.com"
+    "photo": "/auction/products/cash-bag.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0036/8594/1366/products/MoneyStack_1Billion_F.jpg?v=1627434411&width=900",
+    "source": "https://judithleiber.com/products/stack-of-cash-billions?variant=31231143247990&currency=USD&country=US",
+    "seller": "Judith Leiber Couture"
   },
   {
-    "id": "fog-globe",
+    "id": "hollywood-wood",
     "matchup": 40,
-    "group": "home",
-    "category": "생활",
-    "name": "흔들면 금문교에 안개가 끼는 스노볼",
-    "story": "흔들면 눈송이 대신 반짝이는 안개가 금문교 사이로 흘러가. 샌프란시스코의 날씨를 담은 기념품이야.",
+    "group": "specimens",
+    "category": "영화사 표본",
+    "name": "옛 할리우드 간판에서 떼어 낸 나무와 금속",
+    "story": "1923년에 세운 간판을 1970년대에 다시 지으면서 남겨 둔 조각들이야. 금속 표본은 간판 글자의 일부이고, 나무 한 토막은 그 글자를 뒤에서 받치던 기둥이야.",
     "en": {
-      "name": "A San Francisco fog globe",
-      "story": "Shake the globe and glittering fog flows around the Golden Gate Bridge, just where snow would fall in a snow globe.",
-      "category": "Home"
+      "name": "Two scraps from the original Hollywood sign",
+      "story": "The original sign went up in 1923. When it was rebuilt in the 1970s, pieces were saved. The metal came from the lettering and the wood from the beams that supported it.",
+      "category": "Film history"
     },
-    "price": 45,
+    "price": 99,
     "priceType": "retail",
     "checked": "2026-12-09",
     "option": {
-      "ko": "",
-      "en": ""
+      "ko": "나무와 금속 표본 각 한 조각",
+      "en": "One wood sample and one metal sample"
     },
-    "photo": "/auction/products/fog-globe.jpg",
-    "photoSource": "https://cdn.shopify.com/s/files/1/0274/6368/0098/products/1_O-SGBR_0.jpg?v=1592177472",
-    "source": "https://shop.famsf.org/products/golden-gate-bridge-fog-globe?variant=31737411469410&currency=USD&country=US",
-    "seller": "shop.famsf.org"
+    "photo": "/auction/products/hollywood-wood.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0709/1715/files/hollywood-sign-MAIN-007.jpg?v=1728326944&width=900",
+    "source": "https://shop.minimuseum.com/products/hollywood-sign?variant=51619156558196&currency=USD&country=US",
+    "seller": "Mini Museum"
   },
   {
     "id": "earwax-candle-box",
@@ -1944,28 +1944,28 @@
     "seller": "pranko.com"
   },
   {
-    "id": "emergency-underpants",
+    "id": "van-gogh-doll",
     "matchup": 41,
-    "group": "wearables",
-    "category": "패션",
-    "name": "작은 깡통에 접어 넣은 일회용 팬티",
-    "story": "주머니에 넣을 만한 작은 통 안에 남녀 공용 일회용 속옷 한 장을 접어 넣었어.",
+    "group": "play",
+    "category": "장난감",
+    "name": "한쪽 귀를 떼었다 붙이는 반 고흐 인형",
+    "story": "인형으로 만든 반 고흐에는 떼었다가 다시 붙일 수 있는 귀가 달렸어.",
     "en": {
-      "name": "Emergency underpants in a tin",
-      "story": "A pocket-sized tin holds one folded pair of disposable unisex underwear.",
-      "category": "Accessories"
+      "name": "A Van Gogh doll with a detachable ear",
+      "story": "The painter’s portrait comes in plush form, complete with an ear you can remove and put back.",
+      "category": "Toys"
     },
-    "price": 6.95,
+    "price": 24.95,
     "priceType": "retail",
     "checked": "2026-12-09",
     "option": {
       "ko": "",
       "en": ""
     },
-    "photo": "/auction/products/emergency-underpants.jpg",
-    "photoSource": "https://cdn.shopify.com/s/files/1/1365/2497/products/uh_oh_emergency_underwear.jpg?v=1665807413",
-    "source": "https://mcphee.com/products/uh-oh-emergency-underpants?variant=24763986691&currency=USD&country=US",
-    "seller": "mcphee.com"
+    "photo": "/auction/products/van-gogh-doll.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/2256/1635/products/vincent-van-gogh-plush-doll.jpg?v=1666730213",
+    "source": "https://philosophersguild.com/products/vincent-van-gogh-little-thinker?variant=4659266682915&currency=USD&country=US",
+    "seller": "philosophersguild.com"
   },
   {
     "id": "bob-ross-planter",
@@ -1992,28 +1992,28 @@
     "seller": "chia.com"
   },
   {
-    "id": "van-gogh-doll",
+    "id": "cactus-rack",
     "matchup": 42,
-    "group": "play",
-    "category": "장난감",
-    "name": "한쪽 귀를 떼었다 붙이는 반 고흐 인형",
-    "story": "인형으로 만든 반 고흐에는 떼었다가 다시 붙일 수 있는 귀가 달렸어.",
+    "group": "home",
+    "category": "옷걸이",
+    "name": "가시 대신 외투를 걸 수 있는 선인장 옷걸이",
+    "story": "물도 화분도 필요 없는 선인장이야. 케부가 사와로선인장처럼 옆으로 뻗은 가지를 높이마다 달아서 모자와 외투를 걸게 만들었어.",
     "en": {
-      "name": "A Van Gogh doll with a detachable ear",
-      "story": "The painter’s portrait comes in plush form, complete with an ear you can remove and put back.",
-      "category": "Toys"
+      "name": "A cactus that holds coats on its branches",
+      "story": "No watering required. Qeeboo modeled the rack on a saguaro, with branches at different heights for hats, scarves and coats.",
+      "category": "Coat rack"
     },
-    "price": 24.95,
+    "price": 1424,
     "priceType": "retail",
     "checked": "2026-12-09",
     "option": {
-      "ko": "",
-      "en": ""
+      "ko": "초록색 · 실내용",
+      "en": "Green · indoor model"
     },
-    "photo": "/auction/products/van-gogh-doll.jpg",
-    "photoSource": "https://cdn.shopify.com/s/files/1/2256/1635/products/vincent-van-gogh-plush-doll.jpg?v=1666730213",
-    "source": "https://philosophersguild.com/products/vincent-van-gogh-little-thinker?variant=4659266682915&currency=USD&country=US",
-    "seller": "philosophersguild.com"
+    "photo": "/auction/products/cactus-rack.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0265/0083/files/qeeboo-saguaro-coat-rack-color-green.jpg?v=1785322721&width=900",
+    "source": "https://www.2modern.com/products/saguaro-coat-rack?variant=67177358917677&currency=USD&country=US",
+    "seller": "2Modern"
   },
   {
     "id": "dehydrated-water",
@@ -2040,28 +2040,28 @@
     "seller": "edietshop.com"
   },
   {
-    "id": "candy-hot-pot",
+    "id": "melon",
     "matchup": 43,
     "group": "food",
-    "category": "먹거리",
-    "name": "훠궈 냄비와 재료를 닮은 사탕 세트",
-    "story": "작은 훠궈 냄비와 재료처럼 보이게 꾸민 사탕 키트야. 간식을 골라 담는 재미가 있어.",
+    "category": "과일",
+    "name": "한 줄기에 한 알만 남겨 키운 일본 멜론",
+    "story": "시즈오카 농가는 한 줄기에 열매를 하나만 남겨 키워. 당도와 모양까지 기준을 통과한 크라운 멜론 한 알 가격이고, 일본에서 미국으로 보내는 운임도 들어 있어.",
     "en": {
-      "name": "A miniature candy hot pot",
-      "story": "The little sweets imitate hot-pot ingredients, with a miniature pot for assembling the snack.",
-      "category": "Food & drink"
+      "name": "A Japanese melon grown one fruit to a vine",
+      "story": "Growers in Shizuoka leave a single fruit on each vine. Crown Melons have to meet standards for sweetness and appearance. This one-melon price includes shipping from Japan to the US.",
+      "category": "Fruit"
     },
-    "price": 3.99,
+    "price": 158,
     "priceType": "retail",
     "checked": "2026-12-09",
     "option": {
-      "ko": "",
-      "en": ""
+      "ko": "시즈오카 크라운 멜론 1개 · 미국 배송 포함",
+      "en": "One Shizuoka Crown Melon · US shipping included"
     },
-    "photo": "/auction/products/candy-hot-pot.jpg",
-    "photoSource": "https://cdn.shopify.com/s/files/1/0828/9543/8110/files/HotpotCandy_Stacked_Picture_1.png?v=1779915820",
-    "source": "https://itsugar.com/products/candy-hot-pot-kokos?variant=51904343310622&currency=USD&country=US",
-    "seller": "itsugar.com"
+    "photo": "/auction/products/melon.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0783/4252/1113/files/01_____011625.jpg?v=1737071541&width=900",
+    "source": "https://ikigaifruits.com/products/crown-melon?variant=47570906480921&currency=USD&country=US",
+    "seller": "Ikigai Fruits"
   },
   {
     "id": "beer-belly-bag",
@@ -2136,28 +2136,28 @@
     "seller": "ttpen.com"
   },
   {
-    "id": "garlic-vampire",
+    "id": "croc-box",
     "matchup": 45,
     "group": "home",
-    "category": "주방",
-    "name": "드라큘라 모양 마늘 다지기",
-    "story": "드라큘라 백작 모양 도구 안에 마늘을 넣고 비틀어 으깨. 흡혈귀에게 맡기기 묘한 일이야.",
+    "category": "보관함",
+    "name": "다리가 여섯 개 달린 악어 보관함",
+    "story": "발에 금빛 발가락이 달린 악어야. 로브제가 열여섯 개의 틀로 도자기 몸통을 만들고 24캐럿 금으로 장식했어. 보관함 하나에 다리가 여섯 개야.",
     "en": {
-      "name": "A garlic crusher shaped like Dracula",
-      "story": "Load garlic into Count Gracula and twist. Crushing garlic is an unusual job for a vampire.",
-      "category": "Kitchen"
+      "name": "A six-legged crocodile that holds your things",
+      "story": "Six feet sit below the long porcelain body. L’OBJET uses sixteen molds to form the container, then finishes it with 24-karat gold details.",
+      "category": "Storage box"
     },
-    "price": 16.95,
+    "price": 3900,
     "priceType": "retail",
     "checked": "2026-12-09",
     "option": {
-      "ko": "",
-      "en": ""
+      "ko": "250점 한정판 · 흰색",
+      "en": "White · edition of 250"
     },
-    "photo": "/auction/products/garlic-vampire.jpg",
-    "photoSource": "https://cdn.shopify.com/s/files/1/0888/0266/files/Gracula1_36d6ca15-dfc9-4ea9-952c-0c49aab5b359.webp?v=1699870965",
-    "source": "https://ototodesign.com/products/gracula-garlic-twist-crusher?variant=45772881414&currency=USD&country=US",
-    "seller": "ototodesign.com"
+    "photo": "/auction/products/croc-box.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0509/5315/8812/files/haas-pedro-the-croc-box-limited-edition-of-250-l-objet-1.jpg?v=1752761832&width=900",
+    "source": "https://www.l-objet.com/products/haas-pedro-croc-box-white?variant=41350543835292&currency=USD&country=US",
+    "seller": "L’OBJET"
   },
   {
     "id": "runaway-alarm",
@@ -2232,76 +2232,76 @@
     "seller": "ebay.com"
   },
   {
-    "id": "dinosaur-poop",
+    "id": "dino-skin",
     "matchup": 47,
     "group": "specimens",
-    "category": "표본",
-    "name": "화석이 된 공룡 똥 한 조각",
-    "story": "미국 유타에서 나온 공룡 배설물 화석이야. 작은 조각을 표본 상자에 담아 팔아.",
+    "category": "화석",
+    "name": "비늘 자국이 남은 35cm짜리 공룡 피부 화석",
+    "story": "장갑 낀 두 손으로 받치고 있는 건 디플로도쿠스의 피부 화석이야. 미니 뮤지엄에 따르면 약 1억 4,900만 년 전 표본이고, 길이 약 35cm인 바로 이 한 점에 붙은 값이야.",
     "en": {
-      "name": "A fossilized piece of dinosaur poop",
-      "story": "This small piece of fossilized dung comes from Utah’s Morrison Formation and arrives in a display case.",
-      "category": "Specimens"
+      "name": "A 35 cm slab of fossilized dinosaur skin",
+      "story": "Those gloved hands are holding a fossil of Diplodocus skin. Mini Museum dates this specimen to about 149 million years ago. The price is for this exact piece, nearly 14 inches across.",
+      "category": "Fossil"
     },
-    "price": 19,
+    "price": 22499,
     "priceType": "retail",
     "checked": "2026-12-09",
     "option": {
-      "ko": "소형",
-      "en": "Small"
+      "ko": "모리슨층에서 나온 사진 속 표본 한 점",
+      "en": "The pictured specimen from the Morrison Formation"
     },
-    "photo": "/auction/products/dinosaur-poop.jpg",
-    "photoSource": "https://cdn.shopify.com/s/files/1/0709/1715/products/add-on-dino-dung-01-1000_9c421f0f-d11b-4e99-be1e-fdea1545ab66.jpg?v=1675293202",
-    "source": "https://shop.minimuseum.com/products/dinosaur-dung-coprolite?variant=40513343193171&currency=USD&country=US",
-    "seller": "shop.minimuseum.com"
+    "photo": "/auction/products/dino-skin.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0709/1715/files/1392DPLSK250912-MAIN-012_576728da-797a-415d-9d44-9de9adfbf1b5.jpg?v=1759857418&width=900",
+    "source": "https://shop.minimuseum.com/products/diplodocus-skin-13-92-fossil?variant=53488423207284&currency=USD&country=US",
+    "seller": "Mini Museum"
   },
   {
-    "id": "fingerboard-table",
+    "id": "titanium-yoyo",
     "matchup": 48,
     "group": "play",
-    "category": "미니어처",
-    "name": "손가락 스케이트보드용 미니 피크닉 탁자",
-    "story": "사람이 앉는 탁자처럼 만들었지만 길이는 약 25cm야. 손가락 보드로 모서리를 타는 장애물이야.",
+    "category": "요요",
+    "name": "티타늄으로 깎아 만든 큼직한 요요",
+    "story": "금속 덩어리에 줄을 감아 실제로 돌리는 요요야. 요요프렌즈가 코이 시리즈를 키워 만든 XL 모델로, 사진 속 무도색 티타늄색 옵션을 골랐어.",
     "en": {
-      "name": "A picnic table for finger skateboards",
-      "story": "At about ten inches long, the picnic table serves as a grind obstacle for miniature skateboards.",
-      "category": "Miniatures"
+      "name": "An oversized titanium yo-yo",
+      "story": "This is a working yo-yo from the Koi line, scaled up and made of titanium. The listed price is for the XL in the plain titanium finish.",
+      "category": "Yo-yo"
     },
-    "price": 32,
+    "price": 379.99,
     "priceType": "retail",
     "checked": "2026-12-09",
     "option": {
-      "ko": "길이 약 25cm",
-      "en": "9.875 inches"
+      "ko": "티타늄색 · XL 한 개",
+      "en": "XL · titanium finish"
     },
-    "photo": "/auction/products/fingerboard-table.jpg",
-    "photoSource": "https://cdn.shopify.com/s/files/1/0114/3819/4746/files/PicnicTable7.jpg?v=1778873442",
-    "source": "https://www.teaktuning.com/products/tkramppicnicbench?variant=19062109339706&currency=USD&country=US",
-    "seller": "teaktuning.com"
+    "photo": "/auction/products/titanium-yoyo.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0748/4967/files/Titanium-Koi-XL.jpg?v=1725650351&width=900",
+    "source": "https://yoyoexpert.com/products/titanium-koi-xl-by-yoyofriends?variant=42843882979518&currency=USD&country=US",
+    "seller": "YoYoExpert"
   },
   {
-    "id": "microwave-dragon",
+    "id": "spinning-chair",
     "matchup": 48,
     "group": "home",
-    "category": "주방",
-    "name": "전자레인지 안에서 김을 뿜는 청소용 드래곤",
-    "story": "전자레인지 안에서 증기를 내뿜는 용 모양 청소 도구야. 수증기로 내부를 닦기 쉽게 해.",
+    "category": "의자",
+    "name": "사람이 앉은 채로 빙글도는 팽이 의자",
+    "story": "움푹한 곳에 앉아서 몸을 옆으로 기울이면 의자가 둥근 테두리를 따라 한 바퀴 돌아. 토머스 헤더윅이 디자인한 마지스의 실내외용 의자야.",
     "en": {
-      "name": "A dragon-shaped steam cleaner for the microwave",
-      "story": "This little dragon releases steam in the microwave to help loosen grime before wiping.",
-      "category": "Kitchen"
+      "name": "A spinning top you can sit in and ride",
+      "story": "Sit in the hollow and lean to one side. The chair rolls around its circular rim with you in it. Thomas Heatherwick designed this indoor-outdoor spinner for Magis.",
+      "category": "Chair"
     },
-    "price": 19.95,
+    "price": 1240,
     "priceType": "retail",
     "checked": "2026-12-09",
     "option": {
-      "ko": "",
-      "en": ""
+      "ko": "빨간색 · 1인용",
+      "en": "Red · one seat"
     },
-    "photo": "/auction/products/microwave-dragon.jpg",
-    "photoSource": "https://cdn.shopify.com/s/files/1/0888/0266/files/Dracowave1_2fff9414-0c72-4851-99fc-dce144208d62.webp?v=1732711505",
-    "source": "https://ototodesign.com/products/dracowave-1?variant=40979264110672&currency=USD&country=US",
-    "seller": "ototodesign.com"
+    "photo": "/auction/products/spinning-chair.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0265/0083/files/magis-spun-outdoor-rotating-chair-color-red.png?v=1749441268&width=900",
+    "source": "https://www.2modern.com/products/spun-outdoor-rotating-chair?variant=42131961774125&currency=USD&country=US",
+    "seller": "2Modern"
   },
   {
     "id": "cat-cult",
