@@ -59,6 +59,7 @@ export async function serveAuction(request, env) {
   }
   if (path.endsWith('/index.html')) path = path.slice(0, -10);
   if (/^\/(?:ko|en|(?:en\/)?(?:privacy|products|matchups)(?:\/[a-z0-9-]+)?)$/.test(path)) path += '/';
+  path = path.replace(/^\/(en\/)?matchups\/black-pebble-vs-gold-crocodile\/$/, '/$1matchups/murchison-meteorite-vs-gold-crocodile/');
   if (path !== url.pathname || url.hostname !== auctionHost || url.protocol !== 'https:') {
     url.protocol = 'https:'; url.host = auctionHost; url.pathname = path;
     return Response.redirect(url.href, 308);

@@ -1,6 +1,7 @@
 // The winner is first so a price change cannot display a reversed verdict.
 export const revealLines = {
-  'murchison-pebble~croc-box': {ko:'24캐럿 금장식 악어를 이긴 건 9.74g짜리 돌멩이야.', en:'The 9.74 g pebble beats the gold-trimmed crocodile.'},
+  'mountain-stone~photo-toaster': {ko:'사진 속 수석과 받침 한 세트 값이면 터치스크린 토스터를 세 대 사고도 남아.', en:'The dealer’s list price for this stone and stand would buy three touchscreen toasters with money to spare.'},
+  'murchison-pebble~croc-box': {ko:'9.74g짜리 머치슨 운석 조각이 금장식 악어 보관함보다 비싸.', en:'The 9.74 g Murchison meteorite fragment costs more than the gold-trimmed crocodile box.'},
   'apollo-foil-square~giraffe-chandelier': {ko:'2.65m짜리 기린보다 1cm짜리 필름 한 조각이 더 비싸.', en:'One centimeter of foil costs more than the 2.65 m giraffe.'},
   'tungsten-cube~cash-bag': {ko:'반짝이는 지폐 다발보다 네모난 쇳덩어리가 더 비싸.', en:'The plain metal block costs more than the crystal stack of cash.'},
   'tumbleweed~banana-phone': {ko:'바나나는 전화도 되는데, 더 비싼 건 굴러다니는 마른 풀이야.', en:'The banana can take calls. The tumbleweed still costs more.'},
@@ -12,7 +13,7 @@ export const revealLines = {
 export const copy = {
   ko: {
     brand:'뭐가 더 비쌀까?', title:'뭐가 더 비쌀까? | 실제 상품 가격 맞히기 게임', catalog:'세상에 이런 상품 100개 · 가격과 판매처',
-    description:'10g도 안 되는 검은 돌과 24캐럿 금장식 악어 보관함 중 뭐가 더 비쌀까? 실제 상품 100개의 사진을 보고 더 비싼 쪽을 고르는 50판 가격 맞히기 게임.',
+    description:'산맥을 닮은 자연석과 터치스크린 토스터 중 뭐가 더 비쌀까? 실제 상품 100개의 사진을 보고 더 비싼 쪽을 고르는 50판 가격 맞히기 게임.',
     catalogDescription:'핫도그 핸드백, 샹들리에를 문 기린, 스티브 잡스의 목폴라 조각까지. 게임에 나오는 상품 100개의 사진과 원화 환산가, 달러 판매가, 판매처를 확인해 보세요.',
     rules:'상품 사진 두 장을 보고 더 비싼 쪽을 골라 봐. 100개 상품으로 50번의 대결!',
     sharedRules:'친구가 고른 상품 두 개야. 더 비싸다고 생각하는 쪽을 골라 봐.',
@@ -28,7 +29,7 @@ export const copy = {
   },
   en: {
     brand:'Which Costs More?',title:'Which Costs More? | Guess the Price of Real Products', catalog:'100 strange products, prices and sellers',
-    description:'A little black stone or a crocodile box trimmed in 24-karat gold? Guess which costs more in 50 rounds featuring photos of 100 real products.',
+    description:'A mountain-shaped viewing stone or a touchscreen toaster? Guess which costs more in 50 rounds featuring photos of 100 real products.',
     catalogDescription:'A hot dog handbag, a giraffe holding a chandelier and a piece of Steve Jobs’s turtleneck. Browse all 100 game items with photos, US dollar prices and seller links.',
     rules:'Two real products. Pick the pricier one. Play 50 matchups without seeing an item twice.',
     sharedRules:'Your friend picked this matchup. Which product do you think costs more?',

@@ -31,6 +31,17 @@ test('이전 경매 상세 주소는 종료됐고 기존 기록 목록은 상품
   }
 });
 
+test('이전 운석 대결 링크는 언어와 쿼리를 유지하고 새 주소로 이동한다', async () => {
+  for (const prefix of ['', '/en']) {
+    const base = auctionOrigin + prefix + '/matchups/';
+    for (const suffix of ['', '/', '/index.html']) {
+      const response = await visit(base + 'black-pebble-vs-gold-crocodile' + suffix + '?from=share');
+      assert.equal(response.status, 308);
+      assert.equal(response.headers.get('location'), base + 'murchison-meteorite-vs-gold-crocodile/?from=share');
+    }
+  }
+});
+
 test('대표 주소에서 직접 선택한 언어, 브라우저 선호 언어, 접속 국가 순으로 이동한다',async()=>{
   for (const [languages,cookie,country,expected] of [
     ['ko-KR, en-US;q=0.8','','US','ko'],

@@ -4,16 +4,16 @@
     "matchup": 1,
     "group": "specimens",
     "category": "감상용 돌",
-    "name": "산맥을 닮은 장식용 돌",
-    "story": "돌에 난 능선을 산수화처럼 감상하는 일본 수석이야. 판매자는 돌의 정확한 산지를 단정하지 않아. 받침대까지 폭 41cm인 사진 속 한 점에 매긴 가격이야.",
+    "name": "산맥을 닮은 자연석과 전시 받침",
+    "story": "이 돌의 능선을 작은 산맥처럼 감상하는 일본 수석이야. 받침에 올리면 폭이 41cm야. 게임 가격은 판매자가 사진 속 돌과 받침 한 세트에 붙인 등록가야.",
     "en": {
-      "name": "A display stone shaped like a mountain range",
-      "story": "In Japanese suiseki, the ridges of a stone can stand in for a mountain landscape. The dealer is unsure of its exact origin. This listing is for the pictured stone and stand, 41 cm across.",
+      "name": "A mountain-shaped viewing stone with its stand",
+      "story": "The natural ridges of this Japanese viewing stone resemble a tiny mountain range. It measures 41 cm across on its stand. The game uses the dealer’s list price for the pictured stone and stand together.",
       "category": "Viewing stones"
     },
     "price": 1500,
     "priceType": "dealer",
-    "checked": "2026-12-09",
+    "checked": "2026-12-10",
     "option": {
       "ko": "받침 포함 1점",
       "en": "One stone with stand"
@@ -37,7 +37,7 @@
     },
     "price": 382.46,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-10",
     "option": {
       "ko": "",
       "en": ""
@@ -195,17 +195,17 @@
     "id": "murchison-pebble",
     "matchup": 5,
     "group": "specimens",
-    "category": "돌 조각",
-    "name": "10g도 안 되는 검은 돌멩이",
-    "story": "이 작은 돌은 1969년 호주에 떨어진 머치슨 운석의 일부야. 머치슨 운석에서는 아미노산도 발견됐어. 판매 페이지의 가격은 사진 속 9.74g짜리 한 점에 붙은 거야.",
+    "category": "운석 표본",
+    "name": "무게 9.74g의 머치슨 운석 조각",
+    "story": "1969년 호주에 떨어진 머치슨 운석에서 나온 조각이야. 머치슨 운석에서는 아미노산도 발견됐어. 미니 뮤지엄이 사진 속 9.74g짜리 표본 한 점에 붙인 가격이야.",
     "en": {
-      "name": "A little black stone weighing less than 10 g",
+      "name": "A 9.74 g fragment of the Murchison meteorite",
       "story": "This fragment came from the Murchison meteorite that fell in Australia in 1969. Scientists found amino acids in material from that fall. The shop priced this individual 9.74 g fragment.",
-      "category": "Rock specimens"
+      "category": "Meteorite specimens"
     },
     "price": 6100,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-10",
     "option": {
       "ko": "9.74g · 1969년 호주에 떨어진 표본",
       "en": "9.74 g · fell in Australia in 1969"
@@ -229,7 +229,7 @@
     },
     "price": 3900,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-10",
     "option": {
       "ko": "다리 여섯 개 · 250점 한정판",
       "en": "Six legs · edition of 250"

@@ -2,15 +2,15 @@
 const tiers = [
   [14,19,20,24,31,32,34,37,40,41,43,44,46],
   [2,6,7,9,12,15,17,23,28,30,33,35,38,42,45,50],
-  [1,3,8,10,11,13,16,22,26,29,48,49],
-  [4,5,18,21,25,27,36,39,47]
+  [1,3,5,8,10,11,13,16,22,26,29,48,49],
+  [4,18,21,25,27,36,39,47]
 ];
 const priors = new Map(tiers.flatMap((ids, i) => ids.map(id => [id, [.85,.68,.52,.36][i]])));
 export const minimumResponses = 30;
 const openers = [32,31,41,46];
-const surprises = [5,27,39,18,16];
+const surprises = [1,27,39,18,16];
 // Curated from the photos: the more unassuming object wins against a plausible favorite.
-const reversals = new Set([1,3,5,8,9,16,18,21,22,23,25,26,27,29,30,36,39,47,48]);
+const reversals = new Set([1,3,8,9,16,18,21,22,23,25,26,27,29,30,36,39,47,48]);
 
 function shuffle(list) {
   for (let i=list.length-1; i>0; i--) {
