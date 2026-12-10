@@ -1,14 +1,16 @@
 // These tiers estimate how readily the pricier item can be recognized from its card.
 const tiers = [
-  [32,44,50,7,11,15,24,31,38,42,45,46,47],
-  [2,9,14,17,19,22,23,28,30,34,35,37,40,43],
-  [1,3,6,8,10,12,18,20,26,33,41,48,49],
-  [4,5,13,16,21,25,27,29,36,39]
+  [14,19,20,24,31,32,34,37,40,41,43,44,46],
+  [2,6,7,9,12,15,17,23,28,30,33,35,38,42,45,50],
+  [1,3,8,10,11,13,16,22,26,29,48,49],
+  [4,5,18,21,25,27,36,39,47]
 ];
 const priors = new Map(tiers.flatMap((ids, i) => ids.map(id => [id, [.85,.68,.52,.36][i]])));
 export const minimumResponses = 30;
-const openers = [32,44,50,24];
-const surprises = [16,29,21,36];
+const openers = [32,31,41,46];
+const surprises = [5,27,39,18,16];
+// Curated from the photos: the more unassuming object wins against a plausible favorite.
+const reversals = new Set([1,3,5,8,9,16,18,21,22,23,25,26,27,29,30,36,39,47,48]);
 
 function shuffle(list) {
   for (let i=list.length-1; i>0; i--) {
@@ -41,7 +43,7 @@ export function buildDeck(products, previousPair=[], stats={}) {
     if (items.length!==2 || items[0].price===items[1].price) throw new Error('Invalid matchup '+number);
     const ids=shuffle(items.map(p=>p.id));
     const score=expectedAccuracy(number,stats[matchupKey(ids)]) + (Math.random()-.5)*.10;
-    pool.push({number,ids,score,high:items.some(p=>p.price>=150)});
+    pool.push({number,ids,score});
   }
   pool.sort((a,b)=>b.score-a.score);
   function take(number) {
@@ -57,9 +59,9 @@ export function buildDeck(products, previousPair=[], stats={}) {
 
   // Save three approachable matchups for the longer final stage.
   const breathers=pool.splice(0,3);
-  // Spread the expensive objects across the nine remaining five-round blocks.
-  const high=pool.filter(p=>p.high);
-  const anchors=Array.from({length:9},(_,i)=>take(high[Math.floor((i+.5)*high.length/9)].number));
+  // Pick across the difficulty range so the reversals also get harder as the game goes on.
+  const contrasts=pool.filter(p=>reversals.has(p.number));
+  const anchors=Array.from({length:9},(_,i)=>take(contrasts[Math.floor((i+.5)*contrasts.length/9)].number));
   const rounds=[...opening];
   for(let block=0; block<9; block++){
     const rest=block===3 || block===5 || block===7 ? breathers.shift() : null;

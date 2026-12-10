@@ -12,6 +12,7 @@ const lots = JSON.parse(await read('auction/products.json', 'utf8'));
 
 test('50판은 쉬운 첫 판, 3판 이내 반전, 완급을 둔 난이도 상승과 중복 없는 대진을 보장한다', () => {
   const byId = new Map(lots.map(p => [p.id,p]));
+  const surprisingWinners=new Set(['mountain-stone','century-vinegar','murchison-pebble','silver-pencil','elephant-coffee','toilet-brush','silver-ethernet','toothbrush-cup','pill-weight','gold-popcorn','cork-stool','car-paint','apollo-foil-square','hot-dog-bag','monster-game','cardboard-chair','tungsten-cube','dino-skin','melon']);
   const changes = new Set();
   for (let i=0; i<150; i++) {
     const deck=buildDeck(lots);
@@ -27,7 +28,12 @@ test('50판은 쉬운 첫 판, 3판 이내 반전, 완급을 둔 난이도 상�
       assert.ok(affordableRounds<=6, '저가 상품끼리만 일곱 판 연속 나오지 않아야 한다');
     }
     const matchups=deck.filter((_,index)=>index%2===0).map(id=>byId.get(id).matchup);
-    assert.ok(matchups.slice(1,3).includes(16));
+    assert.ok(matchups.slice(1,3).includes(5));
+    const winners=deck.filter((_,j)=>j%2===0).map((id,j)=>{
+      const [a,b]=[id,deck[j*2+1]].map(k=>byId.get(k));
+      return a.price>b.price?a.id:b.id;
+    });
+    for(let start=5;start<50;start+=5) assert.ok(winners.slice(start,start+5).some(id=>surprisingWinners.has(id)));
     const mean=ns=>ns.reduce((a,n)=>a+expectedAccuracy(n),0)/ns.length;
     assert.ok(mean(matchups.slice(0,5))>mean(matchups.slice(5,20)));
     assert.ok(mean(matchups.slice(5,20))>mean(matchups.slice(20)));
@@ -36,8 +42,8 @@ test('50판은 쉬운 첫 판, 3판 이내 반전, 완급을 둔 난이도 상�
     const previous=deck.slice(-2);
     const replay=buildDeck(lots,previous);
     assert.ok(replay.slice(0,2).every(id=>!previous.includes(id)));
-    assert.ok([32,44,50,24].includes(byId.get(replay[0]).matchup));
-    assert.ok(replay.slice(2,6).some(id=>[16,29,21,36].includes(byId.get(id).matchup)));
+    assert.ok([32,31,41,46].includes(byId.get(replay[0]).matchup));
+    assert.ok(replay.slice(2,6).some(id=>[5,27,39,18,16].includes(byId.get(id).matchup)));
   }
   assert.ok(changes.size>1);
 });

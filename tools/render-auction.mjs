@@ -12,6 +12,11 @@ const root = new URL('../web' + internalPrefix, import.meta.url);
 const items = JSON.parse(await readFile(new URL('products.json', dir), 'utf8'));
 const shell = await readFile(new URL('auction-shell.html', import.meta.url), 'utf8');
 const byId = new Map(items.map(p => [p.id, p]));
+// Keep older shared guides reachable while recommending the current game's pairings.
+const currentFeatures = Object.entries(features).filter(([, f]) => {
+  const [a,b]=f.products.map(id=>byId.get(id));
+  return a && b && a.matchup===b.matchup;
+});
 const esc = text => String(text).replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
 const words = (p, lang) => lang === 'ko' ? p : p.en;
 const legacyOrigin = 'https://jeonsaengrok.com';
@@ -74,7 +79,7 @@ async function edition(lang, standalone) {
   }
   function featureLinks() {
     if(!standalone)return '';
-    return '<details class="featured-records"><summary>'+(ko?'추천 대결 미리 보기 (가격 공개)':'Explore featured matchups (reveals prices)')+'</summary><ul>'+Object.entries(features).map(([slug,f])=>'<li><a href="'+href('matchups/'+slug)+'"><img width="64" height="54" loading="lazy" alt="" src="'+byId.get(f.products[0]).photo+'"><span>'+f[lang]+'</span></a></li>').join('')+'</ul></details>';
+    return '<details class="featured-records"><summary>'+(ko?'추천 대결 미리 보기 (가격 공개)':'Explore featured matchups (reveals prices)')+'</summary><ul>'+currentFeatures.map(([slug,f])=>'<li><a href="'+href('matchups/'+slug)+'"><img width="64" height="54" loading="lazy" alt="" src="'+byId.get(f.products[0]).photo+'"><span>'+f[lang]+'</span></a></li>').join('')+'</ul></details>';
   }
   function heading(title,desc,count) {
     return '<header class="collection-heading"><div><h1 class="archive-title">'+esc(title)+'</h1><p>'+esc(desc)+'</p></div><div class="collection-count"><strong>'+count+'</strong><span>'+(ko?'개 상품':'products')+'</span></div></header>';

@@ -1,5 +1,5 @@
 import { prices, rateNote, referenceRate, watchRate } from './currency.mjs';
-import { copy } from './copy.mjs';
+import { copy, revealLines } from './copy.mjs';
 import { browserFirstPicks, loadMatchupStats } from './first-picks.mjs';
 import { buildDeck, matchupKey, minimumResponses } from './deck.mjs';
 import { sharedPair, shareChallenge } from './challenge.mjs';
@@ -90,7 +90,7 @@ function paintFx(){
  get('gap-secondary').textContent=gap.secondary;
  get('rate-note').textContent=rateNote(lang,fx)+' · ';
  get('fx-retry').hidden=!rateFailed;
- get('announcement').textContent=get('question').textContent+' '+get('winning-item').textContent+'. '+t('difference')+' '+gap.primary;
+ get('announcement').textContent=[get('question').textContent,get('winning-item').textContent,t('difference')+' '+gap.primary].join(' ');
 }
 function gapAmount(){
  const [a,b]=state.pair.map(id=>Math.round(byId.get(id).price*100));
@@ -150,7 +150,9 @@ function paint(){
  get('question').textContent=done?verdict:t('question');
  const heading=get('heading');if(done)heading.dataset.verdict=correct?'right':'wrong';else delete heading.dataset.verdict;
  const stamp=get('stamp');stamp.hidden=!done;stamp.textContent=correct?'✓':'✕';
- get('winning-item').hidden=!done;get('winning-item').textContent=done?t('winner')+' · '+winner.name:'';
+ const winningItem=get('winning-item');
+ winningItem.hidden=!done;
+ winningItem.textContent=done ? (revealLines[state.pair[win]+'~'+state.pair[1-win]]?.[lang] ?? t('winner')+' · '+winner.name) : '';
  const round=normalGame.offset/2+1;
  get('round').textContent=challenge?sharing.round:(lang==='ko'?'라운드 ':'ROUND ')+String(round).padStart(2,'0')+' / '+countRounds;
  const stage=get('stage');stage.hidden=Boolean(challenge);
