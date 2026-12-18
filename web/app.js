@@ -11,6 +11,31 @@ fetch('./api/availability',{cache:'no-store'}).then(r=>r.json()).then(data=>{
 
 const total=questions.length;
 let answers, step;
+let publicHome = false;
+let leavingHome = false;
+
+// Auto ads live for the lifetime of a document. Start a clean document before
+// rendering any saved content or advancing beyond the public first question.
+function enterReading() {
+  if (leavingHome) return;
+  leavingHome = true;
+  if (location.hash !== '#reading') history.replaceState(history.state, '', '#reading');
+  location.reload();
+}
+function startHomeAds() {
+  if (location.origin !== 'https://jeonsaengrok.com' || !['', '#home', '#jeongokri'].includes(location.hash)) return;
+  try {
+    if (readSession() || listSavedReadings().length) return;
+    // Refuse to start an ad-supported preview when the first choice cannot be saved.
+    sessionStorage.setItem('jeonsaeng.storage-check', '1');
+    sessionStorage.removeItem('jeonsaeng.storage-check');
+  } catch { return; }
+  publicHome = true;
+  window.addEventListener('hashchange', () => {
+    if (publicHome && location.hash === '#reading') enterReading();
+  });
+  import('./public-ads.js').catch(() => { publicHome = false; });
+}
 function restore(){
   const draft=readSession()?.draft;
   answers=questions.map(({options},i)=>Number.isInteger(draft?.answers?.[i]) && options[draft.answers[i]] ? draft.answers[i] : null);
@@ -49,9 +74,16 @@ function render(focus=false){
     button.append(art,caption);
     button.setAttribute('aria-pressed',String(answers[step]===i));
     button.addEventListener('click',event=>{
-      if(event.detail>1)return;
+      if(event.detail>1 || leavingHome)return;
       answers[step]=i; step++;
-      try{saveDraft();}catch{}
+      try { saveDraft(); } catch {
+        if (publicHome) {
+          answers[--step]=null;
+          $('formNotice').textContent='답을 저장할 수 없어요. 브라우저의 사이트 데이터 설정을 확인해주세요.';
+          return;
+        }
+      }
+      if (publicHome) { enterReading(); return; }
       render(true);
     });
     $('answers').append(button);
@@ -84,6 +116,7 @@ function renderSavedList() {
   list.hidden = true;
   try {
     const records = listSavedReadings();
+    if (publicHome && records.length) { location.reload(); return; }
     notice.textContent = records.length ? '이 브라우저에서 펼친 기록이에요.' : '아직 펼친 전생이 없어요. 첫 풀이를 마치면 여기에 보관돼요.';
     list.hidden = !records.length;
     for (const {id,created,reading} of records) {
@@ -113,4 +146,10 @@ window.addEventListener('storage',renderSavedList);
 if (location.hash === '#example') location.replace('./result.html#example');
 else if (location.hash === '#result') location.replace('./result.html');
 else if (location.hash === '#loading') location.replace('./loading.html');
-window.addEventListener('pageshow',event=>{if(event.persisted){renderSavedList();restore();}});
+else startHomeAds();
+window.addEventListener('pageshow',event=>{
+  if (!event.persisted) return;
+  if (publicHome && (readSession() || location.hash === '#reading')) { location.reload(); return; }
+  renderSavedList();
+  restore();
+});
