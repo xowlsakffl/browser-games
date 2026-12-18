@@ -3,6 +3,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -22,5 +23,25 @@ jobs:
           node tools/render-auction.mjs
           git diff --exit-code -- web
           test -z "$(git ls-files --others --exclude-standard -- web/_howmuch)"
+      - name: 전생록 검색 알림 범위 검사
+        run: node tools/submit-jeonsaengrok-search.mjs --check
       - name: 전체 테스트
         run: npm test
+  notify-jeonsaengrok:
+    name: 전생록 배포 확인 및 검색 갱신 알림
+    needs: verify
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: 배포 전후 변경 이력 가져오기
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: 노드 환경 준비
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: 변경된 공개 문서 알림 (수동 실행 시 대표 3개 문서)
+        run: node tools/submit-jeonsaengrok-search.mjs
