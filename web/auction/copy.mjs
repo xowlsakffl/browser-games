@@ -204,11 +204,11 @@ export const revealLines = {
 
 export const copy = {
   ko: {
-    brand:'뭐가 더 비쌀까?', title:'뭐가 더 비쌀까? | 가격 맞히기 게임 · 황당한 실물 상품 100개', catalog:'세상에 이런 상품 100개 · 가격과 판매처',
-    description:'변기솔과 우주왕복선 타이어, 뭐가 더 비쌀까? 실제 상품 100개의 가격을 맞혀 보고 내가 고른 5개의 영수증으로 친구에게 도전하세요.',
-    catalogDescription:'핫도그 핸드백, 샹들리에를 문 기린, 스티브 잡스의 목폴라 조각까지. 게임에 나오는 상품 100개의 사진과 원화 환산가, 달러 판매가, 판매처를 확인해 보세요.',
-    rules:'더 비싼 쪽을 골라 봐. 다섯 개를 담으면 친구와 점수를 겨룰 수 있어.',
-    sharedRules:'친구가 고른 상품 두 개야. 더 비싸다고 생각하는 쪽을 골라 봐.',
+    brand:'뭐가 더 비쌀까?', title:'뭐가 더 비쌀까? 가격 맞히기 게임 50문제', catalog:'이색 선물과 별난 상품 100개 가격표',
+    description:'변기솔과 우주왕복선 타이어 조각 중 더 비싼 쪽은? 사진 두 장을 보고 고르면 실제 판매가와 가격 차이가 나와요. 무료로 50문제를 풀고 친구에게 같은 5문제를 보내 보세요.',
+    catalogDescription:'코끼리 똥 커피부터 진짜 빵으로 만든 조명까지, 상품 이름이나 예산으로 찾아보세요. 원화 환산가와 달러 판매가, 가격 확인일과 판매처를 함께 볼 수 있어요.',
+    rules:'사진 두 장 중 더 비싼 쪽을 골라 봐. 5판마다 친구에게 같은 문제를 보낼 수 있어.',
+    sharedRules:'둘 중 더 비싼 상품을 골라 봐. 고르면 양쪽 가격이 공개돼.',
     question:'뭐가 더 비쌀까?', gameNav:'게임하기', recordsNav:'상품 도감', allRecords:'전체 상품', choices:'더 비싼 상품 고르기', result:'대결 결과',
     archiveLink:'100개 상품 가격과 판매처', privacy:'개인정보·광고 안내', back:'게임하기', before:'도감에는 게임의 정답이 나와요.',
     method:'각 상품에 적힌 날짜에 판매처에서 확인한 미국 달러 가격을 비교해요. 크기와 수량은 각 상품에 표시했고, 별도 배송비와 세금은 제외했어요. 개인 매물은 판매자가 제시한 즉시구매가예요. 현재 판매가와 재고는 달라질 수 있어요.',
@@ -220,11 +220,11 @@ export const copy = {
     price:'표시가',dealer:'판매자 제시가',asking:'개인 매물 즉시구매가',retail:'판매처 표시가',date:'가격 확인',unavailableDuel:'이전 대결이 종료되어 새 상품 대결을 열었어.'
   },
   en: {
-    brand:'Which Costs More?',title:'Which Costs More? Play the Price Guessing Game', catalog:'100 strange products, prices and sellers',
-    description:'What costs more, a toilet brush or a piece of a Space Shuttle tire? Pick from 100 real products, see your receipt and challenge friends to the same five rounds.',
-    catalogDescription:'A hot dog handbag, a giraffe holding a chandelier and a piece of Steve Jobs’s turtleneck. Browse all 100 game items with photos, US dollar prices and seller links.',
-    rules:'Pick the pricier item. After five picks, challenge a friend to beat your score.',
-    sharedRules:'Your friend picked this matchup. Which product do you think costs more?',
+    brand:'Which Costs More?',title:'Which Costs More? Free Price Guessing Game – 50 Rounds', catalog:'How Much Is It? Prices of 100 Weird Products',
+    description:'What costs more, a toilet brush or a piece of a Space Shuttle tire? Pick one of two photos to reveal the real prices. Play 50 rounds or send a five-question quiz to a friend.',
+    catalogDescription:'How much is a real croissant lamp or a crystal hot dog bag? Search by name or budget to find US dollar prices, photos, listing dates and links to sellers.',
+    rules:'Pick the more expensive item to reveal both prices. Every five rounds, you can challenge a friend.',
+    sharedRules:'Pick the more expensive item to reveal both prices.',
     question:'Which costs more?',gameNav:'Play',recordsNav:'Product guide',allRecords:'All products',choices:'Choose the more expensive product',result:'Round result',
     archiveLink:'Explore all 100 products',privacy:'Privacy & advertising',back:'Play the game',before:'This guide reveals the answers.',
     method:'We compare US dollar listing prices on the date shown for each product for the sizes and quantities shown. Additional shipping and taxes are excluded. For private listings we use the seller’s Buy It Now price. Prices and availability may change.',

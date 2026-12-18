@@ -58,10 +58,10 @@ const firstPicks=browserFirstPicks();
 const lang=locale;
 const t=k=>copy[lang][k];
 const sharing=lang==='ko' ? {
- button:'친구에게 이 대결 보내기', round:'친구가 보낸 대결', resume:'50판 게임 시작',
+ button:'친구에게 이 대결 보내기', round:'한 문제 도전', resume:'50판 게임 시작',
  copied:'대결 링크를 복사했어.', manual:'링크를 선택해 복사해 줘.', title:'뭐가 더 비쌀까?'
 } : {
- button:'Share this matchup', round:'A friend’s matchup', resume:'Start the 50-round game',
+ button:'Share this matchup', round:'Quick quiz', resume:'Start the 50-round game',
  copied:'Matchup link copied.', manual:'Select and copy the link.', title:'Which costs more?'
 };
 

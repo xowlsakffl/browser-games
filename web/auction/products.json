@@ -388,16 +388,16 @@
     "matchup": 9,
     "group": "food",
     "category": "먹거리",
-    "name": "코끼리 똥에서 골라낸 커피 원두",
+    "name": "코끼리 똥 커피 원두 40g",
     "story": "코끼리가 먹고 배설한 커피 열매에서 원두를 골라 씻고 말려. 여기서는 블랙 아이보리 원두 40g의 가격을 비교했어.",
     "en": {
-      "name": "40 grams of elephant-processed coffee",
+      "name": "Black Ivory elephant coffee, 40 g",
       "story": "Black Ivory collects coffee beans after the cherries pass through elephants, then washes and dries them. This box contains 40 g.",
       "category": "Food & drink"
     },
     "price": 170,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-18",
     "option": {
       "ko": "원두 40g",
       "en": "40 g"

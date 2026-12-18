@@ -5,6 +5,7 @@ import worker from '../worker/cloudflare.mjs';
 import { auctionOrigin, originalHost } from '../worker/auction-domain.mjs';
 import { prices } from '../web/auction/currency.mjs';
 import { features, groups } from '../tools/product-guides.mjs';
+import { coffeeCost, filterPrices, searchKey } from '../web/auction/guide-tools.mjs';
 
 const web=new URL('../web/',import.meta.url);
 const old='https://'+originalHost;
@@ -168,11 +169,20 @@ test('추천 대결의 검색 페이지에는 두 상품의 사진, 판매 링�
     const prefix=lang==='en'?'/en':'';
     const home=await (await visit(auctionOrigin+'/'+lang+'/')).text();
     const catalog=await (await visit(auctionOrigin+prefix+'/products/')).text();
+    const quick=home.match(/<section class="quick-play">([\s\S]*?)<\/section>/)[1];
+    const featured=home.match(/<details class="featured-records">([\s\S]*?)<\/details>/)[1];
+    assert.equal((quick.match(/class="mini-pair"/g)||[]).length,3);
+    assert.equal((catalog.match(/<article class="archive-item"/g)||[]).length,100);
+    assert.ok(catalog.includes('id="find-product"'));
     for(const [slug,feature] of Object.entries(features)){
       const path=prefix+'/matchups/'+slug+'/';
       const html=await (await visit(auctionOrigin+path)).text();
       const pair=feature.products.map(id=>items.find(p=>p.id===id));
-      assert.equal(home.includes('href="'+path+'"'),pair[0].matchup===pair[1].matchup);
+      assert.equal(featured.includes('href="'+path+'"'),pair[0].matchup===pair[1].matchup);
+      if(quick.includes('href="'+path+'"')){
+        assert.notEqual(pair[0].matchup,pair[1].matchup);
+        assert.ok(quick.includes('href="/'+lang+'/?duel='+feature.products.join('~')+'"'));
+      }
       assert.ok(catalog.includes('href="'+path+'"'));
       for (const p of pair) {
         const topic=await (await visit(auctionOrigin+prefix+'/products/'+p.group+'/')).text();
@@ -186,6 +196,32 @@ test('추천 대결의 검색 페이지에는 두 상품의 사진, 판매 링�
         assert.ok(html.includes('<strong>'+primary+'</strong> <small class="secondary-price">'+secondary+'</small>'));
       }
     }
+  }
+});
+
+test('도감에서 한글 띄어쓰기, 원화 반올림, 달러 예산, 가격순 정렬을 함께 처리한다',()=>{
+  const rows=[{key:searchKey('코끼리 똥 커피 Black Ivory'),price:170},
+    {key:searchKey('코끼리 똥 공책'),price:22},{key:searchKey('Banana Phone'),price:39.99}];
+  assert.deepEqual(filterPrices(rows,{query:'코끼리똥커피'}),[rows[0]]);
+  assert.deepEqual(filterPrices(rows,{query:'IVORY black'}),[rows[0]]);
+  assert.deepEqual(filterPrices(rows,{query:'코끼리',budget:'30000',multiplier:1300}),[rows[1]]);
+  assert.deepEqual(filterPrices(rows,{sort:'high',budget:'39.99'}),[rows[2],rows[1]]);
+  assert.deepEqual(filterPrices(rows,{query:'banana',budget:'51987',multiplier:1300}),[rows[2]]);
+  assert.deepEqual(filterPrices(rows,{query:'banana',budget:'51986',multiplier:1300}),[]);
+  assert.deepEqual(filterPrices(rows,{sort:'low'}),[rows[1],rows[2],rows[0]]);
+  assert.deepEqual(filterPrices(rows,{}), rows);
+});
+
+test('커피 한 잔 가격과 남는 원두를 계산하고 양쪽 언어 페이지에 초기값을 제공한다',async()=>{
+  assert.deepEqual(coffeeCost(170,40,10),{amount:42.5,cups:4,remaining:0});
+  assert.deepEqual(coffeeCost(170,40,16),{amount:68,cups:2,remaining:8});
+  assert.throws(()=>coffeeCost(170,40,0),RangeError);
+  assert.equal((await visit(auctionOrigin+'/auction/guide-tools.mjs')).status,200);
+  for(const prefix of ['','/en']){
+    const html=await (await visit(auctionOrigin+prefix+'/matchups/elephant-coffee-vs-paper/')).text();
+    assert.ok(html.includes('id="dose"'));
+    assert.ok(html.includes('Black Ivory'));
+    assert.ok(html.includes('$42.50'));
   }
 });
 

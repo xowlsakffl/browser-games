@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { gameLinks } from './game-links.mjs';
-import { groups, features } from './product-guides.mjs';
+import { groups, features, priceQuestions } from './product-guides.mjs';
 import { comparisons } from './product-comparisons.mjs';
 import { privacyCopy } from './product-privacy.mjs';
 import { prices, rateNote, referenceRate } from '../web/auction/currency.mjs';
+import { coffeeCost } from '../web/auction/guide-tools.mjs';
 import { copy } from '../web/auction/copy.mjs';
 import { auctionOrigin, auctionPagePath, internalPrefix } from '../worker/auction-domain.mjs';
 
@@ -13,6 +14,11 @@ const root = new URL('../web' + internalPrefix, import.meta.url);
 const items = JSON.parse(await readFile(new URL('products.json', dir), 'utf8'));
 const shell = await readFile(new URL('auction-shell.html', import.meta.url), 'utf8');
 const byId = new Map(items.map(p => [p.id, p]));
+const quickQuizzes = [
+  ['croissant-lamp-vs-banana-phone', '크루아상 조명 vs 바나나 전화기', 'Croissant lamp vs. Banana Phone'],
+  ['elephant-coffee-vs-paper', '코끼리 똥 커피 vs 코끼리 똥 공책', 'Elephant coffee vs. elephant paper'],
+  ['hot-dog-bag-vs-giraffe-chandelier', '핫도그 가방 vs 기린 샹들리에', 'Hot dog bag vs. giraffe lamp']
+];
 // Keep older shared guides reachable while recommending the current game's pairings.
 const currentFeatures = Object.entries(features).filter(([, f]) => {
   const [a,b]=f.products.map(id=>byId.get(id));
@@ -55,6 +61,43 @@ async function edition(lang, standalone) {
   }
   const href=slug=>route(lang,slug);
   const publicPath=slug=>auctionPagePath(lang,slug);
+  const quizUrl=ids=>href('')+'?duel='+ids.join('~');
+  function quickPlay() {
+    if (!standalone) return '';
+    const cards=quickQuizzes.map(([slug,k,e])=>{
+      const ids=features[slug].products;
+      const images=ids.map(id=>'<img loading="lazy" width="100" height="80" alt="" src="'+byId.get(id).photo+'">');
+      return '<li><a class="mini-pair" href="'+quizUrl(ids)+'"><span aria-hidden="true">'+images.join('<b>VS</b>')+'</span>'+esc(ko?k:e)+' →</a>'+
+        '<a class="check-price" href="'+href('matchups/'+slug)+'">'+(ko?'가격과 해설 보기':'See prices and explanation')+'</a></li>';
+    });
+    return '<section class="quick-play"><h2>'+(ko?'한 문제만 골라 푸는 가격 퀴즈':'What costs more? Pick a quick quiz')+'</h2>'+
+      '<p>'+(ko?'50판 게임과 다른 조합이야. 둘 중 더 비싼 상품을 맞히고 친구에게 같은 문제를 보내 봐.':'Try a different pairing from the 50-round game. Guess the pricier item, then send a friend the same question.')+'</p><ul>'+cards.join('')+'</ul></section>';
+  }
+  function catalogTools(){
+    const limits=ko ? [[10000,'1만 원'],[30000,'3만 원'],[50000,'5만 원'],[100000,'10만 원'],[1000000,'100만 원']] :
+      [10,25,50,100,1000].map(n=>[n,prices(n,'en').primary]);
+    return '<section class="price-finder" hidden aria-label="'+(ko?'가격 검색':'Price finder')+'">'+
+      '<label>'+(ko?'상품 찾기':'Find a product')+'<input id="find-product" type="search" autocomplete="off" placeholder="'+(ko?'이름, 설명 또는 판매처':'Name, description or seller')+'"></label>'+
+      '<label>'+(ko?'예산':'Budget')+'<select id="max-budget"><option value="">'+(ko?'전체 가격':'Any price')+'</option>'+
+      limits.map(([n,label])=>'<option value="'+n+'">'+(ko?label+' 이하':'Up to '+label)+'</option>').join('')+'</select></label>'+
+      '<label>'+(ko?'정렬':'Sort')+'<select id="price-order"><option value="">'+(ko?'기본순':'Original order')+'</option>'+
+      '<option value="low">'+(ko?'낮은 가격순':'Lowest price')+'</option><option value="high">'+(ko?'높은 가격순':'Highest price')+'</option></select></label>'+
+      '<div><span role="status" id="found-count"></span><button id="reset-find" type="button">'+(ko?'초기화':'Reset')+'</button></div></section>';
+  }
+  function coffeeCalculator(coffee){
+    const dose=10, grams=40;
+    assert.match(coffee.option.en,/^40 g$/);
+    const {amount,cups}=coffeeCost(coffee.price,grams,dose);
+    const v=prices(amount,lang);
+    return '<section class="brew" data-grams="'+grams+'" data-box="'+coffee.price+'">'+
+      '<div><h2>'+(ko?'한 잔 원두값 계산기':'Cost per cup calculator')+'</h2>'+
+      '<p>Black Ivory · The Treasure · 40 g · '+prices(coffee.price,'en').primary+'</p>'+
+      '<label for="dose">'+(ko?'한 잔에 쓰는 원두':'Coffee per cup')+' <strong id="dose-grams">10 g</strong></label>'+
+      '<input id="dose" type="range" min="5" max="25" value="10" step="1"></div>'+
+      '<div class="cup-result" role="status"><span>'+(ko?'한 잔 원두값':'Beans per cup')+'</span><strong id="cup-price">'+v.primary+'</strong>'+
+      '<span id="cup-alt">'+v.secondary+'</span><p id="cup-yield">'+(ko?'한 상자로 '+cups+'잔':'Makes '+cups+' cups')+'</p></div>'+
+      '<p class="brew-note">'+(ko?'한 상자 가격 ÷ 40g × 한 잔에 쓰는 양으로 계산해요. 물, 추출 비용, 배송비와 세금은 제외했어요.':'Box price ÷ 40 g × grams per cup. This covers only the beans. Brewing, shipping and tax are extra.')+'</p></section>';
+  }
   function head(slug,title,desc,kind,featureImage) {
     const url=origin+href(slug), img=featureImage?.photo || '/auction/share-'+lang+'.jpg';
     const name=featureImage ? words(featureImage,lang).name : w.brand;
@@ -97,12 +140,12 @@ async function edition(lang, standalone) {
     const sorted=[...list].sort((a,b)=>a.price-b.price);
     const last=sorted.length-1;
     const mid=(sorted[Math.floor(last/2)].price+sorted[Math.ceil(last/2)].price)/2;
-    const number=usd=>prices(usd,'en').primary;
+    const number=usd=>'<span data-guide-usd="'+usd+'">'+prices(usd,lang).primary+'</span>';
     const low=sorted[0], high=sorted[last];
     const summary=ko
-      ? '이 목록에서 가장 싼 상품은 '+low.name+'('+number(low.price)+'), 가장 비싼 상품은 '+high.name+'('+number(high.price)+')예요. 가격순으로 정렬한 중앙값은 '+number(mid)+'예요.'
-      : 'Prices range from '+number(low.price)+' ('+low.en.name+') to '+number(high.price)+' ('+high.en.name+'). The median listing price is '+number(mid)+'.';
-    return '<section class="price-range"><div><h2>'+(ko?'가격순으로 줄을 세우면?':'What do these products cost?')+'</h2><p>'+esc(summary)+'</p></div><a class="sale-play" href="'+href('')+'">'+(ko?'가격 맞히기 게임':'Play the price guessing game')+' →</a></section>';
+      ? esc(low.name)+'('+number(low.price)+')부터 '+esc(high.name)+'('+number(high.price)+')까지, 가격의 중앙값은 '+number(mid)+'이에요.'
+      : esc(low.en.name)+' ('+number(low.price)+') and '+esc(high.en.name.replace(/^(A|The|An) /,s=>s.toLowerCase()))+' ('+number(high.price)+') mark the two ends of this collection. The median listing price is '+number(mid)+'.';
+    return '<section class="price-range"><div><h2>'+(ko?'최저가부터 최고가까지':'Price range')+'</h2><p>'+summary+'</p></div><a class="sale-play" href="'+href('')+'">'+(ko?'가격 맞히기 게임':'Play the price guessing game')+' →</a></section>';
   }
   async function save(slug,title,desc,body,kind='guide',image=null) {
     const page=head(slug,title,desc,kind,image)+'<body><main>'+masthead(slug)+body+footer(kind==='game')+'</main></body></html>\n';
@@ -116,7 +159,7 @@ async function edition(lang, standalone) {
     published.push({lang,slug,modified});
   }
   const game=shell.replace('{{masthead}}','').replace(/\{\{(\w+)\}\}/g,(_,key)=>esc(key==='intro'?w.rules:w[key])).replace(/data-copy="(\w+)">[^<]*/g,(_,key)=>'data-copy="'+key+'">'+esc(w[key]));
-  await save('',w.title,w.description,game+'<noscript><p>'+w.js+'</p></noscript>'+topics()+featureLinks(),'game');
+  await save('',w.title,w.description,game+'<noscript><p>'+w.js+'</p></noscript>'+quickPlay()+topics()+featureLinks(),'game');
   function readingLinks(item) {
     if(!standalone)return '';
     return Object.entries(features)
@@ -125,21 +168,28 @@ async function edition(lang, standalone) {
       .join('');
   }
   const grid=(list,withLinks=true)=>'<div class="archive-grid">'+list.map(p=>product(p,lang,withLinks?readingLinks(p):'')).join('')+'</div>';
-  await save('products',w.catalog+' | '+w.brand,w.catalogDescription,heading(w.recordsNav,w.catalogDescription+' '+w.before,100)+priceRange(items)+topics()+priceGuide(lang)+grid(items));
+  await save('products',w.catalog+' | '+w.brand,w.catalogDescription,heading(w.catalog,w.catalogDescription+' '+w.before,100)+
+    (standalone?'<details class="browse-topics"><summary>'+(ko?'주제별로 보기':'Browse by category')+'</summary>'+topics()+'</details>'+catalogTools():'')+priceGuide(lang)+grid(items)+priceRange(items));
   if(!standalone)return;
   const back='<a class="back-link" href="'+href('products')+'">'+w.archiveLink+'</a>';
   for(const [slug,g] of Object.entries(groups)){
     const list=items.filter(p=>p.group===slug);assert.ok(list.length && list.some(p=>p.id===g.cover));
-    await save('products/'+slug,g[lang]+' | '+w.brand,g.intro[lang],heading(g[lang],g.intro[lang],list.length)+priceRange(list)+priceGuide(lang)+grid(list)+back);
+    const title=ko?g[lang]+' '+list.length+'개 가격 비교':g[lang]+' – Prices for '+list.length+' items';
+    await save('products/'+slug,title+' | '+w.brand,g.intro[lang],heading(g[lang],g.intro[lang],list.length)+catalogTools()+priceGuide(lang)+grid(list)+priceRange(list)+back);
   }
   for(const [slug,f] of Object.entries(features)){
     const pair=f.products.map(id=>byId.get(id));assert.ok(pair.length===2 && pair.every(Boolean), slug);
-    const play=href('')+'?duel='+pair.map(p=>p.id).join('~');
+    const play=quizUrl(f.products);
     const [question,first,second]=comparisons[slug][lang];
     const insight='<section class="comparison-note"><h2>'+esc(question)+'</h2><p>'+esc(first)+'</p><p>'+esc(second)+'</p></section>';
     const tryFirst='<a class="sale-play try-first" href="'+play+'">'+(ko?'가격 보기 전에 맞혀 보기':'Guess before you see the prices')+' →</a>';
-    const body='<nav class="sale-crumbs"><a href="'+href('products')+'">'+w.recordsNav+'</a></nav>'+heading(f[lang],f.detail[lang],2)+tryFirst+grid(pair,false)+insight+priceGuide(lang)+back;
-    await save('matchups/'+slug,f[lang]+' | '+w.brand,question+' '+f.detail[lang],body,'feature',pair[0]);
+    const coffee=pair[0].id==='elephant-coffee';
+    const body='<nav class="sale-crumbs"><a href="'+href('products')+'">'+w.recordsNav+'</a></nav>'+heading(f[lang],f.detail[lang],2)+tryFirst+
+      (coffee?coffeeCalculator(pair[0]):'')+grid(pair,false)+insight+priceGuide(lang)+back;
+    const [a,b]=pair.map(p=>prices(p.price,'en').primary);
+    const title=priceQuestions[slug][lang];
+    const summary=coffee?first:(ko?pair[0].name+' '+a+', '+pair[1].name+' '+b+'. ':pair[0].en.name+' ('+a+') vs. '+pair[1].en.name+' ('+b+'). ')+question;
+    await save('matchups/'+slug,title,summary,body,'feature',pair[0]);
   }
   const policy=privacyCopy[lang];
   await save('privacy',policy.title+' | '+w.brand,policy.description,'<header class="policy-heading"><h1 class="archive-title">'+policy.title+'</h1><p>'+policy.description+'</p></header><div class="policy-text">'+policy.sections.map(([title,s])=>'<section class="policy-section"><h2>'+esc(title)+'</h2><p>'+esc(s)+'</p></section>').join('')+'<p class="story-links"><a href="https://policies.google.com/technologies/partner-sites?hl='+lang+'">'+policy.google+'</a><a href="https://myadcenter.google.com/">'+policy.controls+'</a></p></div>'+back,'privacy');

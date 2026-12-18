@@ -221,7 +221,7 @@ main .game-discovery .game-auction img { object-fit: contain; background: white;
 .collection-heading > div:first-child { padding: clamp(20px,3.4vw,44px); }
 .collection-heading p, .policy-heading > p { max-width: 76ch; margin-top: 12px; font-size: clamp(.89rem,1.12vw,1.03rem); line-height: 1.65; color: #514c61; }
 .collection-count { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 14px 8px; border-left: 2px dashed #716186; background: repeating-linear-gradient(135deg,#ffffff19 0 2px,transparent 2px 8px),#d1c4f2; }
-.collection-count strong { font: italic 900 clamp(2.4rem,6.8vw,5.2rem)/1 system-ui,sans-serif; letter-spacing: -.09em; padding-right: .12em; }
+.collection-count strong { font: italic 900 clamp(2.4rem,6.8vw,5.2rem)/1 system-ui,sans-serif; letter-spacing: -.09em; padding-right: .12em; white-space: nowrap; }
 .collection-heading[data-topic] { background: color-mix(in srgb,var(--stock),white 40%); }
 .collection-heading[data-topic] .collection-count { background-color: var(--stock); }
 .collection-count span { margin-top: 6px; font-size: .83rem; font-weight: 750; }
@@ -280,6 +280,46 @@ section.archive-guide { margin-top: 26px; }
 .price-range h2, .comparison-note h2 { font-size: clamp(1.1rem,2vw,1.45rem); letter-spacing: -.035em; line-height: 1.3; }
 .price-range p, .comparison-note p { max-width: 78ch; margin-top: 8px; font-size: .96rem; line-height: 1.65; }
 .price-range .sale-play { margin-top: 0; }
+.quick-play { margin-top: clamp(34px,4.7vw,56px); }
+.quick-play h2 { font-weight: 850; font-size: clamp(1.3rem,2.4vw,1.8rem); letter-spacing: -.04em; }
+.quick-play p { margin: 4px 0 16px; color: var(--muted); font-size: .95rem; }
+.quick-play ul { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 13px; margin: 0; padding: 0; list-style: none; }
+.quick-play li { display: flex; align-items: stretch; flex-direction: column; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 2px 0 #29263b1d; border-radius: 13px; }
+.mini-pair { flex: 1; padding: 12px 14px 7px; color: var(--ink); text-decoration: none; font-weight: 800; line-height: 1.4; }
+.mini-pair:hover { text-decoration: underline; }
+.mini-pair span { display: grid; align-items: center; grid-template-columns: 1fr auto 1fr; margin-bottom: 12px; background: white; border: 1px solid #e7e3dc; border-radius: 8px; padding: 8px; }
+.mini-pair b { background: var(--lime); padding: 5px 7px; color: var(--edge); font: italic 900 .86rem/1.4 system-ui,sans-serif; border: 1px solid var(--edge); border-radius: 50%; transform: rotate(-9deg); }
+.mini-pair img { width: 100%; height: clamp(74px,8vw,104px); object-fit: contain; }
+.check-price { align-self: flex-start; margin: 0 14px 12px; padding: 3px 0; font-size: .84rem; }
+.browse-topics { margin: 14px 0; }
+.browse-topics > summary { width: fit-content; color: var(--violet); font-weight: 750; padding: 4px 0; }
+.browse-topics .topic-nav { margin: 10px 0 24px; }
+.price-finder { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 10px 14px; margin: 16px 0; padding: clamp(14px,2vw,22px); background: var(--surface); border: 1px solid var(--line); border-radius: 13px; }
+.price-finder label { min-width: 0; display: grid; gap: 5px; font-weight: 760; font-size: .88rem; }
+.price-finder input, .price-finder select { width: 100%; min-width: 0; min-height: 44px; font: 550 1rem/1.3 SUIT,system-ui,sans-serif; border: 1px solid #b5b1c3; background-color: #fff; border-radius: 8px; color: var(--ink); padding: 8px 10px; }
+.price-finder > div { grid-column: 1/-1; display: flex; gap: 10px; align-items: center; justify-content: space-between; font-size: .9rem; font-weight: 720; }
+.price-finder button { flex: none; font-size: .87rem; background: none; border: 0; padding: 5px 3px; text-decoration: underline; text-underline-offset: 3px; color: var(--violet); }
+.brew { display: grid; grid-template-columns: 1.5fr 1fr; align-items: center; gap: 16px 5%; margin: 22px 0; border-radius: 14px; background: #252538; color: #faf7ed; padding: clamp(16px,3vw,32px); }
+.brew h2 { font-size: clamp(1.18rem,2.3vw,1.6rem); letter-spacing: -.035em; }
+.brew p { color: #d5d3e1; font-size: .9rem; }
+.brew label { display: flex; justify-content: space-between; margin: 18px 0 4px; font-weight: 650; }
+.brew input { display: block; width: 100%; height: 28px; margin: 0; accent-color: var(--lime); cursor: pointer; }
+.brew input:focus-visible { outline-color: var(--lime); }
+.cup-result { text-align: center; background: #17172a; border-radius: 10px; padding: 14px; font-weight: 680; }
+.cup-result strong { display: block; line-height: 1.2; margin: 5px 0; color: var(--lime); font-size: clamp(1.5rem,3vw,2.2rem); font-variant-numeric: tabular-nums; }
+.cup-result span { color: #e3ddf6; font-size: .88rem; }
+.cup-result p { margin-top: 7px; }
+.brew .brew-note { grid-column: 1/-1; border-top: 1px dashed #706d84; padding-top: 12px; font-size: .84rem; }
+@media (max-width: 680px) {
+  .quick-play ul, .brew { grid-template-columns: 1fr; }
+  .mini-pair { display: flex; align-items: center; gap: 12px; padding-bottom: 3px; }
+  .mini-pair span { flex: 0 0 40%; padding: 4px; margin-bottom: 0; }
+  .mini-pair img { height: 60px; }
+  .mini-pair b { padding: 3px; font-size: .7rem; }
+  .check-price { margin: 0 14px 7px; align-self: flex-end; }
+  .price-finder { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; }
+  .price-finder label:first-child { grid-column: 1/-1; }
+}
 .try-first { margin: 0 0 22px; }
 .policy-heading { margin: clamp(26px,4vw,54px) 0 27px; }
 .policy-layout { display: grid; grid-template-columns: minmax(140px,.5fr) minmax(0,2fr); align-items: start; gap: clamp(20px,4vw,48px); max-width: 1040px; margin-bottom: 24px; }
@@ -360,6 +400,7 @@ section.archive-guide { margin-top: 26px; }
   .collection-heading { grid-template-columns: minmax(0,1fr) 76px; margin-top: 15px; }
   .collection-heading > div:first-child { padding: 16px; }
   .collection-heading p { font-size: .85rem; }
+  .collection-count strong { font-size: 1.98rem; }
   .collection-count span { font-size: .71rem; text-align: center; }
   .archive-title { font-size: clamp(1.55rem,6vw,2.15rem); }
   .guide-sales { gap: 9px; margin-top: 16px; }
