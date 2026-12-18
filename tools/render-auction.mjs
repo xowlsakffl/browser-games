@@ -22,6 +22,14 @@ const esc = text => String(text).replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&l
 const words = (p, lang) => lang === 'ko' ? p : p.en;
 const legacyOrigin = 'https://jeonsaengrok.com';
 const published = [];
+async function previousOutput(file) {
+  try { return (await readFile(file, 'utf8')).replaceAll('\r\n', '\n'); }
+  catch (error) { if (error.code === 'ENOENT') return ''; throw error; }
+}
+// 생성기를 재실행해도 실제 HTML이 바뀐 주소만 마지막 수정일을 갱신한다.
+const before = await previousOutput(new URL('sitemap.xml', root));
+const lastModified = new Map(Array.from(before.matchAll(/<loc>([^<]+)<\/loc><lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>/g), m=>[m[1],m[2]]));
+const today = new Date().toISOString().slice(0,10);
 assert.equal(items.length, 100);
 for (const key of ['id','photo','source','photoSource']) assert.equal(new Set(items.map(p=>p[key])).size, 100, key);
 for (const p of items) {
@@ -63,13 +71,13 @@ async function edition(lang, standalone) {
       meta('name','robots','max-image-preview:large')+(standalone?meta('name','google-adsense-account','ca-pub-9112551758734193'):'')+
       '<script type="application/ld+json">'+JSON.stringify(schema).replaceAll('<','\\u003c')+'</script>'+
       '<link rel="icon" href="/auction/price-tag.svg" type="image/svg+xml" sizes="any"><link rel="icon" href="/auction/favicon.ico" sizes="16x16 32x32 48x48 64x64"><link rel="apple-touch-icon" href="/auction/apple-touch-icon.png" sizes="180x180">'+
-      '<link rel="stylesheet" href="/auction/game.css"><link rel="stylesheet" href="/game-links.css">'+(kind==='game'?'<script type="module" src="/auction/game.js"></script>':kind==='privacy'?'':'<script type="module" src="/auction/guide-currency.mjs"></script><script defer src="/public-ads.js"></script>')+'</head>';
+      '<link rel="stylesheet" href="/auction/game.css"><link rel="stylesheet" href="/game-links.css">'+(standalone?'<script type="module" src="/auction/language.mjs"></script>':'')+(kind==='game'?'<script type="module" src="/auction/game.js"></script>':kind==='privacy'?'':'<script type="module" src="/auction/guide-currency.mjs"></script><script defer src="/public-ads.js"></script>')+'</head>';
   }
   function masthead(slug) {
-    return '<header class="masthead"><a class="brand" href="'+href('')+'">'+w.brand+'</a><nav class="site-nav" aria-label="'+(ko?'주 메뉴':'Main navigation')+'"><a href="'+href('')+'"'+(!slug?' aria-current="page"':'')+'>'+w.gameNav+'</a><a href="'+href('products')+'"'+(slug==='products'?' aria-current="page"':'')+'>'+w.recordsNav+'</a></nav><nav id="languages" class="languages" aria-label="'+w.lang+'">'+['ko','en'].map(l=>'<a href="'+route(l,slug)+(standalone?'?setlang=1':'')+'" hreflang="'+l+'" lang="'+l+'"'+(l===lang?' aria-current="page"':'')+'>'+(l==='ko'?'한국어':'English')+'</a>').join('')+'</nav></header>';
+    return '<header class="masthead"><a class="brand" href="'+href('')+'">'+w.brand+'</a><nav class="site-nav" aria-label="'+(ko?'주 메뉴':'Main navigation')+'"><a href="'+href('')+'"'+(!slug?' aria-current="page"':'')+'>'+w.gameNav+'</a><a href="'+href('products')+'"'+(slug==='products'?' aria-current="page"':'')+'>'+w.recordsNav+'</a></nav><nav id="languages" class="languages" aria-label="'+w.lang+'">'+['ko','en'].map(l=>'<a href="'+route(l,slug)+'" hreflang="'+l+'" lang="'+l+'"'+(l===lang?' aria-current="page"':'')+'>'+(l==='ko'?'한국어':'English')+'</a>').join('')+'</nav></header>';
   }
   function footer(game) {
-    return gameLinks(lang,game?'auction-game':'auction-records',standalone)+'<footer><nav class="wrap game-footer"><a class="footer-brand" href="'+href('')+'">'+w.brand+'</a><a href="'+href(game?'products':'')+'">'+(game?w.archiveLink:w.back)+'</a><a href="'+(standalone?href('privacy'):'/privacy.html'+(ko?'':'#auction-privacy-en'))+'">'+w.privacy+'</a></nav></footer>';
+    return gameLinks(lang,game?'auction-game':'auction-records',standalone)+'<footer><nav class="wrap game-footer"><a class="footer-brand" href="'+href('')+'">'+w.brand+'</a><a href="'+href(game?'products':'')+'">'+(game?w.archiveLink:w.back)+'</a><a href="'+(standalone?href('privacy'):'/privacy.html'+(ko?'':'#auction-privacy-en'))+'">'+w.privacy+'</a>'+(standalone?'<a href="/sitemap.xml" type="application/xml">'+(ko?'사이트맵':'Sitemap')+' (XML)</a>':'')+'</nav></footer>';
   }
   function topics() {
     if(!standalone)return '';
@@ -100,8 +108,12 @@ async function edition(lang, standalone) {
     const page=head(slug,title,desc,kind,image)+'<body><main>'+masthead(slug)+body+footer(kind==='game')+'</main></body></html>\n';
     if(!standalone){await writeFile(new URL((ko?'':'en/')+(slug?'records.html':'index.html'),dir),page);return;}
     const folder=new URL('.'+publicPath(slug),root);
-    await mkdir(folder,{recursive:true});await writeFile(new URL('index.html',folder),page);
-    published.push({lang,slug});
+    await mkdir(folder,{recursive:true});
+    const file = new URL('index.html',folder);
+    const unchanged = await previousOutput(file) === page.replaceAll('\r\n', '\n');
+    const modified = unchanged ? lastModified.get(auctionOrigin+publicPath(slug)) ?? today : today;
+    if (!unchanged) await writeFile(file,page);
+    published.push({lang,slug,modified});
   }
   const game=shell.replace('{{masthead}}','').replace(/\{\{(\w+)\}\}/g,(_,key)=>esc(key==='intro'?w.rules:w[key])).replace(/data-copy="(\w+)">[^<]*/g,(_,key)=>'data-copy="'+key+'">'+esc(w[key]));
   await save('',w.title,w.description,game+'<noscript><p>'+w.js+'</p></noscript>'+topics()+featureLinks(),'game');
@@ -133,7 +145,7 @@ async function edition(lang, standalone) {
   await save('privacy',policy.title+' | '+w.brand,policy.description,'<header class="policy-heading"><h1 class="archive-title">'+policy.title+'</h1><p>'+policy.description+'</p></header><div class="policy-text">'+policy.sections.map(([title,s])=>'<section class="policy-section"><h2>'+esc(title)+'</h2><p>'+esc(s)+'</p></section>').join('')+'<p class="story-links"><a href="https://policies.google.com/technologies/partner-sites?hl='+lang+'">'+policy.google+'</a><a href="https://myadcenter.google.com/">'+policy.controls+'</a></p></div>'+back,'privacy');
 }
 for(const standalone of [false,true]) for(const lang of ['ko','en']) await edition(lang,standalone);
-const xml=published.map(({lang,slug})=>'<url><loc>'+auctionOrigin+auctionPagePath(lang,slug)+'</loc>'+['ko','en','x-default'].map(l=>'<xhtml:link rel="alternate" hreflang="'+l+'" href="'+auctionOrigin+auctionPagePath(l,slug)+'"/>').join('')+'</url>');
+const xml=published.map(({lang,slug,modified})=>'<url><loc>'+auctionOrigin+auctionPagePath(lang,slug)+'</loc><lastmod>'+modified+'</lastmod>'+['ko','en','x-default'].map(l=>'<xhtml:link rel="alternate" hreflang="'+l+'" href="'+auctionOrigin+auctionPagePath(l,slug)+'"/>').join('')+'</url>');
 await writeFile(new URL('sitemap.xml',root),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'+xml.join('\n')+'\n</urlset>\n');
 const urls=published.map(({lang,slug})=>auctionOrigin+auctionPagePath(lang,slug));
 await writeFile(new URL('sitemap.txt',root),urls.join('\n')+'\n');

@@ -96,6 +96,8 @@ test('새 도메인의 사이트맵에 실린 모든 주소가 올바른 언어�
   assert.equal(new Set(pages).size,2*(3+Object.keys(groups).length+Object.keys(features).length));
   assert.equal(pages.length,new Set(pages).size);
   const entries=new Set(pages);
+  const records=[...sitemap.matchAll(/<url><loc>([^<]+)<\/loc><lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>(.*?)<\/url>/g)];
+  assert.equal(records.length,pages.length);
   const robots=await (await visit(auctionOrigin+'/robots.txt')).text();
   for(const filename of ['sitemap.xml','sitemap.txt'])assert.ok(robots.includes('Sitemap: '+auctionOrigin+'/'+filename));
   const textMap=await (await visit(auctionOrigin+'/sitemap.txt')).text();
@@ -119,20 +121,44 @@ test('새 도메인의 사이트맵에 실린 모든 주소가 올바른 언어�
     assert.ok(!html.includes('/_howmuch/'));
     const alternate=[...html.matchAll(/rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)];
     assert.equal(alternate.length,3);
+    const [, ,modified,links] = records.find(([,loc])=>loc===page);
+    assert.equal(new Date(modified).toISOString().slice(0,10),modified);
+    assert.ok(modified <= new Date().toISOString().slice(0,10));
+    const english=alternate.find(([,lang])=>lang==='en')[2];
     for(const [,lang,href] of alternate) {
-      if (lang==='x-default' && ['/ko/','/en/'].includes(url.pathname)) assert.equal(href,auctionOrigin+'/');
-      else assert.ok(entries.has(href),href);
-      assert.equal(new URL(href).pathname.startsWith('/en/'),lang==='en');
+      assert.ok(entries.has(href),href);
+      assert.ok(links.includes('hreflang="'+lang+'" href="'+href+'"'));
+      if (lang==='x-default') assert.equal(href,english);
+      else assert.ok(html.includes('href="'+new URL(href).pathname+'" hreflang="'+lang+'"'));
+      assert.equal(new URL(href).pathname.startsWith('/en/'),lang!=='ko');
     }
+    assert.ok(!html.includes('setlang='),page);
+    assert.ok(html.includes('src="/auction/language.mjs"'));
+    assert.ok(html.includes('href="/sitemap.xml"'));
     const schema=JSON.parse(html.match(/application\/ld\+json">([^<]+)</)[1]);
     assert.equal(schema.url,page);
     for(const [,href] of html.matchAll(/href="(\/[^"#]*)(?:#[^"]*)?"/g)) {
       const response=await visit(auctionOrigin+href,false,'HEAD');
-      if(href.endsWith('?setlang=1')) {
-        assert.equal(response.status,303,href);
-        assert.equal(response.headers.get('location'),auctionOrigin+href.split('?')[0]);
-      } else assert.equal(response.status,200,href);
+      assert.equal(response.status,200,href);
     }
+  }
+});
+
+test('양쪽 게임 첫 화면에서 쿼리나 리디렉션 없이 모든 사이트맵 페이지에 도달한다',async()=>{
+  const urls=(await (await visit(auctionOrigin+'/sitemap.txt')).text()).trim().split(/\r?\n/);
+  const graph=new Map();
+  for(const page of urls){
+    const html=await (await visit(page)).text();
+    const anchors=[...html.matchAll(/<a\b[^>]*?\bhref="(\/[^?#"]*)"/g)];
+    graph.set(page,anchors.map(m=>auctionOrigin+m[1]).filter(href=>urls.includes(href)));
+  }
+  for(const locale of ['ko','en']){
+    const depth=new Map([[auctionOrigin+'/'+locale+'/',0]]);
+    for(const [url,d] of depth){
+      for(const to of graph.get(url)) if(!depth.has(to))depth.set(to,d+1);
+    }
+    assert.deepEqual(new Set(depth.keys()),new Set(urls));
+    assert.ok(Math.max(...depth.values())<=3);
   }
 });
 

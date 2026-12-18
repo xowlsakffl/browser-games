@@ -9,7 +9,9 @@ export const internalPrefix = '/_howmuch/';
 export const indexNowKey = 'fab5d3b06fce4484af5e59e61658f4f0';
 
 export function auctionPagePath(lang, page = '') {
-  if (!page) return lang === 'x-default' ? '/' : lang === 'en' ? '/en/' : '/ko/';
+  // /는 언어별로 이동하는 진입점이다. 대체 언어도 리디렉션 없는 대표 주소로 연결한다.
+  if (lang === 'x-default') lang = 'en';
+  if (!page) return lang === 'en' ? '/en/' : '/ko/';
   return '/' + (lang === 'en' ? 'en/' : '') + page + '/';
 }
 
@@ -75,7 +77,7 @@ export async function serveAuction(request, env) {
     return env.ASSETS.fetch(new Request(url,request));
   }
   if (['/ads.txt','/'+indexNowKey+'.txt','/public-ads.js','/game-links.css','/assets/scribe.jpg','/assets/sans.woff2','/auction/price-tag.svg','/auction/share-ko.jpg','/auction/share-en.jpg','/auction/favicon.ico','/auction/apple-touch-icon.png'].includes(path) ||
-      /^\/auction\/(?:game\.(?:js|css)|(?:copy|deck|challenge|progress|currency|guide-currency|first-picks)\.mjs|products\.json|products\/[\w-]+\.jpg)$/.test(path)) return env.ASSETS.fetch(request);
+      /^\/auction\/(?:game\.(?:js|css)|(?:copy|deck|challenge|progress|currency|guide-currency|language|first-picks)\.mjs|products\.json|products\/[\w-]+\.jpg)$/.test(path)) return env.ASSETS.fetch(request);
   if (['/robots.txt','/sitemap.xml','/sitemap.txt','/naver4f8230199d6f176eecae939416fad195.html'].includes(path)) {
     url.pathname = internalPrefix + path.slice(1);
   }
