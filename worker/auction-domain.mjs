@@ -76,7 +76,7 @@ export async function serveAuction(request, env) {
   }
   if (['/ads.txt','/'+indexNowKey+'.txt','/public-ads.js','/game-links.css','/assets/scribe.jpg','/assets/sans.woff2','/auction/price-tag.svg','/auction/share-ko.jpg','/auction/share-en.jpg','/auction/favicon.ico','/auction/apple-touch-icon.png'].includes(path) ||
       /^\/auction\/(?:game\.(?:js|css)|(?:copy|deck|challenge|progress|currency|guide-currency|first-picks)\.mjs|products\.json|products\/[\w-]+\.jpg)$/.test(path)) return env.ASSETS.fetch(request);
-  if (['/robots.txt','/sitemap.xml','/naver4f8230199d6f176eecae939416fad195.html'].includes(path)) {
+  if (['/robots.txt','/sitemap.xml','/sitemap.txt','/naver4f8230199d6f176eecae939416fad195.html'].includes(path)) {
     url.pathname = internalPrefix + path.slice(1);
   }
   else if (path === '/ko/' || /^\/(?:en\/)?(?:(?:privacy|products|matchups)(?:\/[a-z0-9-]+)?\/)?$/.test(path)) {

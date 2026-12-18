@@ -30,9 +30,9 @@ for (const p of items) {
   for (const url of [p.source,p.photoSource]) assert.equal(new URL(url).protocol,'https:');
 }
 const seller = (p,lang) => '<a class="seller-link" href="'+esc(p.source)+'" rel="external noopener noreferrer" target="_blank">'+copy[lang].record+' ↗</a>';
-function product(p, lang) {
+function product(p, lang, readingLinks = '') {
   const w=copy[lang], l=words(p,lang), value=prices(p.price,lang);
-  return '<article class="archive-item" id="'+p.id+'"><img loading="lazy" width="150" height="140" src="'+p.photo+'" alt="'+esc(l.name)+'"><div><h3>'+esc(l.name)+'</h3><p class="archive-price" data-usd="'+p.price+'"><strong>'+value.primary+'</strong> <small class="secondary-price">'+value.secondary+'</small><span class="price-basis">'+esc([w[p.priceType],p.option[lang],w.date+' '+p.checked].filter(Boolean).join(' · '))+'</span></p><p>'+esc(l.story)+'</p><div class="story-links">'+seller(p,lang)+'<small class="seller-name">'+esc(p.seller)+'</small><a href="'+esc(p.photoSource)+'" rel="external">'+w.photo+'</a></div></div></article>';
+  return '<article class="archive-item" id="'+p.id+'"><img loading="lazy" width="150" height="140" src="'+p.photo+'" alt="'+esc(l.name)+'"><div><h3>'+esc(l.name)+'</h3><p class="archive-price" data-usd="'+p.price+'"><strong>'+value.primary+'</strong> <small class="secondary-price">'+value.secondary+'</small><span class="price-basis">'+esc([w[p.priceType],p.option[lang],w.date+' '+p.checked].filter(Boolean).join(' · '))+'</span></p><p>'+esc(l.story)+'</p>'+readingLinks+'<div class="story-links">'+seller(p,lang)+'<small class="seller-name">'+esc(p.seller)+'</small><a href="'+esc(p.photoSource)+'" rel="external">'+w.photo+'</a></div></div></article>';
 }
 function priceGuide(lang) {
   const w=copy[lang];
@@ -105,8 +105,15 @@ async function edition(lang, standalone) {
   }
   const game=shell.replace('{{masthead}}','').replace(/\{\{(\w+)\}\}/g,(_,key)=>esc(key==='intro'?w.rules:w[key])).replace(/data-copy="(\w+)">[^<]*/g,(_,key)=>'data-copy="'+key+'">'+esc(w[key]));
   await save('',w.title,w.description,game+'<noscript><p>'+w.js+'</p></noscript>'+topics()+featureLinks(),'game');
-  const grid=list=>'<div class="archive-grid">'+list.map(p=>product(p,lang)).join('')+'</div>';
-  await save('products',w.catalog+' | '+w.brand,w.catalogDescription,heading(w.recordsNav,w.catalogDescription+' '+w.before,100)+priceRange(items)+topics()+featureLinks()+priceGuide(lang)+grid(items));
+  function readingLinks(item) {
+    if(!standalone)return '';
+    return Object.entries(features)
+      .filter(([,feature])=>feature.products.includes(item.id))
+      .map(([slug])=>'<p><a class="price-story" href="'+href('matchups/'+slug)+'">'+esc(comparisons[slug][lang][0])+' →</a></p>')
+      .join('');
+  }
+  const grid=(list,withLinks=true)=>'<div class="archive-grid">'+list.map(p=>product(p,lang,withLinks?readingLinks(p):'')).join('')+'</div>';
+  await save('products',w.catalog+' | '+w.brand,w.catalogDescription,heading(w.recordsNav,w.catalogDescription+' '+w.before,100)+priceRange(items)+topics()+priceGuide(lang)+grid(items));
   if(!standalone)return;
   const back='<a class="back-link" href="'+href('products')+'">'+w.archiveLink+'</a>';
   for(const [slug,g] of Object.entries(groups)){
@@ -119,7 +126,7 @@ async function edition(lang, standalone) {
     const [question,first,second]=comparisons[slug][lang];
     const insight='<section class="comparison-note"><h2>'+esc(question)+'</h2><p>'+esc(first)+'</p><p>'+esc(second)+'</p></section>';
     const tryFirst='<a class="sale-play try-first" href="'+play+'">'+(ko?'가격 보기 전에 맞혀 보기':'Guess before you see the prices')+' →</a>';
-    const body='<nav class="sale-crumbs"><a href="'+href('products')+'">'+w.recordsNav+'</a></nav>'+heading(f[lang],f.detail[lang],2)+tryFirst+grid(pair)+insight+priceGuide(lang)+back;
+    const body='<nav class="sale-crumbs"><a href="'+href('products')+'">'+w.recordsNav+'</a></nav>'+heading(f[lang],f.detail[lang],2)+tryFirst+grid(pair,false)+insight+priceGuide(lang)+back;
     await save('matchups/'+slug,f[lang]+' | '+w.brand,question+' '+f.detail[lang],body,'feature',pair[0]);
   }
   const policy=privacyCopy[lang];
@@ -128,6 +135,8 @@ async function edition(lang, standalone) {
 for(const standalone of [false,true]) for(const lang of ['ko','en']) await edition(lang,standalone);
 const xml=published.map(({lang,slug})=>'<url><loc>'+auctionOrigin+auctionPagePath(lang,slug)+'</loc>'+['ko','en','x-default'].map(l=>'<xhtml:link rel="alternate" hreflang="'+l+'" href="'+auctionOrigin+auctionPagePath(l,slug)+'"/>').join('')+'</url>');
 await writeFile(new URL('sitemap.xml',root),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'+xml.join('\n')+'\n</urlset>\n');
-await writeFile(new URL('robots.txt',root),'User-agent: *\nDisallow: /api/\nDisallow: /_howmuch/\nSitemap: '+auctionOrigin+'/sitemap.xml\n');
+const urls=published.map(({lang,slug})=>auctionOrigin+auctionPagePath(lang,slug));
+await writeFile(new URL('sitemap.txt',root),urls.join('\n')+'\n');
+await writeFile(new URL('robots.txt',root),'User-agent: *\nDisallow: /api/\nDisallow: /_howmuch/\nSitemap: '+auctionOrigin+'/sitemap.xml\nSitemap: '+auctionOrigin+'/sitemap.txt\n');
 const original=await readFile(new URL('../web/sitemap.xml',import.meta.url),'utf8');
 await writeFile(new URL('original-sitemap.xml',root),original.split(/\r?\n/).filter(line=>!line.includes('<loc>'+legacyOrigin+'/auction/')).join('\n'));

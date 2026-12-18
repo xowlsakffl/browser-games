@@ -237,6 +237,7 @@ section.archive-guide { margin-top: 26px; }
 .archive-item img { display: block; width: 100%; height: 98px; aspect-ratio: 1; object-fit: contain; background: white; border: 1px solid var(--line); border-radius: 7px; }
 .archive-item h3 { font-size: 1.05rem; line-height: 1.35; }
 .archive-item h3 a { color: var(--ink); }
+.price-story { color: var(--violet); font-weight: 750; text-decoration-thickness: 1px; }
 .archive-item p { margin-top: 7px; font-size: .88rem; line-height: 1.55; }
 .archive-item .archive-price { color: var(--violet); font-size: 1.14rem; font-weight: 850; line-height: 1.25; }
 .archive-price .secondary-price { margin-inline-start: 5px; }

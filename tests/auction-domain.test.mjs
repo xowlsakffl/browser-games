@@ -96,7 +96,11 @@ test('새 도메인의 사이트맵에 실린 모든 주소가 올바른 언어�
   assert.equal(new Set(pages).size,2*(3+Object.keys(groups).length+Object.keys(features).length));
   assert.equal(pages.length,new Set(pages).size);
   const entries=new Set(pages);
-  assert.match(await (await visit(auctionOrigin+'/robots.txt')).text(), /Sitemap: https:\/\/howmuch\.win\/sitemap\.xml/);
+  const robots=await (await visit(auctionOrigin+'/robots.txt')).text();
+  for(const filename of ['sitemap.xml','sitemap.txt'])assert.ok(robots.includes('Sitemap: '+auctionOrigin+'/'+filename));
+  const textMap=await (await visit(auctionOrigin+'/sitemap.txt')).text();
+  assert.deepEqual(textMap.trimEnd().split(/\r?\n/),pages);
+  assert.equal((await visit(old+'/sitemap.txt',true)).status,404);
   const file=await (await visit(auctionOrigin+'/ads.txt')).text();
   const publisher=file.match(/google\.com, (pub-\d+), DIRECT/)[1];
   for(const page of pages){
@@ -142,7 +146,12 @@ test('추천 대결의 검색 페이지에는 두 상품의 사진, 판매 링�
       const path=prefix+'/matchups/'+slug+'/';
       const html=await (await visit(auctionOrigin+path)).text();
       const pair=feature.products.map(id=>items.find(p=>p.id===id));
-      for(const page of [home,catalog])assert.equal(page.includes('href="'+path+'"'),pair[0].matchup===pair[1].matchup);
+      assert.equal(home.includes('href="'+path+'"'),pair[0].matchup===pair[1].matchup);
+      assert.ok(catalog.includes('href="'+path+'"'));
+      for (const p of pair) {
+        const topic=await (await visit(auctionOrigin+prefix+'/products/'+p.group+'/')).text();
+        assert.ok(topic.includes('href="'+path+'"'));
+      }
       assert.ok(html.includes('?duel='+pair.map(p=>p.id).join('~')));
       for(const p of pair) {
         assert.ok(html.includes('src="'+p.photo+'"'));
