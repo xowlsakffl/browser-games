@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { sharedPair, challengeUrl, shareChallenge } from '../web/auction/challenge.mjs';
+import { sharedPair, challengeUrl, shareChallenge, sharedFive, fiveUrl } from '../web/auction/challenge.mjs';
 import { progressTracker } from '../web/auction/progress.mjs';
 import worker from '../worker/cloudflare.mjs';
 import { localD1 } from './local-d1.mjs';
@@ -8,6 +8,29 @@ import { localD1 } from './local-d1.mjs';
 const site = 'https://howmuch.win';
 const sample = crypto.randomUUID();
 const catalog = new Map([['left',{price:3}], ['right',{price:2}], ['tie',{price:3}]]);
+
+test('도전장은 다섯 쌍의 순서와 점수만 전달하고 바뀐 대진이나 잘못된 점수는 거른다', () => {
+  const products=new Map();
+  const picks=Array.from({length:5}, (_,i)=>{
+    const pair=['b'+i,'a'+i];
+    products.set(pair[0],{price:3,matchup:i});
+    products.set(pair[1],{price:9,matchup:i});
+    return {pair,correct:i<3};
+  });
+  const url=new URL(fiveUrl(picks));
+  assert.deepEqual([...url.searchParams.keys()],['five','beat']);
+  const deck=picks.flatMap(p=>p.pair);
+  assert.deepEqual(sharedFive(url,products),{deck,beat:3});
+  for(const beat of ['-1','6','1.5','NaN','']){
+    url.searchParams.set('beat',beat);
+    assert.equal(sharedFive(url,products),null);
+  }
+  url.searchParams.set('beat','0');
+  for(const ids of [deck.slice(0,8),deck.with(2,'a0'),deck.with(0,'retired'),deck.toSpliced(0,3,'b0','b1','a0')]){
+    url.searchParams.set('five',ids.join('~'));
+    assert.equal(sharedFive(url,products),null);
+  }
+});
 
 test('공유 링크는 양쪽 물건 순서만 담고 언어 리디렉션을 거친 후에도 같은 문제를 연다', async () => {
   const url = new URL(challengeUrl(['right','left']));

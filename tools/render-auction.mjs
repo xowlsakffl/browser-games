@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { gameLinks } from './game-links.mjs';
 import { groups, features } from './product-guides.mjs';
+import { comparisons } from './product-comparisons.mjs';
 import { privacyCopy } from './product-privacy.mjs';
 import { prices, rateNote, referenceRate } from '../web/auction/currency.mjs';
 import { copy } from '../web/auction/copy.mjs';
@@ -31,7 +32,7 @@ for (const p of items) {
 const seller = (p,lang) => '<a class="seller-link" href="'+esc(p.source)+'" rel="external noopener noreferrer" target="_blank">'+copy[lang].record+' ↗</a>';
 function product(p, lang) {
   const w=copy[lang], l=words(p,lang), value=prices(p.price,lang);
-  return '<article class="archive-item" id="'+p.id+'"><img loading="lazy" width="150" height="140" src="'+p.photo+'" alt="'+esc(l.name)+'"><div><h3>'+esc(l.name)+'</h3><p class="archive-price" data-usd="'+p.price+'"><strong>'+value.primary+'</strong> <small class="secondary-price">'+value.secondary+'</small><span class="price-basis">'+esc([w[p.priceType],p.option[lang]].filter(Boolean).join(' · '))+'</span></p><p>'+esc(l.story)+'</p><div class="story-links">'+seller(p,lang)+'<small class="seller-name">'+esc(p.seller)+'</small><a href="'+esc(p.photoSource)+'" rel="external">'+w.photo+'</a></div></div></article>';
+  return '<article class="archive-item" id="'+p.id+'"><img loading="lazy" width="150" height="140" src="'+p.photo+'" alt="'+esc(l.name)+'"><div><h3>'+esc(l.name)+'</h3><p class="archive-price" data-usd="'+p.price+'"><strong>'+value.primary+'</strong> <small class="secondary-price">'+value.secondary+'</small><span class="price-basis">'+esc([w[p.priceType],p.option[lang],w.date+' '+p.checked].filter(Boolean).join(' · '))+'</span></p><p>'+esc(l.story)+'</p><div class="story-links">'+seller(p,lang)+'<small class="seller-name">'+esc(p.seller)+'</small><a href="'+esc(p.photoSource)+'" rel="external">'+w.photo+'</a></div></div></article>';
 }
 function priceGuide(lang) {
   const w=copy[lang];
@@ -84,6 +85,17 @@ async function edition(lang, standalone) {
   function heading(title,desc,count) {
     return '<header class="collection-heading"><div><h1 class="archive-title">'+esc(title)+'</h1><p>'+esc(desc)+'</p></div><div class="collection-count"><strong>'+count+'</strong><span>'+(ko?'개 상품':'products')+'</span></div></header>';
   }
+  function priceRange(list){
+    const sorted=[...list].sort((a,b)=>a.price-b.price);
+    const last=sorted.length-1;
+    const mid=(sorted[Math.floor(last/2)].price+sorted[Math.ceil(last/2)].price)/2;
+    const number=usd=>prices(usd,'en').primary;
+    const low=sorted[0], high=sorted[last];
+    const summary=ko
+      ? '이 목록에서 가장 싼 상품은 '+low.name+'('+number(low.price)+'), 가장 비싼 상품은 '+high.name+'('+number(high.price)+')예요. 가격순으로 정렬한 중앙값은 '+number(mid)+'예요.'
+      : 'Prices range from '+number(low.price)+' ('+low.en.name+') to '+number(high.price)+' ('+high.en.name+'). The median listing price is '+number(mid)+'.';
+    return '<section class="price-range"><div><h2>'+(ko?'가격순으로 줄을 세우면?':'What do these products cost?')+'</h2><p>'+esc(summary)+'</p></div><a class="sale-play" href="'+href('')+'">'+(ko?'가격 맞히기 게임':'Play the price guessing game')+' →</a></section>';
+  }
   async function save(slug,title,desc,body,kind='guide',image=null) {
     const page=head(slug,title,desc,kind,image)+'<body><main>'+masthead(slug)+body+footer(kind==='game')+'</main></body></html>\n';
     if(!standalone){await writeFile(new URL((ko?'':'en/')+(slug?'records.html':'index.html'),dir),page);return;}
@@ -94,18 +106,21 @@ async function edition(lang, standalone) {
   const game=shell.replace('{{masthead}}','').replace(/\{\{(\w+)\}\}/g,(_,key)=>esc(key==='intro'?w.rules:w[key])).replace(/data-copy="(\w+)">[^<]*/g,(_,key)=>'data-copy="'+key+'">'+esc(w[key]));
   await save('',w.title,w.description,game+'<noscript><p>'+w.js+'</p></noscript>'+topics()+featureLinks(),'game');
   const grid=list=>'<div class="archive-grid">'+list.map(p=>product(p,lang)).join('')+'</div>';
-  await save('products',w.catalog+' | '+w.brand,w.catalogDescription,heading(w.recordsNav,w.catalogDescription+' '+w.before,100)+topics()+featureLinks()+priceGuide(lang)+grid(items));
+  await save('products',w.catalog+' | '+w.brand,w.catalogDescription,heading(w.recordsNav,w.catalogDescription+' '+w.before,100)+priceRange(items)+topics()+featureLinks()+priceGuide(lang)+grid(items));
   if(!standalone)return;
   const back='<a class="back-link" href="'+href('products')+'">'+w.archiveLink+'</a>';
   for(const [slug,g] of Object.entries(groups)){
     const list=items.filter(p=>p.group===slug);assert.ok(list.length && list.some(p=>p.id===g.cover));
-    await save('products/'+slug,g[lang]+' | '+w.brand,g.intro[lang],heading(g[lang],g.intro[lang],list.length)+priceGuide(lang)+grid(list)+back);
+    await save('products/'+slug,g[lang]+' | '+w.brand,g.intro[lang],heading(g[lang],g.intro[lang],list.length)+priceRange(list)+priceGuide(lang)+grid(list)+back);
   }
   for(const [slug,f] of Object.entries(features)){
     const pair=f.products.map(id=>byId.get(id));assert.ok(pair.length===2 && pair.every(Boolean), slug);
     const play=href('')+'?duel='+pair.map(p=>p.id).join('~');
-    const body='<nav class="sale-crumbs"><a href="'+href('products')+'">'+w.recordsNav+'</a></nav>'+heading(f[lang],f.detail[lang],2)+grid(pair)+'<a class="sale-play" href="'+play+'">'+(ko?'이 대결 직접 해보기':'Play this matchup')+' →</a>'+priceGuide(lang)+back;
-    await save('matchups/'+slug,f[lang]+' | '+w.brand,f.detail[lang],body,'feature',pair[0]);
+    const [question,first,second]=comparisons[slug][lang];
+    const insight='<section class="comparison-note"><h2>'+esc(question)+'</h2><p>'+esc(first)+'</p><p>'+esc(second)+'</p></section>';
+    const tryFirst='<a class="sale-play try-first" href="'+play+'">'+(ko?'가격 보기 전에 맞혀 보기':'Guess before you see the prices')+' →</a>';
+    const body='<nav class="sale-crumbs"><a href="'+href('products')+'">'+w.recordsNav+'</a></nav>'+heading(f[lang],f.detail[lang],2)+tryFirst+grid(pair)+insight+priceGuide(lang)+back;
+    await save('matchups/'+slug,f[lang]+' | '+w.brand,question+' '+f.detail[lang],body,'feature',pair[0]);
   }
   const policy=privacyCopy[lang];
   await save('privacy',policy.title+' | '+w.brand,policy.description,'<header class="policy-heading"><h1 class="archive-title">'+policy.title+'</h1><p>'+policy.description+'</p></header><div class="policy-text">'+policy.sections.map(([title,s])=>'<section class="policy-section"><h2>'+esc(title)+'</h2><p>'+esc(s)+'</p></section>').join('')+'<p class="story-links"><a href="https://policies.google.com/technologies/partner-sites?hl='+lang+'">'+policy.google+'</a><a href="https://myadcenter.google.com/">'+policy.controls+'</a></p></div>'+back,'privacy');

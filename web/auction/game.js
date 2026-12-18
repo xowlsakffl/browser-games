@@ -2,7 +2,7 @@ import { prices, rateNote, referenceRate, watchRate } from './currency.mjs';
 import { copy, revealLines } from './copy.mjs';
 import { browserFirstPicks, loadMatchupStats } from './first-picks.mjs';
 import { buildDeck, matchupKey, minimumResponses } from './deck.mjs';
-import { sharedPair, shareChallenge } from './challenge.mjs';
+import { sharedPair, sharedFive, fiveUrl, shareLink, shareChallenge } from './challenge.mjs';
 import { browserProgress } from './progress.mjs';
 
 (async()=>{
@@ -17,12 +17,12 @@ const result=get('result'),next=get('next'),pairBox=get('pair');
 const intro=get('play-intro'),normalIntro=intro.textContent;
 const priceSide=ids=>byId.get(ids[0]).price>byId.get(ids[1]).price?0:1;
 const countRounds=lots.length/2;
-function fresh(avoid=[]){
- const deck=buildDeck(lots,avoid,stats);
- return {runId:crypto.randomUUID(),deck,offset:0,pair:deck.slice(0,2),pick:null,answered:0,correct:0,streak:0};
+function fresh(avoid=[], deck=buildDeck(lots,avoid,stats)){
+ return {runId:crypto.randomUUID(),deck,offset:0,pair:deck.slice(0,2),pick:null,answered:0,correct:0,streak:0,picks:[]};
 }
 function lastRound(s){return s.offset+2===s.deck.length;}
 function draw(s){
+ if(s.picks.length===5 || lastRound(s))s.picks=[];
  if(lastRound(s)){
   s.deck=buildDeck(lots,s.pair,stats);
   s.offset=0;
@@ -32,20 +32,27 @@ function draw(s){
 }
 function scorePick(s,chosen){
  s.pick=chosen;s.answered++;
- if(chosen===priceSide(s.pair)){s.correct++;s.streak++;}else s.streak=0;
+ const correct=chosen===priceSide(s.pair);
+ if(correct){s.correct++;s.streak++;}else s.streak=0;
+ s.picks.push({pair:s.pair,lot:byId.get(s.pair[chosen]),correct});
 }
 // Discard progress saved by earlier releases. Current rounds live only in this page.
 try { localStorage.removeItem('howmuch.products.game.v1'); } catch {}
-let challenge=sharedPair(new URL(location.href),byId);
 const retiredChallenge = new URL(location.href);
-if (retiredChallenge.searchParams.has('duel') && !challenge) {
- retiredChallenge.searchParams.delete('duel');
- history.replaceState(history.state, '', retiredChallenge);
+let challenge=sharedPair(retiredChallenge,byId);
+let five=challenge ? null : sharedFive(retiredChallenge,byId);
+function clearSharedUrl(){
+ const url=new URL(location.href);
+ for(const key of ['duel','five','beat'])url.searchParams.delete(key);
+ history.replaceState(history.state,'',url);
+}
+if ((retiredChallenge.searchParams.has('duel') || retiredChallenge.searchParams.has('five')) && !challenge && !five) {
+ clearSharedUrl();
  get('previous-link').textContent=copy[locale].unavailableDuel;
  get('previous-link').hidden=false;
 }
 let normalGame=fresh();
-let state=challenge ? {pair:challenge,pick:null,answered:0,correct:0,streak:0} : normalGame;
+let state=challenge || five ? fresh([],challenge || five.deck) : normalGame;
 const tracker=browserProgress();
 const firstPicks=browserFirstPicks();
 const lang=locale;
@@ -61,6 +68,12 @@ const sharing=lang==='ko' ? {
 function syncChallengeLinks(){
  for(const link of get('languages').querySelectorAll('a')){
   const target=new URL(link.href);
+  target.searchParams.delete('five');
+  target.searchParams.delete('beat');
+  if(five){
+   target.searchParams.set('five',five.deck.join('~'));
+   target.searchParams.set('beat',five.beat);
+  }
   if(challenge)target.searchParams.set('duel',challenge.join('~'));
   else target.searchParams.delete('duel');
   link.href=target.href;
@@ -78,6 +91,8 @@ function translateShell(){
 }
 let fx = referenceRate, rateFailed = false;
 function paintFx(){
+ updateBasketTotal();
+ if(get('receipt').open)renderReceipt();
  if(state.pick===null)return;
  for(const c of cards){
   const value=prices(c.lot.price,lang,fx);
@@ -102,6 +117,105 @@ function text(tag,css,value){
 function link(parent,url,label){
  const a=text('a','',label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';parent.append(a);
 }
+
+const ko=lang==='ko';
+const basket=get('basket'),receipt=get('receipt');
+const subtotal=()=>state.picks.reduce((sum,p)=>sum+Math.round(p.lot.price*100),0)/100;
+const points=()=>state.picks.filter(p=>p.correct).length;
+function scoreLine(){
+ const score=points();
+ if(five && state.picks.length===5){
+  const verdict=score===five.beat ? (ko?'무승부':'Tie') : score>five.beat ? (ko?'내가 이겼어!':'You win!') : (ko?'친구 승!':'Friend wins!');
+  return verdict+' · '+score+' : '+five.beat;
+ }
+ return ko ? '정답 '+score+' / '+state.picks.length : score+' / '+state.picks.length+' correct';
+}
+function updateBasketTotal(){
+ const n=state.picks.length;
+ get('basket-total').textContent=n ? prices(subtotal(),lang,fx).primary : (ko?'5판마다 영수증':'Receipt every 5 picks');
+}
+function pickPhoto(lot){
+ const photo=new Image();
+ photo.alt='';photo.src=lot.photo;
+ return photo;
+}
+function paintBasket(){
+ basket.hidden=Boolean(challenge);
+ if(challenge)return;
+ const n=state.picks.length;
+ basket.disabled=!n;
+ basket.classList.toggle('complete',n===5);
+ get('basket-label').textContent=n===5 ? (ko?'영수증 보기':'View receipt') : (ko?'내 장바구니':'My cart')+' '+n+'/5';
+ const slots=get('basket-picks');
+ slots.replaceChildren();
+ for(let i=0;i<5;i++){
+  const pick=state.picks[i];
+  const slot=text('span',pick?(pick.correct?'hit':'missed'):'',pick?'':String(i+1));
+  if(pick)slot.append(pickPhoto(pick.lot));
+  slots.append(slot);
+ }
+ updateBasketTotal();
+}
+function renderReceipt(){
+ const list=get('receipt-items');
+ list.replaceChildren();
+ for(const {lot,correct} of state.picks){
+  const row=document.createElement('li');
+  const mark=text('b',correct?'hit':'missed',correct?'✓':'✕');
+  mark.setAttribute('aria-label',t(correct?'right':'wrong'));
+  row.append(mark,pickPhoto(lot),text('span','',itemText(lot).name),text('strong','',prices(lot.price,lang,fx).primary));
+  list.append(row);
+ }
+ const total=subtotal();
+ get('receipt-score').textContent=scoreLine();
+ get('receipt-sum').textContent=prices(total,lang,fx).primary;
+ get('receipt-fact').textContent=receiptFact(total);
+ get('share-five').hidden=state.picks.length!==5;
+}
+function receiptFact(total){
+ const quantity=id=>Math.floor(Math.round(total*100)/Math.round(byId.get(id).price*100));
+ const format=n=>n.toLocaleString(ko?'ko-KR':'en-US');
+ const block=Math.floor(Math.max(0,state.answered-1)/5);
+ if(block%3===1){
+  const count=quantity('potato-mail');
+  if(count>1)return ko?'감자 편지 '+format(count)+'통을 보낼 돈이야. 매일 한 통씩 보내도 '+format(count)+'일이 걸려.':
+   'That buys '+format(count)+' potato letters. Send one a day and you’ll be writing for '+format(count)+' days.';
+ }
+ if(block%3===2){
+  const count=quantity('squirrel-horse-head');
+  if(count>1)return ko?'다람쥐 '+format(count)+'마리에게 말 머리 먹이통을 하나씩 선물할 수 있어.':
+   'You could give '+format(count)+' squirrels a horse-head feeder each.';
+ }
+ const pairs=quantity('mackerel-slippers');
+ if(!pairs)return ko?'아직 고등어 슬리퍼 한 켤레보다 싸.':'Still cheaper than a pair of mackerel slippers.';
+ return ko?'이 돈이면 고등어 슬리퍼 '+format(pairs)+'켤레. 고등어로 치면 '+format(pairs*2)+'마리야.':
+  'That buys '+format(pairs)+(pairs===1?' pair':' pairs')+' of mackerel slippers. That’s '+format(pairs*2)+' fish.';
+}
+get('receipt-title').textContent=ko?'내 장바구니 영수증':'My shopping receipt';
+get('receipt-close').setAttribute('aria-label',ko?'닫기':'Close');
+get('receipt-sum-label').textContent=ko?'합계':'Total';
+get('share-five').textContent=ko?'이 5판으로 친구에게 도전하기':'Challenge a friend to these 5';
+get('five-url').setAttribute('aria-label',sharing.manual);
+function openReceipt(){
+ renderReceipt();
+ get('five-status').textContent='';
+ get('five-url').hidden=true;
+ receipt.showModal();
+}
+basket.addEventListener('click',openReceipt);
+get('view-five').addEventListener('click',openReceipt);
+get('share-five').addEventListener('click',async()=>{
+ if(state.picks.length!==5)return;
+ const title=ko?'내 점수는 5판 중 '+points()+'점! 넌 몇 개 맞힐 수 있어?':'I got '+points()+'/5. Can you beat my score?';
+ const turn=generation;
+ const url=fiveUrl(state.picks);
+ const field=get('five-url');
+ field.value=url;field.hidden=false;
+ const outcome=await shareLink(url,title,()=>{
+  if(turn===generation && receipt.open){field.focus();field.select();}
+ });
+ if(turn===generation)get('five-status').textContent=sharing[outcome]||'';
+});
 let cards=[],generation=0;
 function availability(){
  const failed=cards.some(c=>c.status==='failed'),ready=cards.length===2&&cards.every(c=>c.status==='ready');
@@ -135,7 +249,7 @@ function makeCard(id,side){
  btn.addEventListener('click',()=>{
   if(state.pick!==null||cards.some(c=>c.status!=='ready'))return;
   scorePick(state,side);
-  const roundKey=challenge?'duel:'+challenge.slice().sort().join('~'):state.runId+':'+state.answered;
+  const roundKey=challenge||five?'duel:'+matchupKey(state.pair):state.runId+':'+state.answered;
   void tracker?.answer(roundKey);
   if(cards[0].lot.matchup===cards[1].lot.matchup) void firstPicks?.record(matchupKey(state.pair),state.pair[side]);
   paint();
@@ -153,19 +267,26 @@ function paint(){
  const winningItem=get('winning-item');
  winningItem.hidden=!done;
  winningItem.textContent=done ? (revealLines[state.pair[win]+'~'+state.pair[1-win]]?.[lang] ?? t('winner')+' · '+winner.name) : '';
- const round=normalGame.offset/2+1;
- get('round').textContent=challenge?sharing.round:(lang==='ko'?'라운드 ':'ROUND ')+String(round).padStart(2,'0')+' / '+countRounds;
- const stage=get('stage');stage.hidden=Boolean(challenge);
+ const round=state.offset/2+1;
+ const maxRounds=five?5:countRounds;
+ get('round').textContent=challenge?sharing.round:(five?(ko?'친구 대결 ':'VS '):(ko?'라운드 ':'ROUND '))+String(round).padStart(2,'0')+' / '+maxRounds;
+ const stage=get('stage');stage.hidden=Boolean(challenge||five);
  stage.textContent=(lang==='ko'?['입문','도전','고난도']:['Warm-up','Challenge','Expert'])[round<=5?0:round<=20?1:2];
- const progress=get('round-progress');progress.max=countRounds;progress.value=round;progress.hidden=Boolean(challenge);
+ const progress=get('round-progress');progress.max=maxRounds;progress.value=round;progress.hidden=Boolean(challenge);
  pairBox.classList.toggle('answered',done);
- const finished=!challenge&&lastRound(state);
- next.textContent=challenge?sharing.resume:t(finished?'reshuffle':'next');
+ const finished=!challenge&&!five&&lastRound(state);
+ const endOfFive=five && lastRound(state);
+ next.textContent=challenge||endOfFive?sharing.resume:t(finished?'reshuffle':'next');
  next.hidden=!done;
- get('skip').textContent=challenge?sharing.resume:t(finished?'reshuffle':'skip');
+ get('skip').textContent=challenge||five?sharing.resume:t(finished?'reshuffle':'skip');
  get('finish-note').hidden=!done||!finished;
  document.querySelector('.stats').hidden=Boolean(challenge);
  intro.hidden=done;intro.textContent=challenge?intro.dataset.shared:normalIntro;
+ if(five)intro.textContent=ko?'친구는 5판 중 '+five.beat+'개를 맞혔어. 같은 다섯 문제로 붙어 봐!':'Your friend got '+five.beat+'/5. Take on the same five!';
+ const viewFive=get('view-five');
+ viewFive.hidden=!done || state.picks.length!==5;
+ if(!viewFive.hidden)viewFive.textContent=scoreLine()+(ko?' · 영수증 열기 ›':' · Open receipt ›');
+ paintBasket();
  get('resume').hidden=!challenge||done;
  get('score').textContent=state.correct+' / '+state.answered;get('streak').textContent=state.streak;
  get('streak').parentElement.classList.toggle('on-streak',state.streak>=2);
@@ -176,7 +297,7 @@ function paint(){
   c.tag.textContent=t(isWinner&&isPick?'correctPick':isWinner?'answer':'miss');
   const copy=itemText(c.lot);
   c.category.textContent=copy.category;c.name.textContent=copy.name;c.hint.textContent=c.lot.option[lang];
-  c.saleYear.textContent=t(c.lot.priceType)+' · '+c.lot.checked;
+  c.saleYear.replaceChildren(t(c.lot.priceType)+' · ',text('time','',c.lot.checked));
   const choice=i===0?'A':'B';
   if(!done)c.btn.setAttribute('aria-label',(lang==='ko'?choice+' 선택':'Choose '+choice)+' · '+copy.name);
   const img=c.shot.querySelector('img');if(img)img.alt=copy.name;
@@ -217,10 +338,9 @@ function display(){
  paint();for(const c of cards)fillPhoto(c,turn);
 }
 function exitChallenge(){
- if(challenge){
-  const url=new URL(location.href);url.searchParams.delete('duel');
-  history.replaceState(history.state,'',url);
-  challenge=null;state=normalGame;syncChallengeLinks();
+ if(challenge||five){
+  clearSharedUrl();
+  challenge=null;five=null;state=normalGame;syncChallengeLinks();
  }
 }
 function showRound(){
@@ -229,7 +349,7 @@ function showRound(){
  if(get('question').getBoundingClientRect().top<0)get('question').scrollIntoView({block:'start'});
 }
 function nextPair(){
- if(challenge)exitChallenge();
+ if(challenge || (five && (lastRound(state)||state.pick===null)))exitChallenge();
  else draw(state);
  showRound();
 }
@@ -241,7 +361,7 @@ restart.title=restart.textContent;
 restart.hidden=false;
 restart.addEventListener('click',()=>{
  const message=lang==='ko'?'점수와 연속 정답을 0으로 돌리고 새 대진으로 시작할까?':'Reset your score and streak and start with new matchups?';
- if((normalGame.answered>0||normalGame.offset>0)&&!window.confirm(message))return;
+ if((state.answered>0||state.offset>0)&&!window.confirm(message))return;
  const avoid=[...normalGame.pair,...state.pair];
  exitChallenge();
  normalGame=fresh(avoid);

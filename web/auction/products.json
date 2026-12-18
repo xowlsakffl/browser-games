@@ -4,10 +4,10 @@
     "matchup": 1,
     "group": "specimens",
     "category": "감상용 돌",
-    "name": "산맥을 닮은 자연석과 전시 받침",
+    "name": "산맥을 닮은 일본 수석",
     "story": "이 돌의 능선을 작은 산맥처럼 감상하는 일본 수석이야. 받침에 올리면 폭이 41cm야. 게임 가격은 판매자가 사진 속 돌과 받침 한 세트에 붙인 등록가야.",
     "en": {
-      "name": "A mountain-shaped viewing stone with its stand",
+      "name": "A Japanese viewing stone shaped like mountains",
       "story": "The natural ridges of this Japanese viewing stone resemble a tiny mountain range. It measures 41 cm across on its stand. The game uses the dealer’s list price for the pictured stone and stand together.",
       "category": "Viewing stones"
     },
@@ -15,8 +15,8 @@
     "priceType": "dealer",
     "checked": "2026-12-10",
     "option": {
-      "ko": "받침 포함 1점",
-      "en": "One stone with stand"
+      "ko": "전시 받침 포함 · 폭 41cm",
+      "en": "41 cm wide, including the stand"
     },
     "photo": "/auction/products/mountain-stone.jpg",
     "photoSource": "https://a.1stdibscdn.com/archivesE/upload/f_54872/f_524233521791736188264/c48f4fa4-882c-4d34-aee0-550ab20dc43a/DSC_2159_bg_processed.JPG?width=768",
@@ -76,10 +76,10 @@
     "matchup": 2,
     "group": "home",
     "category": "주방",
-    "name": "뜨거운 물을 부으면 고양이의 생사가 갈리는 머그잔 두 개",
+    "name": "온도에 따라 고양이의 생사가 갈리는 머그잔",
     "story": "식었을 때는 똑같은 두 잔이야. 뜨거운 물을 부으면 한쪽에는 살아 있는 고양이, 다른 쪽에는 죽은 고양이가 나타나. 슈뢰딩거의 고양이 실험을 머그잔으로 옮겼어.",
     "en": {
-      "name": "Two mugs that reveal which cat is alive when you add hot water",
+      "name": "Two mugs that reveal Schrödinger’s cat",
       "story": "The two mugs look alike when cold. Add hot water and one reveals a live cat, the other a dead one. It’s Schrödinger’s thought experiment over a cup of tea.",
       "category": "Kitchen"
     },
@@ -87,8 +87,8 @@
     "priceType": "retail",
     "checked": "2026-12-09",
     "option": {
-      "ko": "",
-      "en": ""
+      "ko": "뜨거운 물을 부으면 변하는 두 잔",
+      "en": "Heat-sensitive set of two"
     },
     "photo": "/auction/products/schrodinger-mugs.jpg",
     "photoSource": "https://cdn.shopify.com/s/files/1/2256/1635/products/4565_l_8bcc28b1-b903-4413-b14f-ad39350b9738.gif?v=1540496837",
@@ -100,10 +100,10 @@
     "matchup": 3,
     "group": "food",
     "category": "발사믹 식초",
-    "name": "발사믹 식초 한 병 (100mL)",
+    "name": "100년 숙성 발사믹 식초 한 병",
     "story": "로시올리가 100년 숙성 제품으로 소개하는 주스티 발사믹이야. 병마다 번호를 붙이고 한 방울씩 덜어 쓰는 유리 스포이트까지 넣어 줘. 비교한 양은 100mL 한 병이야.",
     "en": {
-      "name": "A 100 mL bottle of balsamic vinegar",
+      "name": "A bottle of balsamic vinegar aged for 100 years",
       "story": "Roscioli lists this Giusti balsamic as aged 100 years. Each numbered bottle comes with a blown-glass pipette for serving it by the drop. This listing buys a single 100 mL bottle.",
       "category": "Balsamic vinegar"
     },
@@ -124,10 +124,10 @@
     "matchup": 3,
     "group": "home",
     "category": "책장",
-    "name": "등껍질에 책을 쌓아 주는 거북이 책장",
+    "name": "책을 등에 짊어지는 거북이 책장",
     "story": "검은 거북이 등에서 금속 선반 세 단이 올라와. 책을 놓으면 선반이 가려져서 거북이가 혼자 책더미를 짊어진 것처럼 보여.",
     "en": {
-      "name": "A tortoise that carries a stack of books",
+      "name": "A tortoise bookshelf that carries books on its back",
       "story": "Three metal shelves rise from the tortoise’s shell. Stack them with books and the supports disappear, leaving the little tortoise to carry what looks like the entire pile.",
       "category": "Bookcase"
     },
@@ -159,8 +159,8 @@
     "priceType": "asking",
     "checked": "2026-12-09",
     "option": {
-      "ko": "사진 속 과자 1개",
-      "en": "One pictured puff"
+      "ko": "개인 판매자가 올린 한 알",
+      "en": "One puff · private asking price"
     },
     "photo": "/auction/products/duck-cheeto.jpg",
     "photoSource": "https://i.ebayimg.com/images/g/EbgAAOSwN5VmLHHI/s-l1600.webp",
@@ -196,7 +196,7 @@
     "matchup": 5,
     "group": "specimens",
     "category": "운석 표본",
-    "name": "무게 9.74g의 머치슨 운석 조각",
+    "name": "9.74g짜리 머치슨 운석 조각",
     "story": "1969년 호주에 떨어진 머치슨 운석에서 나온 조각이야. 머치슨 운석에서는 아미노산도 발견됐어. 미니 뮤지엄이 사진 속 9.74g짜리 표본 한 점에 붙인 가격이야.",
     "en": {
       "name": "A 9.74 g fragment of the Murchison meteorite",
@@ -207,8 +207,8 @@
     "priceType": "retail",
     "checked": "2026-12-10",
     "option": {
-      "ko": "9.74g · 1969년 호주에 떨어진 표본",
-      "en": "9.74 g · fell in Australia in 1969"
+      "ko": "1969년 호주에 떨어진 표본",
+      "en": "Fell in Australia in 1969"
     },
     "photo": "/auction/products/murchison-pebble.jpg",
     "photoSource": "https://cdn.shopify.com/s/files/1/0709/1715/files/9742M2203-MAIN-029_b164ace1-d1c0-4e87-a322-03a61bf440d6.jpg?v=1716241027",
@@ -580,7 +580,7 @@
     "matchup": 13,
     "group": "wearables",
     "category": "귀걸이",
-    "name": "식빵 봉지 묶는 클립을 닮은 귀걸이 한 짝",
+    "name": "식빵 봉지 클립 모양 귀걸이 한 짝",
     "story": "마트 식빵 봉투에서 본 그 홈까지 있어. 스튜디오컬트가 스테인리스강으로 만든 귀걸이야. 사진 속 은색 모델 한 짝이 이 가격이야.",
     "en": {
       "name": "One earring shaped like a bread bag clip",
@@ -591,8 +591,8 @@
     "priceType": "retail",
     "checked": "2026-12-09",
     "option": {
-      "ko": "은색 · 한 짝",
-      "en": "Silver finish · one earring"
+      "ko": "스테인리스강 · 은색",
+      "en": "Silver finish · stainless steel"
     },
     "photo": "/auction/products/bread-tag.jpg",
     "photoSource": "https://cdn.shopify.com/s/files/1/2128/8929/files/JER0120S_R2.jpg?v=1775224417&width=900",
@@ -820,10 +820,10 @@
     "matchup": 18,
     "group": "home",
     "category": "컴퓨터 케이블",
-    "name": "은선으로 만든 75cm 인터넷 케이블",
+    "name": "은선으로 만든 인터넷 케이블",
     "story": "길이는 75cm야. 오디오퀘스트가 은 도체로 만든 다이아몬드 시리즈 이더넷 케이블이야. 판매 페이지에서 가장 짧은 길이를 골랐을 때의 가격이야.",
     "en": {
-      "name": "A 75 cm Ethernet cable made with solid silver wire",
+      "name": "An Ethernet cable made with silver wire",
       "story": "The shortest AudioQuest Diamond Ethernet cable on this listing is just 75 cm long. Its conductors are solid silver. The price is for one cable in that length.",
       "category": "Computer cables"
     },
@@ -927,8 +927,8 @@
     "priceType": "retail",
     "checked": "2026-12-09",
     "option": {
-      "ko": "1온스",
-      "en": "1 oz"
+      "ko": "스프레이 1병 · 약 30mL",
+      "en": "One 1 oz spray"
     },
     "photo": "/auction/products/kitten-perfume.jpg",
     "photoSource": "https://cdn.shopify.com/s/files/1/0709/3449/5507/products/Kitten_Fur_Cologne_Spray.png?v=1762198247",
@@ -1252,10 +1252,10 @@
     "matchup": 27,
     "group": "specimens",
     "category": "필름 조각",
-    "name": "우주선에서 떼어 낸 1cm짜리 금빛 단열재",
+    "name": "아폴로 11호에서 떼어 낸 단열재 한 조각",
     "story": "가로세로 1cm인 이 필름은 아폴로 11호 사령선 컬럼비아의 겉을 감쌌어. 달까지 다녀와 바다에 착수한 뒤 회수한 단열재를 잘라 전시 상자에 담은 거야.",
     "en": {
-      "name": "A 1 cm square of gold-colored spacecraft insulation",
+      "name": "A square of insulation from Apollo 11",
       "story": "This 1 cm square of Kapton film covered the Apollo 11 command module Columbia. The insulation was recovered after splashdown. The seller supplies this larger cut in a display case.",
       "category": "Film fragments"
     },
@@ -1276,10 +1276,10 @@
     "matchup": 27,
     "group": "home",
     "category": "조명",
-    "name": "샹들리에를 입에 문 2.65m 기린 조명",
+    "name": "샹들리에를 입에 문 기린 조명",
     "story": "샹들리에를 천장에 달 필요가 없어. 이 기린은 뒷다리에 무게를 실어서 입에 등을 물고 서 있어. 같은 판매 페이지의 4m 모델과 가격이 달라서 검은색 2.65m로 비교했어.",
     "en": {
-      "name": "A 2.65 m giraffe holding a chandelier in its mouth",
+      "name": "A giraffe holding a chandelier in its mouth",
       "story": "The chandelier hangs from the giraffe instead of the ceiling. Weighted hind legs steady it. This price is for the black 104.3-inch model, one size down from the four-meter version.",
       "category": "Lighting"
     },
@@ -1348,10 +1348,10 @@
     "matchup": 29,
     "group": "wearables",
     "category": "핸드백",
-    "name": "겨자까지 뿌린 핫도그 모양 핸드백",
+    "name": "겨자까지 뿌린 크리스털 핫도그 가방",
     "story": "분홍 냅킨처럼 접힌 부분까지 가방이야. 주디스 리버가 빵과 토핑을 크리스털과 에나멜로 표현했어. 윗부분을 눌러 열면 가죽 안감이 나와.",
     "en": {
-      "name": "A hot dog handbag with a squiggle of mustard",
+      "name": "A crystal hot dog clutch topped with mustard",
       "story": "Even the folded pink napkin is part of the bag. Judith Leiber uses crystals and enamel for the bun and toppings. Press the clasp and the hot dog opens onto a leather-lined interior.",
       "category": "Handbag"
     },
@@ -1492,10 +1492,10 @@
     "matchup": 32,
     "group": "home",
     "category": "벤치",
-    "name": "길이 190cm의 빨래집게 모양 벤치",
+    "name": "빨래집게 모양의 대형 나무 벤치",
     "story": "옆으로 눕힌 빨래집게가 통째로 벤치야. 리바 1920이 삼나무 덩어리를 깎아 만든 몰레타 시리즈로, 길이 190cm인 중간 모델의 기본 마감 가격이야.",
     "en": {
-      "name": "A 190 cm bench shaped like a clothespin",
+      "name": "A giant wooden clothespin bench",
       "story": "Riva 1920 carves its Molletta bench from solid cedar on the scale of an enormous clothes peg. The price is for the standard finish on the 190 cm medium bench.",
       "category": "Benches"
     },
@@ -1503,8 +1503,8 @@
     "priceType": "retail",
     "checked": "2026-12-09",
     "option": {
-      "ko": "길이 190cm · 기본 마감",
-      "en": "190 cm medium bench · standard finish"
+      "ko": "길이 190cm · 삼나무",
+      "en": "190 cm · solid cedar"
     },
     "photo": "/auction/products/clothespin-bench.jpg",
     "photoSource": "https://cdn.shopify.com/s/files/1/0573/4455/7253/files/M.jpg?v=1708541678",
@@ -1516,10 +1516,10 @@
     "matchup": 32,
     "group": "wearables",
     "category": "패션",
-    "name": "고등어 모양 슬리퍼 한 켤레",
+    "name": "고등어 슬리퍼 한 켤레",
     "story": "은빛 고등어 두 마리를 신는 슬리퍼야. 한 마리가 한 짝이야.",
     "en": {
-      "name": "A pair of mackerel-shaped slippers",
+      "name": "A pair of mackerel slippers",
       "story": "Each silver mackerel is a slip-on shoe. The listing covers both fish.",
       "category": "Accessories"
     },
@@ -1636,7 +1636,7 @@
     "matchup": 35,
     "group": "wearables",
     "category": "패션",
-    "name": "사슴 똥으로 만든 귀걸이",
+    "name": "무스의 똥으로 만든 귀걸이",
     "story": "실제 무스 배설물에 래커를 입혀 단단하게 만든 뒤 귀걸이 고리를 달았어.",
     "en": {
       "name": "Earrings made from real moose droppings",
@@ -1647,8 +1647,8 @@
     "priceType": "retail",
     "checked": "2026-12-09",
     "option": {
-      "ko": "",
-      "en": ""
+      "ko": "실제 배설물에 래커 코팅",
+      "en": "Real moose droppings sealed with lacquer"
     },
     "photo": "/auction/products/moose-poop-earrings.jpg",
     "photoSource": "https://cdn.shopify.com/s/files/1/1108/2990/files/MooseDroppingEarrings800.png?v=1743519732",
@@ -1684,10 +1684,10 @@
     "matchup": 36,
     "group": "home",
     "category": "의자",
-    "name": "택배 상자에 쓰는 골판지를 겹쳐 만든 의자",
+    "name": "프랭크 게리가 골판지로 만든 의자",
     "story": "옆에서 보이는 물결무늬가 전부 골판지 층이야. 건축가 프랭크 게리가 결의 방향을 번갈아 붙여 사람이 앉을 수 있게 만든 1972년 디자인이야.",
     "en": {
-      "name": "A chair made of stacked corrugated cardboard",
+      "name": "Frank Gehry’s corrugated cardboard chair",
       "story": "The wavy edge exposes the layers of corrugated cardboard. For his 1972 design, architect Frank Gehry alternated the direction of the layers so the chair could support a person.",
       "category": "Chair"
     },
@@ -1791,8 +1791,8 @@
     "priceType": "asking",
     "checked": "2026-12-09",
     "option": {
-      "ko": "사진 속 돌 1점",
-      "en": "One pictured stone"
+      "ko": "개인 판매자가 올린 돌 한 점",
+      "en": "Single rock · private asking price"
     },
     "photo": "/auction/products/t-rex-rock.jpg",
     "photoSource": "https://i.ebayimg.com/images/g/I6wAAeSwggtotjYt/s-l1600.webp",
@@ -1828,10 +1828,10 @@
     "matchup": 39,
     "group": "specimens",
     "category": "과학",
-    "name": "한 변이 10cm인데 19kg인 텅스텐 큐브",
+    "name": "무게가 19kg인 텅스텐 큐브",
     "story": "한 변 10.16cm짜리 텅스텐 합금 큐브의 무게가 18.88kg이야. 같은 판매 페이지에서도 크기에 따라 가격이 크게 달라져.",
     "en": {
-      "name": "A four-inch cube that weighs 42 pounds",
+      "name": "A 42-pound tungsten cube",
       "story": "The four-inch tungsten alloy cube weighs 41.62 lb. The seller lists several sizes, each with its own price.",
       "category": "Science"
     },
@@ -1839,8 +1839,8 @@
     "priceType": "retail",
     "checked": "2026-12-09",
     "option": {
-      "ko": "4인치",
-      "en": "4 inches"
+      "ko": "한 변 약 10cm",
+      "en": "4 inches on each side"
     },
     "photo": "/auction/products/tungsten-cube.jpg",
     "photoSource": "https://cdn.shopify.com/s/files/1/0663/7286/2054/files/1092_source_1607973748.jpg?v=1792442402",
@@ -1852,10 +1852,10 @@
     "matchup": 39,
     "group": "wearables",
     "category": "클러치백",
-    "name": "돈을 넣으려고 여는 지폐 다발 핸드백",
+    "name": "지폐 다발 모양 크리스털 핸드백",
     "story": "달러 기호가 붙은 띠까지 지폐 묶음처럼 꾸몄어. 윗잠금쇠를 누르면 열리는 크리스털 클러치야. 안쪽은 가죽이고 길게 맬 체인도 들어 있어.",
     "en": {
-      "name": "A stack of bills that opens up to hold your money",
+      "name": "A crystal handbag shaped like a stack of cash",
       "story": "The dollar-sign band is part of the design. Press the clasp on the stack and a leather-lined crystal clutch opens up. It comes with a removable shoulder chain.",
       "category": "Clutch bag"
     },
@@ -2164,10 +2164,10 @@
     "matchup": 46,
     "group": "play",
     "category": "장난감",
-    "name": "500조각 중 279개가 테두리인 퍼즐",
+    "name": "500조각 중 테두리만 279개인 퍼즐",
     "story": "500조각 가운데 테두리가 279개야. 보통처럼 테두리부터 맞추려고 하면 그게 퍼즐의 절반을 넘어.",
     "en": {
-      "name": "A jigsaw with 279 edge pieces",
+      "name": "A 500-piece puzzle with 279 edge pieces",
       "story": "Starting with the edges means sorting more than half the puzzle. Of the 500 pieces, 279 have an edge.",
       "category": "Toys"
     },

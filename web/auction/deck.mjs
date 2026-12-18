@@ -7,8 +7,8 @@ const tiers = [
 ];
 const priors = new Map(tiers.flatMap((ids, i) => ids.map(id => [id, [.85,.68,.52,.36][i]])));
 export const minimumResponses = 30;
-const openers = [32,31,41,46];
-const surprises = [1,27,39,18,16];
+const openers = [14,32,41,43,46];
+const surprises = [1,3,16,25,36,39];
 // Curated from the photos: the more unassuming object wins against a plausible favorite.
 const reversals = new Set([1,3,8,9,16,18,21,22,23,25,26,27,29,30,36,39,47,48]);
 
@@ -51,9 +51,9 @@ export function buildDeck(products, previousPair=[], stats={}) {
     if (index<0) throw new Error('Missing matchup '+number);
     return pool.splice(index,1)[0];
   }
-  const starts=previousPair.length ? shuffle([...openers]) : openers;
+  const starts=shuffle([...openers]);
   const first=take(starts.find(n=>pool.find(p=>p.number===n).ids.every(id=>!previousPair.includes(id))));
-  const twist=take(previousPair.length ? shuffle([...surprises])[0] : surprises[0]);
+  const twist=take(shuffle([...surprises])[0]);
   const opening=[first,...pool.splice(0,3)];
   opening.splice(1+Math.floor(Math.random()*2),0,twist);
 

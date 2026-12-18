@@ -12,8 +12,32 @@ export function challengeUrl(pair) {
   return url.href;
 }
 
-export async function shareChallenge(pair, title, fallback) {
-  const url = challengeUrl(pair);
+// Keep the exact left/right order. Product IDs also let us reject retired pairings.
+export function sharedFive(url, catalog) {
+  const five = url.searchParams.get('five');
+  const beat = url.searchParams.get('beat');
+  if (!five || !/^[0-5]$/.test(beat)) return null;
+  const deck = five.split('~');
+  if (deck.length !== 10 || new Set(deck).size !== 10) return null;
+  for (let i = 0; i < deck.length; i += 2) {
+    const a = catalog.get(deck[i]), b = catalog.get(deck[i+1]);
+    if (!a || !b || a.matchup !== b.matchup || a.price === b.price) return null;
+  }
+  return {deck, beat:Number(beat)};
+}
+
+export function fiveUrl(picks) {
+  const url = new URL('https://howmuch.win/');
+  url.searchParams.set('five', picks.flatMap(pick => pick.pair).join('~'));
+  url.searchParams.set('beat', picks.filter(pick => pick.correct).length);
+  return url.href;
+}
+
+export function shareChallenge(pair, title, fallback) {
+  return shareLink(challengeUrl(pair), title, fallback);
+}
+
+export async function shareLink(url, title, fallback) {
   if (navigator.share) {
     try {
       await navigator.share({title, text:title, url});

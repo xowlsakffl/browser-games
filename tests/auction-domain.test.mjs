@@ -82,6 +82,14 @@ test('언어 버튼은 선택을 저장하고 같은 페이지로 돌아가며 �
   }
 });
 
+test('네이버 소유 확인 파일은 가격 게임 도메인에서만 제공한다',async()=>{
+  const name='naver4f8230199d6f176eecae939416fad195.html';
+  const proof=await visit(auctionOrigin+'/'+name,true);
+  assert.equal(proof.status,200);
+  assert.equal((await proof.text()).trim(),'naver-site-verification: '+name);
+  assert.equal((await visit(old+'/'+name,true)).status,404);
+});
+
 test('새 도메인의 사이트맵에 실린 모든 주소가 올바른 언어와 광고 설정으로 열린다',async()=>{
   const sitemap=await (await visit(auctionOrigin+'/sitemap.xml')).text();
   const pages=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);

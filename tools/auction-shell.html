@@ -16,10 +16,29 @@
     <div class="verdict-title"><span class="stamp" id="stamp" aria-hidden="true" hidden></span><h1 id="question" tabindex="-1">{{question}}</h1></div>
     <p class="play-intro" id="play-intro" data-shared="{{sharedRules}}">{{intro}}</p>
     <p class="winning-item" id="winning-item" hidden></p>
+    <button type="button" id="view-five" aria-haspopup="dialog" hidden></button>
   </div>
   <button type="button" class="next" id="next" hidden>{{next}}</button>
 </section>
 <div class="pair" id="pair" role="group" aria-label="{{choices}}"></div>
+<button type="button" class="basket" id="basket" aria-haspopup="dialog" hidden>
+  <span class="basket-label" id="basket-label"></span>
+  <span class="basket-picks" id="basket-picks" aria-hidden="true"></span>
+  <span class="basket-total" id="basket-total"></span>
+</button>
+<dialog class="receipt" id="receipt" aria-labelledby="receipt-title">
+  <div class="receipt-head">
+    <h2 id="receipt-title"></h2>
+    <form method="dialog"><button type="submit" id="receipt-close" autofocus>×</button></form>
+  </div>
+  <p class="receipt-score" id="receipt-score"></p>
+  <ol id="receipt-items"></ol>
+  <div class="receipt-sum"><span id="receipt-sum-label"></span><strong id="receipt-sum"></strong></div>
+  <p class="receipt-fact" id="receipt-fact"></p>
+  <button type="button" id="share-five" hidden></button>
+  <span id="five-status" role="status"></span>
+  <input type="url" id="five-url" readonly hidden>
+</dialog>
 <p class="sr-only" role="status" id="loading"></p>
 <div class="recovery" id="recovery" hidden><span data-copy="failed"></span><button type="button" id="retry" data-copy="retry"></button><button type="button" id="skip" data-copy="skip"></button></div>
 </div>
