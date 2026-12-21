@@ -426,3 +426,7 @@ dialog p{font-size:.94rem;color:#595b51;margin-top:4px}
   .duo-seats b{font-size:.89rem}
   .duo-body #answers button img{width:min(100%,clamp(4.2rem,20vw,6rem))}
 }
+.duo-tools{display:flex;align-items:center;gap:6px}
+.duo-tools .duo-text{padding:10px 4px;font-size:.95rem}
+.duo-body input[readonly]{background:#fffdf8;color:#254c41;border:1px solid #897e62;border-radius:5px}
+.duo-body input[readonly]:focus{outline:2px solid #275844}

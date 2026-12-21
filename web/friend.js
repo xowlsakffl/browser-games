@@ -70,7 +70,7 @@ function send(body,href,caption){
   const status=el('p',null,'duo-note');status.setAttribute('role','status');
   const manual=el('input');manual.value=href;manual.readOnly=true;manual.hidden=true;manual.setAttribute('aria-label','친구에게 보낼 주소');
   const copy=async()=>{
-    try{await navigator.clipboard.writeText(href);status.textContent='복사했어요. 친구 한 명에게 보내세요.';}
+    try{await navigator.clipboard.writeText(href);status.textContent='링크를 복사했어요. 붙여넣기가 안 되면 주소 직접 보기를 누르세요.';}
     catch{manual.hidden=false;manual.focus();manual.select();status.textContent='위 주소를 길게 눌러 복사하세요.';}
   };
   const share=button(caption,async()=>{
@@ -80,7 +80,14 @@ function send(body,href,caption){
     }
     await copy();
   },'duo-cta');
-  body.append(share,button('링크 복사',copy,'duo-text'),manual,status);
+  const show=button('주소 직접 보기',()=>{
+    manual.hidden=!manual.hidden;
+    show.textContent=manual.hidden?'주소 직접 보기':'주소 접기';
+    if(!manual.hidden){manual.focus();manual.select();}
+  },'duo-text');
+  manual.onclick=()=>manual.select();
+  const links=el('div',null,'duo-tools');links.append(button('링크 복사',copy,'duo-text'),show);
+  body.append(share,links,manual,status);
 }
 const titles={early:'선사 시대',ancient:'고대·고려',joseon:'조선',modern:'개항기·일제강점기',recent:'광복 이후'};
 function seats(pair,body){
@@ -109,10 +116,10 @@ function resolveRoom(data,guestKey){
 function roomLink(key){return location.origin+location.pathname+'#duo/'+key;}
 function waitForFriend(data,key,version){
   if(data.ready)return resolveRoom(data,data.invite);
-  const body=screen('첫 번째 진술 봉인 완료','친구도 입을 다물까?','한 친구에게 초대 링크를 보내세요. 먼저 답한 한 명과의 인연만 열립니다.');
+  const body=screen('첫 번째 진술 봉인 완료','친구도 입을 다물까?','한 친구에게 초대 링크를 보내세요. 주소창 대신 아래 초대 링크를 쓰세요. 먼저 답한 한 명과의 인연만 열립니다.');
   send(body,roomLink(data.invite),'친구에게 의리 테스트 보내기');
   const status=el('p','친구의 진술을 기다리는 중…','duo-wait');status.setAttribute('role','status');
-  body.append(status,el('small','이 탭에서 두 사람의 결과가 자동으로 열려요. 나중에 같은 초대 링크로도 확인할 수 있어요. 초대는 24시간 유효해요.'));
+  body.append(status,el('small','처음 5분간 자동으로 확인해요. 이후에는 아래 버튼을 누르거나 24시간 안에 초대 링크를 다시 여세요.'));
   let count=0,checking=false;
   const refresh=async()=>{
     if(checking||version!==revision)return;
@@ -122,7 +129,8 @@ function waitForFriend(data,key,version){
       if(version!==revision)return;
       if(fresh.ready)return resolveRoom(fresh,fresh.invite);
       status.textContent='아직 친구가 답하지 않았어요.';
-      if(++count<36)timer=setTimeout(refresh,count<10?3800:11000);
+      if(++count<34)timer=setTimeout(refresh,count<10?3800:11000);
+      else status.textContent='자동 확인이 끝났어요. 아래 버튼으로 다시 확인하세요.';
     }catch(e){status.textContent=e.message||'연결을 확인해 주세요.';}
     finally{checking=false;}
   };
@@ -130,7 +138,7 @@ function waitForFriend(data,key,version){
   timer=setTimeout(refresh,3500);
 }
 function trial(player,guestKey,version){
-  const body=screen('조선  /  관아의 취조실','네가 친구 이름을 대면','“너 하나는 지금 풀어 주마.” 둘이 관아의 쌀을 훔치다 붙잡혔다. 친구도 옆방에서 같은 제안을 받았다.');
+  const body=screen('조선  /  관아의 취조실','친구 이름을 불겠는가?','둘이 관아의 쌀을 훔치다 붙잡혔다. “친구가 시켰다고 하면 너만 풀어 주마.” 옆방의 친구에게도 같은 제안이 갔다.');
   body.append(el('p','내 인물  ·  '+titles[player.period]+' '+player.role,'duo-label'));
   const choices=el('div',null,'scene-choices'),status=el('p',null,'duo-note');status.setAttribute('role','status');
   const key=guestKey||crypto.randomUUID();
