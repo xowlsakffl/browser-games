@@ -1,5 +1,6 @@
 import { generateReading } from './reading.js';
-import { validAnswers } from './survey.js';
+import { validAnswers, landscapes } from './survey.js';
+import { jobCards } from './history.js?v=paths1';
 import { readSession, writeSession, readingVersion } from './reading-session.js';
 import { rememberCompleted } from './saved-readings.js';
 
@@ -15,6 +16,32 @@ const status = document.getElementById('writingStatus');
 let active;
 let startedAt;
 let tick;
+
+function offerJobs(session,onPick) {
+  const deck=document.getElementById('jobChoices');
+  if (!deck?.replaceChildren) return;
+  const note=document.getElementById('jobHint');
+  const cards=jobCards(landscapes[session.answers[0]],session.answers);
+  const buttons=cards.map(({role,period})=>{
+    const button=document.createElement('button');
+    button.type='button';
+    const image=document.createElement('img');
+    image.src='./assets/era-'+period+'.jpg';
+    image.alt='';
+    const label=document.createElement('span');
+    label.textContent=role;
+    button.append(image,label);
+    button.addEventListener('click',()=>{paint(role);onPick(role);});
+    return button;
+  });
+  function paint(selected) {
+    buttons.forEach((button,i)=>button.setAttribute('aria-pressed',String(cards[i].role===selected)));
+    note.textContent=selected ? '내 예상은 '+selected+'! 결과가 열리면 확인해 보세요.' : '예상은 이야기와 무관해요. 고르지 않아도 결과가 열려요.';
+  }
+  paint(session.jobGuess);
+  deck.replaceChildren(...buttons);
+  document.getElementById('jobGame').hidden=false;
+}
 
 function updateWait() {
   clearTimeout(tick);
@@ -34,6 +61,8 @@ function stopWait() {
   clearTimeout(tick);
   startedAt = undefined;
   wait.hidden = true;
+  const game=document.getElementById('jobGame');
+  if (game) game.hidden=true;
 }
 document.addEventListener('visibilitychange', updateWait);
 
@@ -61,6 +90,13 @@ async function start(session) {
     updateWait();
     retry.hidden = true;
     title.focus({preventScroll:true});
+    // A missed prediction must never prevent the story from being generated.
+    try {
+      offerJobs(session,role=>{
+        session.jobGuess=role;
+        try { writeSession({...session,stage:'running'}); } catch { /* Keep the guess in memory. */ }
+      });
+    } catch { /* Optional while the writer is busy. */ }
     const reading = await generateReading(session.answers, controller.signal,session.requestId,{
       allowRecovery:!session.autoRetried,
       onRecovery(requestId){
