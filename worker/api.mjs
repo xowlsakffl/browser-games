@@ -1,5 +1,5 @@
 import { questions, validAnswers, surveyVersion, landscapes } from '../web/survey.js';
-import { settingForAnswers } from '../web/history.js';
+import { settingForAnswers, ratings, validCharacter } from '../web/history.js';
 
 const respond = (obj,status=200) => new Response(JSON.stringify(obj),{status,headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff'}});
 const declinedReading = () => respond({error:'AI가 이번 입력으로 전생 풀이를 작성하지 못했습니다. 입력으로 돌아가 내용을 확인해주세요.'},422);
@@ -16,11 +16,24 @@ focusHabit은 이 사람의 버릇을 친한 친구가 콕 찌르는 두 문장�
 opening에는 주인공이 평소 하던 일에 이상이 생기는 순간을, crossroads에는 그 이상을 두고 상대가 주인공과 다르게 원하는 것이 무엇인지 쓴다. 각각 100~155자의 한 문단이다. 독자가 두 선택을 모두 상상할 수 있는 찰나에 멈춘다.
 deed는 habitCue가 행동으로 드러나는 선택 한 문장이다. middle은 그 즉시 상대가 보인 뜻밖의 반응과 눈앞에서 바뀐 일(100~160자), consequence는 그 여파로 누군가 한 번 더 움직이는 두 번째 장면(130~190자)이다. 두 사람 사이의 사정이 드러날 때는 설명보다 짧은 말이나 행동을 쓴다. 긴박함이 어울리지 않는 일터라면 엇갈린 셈, 실없는 농담, 민망한 침묵도 사건이 될 수 있다.
 ending은 얼마 뒤 누가 무엇을 되찾거나 떠안았는지 보여주는 장면(110~170자)이다. later는 일상이 다시 돌아온 날의 짧은 장면(100~160자)으로 끝낸다. 처음과 달라진 관계를 독자가 알아차릴 만한 행동을 남긴다. 선행을 했어도 실수의 대가는 남을 수 있다. 마지막에 교훈을 덧붙이지 않는다.
+단편의 중심은 주인공이 남에게 들키기 싫은 욕심 하나다. setting.roles에 밀정·탈영병·도굴꾼·사기꾼 등 극적인 직업이 있으면 인연과 맞물리는 쪽을 적극 쓴다. work는 현장의 일이며 직업마다 그 일에 끼어드는 이유가 다르다. 실제 인물을 범인으로 만들지 않는다. 온정으로 모두가 화해하거나 단순히 물건 개수만 다시 세는 결말을 피한다. 행동은 8번에 맞추되 동기는 뜻밖이어도 좋다. 도와주고 생색낸 영웅, 친구를 팔고 공까지 챙긴 겁쟁이도 좋다. 득과 대가가 충돌하는 결정적인 한마디를 남긴다. 참사 피해자나 출신을 희화화하지 말고 웃음의 표적은 본인의 모순이다.
+본편 이후를 짧은 사망 기록으로 완성한다. 주인공은 성인이다. 본편과 유품 이야기보다 뒤에 생긴 일이다. 올해가 2026년이므로 최근 무대라면 당시부터 이미 나이 든 인물일 수도 있다. 사인과 유언에는 본편의 사소한 버릇이나 물건이 다른 의미로 돌아온다. 죽은 사람이 다시 행동하거나 과거에 없던 돈이 등장하지 않게 한다. 오늘의 독자가 죽을 때나 건강을 예측하지 않는다. 업보는 상황극으로, 선택한 꿈·공포·물건 중 한 가지를 정확히 짚어 본편의 구체적 행동과 연결하고 오늘 친구가 놀릴 법한 한마디로 끝낸다. 같은 말을 presentFortune과 반복하지 않는다.
 `;
 const textField={type:'string'};
 const epilogueInstructions = `keepsake는 이 인물이 만졌던 물건의 짧은 이름이다. keepsakeStory는 한 문단(150~230자)으로, 닳거나 고쳐 쓴 자국을 알아보는 사람과 그가 훗날 이 물건을 어디에 썼는지를 그린다. 본편의 마지막 장면을 재연하지 않는다. otherOutcome은 choiceOther를 정말로 실행한 짧은 별개의 결말(170~250자)이다. 같은 두 사람이 주인공이다. 첫 행동, 그로 인해 뒤집힌 상대의 대응, 이 길에서만 얻게 된 것과 잃은 것을 보여준다. 마지막은 대사나 물증 하나로 닫아 이 결말만 읽어도 완결되게 한다. 가정형을 매 문장 되풀이하거나 본편과 비교해 어느 쪽이 낫다고 평하지 않는다.`;
-const textKeys = ['title','role','summary','bond','opening','crossroads','habitCue','choiceMade','deed','middle','consequence','ending','later','presentFortune','choiceOther','otherOutcome','keepsake','keepsakeStory','focusHabit'];
+const textKeys = ['title','role','summary','bond','opening','crossroads','habitCue','choiceMade','deed','middle','consequence','ending','later','presentFortune','choiceOther','otherOutcome','keepsake','keepsakeStory','headline','verdict','age','cause','lastWords','mourners','estate','karma','focusHabit'];
 const properties = Object.fromEntries(textKeys.map(key => [key,textField]));
+const endings = {
+  "headline": "본편의 황당하거나 기막힌 행적을 한 줄로 폭로. 주어 생략, 구체적인 동사로 28자 이내",
+  "verdict": "행적에 대한 친구의 뼈 있는 한 줄 평. 28자 이내. 예시 복사 금지",
+  "age": "사망 당시 나이. 26~93 사이 숫자만",
+  "cause": "그 사람다운 구체적인 사망 원인. 25자 이내",
+  "lastWords": "시대 말투를 살린 짧은 마지막 대사. 따옴표 없이 26자 이내",
+  "mourners": "장례를 찾은 인원과 의외의 참석자 등 23자 이내",
+  "estate": "남은 전 재산. 시대에 맞는 엉뚱한 물건과 수량 24자 이내",
+  "karma": "설문 단서 한 가지와 본편의 업보가 만나는 현생의 짧은 장면 65~110자"
+};
+for(const [key,description] of Object.entries(endings))properties[key]={type:'string',description};
 properties.presentFortune = {type:'string',description:'deed 원문 다음에 붙는 오늘의 짧은 장면. 현생의 도움 또는 치르는 대가를 두 문장 이내로 그린다. 과거를 다시 쓰거나 풀이 자체를 논평하지 않는다.'};
 
 // Set the two opposing actions before the model writes the dilemma. The answer is
@@ -43,7 +56,7 @@ function authorInput(answers) {
   const setting=settingForAnswers(landscapes[answers[0]],answers);
   const {era,place,roles,work,detail,history}=setting;
   const responses=questions.map(({title,options},i)=>({question:title,answer:options[answers[i]]}));
-  return {setting,settingForWriter:{era,place,roles,work,detail,history},responses,action:approaches[answers[7]],tie:ties[answers[8]],behaviorCue:responses[7].answer};
+  return {stats:ratings(answers),setting,settingForWriter:{era,place,roles,work,detail,history},responses,action:approaches[answers[7]],tie:ties[answers[8]],behaviorCue:responses[7].answer};
 }
 
 function resultData(t,p) {
@@ -80,7 +93,15 @@ function resultData(t,p) {
   clues.push({label:'전생에 쌓은 복',detail:fortune});
   const {era,place,roles,history,sources,period}=p.setting;
   const role=roles.includes(t.role) ? t.role : roles[0];
-  return {era,place,history,sources,period,title:t.title,role,summary:t.summary,paragraphs,clues,
+  const extras={stats:p.stats};
+  for(const key of Object.keys(endings)){
+    const value=typeof t[key]==='string'?t[key].trim():'';
+    if(key==='age'){
+      const age=Number(value.match(/\d{2}/)?.[0]);
+      if(age>=20&&age<=99)extras.age=String(age);
+    }else if(value && value.length<=300)extras[key]=value;
+  }
+  return {...extras,era,place,history,sources,period,title:t.title,role,summary:t.summary,paragraphs,clues,
     choiceMade:t.choiceMade.trim(),choiceOther:t.choiceOther.trim(),habitCue,fortune,
     keepsake:t.keepsake.trim(),keepsakeStory:t.keepsakeStory.trim(),otherOutcome:t.otherOutcome.trim()};
 }
@@ -90,7 +111,7 @@ const dayMilliseconds = 86400000;
 function recoverCompleteStory(raw,brief) {
   // Only a completed, validated card is usable. Never complete an unfinished story sentence.
   const candidates=[raw,raw.trimEnd()+'}'];
-  const annotations=[...raw.matchAll(/,\s*"focusHabit"\s*:/g)];
+  const annotations=[...raw.matchAll(/,\s*"(?:headline|verdict|age|cause|lastWords|mourners|estate|karma|focusHabit)"\s*:/g)];
   for(const match of annotations.reverse())candidates.push(raw.slice(0,match.index)+'}');
   for(const candidate of candidates){
     try {
@@ -145,8 +166,46 @@ export async function reserveGeneration(request,db,now=Date.now(),id=readingId(r
     : respond({code:'daily_limit',error:'오늘 이용할 수 있는 새 풀이 횟수를 모두 썼어요. 한국 시간 자정에 다시 열립니다. 공개 전생 이야기는 지금도 읽을 수 있어요.'},429);
 }
 
+// One invitation, one sealed answer per seat. No prose, raw answers or contacts.
+const roomId=/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/;
+async function duel(request,db){
+  const error=(message,status=400)=>respond({error:message},status);
+  if(request.method!=='POST'||request.headers.get('origin')!==new URL(request.url).origin)return error('전생록에서 다시 열어 주세요.',403);
+  const length=Number(request.headers.get('content-length'));
+  if(!length||length>900||!request.headers.get('content-type')?.startsWith('application/json'))return error('초대 형식을 확인해 주세요.');
+  const {action,key,player,pick}=await request.json().catch(()=>null)||{};
+  if(typeof key!=='string'||!roomId.test(key)||!['create','join','host','guest'].includes(action))return error('잘못된 초대입니다.');
+  const now=Date.now();
+  if(action==='create'||action==='join'){
+    if(!validCharacter(player)||![0,1].includes(pick))return error('전생 인물과 선택을 확인해 주세요.');
+    const {role,period,stats,seed}=player;
+    const entry=JSON.stringify({role,period,stats,seed,pick});
+    if(action==='create'){
+      // Lazy initialization also covers deployments without a separate migration step.
+      await db.prepare('CREATE TABLE IF NOT EXISTS fate_rooms (host TEXT PRIMARY KEY, guest TEXT UNIQUE NOT NULL, a TEXT NOT NULL, b TEXT, expires INTEGER NOT NULL)').run();
+      await db.batch([
+        db.prepare('DELETE FROM fate_rooms WHERE expires<=?').bind(now),
+        db.prepare('INSERT OR IGNORE INTO fate_rooms(host,guest,a,expires) SELECT ?,?,?,? WHERE (SELECT COUNT(*) FROM fate_rooms)<5000').bind(key,crypto.randomUUID(),entry,now+dayMilliseconds),
+      ]);
+    } else {
+      // Never let a late answer replace the first, even when tabs race.
+      await db.prepare('UPDATE fate_rooms SET b=? WHERE guest=? AND b IS NULL AND expires>?').bind(entry,key,now).run();
+    }
+  }
+  const host=action==='create'||action==='host';
+  const room=await db.prepare('SELECT guest,a,b,expires FROM fate_rooms WHERE '+(host?'host':'guest')+'=? AND expires>?').bind(key,now).first();
+  if(!room)return action==='create'?error('지금은 초대가 많아요. 잠시 후 다시 시도해 주세요.',429):error('초대가 만료됐거나 주소가 잘렸어요.',404);
+  const status={expires:room.expires,ready:Boolean(room.b)};
+  if(host)status.invite=room.guest;
+  if(room.b)status.pair=[JSON.parse(room.a),JSON.parse(room.b)];
+  return respond(status);
+}
+
 export async function api(request,env,providerFetch=fetch) {
   const path=new URL(request.url).pathname;
+  if(path==='/api/duel'){
+    try{return await duel(request,env.DB);}catch{return respond({error:'인연첩을 열 수 없어요. 초대 주소를 확인하고 다시 시도해 주세요.'},503);}
+  }
   if(path==='/api/availability'&&request.method==='GET'){
     try {await env.DB.prepare('SELECT day FROM reading_attempts LIMIT 1').first();return respond({server:!!env.OPENAI_API_KEY,quotaReady:true});}
     catch {return respond({server:false,quotaReady:false});}
