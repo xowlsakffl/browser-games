@@ -11,7 +11,7 @@ const games = {
   auction: {
     image: '/auction/price-tag.svg',
     ko: ['뭐가 더 비쌀까?', '공룡 똥 화석과 오리 모양 과자처럼 별난 상품의 실제 가격을 맞혀 봐.'],
-    en: ['Which Costs More?', 'Compare the prices of 100 real products, from fossilized poop to a banana phone.']
+    en: ['Which Costs More?', 'Compare the prices of 300 real products, from fossilized poop to a banana phone.']
   }
 };
 

@@ -4,12 +4,12 @@ export const comparisons = {
     ko: [
       "토스터를 네 대 담으면 순서가 바뀐다",
       "수석 사진에서 가장 먼저 볼 곳은 받침과 맞닿은 아래쪽이에요. 바닥부터 가장 높은 봉우리까지 한 장면으로 감상하는 돌이라 받침도 한 세트에 들어가요. 채집 장소는 판매자도 두 곳을 후보로 두고 있어요.",
-      "토스터 세 대는 1,147.38달러, 네 대는 1,529.84달러예요. 네 대째에야 이 한 점의 등록가를 29.84달러 넘어요. 다른 수석의 시세를 이 값으로 짐작하긴 어려워요."
+      "토스터 세 대는 1,349.85달러, 네 대는 1,799.80달러예요. 네 대째에야 이 한 점의 등록가를 299.80달러 넘어요. 다른 수석의 시세를 이 값으로 짐작하긴 어려워요."
     ],
     en: [
       "The fourth toaster tips the scale",
       "Look where the stone meets its base. The stand sets the viewing angle for the whole ridgeline, so it comes with this particular stone. Even the dealer offers two possible origins for the specimen.",
-      "Three toasters cost $1,147.38. A fourth takes you to $1,529.84, just $29.84 above the asking price. Another stone with a similar silhouette could carry a very different price."
+      "Three toasters cost $1,349.85. A fourth takes you to $1,799.80, $299.80 above the asking price. Another stone with a similar silhouette could carry a very different price."
     ]
   },
   'murchison-meteorite-vs-gold-crocodile': {
@@ -112,12 +112,12 @@ export const comparisons = {
     ko: [
       "진짜 음식이 들어간 쪽을 찾아보세요",
       "크루아상 표면이 유난히 섬세한 이유는 구운 빵의 결을 그대로 남겼기 때문이에요. 속을 비우고 안에 빛을 넣어 겹겹이 말린 부분이 그대로 드러나요.",
-      "노란 바나나는 통화할 때 귀와 입에 닿는 수화기 모양을 과일의 곡선으로 바꿨어요. 두 개를 사도 조명 하나보다 17.22달러 싸요."
+      "노란 바나나는 통화할 때 귀와 입에 닿는 수화기 모양을 과일의 곡선으로 바꿨어요. 두 개를 사도 조명 하나보다 6.42달러 싸요."
     ],
     en: [
       "Which one started in a bakery?",
       "The delicate pastry surface comes from a baked crust. Hollowing out the center leaves space for a light to shine through the rolled layers.",
-      "The banana borrows a fruit’s curve to span the distance from ear to mouth. Two handsets still come to $17.22 less than one pastry lamp."
+      "The banana borrows a fruit’s curve to span the distance from ear to mouth. Two handsets still come to $6.42 less than one pastry lamp."
     ]
   },
   'bob-ross-vs-van-gogh': {

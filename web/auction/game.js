@@ -1,7 +1,7 @@
 import { prices, rateNote, referenceRate, watchRate } from './currency.mjs';
 import { copy, revealLines } from './copy.mjs';
 import { browserFirstPicks, loadMatchupStats } from './first-picks.mjs';
-import { buildDeck, reviewDeck, matchupKey, minimumResponses } from './deck.mjs';
+import { buildSeries, reviewDeck, matchupKey, minimumResponses } from './deck.mjs';
 import { sharedPair, sharedFive, fiveUrl, shareLink, shareChallenge } from './challenge.mjs';
 import { dailyLine, dailyQuiz, dailyUrl } from './daily.mjs';
 import { browserProgress } from './progress.mjs';
@@ -21,7 +21,7 @@ const intro=get('play-intro'),normalIntro=intro.textContent;
 const priceSide=ids=>byId.get(ids[0]).price>byId.get(ids[1]).price?0:1;
 const normalQuestion=get('question').textContent;
 let savedRun=null;
-function fresh(avoid=[], deck=buildDeck(lots,avoid,stats)){
+function fresh(deck){
  return {runId:crypto.randomUUID(),deck,offset:0,pair:deck.slice(0,2),pick:null,answered:0,correct:0,streak:0,best:0,log:[],picks:[]};
 }
 function lastRound(s){return s.offset+2===s.deck.length;}
@@ -57,8 +57,15 @@ if (!daily && (retiredChallenge.searchParams.has('duel') || retiredChallenge.sea
  get('previous-link').textContent=copy[locale].unavailableDuel;
  get('previous-link').hidden=false;
 }
-let normalGame=fresh([],daily?.deck);
-let state=challenge || five ? fresh([],challenge || five.deck) : normalGame;
+let series=[],setIndex=0;
+function startSeries(avoid=[]){
+ if(daily)return fresh(daily.deck);
+ series=buildSeries(lots,avoid,stats);
+ setIndex=0;
+ return fresh(series[setIndex]);
+}
+let normalGame=startSeries();
+let state=challenge || five ? fresh(challenge || five.deck) : normalGame;
 const tracker=browserProgress();
 const firstPicks=browserFirstPicks();
 const lang=locale;
@@ -240,7 +247,7 @@ function renderReport(){
  const log=state.log;
  const ended=lastRound(state) && (state.pick!==null || cards.some(c=>c.status==='failed'));
  const misses=log.filter(p=>!p.correct);
- const title=savedRun?(ko?'재도전':'Retry'):daily?daily.date.slice(5).replace('-','.')+(ko?' · 5판':' · Daily 5'):five?(ko?'친구 대결':'Friend challenge'):(ko?'50판 도전':'50 rounds');
+ const title=savedRun?(ko?'재도전':'Retry'):daily?daily.date.slice(5).replace('-','.')+(ko?' · 5판':' · Daily 5'):five?(ko?'친구 대결':'Friend challenge'):(ko?'세트 ':'Set ')+(setIndex+1)+' / '+series.length;
  get('report-title').textContent=title+(ended?(ko?' 결과':' results'):(ko?' · 내 기록':' · My results'));
  const score=get('run-score');
  score.replaceChildren(text('strong','',scoreLine(log)),text('span','',(ko?'최고 연속 정답 ':'Best streak ')+state.best));
@@ -259,6 +266,10 @@ function renderReport(){
  retryMisses.hidden=Boolean(savedRun)||!misses.length;
  retryMisses.textContent=ko?'틀린 '+misses.length+'문제 다시 풀기':'Retry missed picks ('+misses.length+')';
  again.textContent=savedRun?(ko?'원래 기록으로':'Back to results'):daily?(ko?'같은 5판 다시 하기':'Play these 5 again'):(ko?'새 50판 시작':'Start a new 50');
+ if(!savedRun&&!five&&!daily&&ended){
+  const nextSet=setIndex+1<series.length;
+  again.textContent=nextSet?(ko?'다음 50판 · 새 상품 100개':'Next 50 · 100 new items'):(ko?'300개 다시 섞기':'Shuffle all 300');
+ }
  again.hidden=!savedRun && (!ended || Boolean(five));
  fullGame.hidden=!!savedRun || !ended || !(daily||five);
  const list=get('round-log');
@@ -303,14 +314,18 @@ get('record').addEventListener('click',openReport);
 again.addEventListener('click',()=>{
  report.close();
  if(savedRun)returnFromReview();
- else newRun();
+ else if(!daily&&!five&&setIndex+1<series.length){
+  normalGame=fresh(series[++setIndex]);
+  state=normalGame;
+  showRound();
+ }else newRun();
 });
 retryMisses.addEventListener('click',()=>{
  const deck=reviewDeck(state.log);
  if(!deck.length||savedRun)return;
  report.close();
  savedRun=state;
- state=fresh([],deck);
+ state=fresh(deck);
  showRound();
 });
 let cards=[],generation=0;
@@ -373,7 +388,7 @@ function paint(){
  const prefix=savedRun?(ko?'재도전 ':'Retry '):daily?daily.date.slice(5).replace('-','.')+' · ':five?(ko?'친구 대결 ':'VS '):(ko?'라운드 ':'ROUND ');
  get('round').textContent=challenge?sharing.round:prefix+String(round).padStart(2,'0')+' / '+maxRounds;
  const stage=get('stage');stage.hidden=Boolean(challenge||five||daily||savedRun);
- stage.textContent=(lang==='ko'?['입문','도전','고난도']:['Warm-up','Challenge','Expert'])[round<=5?0:round<=20?1:2];
+ stage.textContent=(setIndex+1)+'/3 · '+(lang==='ko'?['입문','도전','고난도']:['Warm-up','Challenge','Expert'])[round<=5?0:round<=20?1:2];
  const progress=get('round-progress');progress.max=maxRounds;progress.value=round;progress.hidden=Boolean(challenge);
  pairBox.classList.toggle('answered',done);
  const finished=!challenge&&lastRound(state);
@@ -405,6 +420,7 @@ function paint(){
   const copy=itemText(c.lot);
   c.category.textContent=copy.category;c.name.textContent=copy.name;c.hint.textContent=c.lot.option[lang];
   c.saleYear.replaceChildren(t(c.lot.priceType)+' · ',text('time','',c.lot.checked));
+  if(c.lot.outOfStock)c.saleYear.append(' · '+t('outOfStock'));
   const choice=i===0?'A':'B';
   if(!done)c.btn.setAttribute('aria-label',(lang==='ko'?choice+' 선택':'Choose '+choice)+' · '+copy.name);
   const img=c.shot.querySelector('img');if(img)img.alt=copy.name;
@@ -470,13 +486,13 @@ restart.hidden=false;
 function newRun(){
  const avoid=[...normalGame.pair,...state.pair];
  exitChallenge();
- normalGame=fresh(avoid,daily?.deck);
+ normalGame=startSeries(avoid);
  state=normalGame;showRound();
 }
 restart.addEventListener('click',()=>{
  if(savedRun)return returnFromReview();
  const message=daily?(ko?'이 다섯 문제를 처음부터 다시 풀까?':'Restart these five questions?'):
-   (ko?'점수와 연속 정답을 0으로 돌리고 새 대진으로 시작할까?':'Reset your score and streak and start with new matchups?');
+   (ko?'지금까지 푼 기록을 지우고 300개를 다시 섞을까?':'Reset the series and reshuffle all 300 products?');
  if((state.answered>0||state.offset>0)&&!window.confirm(message))return;
  newRun();
 });

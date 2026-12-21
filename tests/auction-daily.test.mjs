@@ -29,9 +29,11 @@ test('한국 자정에 교체하고 이전 도전장은 두 언어에서 같은 
 
 test('오늘의 5판은 56일간 280개 고유 대진, 매주 70개 다른 물건, 쉬운 첫 판, 반전과 접전을 보장한다',()=>{
   const days=[],pairs=new Set();
-  for(let i=0;i<56;i++){
+  for(let i=0;i<120;i++){
     const date=seoulDay(Date.parse('2026-12-21')+86400000*i);
+    if(i%56===0)pairs.clear();
     const {deck}=quiz(base,date);
+    if(i>=1&&i<=56)assert.equal(deck.filter(id=>byId.get(id).matchup>50).length,6);
     assert.equal(deck.length,10);
     days.push(deck);
     const week=days.slice(-7).flat();
@@ -45,6 +47,7 @@ test('오늘의 5판은 56일간 280개 고유 대진, 매주 70개 다른 물�
       assert.notEqual(a.matchup,b.matchup);
       assert.notEqual(a.group,b.group);
       winningSides.add(ids.indexOf(a.id));
+      assert.ok(!pairs.has(matchupKey(ids)));
       pairs.add(matchupKey(ids));
       if(j===0)assert.ok(a.price/b.price>10);
       if(j===8)assert.ok(a.price-b.price<20);
@@ -55,8 +58,8 @@ test('오늘의 5판은 56일간 280개 고유 대진, 매주 70개 다른 물�
     }
     assert.equal(winningSides.size,2);
     assert.ok(twist);
+    if(i%56===55)assert.equal(pairs.size,280);
   }
-  assert.equal(pairs.size,280);
 });
 
 test('오답만 재도전해도 원래 대진 순서와 선택 기록을 바꾸지 않는다',()=>{

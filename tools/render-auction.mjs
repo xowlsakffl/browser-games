@@ -36,8 +36,8 @@ async function previousOutput(file) {
 const before = await previousOutput(new URL('sitemap.xml', root));
 const lastModified = new Map(Array.from(before.matchAll(/<loc>([^<]+)<\/loc><lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>/g), m=>[m[1],m[2]]));
 const today = new Date().toISOString().slice(0,10);
-assert.equal(items.length, 100);
-for (const key of ['id','photo','source','photoSource']) assert.equal(new Set(items.map(p=>p[key])).size, 100, key);
+assert.equal(items.length, 300);
+for (const key of ['id','photo','source','photoSource']) assert.equal(new Set(items.map(p=>p[key])).size, items.length, key);
 for (const p of items) {
   assert.ok(groups[p.group] && p.price > 0 && p.name && p.story && p.en.name && p.en.story, p.id);
   assert.match(p.photo, /^\/auction\/products\/[a-z0-9-]+\.jpg$/);
@@ -46,7 +46,7 @@ for (const p of items) {
 const seller = (p,lang) => '<a class="seller-link" href="'+esc(p.source)+'" rel="external noopener noreferrer" target="_blank">'+copy[lang].record+' ↗</a>';
 function product(p, lang, readingLinks = '') {
   const w=copy[lang], l=words(p,lang), value=prices(p.price,lang);
-  return '<article class="archive-item" id="'+p.id+'"><img loading="lazy" width="150" height="140" src="'+p.photo+'" alt="'+esc(l.name)+'"><div><h3>'+esc(l.name)+'</h3><p class="archive-price" data-usd="'+p.price+'"><strong>'+value.primary+'</strong> <small class="secondary-price">'+value.secondary+'</small><span class="price-basis">'+esc([w[p.priceType],p.option[lang],w.date+' '+p.checked].filter(Boolean).join(' · '))+'</span></p><p>'+esc(l.story)+'</p>'+readingLinks+'<div class="story-links">'+seller(p,lang)+'<small class="seller-name">'+esc(p.seller)+'</small><a href="'+esc(p.photoSource)+'" rel="external">'+w.photo+'</a></div></div></article>';
+  return '<article class="archive-item" id="'+p.id+'"'+(p.matchup>50?' data-expansion':'')+'><img loading="lazy" width="150" height="140" src="'+p.photo+'" alt="'+esc(l.name)+'"><div><h3>'+esc(l.name)+'</h3><p class="archive-price" data-usd="'+p.price+'"><strong>'+value.primary+'</strong> <small class="secondary-price">'+value.secondary+'</small><span class="price-basis">'+esc([w[p.priceType],p.option[lang],w.date+' '+p.checked,p.outOfStock?w.outOfStock:''].filter(Boolean).join(' · '))+'</span></p><p>'+esc(l.story)+'</p>'+readingLinks+'<div class="story-links">'+seller(p,lang)+'<small class="seller-name">'+esc(p.seller)+'</small><a href="'+esc(p.photoSource)+'" rel="external">'+w.photo+'</a></div></div></article>';
 }
 function priceGuide(lang) {
   const w=copy[lang];
@@ -82,7 +82,7 @@ async function edition(lang, standalone) {
       limits.map(([n,label])=>'<option value="'+n+'">'+(ko?label+' 이하':'Up to '+label)+'</option>').join('')+'</select></label>'+
       '<label>'+(ko?'정렬':'Sort')+'<select id="price-order"><option value="">'+(ko?'기본순':'Original order')+'</option>'+
       '<option value="low">'+(ko?'낮은 가격순':'Lowest price')+'</option><option value="high">'+(ko?'높은 가격순':'Highest price')+'</option></select></label>'+
-      '<div><span role="status" id="found-count"></span><button id="reset-find" type="button">'+(ko?'초기화':'Reset')+'</button></div></section>';
+      '<div><button type="button" id="new-only" aria-pressed="false">'+(ko?'새 상품만':'New only')+'</button><span role="status" id="found-count"></span><button id="reset-find" type="button">'+(ko?'초기화':'Reset')+'</button></div></section>';
   }
   function coffeeCalculator(coffee){
     const dose=10, grams=40;
@@ -174,8 +174,8 @@ async function edition(lang, standalone) {
       (ko?'사진으로 푸는 가격 맞히기 게임':'How to play Which Costs More');
     const tip=daily?(ko?'실제 판매가를 기준으로 5판을 겨뤄요. 매일 한국 시간 자정에 조합이 바뀌고, 마지막 영수증을 공유하면 내일도 같은 다섯 문제로 점수를 겨룰 수 있어요.':
       'Pick the more expensive product in each of five pairs. New pairs arrive at midnight in Seoul (15:00 UTC). Share your receipt to challenge a friend to the same five, even after the daily reset.'):
-      (ko?'실제 상품 100개가 한 번씩 나와요. 더 비싼 쪽을 고르면 두 상품의 판매가와 판매처가 공개돼요. 내 기록에서 가장 크게 속은 문제를 확인하고 오답만 다시 풀어 보세요.':
-      'Which is more expensive? Compare two photos to reveal the sellers’ prices. Play 50 rounds without repeating a product, see which price fooled you most and retry just the ones you missed.');
+      (ko?'50판을 끝내고 다음 세트로 이어가면 실제 상품 300개가 한 번씩 나와요. 더 비싼 쪽을 고르면 두 상품의 판매가와 판매처가 공개돼요. 내 기록에서 가장 크게 속은 문제를 확인하고 오답만 다시 풀어 보세요.':
+      'Which is more expensive? Compare two photos to reveal the sellers’ prices. Play three sets of 50 rounds without repeating any of the 300 products. See which price fooled you most and retry your misses.');
     return '<section class="mode-guide"><div><h2>'+title+'</h2><p>'+tip+'</p></div><a href="'+href(daily?'':'daily')+'">'+(daily?(ko?'50판 도전':'Play all 50 rounds'):(ko?'오늘의 가격 퀴즈 5판':'Play the daily price quiz'))+' →</a></section>';
   }
   await save('',w.title,w.description,gameBody()+modeGuide(false)+quickPlay()+topics()+featureLinks(),'game');
@@ -193,7 +193,7 @@ async function edition(lang, standalone) {
       .join('');
   }
   const grid=(list,withLinks=true)=>'<div class="archive-grid">'+list.map(p=>product(p,lang,withLinks?readingLinks(p):'')).join('')+'</div>';
-  await save('products',w.catalog+' | '+w.brand,w.catalogDescription,heading(w.catalog,w.catalogDescription+' '+w.before,100)+
+  await save('products',w.catalog+' | '+w.brand,w.catalogDescription,heading(w.catalog,w.catalogDescription+' '+w.before,items.length)+
     (standalone?'<details class="browse-topics"><summary>'+(ko?'주제별로 보기':'Browse by category')+'</summary>'+topics()+'</details>'+catalogTools():'')+priceGuide(lang)+grid(items)+priceRange(items));
   if(!standalone)return;
   const back='<a class="back-link" href="'+href('products')+'">'+w.archiveLink+'</a>';

@@ -11,7 +11,7 @@ test('대결별 첫 응답을 서버에서 채점하고 재전송 및 다른 선
   const read=async()=>{
     const response=await worker.fetch(new Request(url),{DB:db});
     const {matchups}=await response.json();
-    assert.equal(matchups.length,50);
+    assert.equal(matchups.length,150);
     return matchups.find(row=>row.key===matchup);
   };
   const post=(body,headers={})=>worker.fetch(new Request(url,{method:'POST',

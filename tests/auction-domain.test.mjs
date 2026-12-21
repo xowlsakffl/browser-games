@@ -172,8 +172,17 @@ test('추천 대결의 검색 페이지에는 두 상품의 사진, 판매 링�
     const quick=home.match(/<section class="quick-play">([\s\S]*?)<\/section>/)[1];
     const featured=home.match(/<details class="featured-records">([\s\S]*?)<\/details>/)[1];
     assert.equal((quick.match(/class="mini-pair"/g)||[]).length,3);
-    assert.equal((catalog.match(/<article class="archive-item"/g)||[]).length,100);
+    assert.equal((catalog.match(/<article class="archive-item"/g)||[]).length,items.length);
     assert.ok(catalog.includes('id="find-product"'));
+    assert.ok(catalog.includes('id="new-only"'));
+    assert.equal((catalog.match(/ data-expansion>/g)||[]).length,200);
+    for(const p of items){
+      assert.ok(catalog.includes('src="'+p.photo+'"'),p.id);
+      for(const url of [p.source,p.photoSource]){
+        assert.ok(catalog.includes('href="'+url.replaceAll('&','&amp;')+'"'),p.id);
+      }
+      if(p.outOfStock)assert.ok(catalog.includes(lang==='ko'?'확인 당시 품절':'Sold out when checked'));
+    }
     for(const [slug,feature] of Object.entries(features)){
       const path=prefix+'/matchups/'+slug+'/';
       const html=await (await visit(auctionOrigin+path)).text();

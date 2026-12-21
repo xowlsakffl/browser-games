@@ -17,9 +17,12 @@ function installFinder() {
     price:Number(node.querySelector('.archive-price').dataset.usd)
   }));
   const query=get('find-product'),budget=get('max-budget'),order=get('price-order');
+  const added=get('new-only');
   let sort='';
+  added.setAttribute('aria-pressed',String(location.hash==='#new'));
   function refresh(){
-    const visible=filterPrices(entries,{query:query.value,budget:budget.value,sort:order.value,
+    const pool=added.getAttribute('aria-pressed')==='true'?entries.filter(x=>x.node.hasAttribute('data-expansion')):entries;
+    const visible=filterPrices(pool,{query:query.value,budget:budget.value,sort:order.value,
       multiplier:ko?currentRate.rate:1});
     const matches=new Set(visible);
     for(const entry of entries) entry.node.hidden=!matches.has(entry);
@@ -31,12 +34,18 @@ function installFinder() {
       ? (ko?visible.length+'개 / 전체 '+entries.length+'개':visible.length+' of '+entries.length+' products')
       : (ko?'조건에 맞는 상품이 없어요.':'No matches. Try a different search.');
   }
+  function toggleNew(active){
+    added.setAttribute('aria-pressed',String(active));
+    history.replaceState(null,'',location.pathname+location.search+(active?'#new':''));
+    refresh();
+  }
+  added.addEventListener('click',()=>toggleNew(added.getAttribute('aria-pressed')!=='true'));
   query.addEventListener('input', refresh);
   budget.addEventListener('change',refresh);
   order.addEventListener('change',refresh);
   get('reset-find').addEventListener('click',()=>{
     query.value=budget.value=order.value='';
-    refresh();
+    toggleNew(false);
     query.focus();
   });
   finder.hidden=false;

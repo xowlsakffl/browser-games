@@ -35,9 +35,9 @@
       "story": "Between rounds of toast, its touchscreen turns into a digital picture frame for your family photos.",
       "category": "Appliances"
     },
-    "price": 382.46,
+    "price": 449.95,
     "priceType": "retail",
-    "checked": "2026-12-10",
+    "checked": "2026-12-21",
     "option": {
       "ko": "",
       "en": ""
@@ -61,7 +61,7 @@
     },
     "price": 19,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "",
       "en": ""
@@ -85,7 +85,7 @@
     },
     "price": 32.5,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "뜨거운 물을 부으면 변하는 두 잔",
       "en": "Heat-sensitive set of two"
@@ -109,7 +109,7 @@
     },
     "price": 1250,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "100mL · 1병",
       "en": "One 100 mL bottle"
@@ -133,7 +133,7 @@
     },
     "price": 718,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "검은색 · 책 제외",
       "en": "Black · books not included"
@@ -181,7 +181,7 @@
     },
     "price": 69,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "",
       "en": ""
@@ -189,7 +189,8 @@
     "photo": "/auction/products/moon-meteorite.jpg",
     "photoSource": "https://cdn.shopify.com/s/files/1/0709/1715/products/lunar-highlands-MAIN-002_3818fe4b-e27f-40e1-a70e-0280f7cfa477.jpg?v=1670341951",
     "source": "https://shop.minimuseum.com/products/lunar-highlands-classic-riker-box-specimens?variant=40450204172371&currency=USD&country=US",
-    "seller": "shop.minimuseum.com"
+    "seller": "shop.minimuseum.com",
+    "outOfStock": true
   },
   {
     "id": "murchison-pebble",
@@ -205,7 +206,7 @@
     },
     "price": 6100,
     "priceType": "retail",
-    "checked": "2026-12-10",
+    "checked": "2026-12-21",
     "option": {
       "ko": "1969년 호주에 떨어진 표본",
       "en": "Fell in Australia in 1969"
@@ -229,7 +230,7 @@
     },
     "price": 3900,
     "priceType": "retail",
-    "checked": "2026-12-10",
+    "checked": "2026-12-21",
     "option": {
       "ko": "다리 여섯 개 · 250점 한정판",
       "en": "Six legs · edition of 250"
@@ -253,7 +254,7 @@
     },
     "price": 22,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "",
       "en": ""
@@ -277,7 +278,7 @@
     },
     "price": 13.99,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "",
       "en": ""
@@ -301,7 +302,7 @@
     },
     "price": 74,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "혼합 맛 8송이",
       "en": "8 stems, mixed"
@@ -325,7 +326,7 @@
     },
     "price": 31.99,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "검은색",
       "en": "Black"
@@ -373,7 +374,7 @@
     },
     "price": 299,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "검은색",
       "en": "Black"
@@ -397,7 +398,7 @@
     },
     "price": 170,
     "priceType": "retail",
-    "checked": "2026-12-18",
+    "checked": "2026-12-21",
     "option": {
       "ko": "원두 40g",
       "en": "40 g"
@@ -421,7 +422,7 @@
     },
     "price": 84.99,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "",
       "en": ""
@@ -445,7 +446,7 @@
     },
     "price": 50,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "한 포기",
       "en": "Single plant"
@@ -469,7 +470,7 @@
     },
     "price": 39.99,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "",
       "en": ""
@@ -477,7 +478,8 @@
     "photo": "/auction/products/banana-phone.jpg",
     "photoSource": "https://cdn.shopify.com/s/files/1/0013/4286/5502/products/Website_Carousell8_a94c36f3-2904-4555-ae6a-22ad6063ab1b.png?v=1607550539",
     "source": "https://bananaphone.io/products/banana-phone?variant=37260159287484&currency=USD&country=US",
-    "seller": "bananaphone.io"
+    "seller": "bananaphone.io",
+    "outOfStock": true
   },
   {
     "id": "earwax-candle-box",
@@ -493,7 +495,7 @@
     },
     "price": 9.99,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "",
       "en": ""
@@ -517,7 +519,7 @@
     },
     "price": 4.99,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "1개",
       "en": "One sandwich"
@@ -541,7 +543,7 @@
     },
     "price": 24.95,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "",
       "en": ""
@@ -565,7 +567,7 @@
     },
     "price": 18,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "",
       "en": ""
@@ -589,7 +591,7 @@
     },
     "price": 40,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "스테인리스강 · 은색",
       "en": "Silver finish · stainless steel"
@@ -613,7 +615,7 @@
     },
     "price": 29,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "1×1cm · 전시 상자 포함",
       "en": "1 × 1 cm, display case included"
@@ -621,7 +623,8 @@
     "photo": "/auction/products/jobs-thread.jpg",
     "photoSource": "https://cdn.shopify.com/s/files/1/0709/1715/products/add-on-steve-jobs-1000.jpg?v=1559679355&width=900",
     "source": "https://shop.minimuseum.com/products/steve-jobs-turtleneck?variant=14882099626019&currency=USD&country=US",
-    "seller": "Mini Museum"
+    "seller": "Mini Museum",
+    "outOfStock": true
   },
   {
     "id": "croissant-lamp",
@@ -635,9 +638,9 @@
       "story": "Japanese artist Yukiko Morita hollows out a real croissant, coats the crust and lights it from within.",
       "category": "Lighting & furniture"
     },
-    "price": 97.2,
+    "price": 86.4,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "",
       "en": ""
@@ -661,7 +664,7 @@
     },
     "price": 24.95,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "",
       "en": ""
@@ -685,7 +688,7 @@
     },
     "price": 249.99,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "",
       "en": ""
@@ -709,7 +712,7 @@
     },
     "price": 19,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "소형",
       "en": "Small"
@@ -717,7 +720,8 @@
     "photo": "/auction/products/dinosaur-poop.jpg",
     "photoSource": "https://cdn.shopify.com/s/files/1/0709/1715/products/add-on-dino-dung-01-1000_9c421f0f-d11b-4e99-be1e-fdea1545ab66.jpg?v=1675293202",
     "source": "https://shop.minimuseum.com/products/dinosaur-dung-coprolite?variant=40513343193171&currency=USD&country=US",
-    "seller": "shop.minimuseum.com"
+    "seller": "shop.minimuseum.com",
+    "outOfStock": true
   },
   {
     "id": "toilet-brush",
@@ -733,7 +737,7 @@
     },
     "price": 1023,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "변기솔과 케이스 한 세트",
       "en": "Brush and holder set"
@@ -757,7 +761,7 @@
     },
     "price": 229,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "",
       "en": ""
@@ -765,7 +769,8 @@
     "photo": "/auction/products/shuttle-tire.jpg",
     "photoSource": "https://cdn.shopify.com/s/files/1/0709/1715/files/44490CST261119-MAIN-032.jpg?v=1795647490",
     "source": "https://shop.minimuseum.com/products/space-shuttle-columbia-4-449-flown-nose-landing-gear-tire-section?variant=57051069743476&currency=USD&country=US",
-    "seller": "shop.minimuseum.com"
+    "seller": "shop.minimuseum.com",
+    "outOfStock": true
   },
   {
     "id": "elephant-poo-journal",
@@ -781,7 +786,7 @@
     },
     "price": 22,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "",
       "en": ""
@@ -805,7 +810,7 @@
     },
     "price": 16.25,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "",
       "en": ""
@@ -829,7 +834,7 @@
     },
     "price": 1895,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "길이 75cm · 1개",
       "en": "75 cm · one cable"
@@ -853,7 +858,7 @@
     },
     "price": 1400,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "흰색 · 황동 뿔",
       "en": "White porcelain · brass horns"
@@ -877,7 +882,7 @@
     },
     "price": 6.49,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "",
       "en": ""
@@ -901,7 +906,7 @@
     },
     "price": 11.25,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "",
       "en": ""
@@ -925,7 +930,7 @@
     },
     "price": 27,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "스프레이 1병 · 약 30mL",
       "en": "One 1 oz spray"
@@ -949,7 +954,7 @@
     },
     "price": 16,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "24장",
       "en": "24 blocks"
@@ -973,7 +978,7 @@
     },
     "price": 762.3,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "아이보리 · 크롬 마감",
       "en": "Ivory · chrome finish"
@@ -997,7 +1002,7 @@
     },
     "price": 600,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "The (3번)",
       "en": "The (#3)"
@@ -1005,7 +1010,8 @@
     "photo": "/auction/products/newton-the.jpg",
     "photoSource": "https://cdn.shopify.com/s/files/1/0709/1715/files/IMG_0219.jpg?v=1792629685",
     "source": "https://shop.minimuseum.com/products/isaac-newton-beckett-encapsulated-handwriting-removed-from-an-autograph-manuscript?variant=56513186955636&currency=USD&country=US",
-    "seller": "shop.minimuseum.com"
+    "seller": "shop.minimuseum.com",
+    "outOfStock": true
   },
   {
     "id": "pill-weight",
@@ -1021,7 +1027,7 @@
     },
     "price": 325,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "보라색 · 대형",
       "en": "Purple · large"
@@ -1029,7 +1035,8 @@
     "photo": "/auction/products/pill-weight.jpg",
     "photoSource": "https://cdn.shopify.com/s/files/1/0270/1082/6274/files/acrylic_pill_lav_500mg_a.jpg?v=1757477341&width=900",
     "source": "https://jonathanadler.com/products/large-acrylic-pill?variant=31491428057122&currency=USD&country=US",
-    "seller": "Jonathan Adler"
+    "seller": "Jonathan Adler",
+    "outOfStock": true
   },
   {
     "id": "cat-bridge",
@@ -1045,7 +1052,7 @@
     },
     "price": 183,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "밤색 대나무 · 34인치",
       "en": "Chestnut bamboo, 34 inches"
@@ -1069,7 +1076,7 @@
     },
     "price": 250,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "오너스 틴 한 통",
       "en": "One Owner’s Tin"
@@ -1093,7 +1100,7 @@
     },
     "price": 179,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "코요테 브라운",
       "en": "Coyote Brown"
@@ -1117,7 +1124,7 @@
     },
     "price": 26.99,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "",
       "en": ""
@@ -1141,7 +1148,7 @@
     },
     "price": 16.25,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "",
       "en": ""
@@ -1189,7 +1196,7 @@
     },
     "price": 29,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "",
       "en": ""
@@ -1213,7 +1220,7 @@
     },
     "price": 189,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "",
       "en": ""
@@ -1221,7 +1228,8 @@
     "photo": "/auction/products/car-paint.jpg",
     "photoSource": "https://cdn.shopify.com/s/files/1/0709/1715/files/83235CORV261030-MAIN-009.jpg?v=1796759715",
     "source": "https://shop.minimuseum.com/products/polished-corvettite-8-323-piece?variant=57287087784308&currency=USD&country=US",
-    "seller": "shop.minimuseum.com"
+    "seller": "shop.minimuseum.com",
+    "outOfStock": true
   },
   {
     "id": "pacman-instrument",
@@ -1235,9 +1243,9 @@
       "story": "Slide your finger along the Otamatone’s stem to find a note. Squeezing Pac-Man’s mouth changes its sound.",
       "category": "Sound toys"
     },
-    "price": 49.99,
+    "price": 37.49,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "",
       "en": ""
@@ -1261,7 +1269,7 @@
     },
     "price": 6900,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "1×1cm · 전시 케이스 포함",
       "en": "1 × 1 cm · display case included"
@@ -1285,7 +1293,7 @@
     },
     "price": 6240,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "검은색 · 높이 265cm",
       "en": "Black · 104.3 in tall"
@@ -1309,7 +1317,7 @@
     },
     "price": 12.99,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "",
       "en": ""
@@ -1333,7 +1341,7 @@
     },
     "price": 15.99,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "소형",
       "en": "Small"
@@ -1357,7 +1365,7 @@
     },
     "price": 6995,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "길이 약 20cm · 체인 포함",
       "en": "About 20 cm long · chain included"
@@ -1381,7 +1389,7 @@
     },
     "price": 1424,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "초록색 · 실내용",
       "en": "Green · indoor model"
@@ -1405,7 +1413,7 @@
     },
     "price": 1150,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "자개 판과 황동 말 세트",
       "en": "Mother-of-pearl board and brass pieces"
@@ -1429,7 +1437,7 @@
     },
     "price": 375,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "",
       "en": ""
@@ -1437,7 +1445,8 @@
     "photo": "/auction/products/scissor-lamp.jpg",
     "photoSource": "https://cdn.shopify.com/s/files/1/0910/8029/4710/files/260716_Scissor_Lamp_WebsiteHero--2_960x1280_a3b64e06-b230-4601-8998-fd11b10634f9.jpg?v=1787706931",
     "source": "https://yetch.store/products/scissor-lamp?variant=54427027669302&currency=USD&country=US",
-    "seller": "yetch.store"
+    "seller": "yetch.store",
+    "outOfStock": true
   },
   {
     "id": "squirrel-horse-head",
@@ -1453,7 +1462,7 @@
     },
     "price": 20.95,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "",
       "en": ""
@@ -1477,7 +1486,7 @@
     },
     "price": 3.19,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "",
       "en": ""
@@ -1499,9 +1508,9 @@
       "story": "Riva 1920 carves its Molletta bench from solid cedar on the scale of an enormous clothes peg. The price is for the standard finish on the 190 cm medium bench.",
       "category": "Benches"
     },
-    "price": 4766,
+    "price": 4690,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "길이 190cm · 삼나무",
       "en": "190 cm · solid cedar"
@@ -1525,7 +1534,7 @@
     },
     "price": 25.99,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "미국 남성 5–6 / 여성 7–8",
       "en": "US men’s 5–6 / women’s 7–8"
@@ -1533,7 +1542,8 @@
     "photo": "/auction/products/mackerel-slippers.jpg",
     "photoSource": "https://cdn.shopify.com/s/files/1/0020/1755/8579/files/30._Coddies218504-min.jpg?v=1765985988",
     "source": "https://coddies.com/products/silver-mackerel-flops?variant=49908390035670&currency=USD&country=US",
-    "seller": "coddies.com"
+    "seller": "coddies.com",
+    "outOfStock": true
   },
   {
     "id": "brick-mail",
@@ -1573,7 +1583,7 @@
     },
     "price": 9.99,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "소형 조립 키트",
       "en": "Small unfinished kit"
@@ -1597,7 +1607,7 @@
     },
     "price": 29.99,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "성인용",
       "en": "Adult"
@@ -1621,7 +1631,7 @@
     },
     "price": 18.99,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "",
       "en": ""
@@ -1645,7 +1655,7 @@
     },
     "price": 7.99,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "실제 배설물에 래커 코팅",
       "en": "Real moose droppings sealed with lacquer"
@@ -1669,7 +1679,7 @@
     },
     "price": 19.95,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "폭 30인치 · 길이 8피트",
       "en": "30 inches × 8 feet"
@@ -1693,7 +1703,7 @@
     },
     "price": 1392,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "비트라 위글 의자 한 개",
       "en": "One Vitra Wiggle Side Chair"
@@ -1717,7 +1727,7 @@
     },
     "price": 229,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "",
       "en": ""
@@ -1741,7 +1751,7 @@
     },
     "price": 7.95,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "",
       "en": ""
@@ -1765,7 +1775,7 @@
     },
     "price": 14.99,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "",
       "en": ""
@@ -1813,7 +1823,7 @@
     },
     "price": 9,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "",
       "en": ""
@@ -1837,7 +1847,7 @@
     },
     "price": 19999.99,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "한 변 약 10cm",
       "en": "4 inches on each side"
@@ -1861,7 +1871,7 @@
     },
     "price": 7295,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "길이 약 21cm · 체인 포함",
       "en": "About 21 cm long · chain included"
@@ -1885,7 +1895,7 @@
     },
     "price": 99,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "나무와 금속 표본 각 한 조각",
       "en": "One wood sample and one metal sample"
@@ -1909,7 +1919,7 @@
     },
     "price": 50,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "",
       "en": ""
@@ -1933,7 +1943,7 @@
     },
     "price": 6.99,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "",
       "en": ""
@@ -1957,7 +1967,7 @@
     },
     "price": 22.99,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "",
       "en": ""
@@ -1981,7 +1991,7 @@
     },
     "price": 2950,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "포르투갈 도자기 · 장식 그릇 한 점",
       "en": "Portuguese earthenware · one centerpiece"
@@ -2005,7 +2015,7 @@
     },
     "price": 1240,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "빨간색 · 1인용",
       "en": "Red · one seat"
@@ -2077,7 +2087,7 @@
     },
     "price": 29.99,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "털 난 배 무늬",
       "en": "Hairy Belly"
@@ -2101,7 +2111,7 @@
     },
     "price": 15,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "",
       "en": ""
@@ -2125,7 +2135,7 @@
     },
     "price": 1100,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "초록색",
       "en": "Green"
@@ -2149,7 +2159,7 @@
     },
     "price": 379.99,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "티타늄색 · XL 한 개",
       "en": "XL · titanium finish"
@@ -2157,7 +2167,8 @@
     "photo": "/auction/products/titanium-yoyo.jpg",
     "photoSource": "https://cdn.shopify.com/s/files/1/0748/4967/files/Titanium-Koi-XL.jpg?v=1725650351&width=900",
     "source": "https://yoyoexpert.com/products/titanium-koi-xl-by-yoyofriends?variant=42843882979518&currency=USD&country=US",
-    "seller": "YoYoExpert"
+    "seller": "YoYoExpert",
+    "outOfStock": true
   },
   {
     "id": "edge-piece-puzzle",
@@ -2173,7 +2184,7 @@
     },
     "price": 34.99,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "",
       "en": ""
@@ -2181,7 +2192,8 @@
     "photo": "/auction/products/edge-piece-puzzle.jpg",
     "photoSource": "https://cdn.shopify.com/s/files/1/0910/8029/4710/files/YTCH_2026-11_MIS_01-v2.jpg?v=1795235953",
     "source": "https://yetch.store/products/edge-piece-puzzle-mischief-on-the-mountain?variant=68184729649462&currency=USD&country=US",
-    "seller": "yetch.store"
+    "seller": "yetch.store",
+    "outOfStock": true
   },
   {
     "id": "human-dog-bed",
@@ -2197,7 +2209,7 @@
     },
     "price": 299,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "표준 · 회색",
       "en": "Standard, Arctic Grey"
@@ -2221,7 +2233,7 @@
     },
     "price": 22499,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "모리슨층에서 나온 사진 속 표본 한 점",
       "en": "The pictured specimen from the Morrison Formation"
@@ -2245,7 +2257,7 @@
     },
     "price": 12711,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "",
       "en": ""
@@ -2269,7 +2281,7 @@
     },
     "price": 158,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "시즈오카 크라운 멜론 1개 · 미국 배송 포함",
       "en": "One Shizuoka Crown Melon · US shipping included"
@@ -2293,7 +2305,7 @@
     },
     "price": 64.99,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "미국 5호",
       "en": "US size 5"
@@ -2317,7 +2329,7 @@
     },
     "price": 21.99,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "",
       "en": ""
@@ -2341,7 +2353,7 @@
     },
     "price": 12.95,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "",
       "en": ""
@@ -2365,7 +2377,7 @@
     },
     "price": 10,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "한 캔",
       "en": "One can"
@@ -2389,7 +2401,7 @@
     },
     "price": 5.95,
     "priceType": "retail",
-    "checked": "2026-12-09",
+    "checked": "2026-12-21",
     "option": {
       "ko": "",
       "en": ""
@@ -2398,5 +2410,4805 @@
     "photoSource": "https://cdn.shopify.com/s/files/1/1365/2497/products/inflatable_unicorn_horn_for_cats.jpg?v=1520512195",
     "source": "https://mcphee.com/products/inflatable-unicorn-horn-for-cats?variant=24764441667&currency=USD&country=US",
     "seller": "mcphee.com"
+  },
+  {
+    "id": "backless-wooden-stool",
+    "matchup": 51,
+    "group": "home",
+    "category": "생활용품",
+    "name": "등받이 없는 나무 걸상",
+    "story": "장 프루베가 1941년에 디자인한 걸상이야. 사진은 미국산 호두나무 버전이야.",
+    "en": {
+      "name": "A backless wooden stool",
+      "story": "Jean Prouvé designed this stool in 1941. This is the American walnut version.",
+      "category": "Home goods"
+    },
+    "price": 1560,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "미국산 호두나무",
+      "en": "American Walnut"
+    },
+    "photo": "/auction/products/backless-wooden-stool.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0508/7988/9594/files/Tabouret-Bois-Vitra-13.jpg?v=1797711560",
+    "source": "https://luminaire.com/products/tabouret-bois?currency=USD&variant=68855907352808",
+    "seller": "Luminaire"
+  },
+  {
+    "id": "chandelier-mushroom-caps",
+    "matchup": 51,
+    "group": "home",
+    "category": "생활용품",
+    "name": "버섯 갓이 달린 샹들리에",
+    "story": "버섯처럼 둥근 갓 여러 개가 한 등기구에 달려 있어.",
+    "en": {
+      "name": "A chandelier with mushroom caps",
+      "story": "Several mushroom-shaped shades hang from a single ceiling fixture.",
+      "category": "Home goods"
+    },
+    "price": 1434.99,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/chandelier-mushroom-caps.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0270/1082/6274/files/mushroom_chandelier_a.jpg?v=1778613138",
+    "source": "https://jonathanadler.com/products/us-mushroom-chandelier-modern-brass-35641?currency=USD",
+    "seller": "Jonathan Adler"
+  },
+  {
+    "id": "stone-sold-as-dinosaur-gastrolith",
+    "matchup": 52,
+    "group": "specimens",
+    "category": "수집품·표본",
+    "name": "공룡이 소화를 위해 삼켰다는 돌",
+    "story": "먹이를 갈아 주는 위석으로 분류해 파는 돌이야. 판매처의 대형 옵션이야.",
+    "en": {
+      "name": "A stone sold as a dinosaur gastrolith",
+      "story": "The seller identifies this as a stomach stone used to grind food. This is the large option.",
+      "category": "Collectibles"
+    },
+    "price": 39,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "대형",
+      "en": "Large"
+    },
+    "photo": "/auction/products/stone-sold-as-dinosaur-gastrolith.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0709/1715/products/add-on-gastrolith-large.jpg?v=1758300257",
+    "source": "https://shop.minimuseum.com/products/dinosaur-gastrolith-gut-stone?currency=USD&variant=31270443810899",
+    "seller": "Mini Museum"
+  },
+  {
+    "id": "blobfish-slippers",
+    "matchup": 52,
+    "group": "wearables",
+    "category": "패션 소품",
+    "name": "심해어 블롭피시 얼굴 슬리퍼",
+    "story": "축 처진 입과 뭉툭한 코가 양쪽 발끝에 달렸어.",
+    "en": {
+      "name": "Blobfish slippers",
+      "story": "Each toe ends in a drooping mouth and a bulbous nose.",
+      "category": "Accessories"
+    },
+    "price": 27.99,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "소형",
+      "en": "Small"
+    },
+    "photo": "/auction/products/blobfish-slippers.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0020/1755/8579/files/1_11.jpg?v=1731509217",
+    "source": "https://coddies.com/products/coddies-blobfish-slippers?currency=USD&variant=43732738310358",
+    "seller": "Coddies"
+  },
+  {
+    "id": "box-12-15-giant-japanese-strawberries",
+    "matchup": 53,
+    "group": "food",
+    "category": "먹거리",
+    "name": "일본에서 키운 대왕 딸기 12~15알",
+    "story": "비진히메 품종 중에서도 XL 크기만 골라 담아. 15알로 계산해도 한 알에 23달러가 넘어.",
+    "en": {
+      "name": "A box of 12–15 giant Japanese strawberries",
+      "story": "Even with 15 in the box, each XL Bijinhime strawberry costs over $23.",
+      "category": "Food"
+    },
+    "price": 358,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/box-12-15-giant-japanese-strawberries.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0783/4252/1113/files/01_bijinhime_XL_0421.jpg?v=1745318569",
+    "source": "https://ikigaifruits.com/products/bijinhime-xl?currency=USD",
+    "seller": "Ikigai Fruits"
+  },
+  {
+    "id": "rocket-shaped-rum-decanter",
+    "matchup": 53,
+    "group": "home",
+    "category": "생활용품",
+    "name": "로켓 모양 럼주 보관병",
+    "story": "우주선을 닮은 도자기 술병이야. 안에 넣을 럼주는 따로 준비해야 해.",
+    "en": {
+      "name": "A rocket-shaped rum decanter",
+      "story": "It’s a space-age decanter. You supply the rum.",
+      "category": "Home goods"
+    },
+    "price": 195,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/rocket-shaped-rum-decanter.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0270/1082/6274/files/rocket_decanter_rum_a.jpg?v=1757483088",
+    "source": "https://jonathanadler.com/products/rocket-decanter-rum-resource-33624?currency=USD",
+    "seller": "Jonathan Adler"
+  },
+  {
+    "id": "pair-wooden-salad-hands",
+    "matchup": 54,
+    "group": "home",
+    "category": "생활용품",
+    "name": "손바닥 모양 샐러드 집게 한 쌍",
+    "story": "손 모양의 커다란 스푼 두 개로 샐러드를 퍼 올려.",
+    "en": {
+      "name": "A pair of wooden salad hands",
+      "story": "These oversized hands work together to scoop salad.",
+      "category": "Home goods"
+    },
+    "price": 32,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/pair-wooden-salad-hands.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0168/6168/products/ServingFriends-Hands-Silo-FW-01-SLSFH.jpg?v=1738954635",
+    "source": "https://www.areaware.com/products/serving-friends-hands?currency=USD",
+    "seller": "Areaware"
+  },
+  {
+    "id": "real-woolly-mammoth-hair",
+    "matchup": 54,
+    "group": "specimens",
+    "category": "수집품·표본",
+    "name": "털매머드의 진짜 털 몇 가닥",
+    "story": "판매처가 약 1만 9천 년 전의 털로 소개하는 작은 표본이야.",
+    "en": {
+      "name": "Real woolly mammoth hair",
+      "story": "The seller dates this tiny sample of mammoth hair to roughly 19,500 years ago.",
+      "category": "Collectibles"
+    },
+    "price": 29,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/real-woolly-mammoth-hair.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0709/1715/products/add-on-mammoth-hair-01-1000.jpg?v=1621951331",
+    "source": "https://shop.minimuseum.com/products/mammoth-hair?currency=USD",
+    "seller": "Mini Museum"
+  },
+  {
+    "id": "box-white-japanese-strawberries",
+    "matchup": 55,
+    "group": "food",
+    "category": "먹거리",
+    "name": "속까지 하얀 일본 딸기 한 상자",
+    "story": "펄 화이트라는 품종이야. 겉뿐 아니라 과육까지 흰색이야.",
+    "en": {
+      "name": "A box of white Japanese strawberries",
+      "story": "The Pearl White variety has pale flesh as well as pale skin.",
+      "category": "Food"
+    },
+    "price": 158,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/box-white-japanese-strawberries.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0783/4252/1113/files/3354002e9724846c95cf11db5bfdcd66.webp?v=1742775814",
+    "source": "https://ikigaifruits.com/products/kotoka-pearl-white-1?currency=USD",
+    "seller": "Ikigai Fruits"
+  },
+  {
+    "id": "trilobite-fossil-devonian",
+    "matchup": 55,
+    "group": "specimens",
+    "category": "수집품·표본",
+    "name": "돌 속에서 꺼낸 삼엽충 화석",
+    "story": "머리부터 꼬리까지 마디가 선명해. 표본 길이는 약 6cm야.",
+    "en": {
+      "name": "A trilobite fossil from the Devonian",
+      "story": "The segmented body of this Devonian specimen is about 6 cm long.",
+      "category": "Collectibles"
+    },
+    "price": 149,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/trilobite-fossil-devonian.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0709/1715/files/23645DVTRL260923-MAIN-101.jpg?v=1792528763",
+    "source": "https://shop.minimuseum.com/products/trilobite-2-364-devonian-fossil?currency=USD",
+    "seller": "Mini Museum"
+  },
+  {
+    "id": "ice-cream-shop-cat-tree",
+    "matchup": 56,
+    "group": "animals",
+    "category": "동물 용품",
+    "name": "아이스크림 가게 모양 캣타워",
+    "story": "높이 약 160cm짜리 고양이 놀이터에 아이스크림 콘을 달았어.",
+    "en": {
+      "name": "An ice cream shop cat tree",
+      "story": "Ice cream cones decorate a 63-inch climbing tower.",
+      "category": "Pet supplies"
+    },
+    "price": 123.2,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "현지 재고 옵션",
+      "en": "Local listing"
+    },
+    "photo": "/auction/products/ice-cream-shop-cat-tree.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0299/6479/5997/files/02_bf192cd4-712f-41c7-8a2b-dc4fb58e02e6.jpg?v=1790245315",
+    "source": "https://happyandpolly.com/products/63-large-decorative-ice-cream-multi-level-cat-tree?currency=USD",
+    "seller": "Happy & Polly"
+  },
+  {
+    "id": "fragment-berlin-wall",
+    "matchup": 56,
+    "group": "specimens",
+    "category": "수집품·표본",
+    "name": "베를린 장벽 콘크리트 조각",
+    "story": "장벽의 일부를 잘라 역사 표본으로 판매해.",
+    "en": {
+      "name": "A fragment of the Berlin Wall",
+      "story": "A tiny piece of the former barrier is mounted for display.",
+      "category": "Collectibles"
+    },
+    "price": 29,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/fragment-berlin-wall.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0709/1715/files/add-on-berlin-wall-01.jpg?v=1699488045",
+    "source": "https://shop.minimuseum.com/products/berlin-wall?currency=USD",
+    "seller": "Mini Museum"
+  },
+  {
+    "id": "framed-beetle-playing-electric-guitar",
+    "matchup": 57,
+    "group": "specimens",
+    "category": "수집품·표본",
+    "name": "전기기타를 연주하는 딱정벌레 액자",
+    "story": "곤충 표본에 미니어처 악기를 더해 록 공연처럼 꾸몄어.",
+    "en": {
+      "name": "A framed beetle playing electric guitar",
+      "story": "A tiny instrument turns a mounted beetle into a rock musician.",
+      "category": "Collectibles"
+    },
+    "price": 115,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/framed-beetle-playing-electric-guitar.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0077/2797/2442/files/Framed-Electric-Guitar-Beetle-Diorama.jpg?v=1759455784",
+    "source": "https://paxtongate.com/products/electric-guitar-beetle-diorama?currency=USD",
+    "seller": "Paxton Gate"
+  },
+  {
+    "id": "bacon-scarf",
+    "matchup": 57,
+    "group": "wearables",
+    "category": "패션 소품",
+    "name": "목에 두르는 베이컨 목도리",
+    "story": "길게 늘어진 베이컨의 살코기와 지방 줄무늬를 그대로 옮겼어.",
+    "en": {
+      "name": "A bacon scarf",
+      "story": "Red and white streaks run the length of this wearable strip of bacon.",
+      "category": "Accessories"
+    },
+    "price": 18.95,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/bacon-scarf.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/1365/2497/products/bacon-scarf.jpg?v=1520533821",
+    "source": "https://mcphee.com/products/bacon-scarf?currency=USD",
+    "seller": "Archie McPhee"
+  },
+  {
+    "id": "one-metre-metal-tape",
+    "matchup": 58,
+    "group": "home",
+    "category": "생활용품",
+    "name": "1m짜리 검은 금속 테이프",
+    "story": "폭은 1cm인데 무게는 100g이야. 순도 99.95%의 텅스텐으로 만들었어.",
+    "en": {
+      "name": "One metre of metal tape",
+      "story": "Just a centimetre wide, this strip weighs 100 grams. It’s 99.95% tungsten.",
+      "category": "Home goods"
+    },
+    "price": 349.99,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/one-metre-metal-tape.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0663/7286/2054/files/W_tape_3_cropped__02929.jpg?v=1774863365",
+    "source": "https://www.tungsten.com/products/tungsten-tape?currency=USD",
+    "seller": "Midwest Tungsten Service"
+  },
+  {
+    "id": "mushroom-village-cats",
+    "matchup": 58,
+    "group": "animals",
+    "category": "동물 용품",
+    "name": "버섯 마을처럼 꾸민 캣타워",
+    "story": "고양이가 버섯 지붕 위로 오르거나 아래쪽 집에 들어가 쉬는 놀이터야.",
+    "en": {
+      "name": "A mushroom village for cats",
+      "story": "Cats can climb onto the mushroom caps or hide in the little house below.",
+      "category": "Pet supplies"
+    },
+    "price": 239.99,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "버섯 캣타워",
+      "en": "Mushroom Cat Tree"
+    },
+    "photo": "/auction/products/mushroom-village-cats.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0299/6479/5997/files/16_Magic_Mushroom_Cat_Tree_7f69d93f-245d-4724-a971-03229319a129.jpg?v=1774855639",
+    "source": "https://happyandpolly.com/products/mushroom-house-series-set?currency=USD&variant=43459732897885",
+    "seller": "Happy & Polly"
+  },
+  {
+    "id": "18-animal-butt-fridge-magnets",
+    "matchup": 59,
+    "group": "home",
+    "category": "생활용품",
+    "name": "동물 엉덩이 냉장고 자석 18개",
+    "story": "강아지든 고양이든 냉장고 안으로 머리부터 뛰어든 것처럼 보여.",
+    "en": {
+      "name": "18 animal butt fridge magnets",
+      "story": "Each animal looks as if it dived headfirst into the fridge.",
+      "category": "Home goods"
+    },
+    "price": 57.5,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/18-animal-butt-fridge-magnets.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/1140/3964/files/animal-butt-magnet-trio.jpg?v=1795812534",
+    "source": "https://www.kikkerland.com/products/animal-butt-magnet-bundle?currency=USD",
+    "seller": "Kikkerland"
+  },
+  {
+    "id": "fragment-white-house-brick",
+    "matchup": 59,
+    "group": "specimens",
+    "category": "수집품·표본",
+    "name": "미국 백악관의 벽돌 조각",
+    "story": "백악관 건물에 쓰인 벽돌을 잘게 나눠 파는 표본이야. 벽돌 한 장보다 훨씬 작아.",
+    "en": {
+      "name": "A fragment of White House brick",
+      "story": "A tiny sample of brick from the White House, sold as a specimen.",
+      "category": "Collectibles"
+    },
+    "price": 29,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/fragment-white-house-brick.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0709/1715/products/add-on-whitehouse-02-1000.jpg?v=1611599539",
+    "source": "https://shop.minimuseum.com/products/white-house-brick?currency=USD",
+    "seller": "Mini Museum"
+  },
+  {
+    "id": "moss-covered-hot-air-balloon-birdhouse",
+    "matchup": 60,
+    "group": "animals",
+    "category": "동물 용품",
+    "name": "천연 이끼로 만든 열기구 모양 새집",
+    "story": "이끼로 덮인 풍선 아래에 조그만 바구니가 달린 장식용 새집이야.",
+    "en": {
+      "name": "A moss-covered hot-air balloon birdhouse",
+      "story": "A little basket hangs beneath the moss-covered balloon.",
+      "category": "Pet supplies"
+    },
+    "price": 52,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/moss-covered-hot-air-balloon-birdhouse.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0077/2797/2442/files/Paxton_Gate_bird_house_balloon2.jpg?v=1764663922",
+    "source": "https://paxtongate.com/products/air-balloon-moss-birdhouse?currency=USD",
+    "seller": "Paxton Gate"
+  },
+  {
+    "id": "crab-claw-kitchen-shears",
+    "matchup": 60,
+    "group": "home",
+    "category": "생활용품",
+    "name": "집게발 두 개가 손잡이인 게 가위",
+    "story": "집게처럼 생긴 손잡이에 병따개 기능도 숨겨 놓았어.",
+    "en": {
+      "name": "Crab claw kitchen shears",
+      "story": "The claws form the handles of kitchen scissors with a built-in bottle opener.",
+      "category": "Home goods"
+    },
+    "price": 29.95,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/crab-claw-kitchen-shears.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0888/0266/files/CrabbyScissors-1.png?v=1786968270",
+    "source": "https://www.ototodesign.com/products/crabby-1?currency=USD",
+    "seller": "OTOTO"
+  },
+  {
+    "id": "three-dice-pick-diy-project",
+    "matchup": 61,
+    "group": "play",
+    "category": "장난감·선물",
+    "name": "만들 물건을 정해 주는 주사위 세 개",
+    "story": "무엇을 만들지 고민될 때 굴려서 뜻밖의 제작 조건을 뽑아.",
+    "en": {
+      "name": "Three dice that pick a DIY project",
+      "story": "Roll the dice to get an unexpected set of constraints for a project.",
+      "category": "Toys & gifts"
+    },
+    "price": 64.99,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/three-dice-pick-diy-project.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0910/8029/4710/files/Build_Dice_Thumbnail.jpg?v=1740073464",
+    "source": "https://yetch.store/products/build-dice?currency=USD",
+    "seller": "Yetch"
+  },
+  {
+    "id": "golf-ball-pocket-flask",
+    "matchup": 61,
+    "group": "home",
+    "category": "생활용품",
+    "name": "골프공 무늬가 새겨진 술병",
+    "story": "둥글고 오목오목한 병에 약 237mL가 들어가.",
+    "en": {
+      "name": "A golf ball pocket flask",
+      "story": "The dimpled eight-ounce flask comes with a tiny funnel.",
+      "category": "Home goods"
+    },
+    "price": 30,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/golf-ball-pocket-flask.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/1140/3964/files/BA108_1_82b6911d-45c0-469f-a312-18b393527b95.jpg?v=1785796053",
+    "source": "https://www.kikkerland.com/products/golf-ball-flask?currency=USD",
+    "seller": "Kikkerland"
+  },
+  {
+    "id": "single-ant-stud-earring",
+    "matchup": 62,
+    "group": "wearables",
+    "category": "패션 소품",
+    "name": "귀에 달라붙은 개미 한 마리 귀걸이",
+    "story": "귓불 위를 기어가는 것처럼 보이는 개미 모양 귀걸이 한 개 가격이야.",
+    "en": {
+      "name": "A single ant stud earring",
+      "story": "One tiny ant appears to crawl across an earlobe. The listing is for a single stud.",
+      "category": "Accessories"
+    },
+    "price": 30,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "낱개",
+      "en": "Single"
+    },
+    "photo": "/auction/products/single-ant-stud-earring.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/2128/8929/files/JER0122-Product_1-LQ.jpg?v=1773343514",
+    "source": "https://studiocult.co/products/ant-stud?currency=USD&variant=47988107313377",
+    "seller": "STUDIOCULT"
+  },
+  {
+    "id": "piece-hindenburg-airship-fabric",
+    "matchup": 62,
+    "group": "specimens",
+    "category": "수집품·표본",
+    "name": "힌덴부르크 비행선의 외피 조각",
+    "story": "비행선 바깥을 감쌌던 캔버스 일부를 카드에 넣었어.",
+    "en": {
+      "name": "A piece of Hindenburg airship fabric",
+      "story": "The collector card contains a swatch of the airship’s canvas skin.",
+      "category": "Collectibles"
+    },
+    "price": 29,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/piece-hindenburg-airship-fabric.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0709/1715/files/Hindenburg-taped-to-a-card-MAIN-006.jpg?v=1753815408",
+    "source": "https://shop.minimuseum.com/products/hindenburg-airship-skin-card-display?currency=USD",
+    "seller": "Mini Museum"
+  },
+  {
+    "id": "3d-plant-cell-puzzle",
+    "matchup": 63,
+    "group": "play",
+    "category": "장난감·선물",
+    "name": "식물 세포를 조립하는 입체 퍼즐",
+    "story": "투명한 단면 안에 세포 속 구조를 하나씩 끼워 넣어.",
+    "en": {
+      "name": "A 3D plant cell puzzle",
+      "story": "Fit the cell structures inside a clear cutaway model.",
+      "category": "Toys & gifts"
+    },
+    "price": 44,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/3d-plant-cell-puzzle.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0077/2797/2442/files/Paxton_Gate_4d_Plant_cell2.jpg?v=1764663079",
+    "source": "https://paxtongate.com/products/4d-vision-plant-cell?currency=USD",
+    "seller": "Paxton Gate"
+  },
+  {
+    "id": "iced-tea-can-bluetooth-speaker",
+    "matchup": 63,
+    "group": "home",
+    "category": "생활용품",
+    "name": "아이스티 캔을 닮은 블루투스 스피커",
+    "story": "애리조나 녹차 캔의 벚꽃 무늬를 두른 휴대용 스피커야.",
+    "en": {
+      "name": "An iced tea can Bluetooth speaker",
+      "story": "A portable speaker wears the cherry blossom design of an AriZona tea can.",
+      "category": "Home goods"
+    },
+    "price": 39.99,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/iced-tea-can-bluetooth-speaker.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0877/1505/3842/files/CB-Speaker_Product-Image-01.png?v=1779286677",
+    "source": "https://www.drinkarizona.com/products/green-tea-can-speaker?currency=USD",
+    "seller": "AriZona"
+  },
+  {
+    "id": "pink-popcorn-bucket-clutch",
+    "matchup": 64,
+    "group": "wearables",
+    "category": "패션 소품",
+    "name": "분홍 팝콘통 모양 파티 가방",
+    "story": "팝콘 한 알 한 알까지 반짝이는 장식으로 재현한 이브닝 백이야.",
+    "en": {
+      "name": "A pink popcorn bucket clutch",
+      "story": "Even the popcorn spilling from the top is part of this sparkling evening bag.",
+      "category": "Accessories"
+    },
+    "price": 6795,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/pink-popcorn-bucket-clutch.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0036/8594/1366/files/Popcorn_Pink_Salt_v2.jpg?v=1790610088",
+    "source": "https://judithleiber.com/products/popcorn-pink-salt?currency=USD",
+    "seller": "Judith Leiber"
+  },
+  {
+    "id": "instant-underwear-expands-water",
+    "matchup": 64,
+    "group": "wearables",
+    "category": "패션 소품",
+    "name": "물에 담그면 펴지는 팬티",
+    "story": "동전처럼 납작하게 압축한 속옷을 물에 풀어서 입어.",
+    "en": {
+      "name": "Instant underwear that expands in water",
+      "story": "Soak the compressed disc to unfold a pair of emergency underpants.",
+      "category": "Accessories"
+    },
+    "price": 6.95,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/instant-underwear-expands-water.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/1365/2497/products/instant_underpants.jpg?v=1665807414",
+    "source": "https://mcphee.com/products/instant-underpants?currency=USD",
+    "seller": "Archie McPhee"
+  },
+  {
+    "id": "orange-acrylic-amoeba",
+    "matchup": 65,
+    "group": "home",
+    "category": "생활용품",
+    "name": "주황빛 아메바 모양 조각상",
+    "story": "현미경으로 볼 법한 모양을 탁상용 아크릴 장식품으로 만들었어.",
+    "en": {
+      "name": "An orange acrylic amoeba",
+      "story": "A microscopic-looking shape becomes a polished acrylic sculpture for a tabletop.",
+      "category": "Home goods"
+    },
+    "price": 495,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/orange-acrylic-amoeba.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0270/1082/6274/files/acrylic_amoeba_867e6f9b-2c35-4273-98e8-d66f0d19b62c.jpg?v=1757478688",
+    "source": "https://jonathanadler.com/products/giant-acrylic-amoeba?currency=USD",
+    "seller": "Jonathan Adler"
+  },
+  {
+    "id": "1-000-piece-gradient-jigsaw",
+    "matchup": 65,
+    "group": "play",
+    "category": "장난감·선물",
+    "name": "노란색에서 분홍색으로 변하는 직소 퍼즐",
+    "story": "그림 대신 색이 조금씩 달라지는 조각 1,000개를 맞춰야 해.",
+    "en": {
+      "name": "A 1,000-piece gradient jigsaw",
+      "story": "The colour shifts gradually across a thousand pieces, with no picture to guide you.",
+      "category": "Toys & gifts"
+    },
+    "price": 32,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "노랑과 분홍 · 1,000조각",
+      "en": "1000 Pieces / Yellow-Pink"
+    },
+    "photo": "/auction/products/1-000-piece-gradient-jigsaw.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0168/6168/files/areaware-gradient-puzzle-1000-pieces-angle-pieces.jpg?v=1788210318",
+    "source": "https://www.areaware.com/products/gradient-puzzle-pink-orange-yellow?currency=USD",
+    "seller": "Areaware"
+  },
+  {
+    "id": "100-g-winter-white-truffle",
+    "matchup": 66,
+    "group": "food",
+    "category": "먹거리",
+    "name": "땅속에서 캐낸 흰 송로버섯 100g",
+    "story": "큰 크기로 선별한 겨울 흰 송로버섯이야. 1g만 갈아도 14달러씩 사라져.",
+    "en": {
+      "name": "100 g of winter white truffle",
+      "story": "At this price, every gram shaved off a large winter white truffle costs $14.",
+      "category": "Food"
+    },
+    "price": 1400,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "100g",
+      "en": "3.52 oz (100 g)"
+    },
+    "photo": "/auction/products/100-g-winter-white-truffle.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0263/7086/7274/files/IFW_Truffles_Fresh_WinterWhite_Lg.png?v=1756403479",
+    "source": "https://www.regalisfoods.com/products/fresh-winter-white-truffles-large-size?currency=USD&variant=40765238673605",
+    "seller": "Regalis Foods"
+  },
+  {
+    "id": "narwhal-skull-replica-its-tusk",
+    "matchup": 66,
+    "group": "specimens",
+    "category": "수집품·표본",
+    "name": "외뿔고래 머리뼈 모형과 받침대",
+    "story": "뿔처럼 튀어나온 건 사실 이빨이야. 긴 엄니까지 재현해 세워 놓는 모형이야.",
+    "en": {
+      "name": "A narwhal skull replica with its tusk",
+      "story": "The apparent horn is a tooth. This display replica includes the long tusk.",
+      "category": "Collectibles"
+    },
+    "price": 1300,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/narwhal-skull-replica-its-tusk.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/1467/6660/files/DSC06131.jpg?v=1781212979",
+    "source": "https://www.skullsunlimited.com/products/replica-narwhal-skull-tusk-included-with-stand-211665-639168079619667300?currency=USD",
+    "seller": "Skulls Unlimited"
+  },
+  {
+    "id": "fish-swallowing-head",
+    "matchup": 67,
+    "group": "wearables",
+    "category": "패션 소품",
+    "name": "머리에 쓰는 커다란 물고기 모자",
+    "story": "농어 모양 모자를 쓰면 머리가 물고기 입속에 들어간 것처럼 보여.",
+    "en": {
+      "name": "A fish swallowing your head",
+      "story": "This bass hat makes it look as though the fish caught you.",
+      "category": "Accessories"
+    },
+    "price": 24.99,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "농어 모양",
+      "en": "Bass"
+    },
+    "photo": "/auction/products/fish-swallowing-head.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0020/1755/8579/files/24-10-25-Coddies20011_badb2d45-9919-4d02-b6d9-491a1ff1494b.jpg?v=1742914703",
+    "source": "https://coddies.com/products/coddies-fish-hat?currency=USD",
+    "seller": "Coddies"
+  },
+  {
+    "id": "emergency-frog-sound-machine",
+    "matchup": 67,
+    "group": "play",
+    "category": "장난감·선물",
+    "name": "개구리 울음소리 비상 버튼",
+    "story": "버튼 네 개로 서로 다른 개구리 소리를 골라 틀어.",
+    "en": {
+      "name": "An emergency frog sound machine",
+      "story": "Four buttons let you summon different frog sounds on demand.",
+      "category": "Toys & gifts"
+    },
+    "price": 13.75,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/emergency-frog-sound-machine.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/1365/2497/files/emergency_frog.jpg?v=1775144395",
+    "source": "https://mcphee.com/products/emergency-frog?currency=USD",
+    "seller": "Archie McPhee"
+  },
+  {
+    "id": "grey-metal-ball-just-5-5",
+    "matchup": 68,
+    "group": "specimens",
+    "category": "수집품·표본",
+    "name": "지름 5.5cm짜리 회색 금속 공",
+    "story": "니오븀이라는 금속을 깎은 구야. 손바닥에 얹히는 2.175인치 규격이야.",
+    "en": {
+      "name": "A grey metal ball just 5.5 cm across",
+      "story": "The ball is made of niobium. This palm-sized version measures 2.175 inches across.",
+      "category": "Collectibles"
+    },
+    "price": 3999.99,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "지름 5.5cm",
+      "en": "2.175\""
+    },
+    "photo": "/auction/products/grey-metal-ball-just-5-5.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0663/7286/2054/files/4620_source_1722011236.jpg?v=1792442498",
+    "source": "https://www.tungsten.com/products/niobium-sphere?currency=USD&variant=45519274901606",
+    "seller": "Midwest Tungsten Service"
+  },
+  {
+    "id": "brass-sputnik-chandelier",
+    "matchup": 68,
+    "group": "home",
+    "category": "생활용품",
+    "name": "금빛 가시가 뻗은 인공위성 샹들리에",
+    "story": "인공위성 안테나처럼 가운데에서 조명 팔이 사방으로 뻗어 나와.",
+    "en": {
+      "name": "A brass Sputnik chandelier",
+      "story": "The arms radiate from a central hub like the antennas of an early satellite.",
+      "category": "Home goods"
+    },
+    "price": 2125,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "황동",
+      "en": "Brass"
+    },
+    "photo": "/auction/products/brass-sputnik-chandelier.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0270/1082/6274/files/sputnik_chand_b_20copy_2388d5dc-d124-41a4-86f9-b5f7c7cf26f2.jpg?v=1741069325",
+    "source": "https://jonathanadler.com/products/sputnik-chandelier?currency=USD&variant=42065042407458",
+    "seller": "Jonathan Adler"
+  },
+  {
+    "id": "igloo-litter-box-cats",
+    "matchup": 69,
+    "group": "animals",
+    "category": "동물 용품",
+    "name": "이글루 모양 고양이 화장실",
+    "story": "위가 둥글게 덮여서 고양이가 볼일 볼 때 몸을 숨길 수 있어.",
+    "en": {
+      "name": "An igloo litter box for cats",
+      "story": "A curved hood gives cats a little privacy.",
+      "category": "Pet supplies"
+    },
+    "price": 149.99,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/igloo-litter-box-cats.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0664/8299/5432/files/55a0d32bf3d58e23793ac88640e283ff.png?v=1775788855",
+    "source": "https://www.pidan.store/products/igloo-cat-litter-box?currency=USD",
+    "seller": "pidan"
+  },
+  {
+    "id": "chicken-soup-candy-canes",
+    "matchup": 69,
+    "group": "food",
+    "category": "먹거리",
+    "name": "닭고기 수프 맛 지팡이 사탕",
+    "story": "크리스마스 사탕 모양인데 닭고기 수프 맛을 넣었어.",
+    "en": {
+      "name": "Chicken soup candy canes",
+      "story": "The usual peppermint gives way to the flavour of a bowl of chicken soup.",
+      "category": "Food"
+    },
+    "price": 9.5,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/chicken-soup-candy-canes.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/1365/2497/files/chicken-soup-candy-canes.jpg?v=1755539807",
+    "source": "https://mcphee.com/products/chicken-soup-candy-canes?currency=USD",
+    "seller": "Archie McPhee"
+  },
+  {
+    "id": "cat-tree-topped-crown",
+    "matchup": 70,
+    "group": "animals",
+    "category": "동물 용품",
+    "name": "왕관 꼭대기에 올라가는 캣타워",
+    "story": "약 170cm 높이의 왕좌를 창가에 세워 줄 수 있어.",
+    "en": {
+      "name": "A cat tree topped with a crown",
+      "story": "This royal lookout stands about 67 inches tall.",
+      "category": "Pet supplies"
+    },
+    "price": 244.2,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "현지 재고 옵션",
+      "en": "Local Ready Stock / Local listing"
+    },
+    "photo": "/auction/products/cat-tree-topped-crown.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0299/6479/5997/files/20251107-105236_1.jpg?v=1776323467",
+    "source": "https://happyandpolly.com/products/royal-crown-cat-tree?currency=USD",
+    "seller": "Happy & Polly"
+  },
+  {
+    "id": "shrimp-finger-puppets",
+    "matchup": 70,
+    "group": "play",
+    "category": "장난감·선물",
+    "name": "손가락에 끼우는 새우 인형",
+    "story": "손가락을 구부리면 새우가 꿈틀거리는 것처럼 보여.",
+    "en": {
+      "name": "Shrimp finger puppets",
+      "story": "Wiggle your fingers and the little shrimp come alive.",
+      "category": "Toys & gifts"
+    },
+    "price": 7.5,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/shrimp-finger-puppets.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/1365/2497/files/finger-shrimp.jpg?v=1750877430",
+    "source": "https://mcphee.com/products/finger-shrimp?currency=USD",
+    "seller": "Archie McPhee"
+  },
+  {
+    "id": "plant-stand-carved-look-like-roots",
+    "matchup": 71,
+    "group": "home",
+    "category": "생활용품",
+    "name": "나무뿌리 모양 화분 받침대",
+    "story": "분재를 올려놓는 받침만 파는 거야. 에릭 슈레이더가 나무뿌리 모양으로 손으로 깎았어.",
+    "en": {
+      "name": "A plant stand carved to look like roots",
+      "story": "Eric Schrader carved the tangled roots by hand. The price is for the stand alone.",
+      "category": "Home goods"
+    },
+    "price": 1525,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/plant-stand-carved-look-like-roots.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0264/6805/7139/products/eric-schrader-hand-carved-root-motif-stand-882918.jpg?v=1694523590",
+    "source": "https://www.bonsaify.com/products/eric-schrader-hand-carved-root-motif-stand?currency=USD",
+    "seller": "Bonsaify"
+  },
+  {
+    "id": "pair-snake-bookends",
+    "matchup": 71,
+    "group": "home",
+    "category": "생활용품",
+    "name": "뱀 두 마리가 책을 받치는 북엔드",
+    "story": "뱀이 몸을 둥글게 만 모양으로 책 양쪽을 받쳐. 한 쌍 가격이야.",
+    "en": {
+      "name": "A pair of snake bookends",
+      "story": "Two coiled snakes keep a row of books upright. Both are included.",
+      "category": "Home goods"
+    },
+    "price": 1400,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/pair-snake-bookends.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0509/5315/8812/files/snake-bookend-set-2-piece-set-l-objet-1_a5f2412c-92b7-4a32-93fb-9876744f9839.jpg?v=1752761353",
+    "source": "https://www.l-objet.com/products/snake-bookend-set-gold?currency=USD",
+    "seller": "L’Objet"
+  },
+  {
+    "id": "wall-calendar-lights-up-one-day",
+    "matchup": 72,
+    "group": "home",
+    "category": "생활용품",
+    "name": "하루에 한 칸씩 불을 켜는 달력",
+    "story": "목표를 지킨 날마다 불을 켜서 벽에 기록을 남기는 전자 달력이야.",
+    "en": {
+      "name": "A wall calendar that lights up one day at a time",
+      "story": "Light up each day you hit a goal and watch the pattern grow on your wall.",
+      "category": "Home goods"
+    },
+    "price": 365,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "북미 버전",
+      "en": "USA / Canada / Mexico"
+    },
+    "photo": "/auction/products/wall-calendar-lights-up-one-day.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0910/8029/4710/files/EDC_Thumbnail_2.jpg?v=1740093085",
+    "source": "https://yetch.store/products/every-day-goal-calendar?currency=USD&variant=51626466967862",
+    "seller": "Yetch"
+  },
+  {
+    "id": "ounce-albino-sturgeon-caviar",
+    "matchup": 72,
+    "group": "food",
+    "category": "먹거리",
+    "name": "알비노 철갑상어 캐비아 1온스",
+    "story": "색이 옅은 오세트라 캐비아야. 이 작은 통 하나에 약 28g이 들어가.",
+    "en": {
+      "name": "An ounce of albino sturgeon caviar",
+      "story": "This tin holds about 28 grams of pale Osetra roe.",
+      "category": "Food"
+    },
+    "price": 299,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "약 28g",
+      "en": "1 oz"
+    },
+    "photo": "/auction/products/ounce-albino-sturgeon-caviar.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0263/7086/7274/files/AlbinoOsetrainjar.jpg?v=1778702251",
+    "source": "https://www.regalisfoods.com/products/albino-osetra-royale-caviar?currency=USD&variant=51538462769349",
+    "seller": "Regalis Foods"
+  },
+  {
+    "id": "handbag-shaped-like-giant-binder-clip",
+    "matchup": 73,
+    "group": "wearables",
+    "category": "패션 소품",
+    "name": "검은 서류 집게를 그대로 키운 가방",
+    "story": "종이를 물리는 검은 집게를 가방 크기로 키우고 은색 손잡이까지 달았어.",
+    "en": {
+      "name": "A handbag shaped like a giant binder clip",
+      "story": "The silver handles of an office binder clip become the handles of a bag.",
+      "category": "Accessories"
+    },
+    "price": 275,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/handbag-shaped-like-giant-binder-clip.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/2128/8929/files/front.jpg?v=1764879851",
+    "source": "https://studiocult.co/products/binder-clip-bag?currency=USD",
+    "seller": "STUDIOCULT"
+  },
+  {
+    "id": "pet-carrier-led-lighting",
+    "matchup": 73,
+    "group": "animals",
+    "category": "동물 용품",
+    "name": "LED 조명이 달린 반려동물 이동장",
+    "story": "캐리어처럼 끌고 다니는 이동장이야. 안쪽을 밝히는 조명까지 붙었어.",
+    "en": {
+      "name": "A pet carrier with LED lighting",
+      "story": "This rolling carrier has a light so you can see your passenger inside.",
+      "category": "Pet supplies"
+    },
+    "price": 169,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/pet-carrier-led-lighting.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0664/8299/5432/products/1.jpg?v=1681979280",
+    "source": "https://www.pidan.store/products/smart-pet-traveler-led-ventilation?currency=USD",
+    "seller": "pidan"
+  },
+  {
+    "id": "clear-domed-egg-incubator",
+    "matchup": 74,
+    "group": "animals",
+    "category": "동물 용품",
+    "name": "달걀이 부화하는 모습을 보는 투명 부화기",
+    "story": "둥근 뚜껑을 열지 않아도 병아리가 껍질을 깨는 모습을 볼 수 있어.",
+    "en": {
+      "name": "A clear-domed egg incubator",
+      "story": "The clear dome lets you watch a chick hatch without lifting the lid.",
+      "category": "Pet supplies"
+    },
+    "price": 288.97,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/clear-domed-egg-incubator.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0601/9550/4282/files/Mini-II-Advance-Small-Bird-Egg-Hatching-Bundle.png?v=1755782506",
+    "source": "https://www.mypetchicken.com/products/quail-hatching-bundle?currency=USD",
+    "seller": "My Pet Chicken"
+  },
+  {
+    "id": "pocket-spray-smells-like-dirt",
+    "matchup": 74,
+    "group": "food",
+    "category": "향수",
+    "name": "흙냄새가 나는 휴대용 향수",
+    "story": "디메테르가 흙냄새를 작은 스프레이에 담았어.",
+    "en": {
+      "name": "A pocket spray that smells like dirt",
+      "story": "Demeter bottled the smell of soil in a miniature spray.",
+      "category": "Perfume"
+    },
+    "price": 9,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/pocket-spray-smells-like-dirt.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0709/3449/5507/files/Temp-Dirt-MiniPurseSpray-.17oz-5ml-PhotoRoom.png?v=1762199876",
+    "source": "https://demeterfragrance.com/products/dirt-mini-purse-spray?currency=USD",
+    "seller": "Demeter Fragrance Library"
+  },
+  {
+    "id": "wooden-henhouse-fenced-yard",
+    "matchup": 75,
+    "group": "animals",
+    "category": "동물 용품",
+    "name": "닭 전용 마당 딸린 목조 주택",
+    "story": "브라마 닭장에 사람이 들어갈 수 있는 울타리 운동장을 붙인 구성이야.",
+    "en": {
+      "name": "A wooden henhouse with a fenced yard",
+      "story": "This Brahma coop comes with a walk-in outdoor run for the flock.",
+      "category": "Pet supplies"
+    },
+    "price": 2699,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "높이 1.83m 울타리 포함",
+      "en": "Coop + Walk-In Run 6 ft tall"
+    },
+    "photo": "/auction/products/wooden-henhouse-fenced-yard.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0601/9550/4282/files/Brahma-PC-5.jpg?v=1786577680",
+    "source": "https://www.mypetchicken.com/products/chicken-coop-for-15-chickens-brahma-chicken-coop?currency=USD&variant=53720053678445",
+    "seller": "My Pet Chicken"
+  },
+  {
+    "id": "whole-80-pound-wheel-parmesan",
+    "matchup": 75,
+    "group": "food",
+    "category": "먹거리",
+    "name": "통째로 파는 파르미지아노 치즈 36kg",
+    "story": "얇게 갈아 먹는 그 치즈를 자르지 않은 원형 그대로 사는 가격이야.",
+    "en": {
+      "name": "A whole 80-pound wheel of Parmesan",
+      "story": "You get an entire uncut wheel of Parmigiano Reggiano, about 36 kilograms.",
+      "category": "Food"
+    },
+    "price": 1800,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "약 36kg 한 통",
+      "en": "80 lb (full wheel)"
+    },
+    "photo": "/auction/products/whole-80-pound-wheel-parmesan.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0263/7086/7274/files/parm.jpg?v=1758832156",
+    "source": "https://www.regalisfoods.com/products/parmigiano-reggiano-dop-24-month-wheel?currency=USD&variant=41870499086533",
+    "seller": "Regalis Foods"
+  },
+  {
+    "id": "translucent-purple-mushroom-sculpture",
+    "matchup": 76,
+    "group": "home",
+    "category": "생활용품",
+    "name": "보라색 반투명 버섯 한 송이",
+    "story": "속이 꽉 찬 아크릴을 깎고 매끈하게 다듬은 조각품이야.",
+    "en": {
+      "name": "A translucent purple mushroom sculpture",
+      "story": "The cap and stem are sculpted from solid acrylic and polished smooth.",
+      "category": "Home goods"
+    },
+    "price": 1645,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/translucent-purple-mushroom-sculpture.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0270/1082/6274/files/Acrylic_Mushroom_Objet_Purple_a.jpg?v=1757485630",
+    "source": "https://jonathanadler.com/products/purple-acrylic-mushroom-objet?currency=USD",
+    "seller": "Jonathan Adler"
+  },
+  {
+    "id": "incubator-turns-parrot-eggs",
+    "matchup": 76,
+    "group": "animals",
+    "category": "동물 용품",
+    "name": "앵무새 알을 돌려 주는 자동 부화기",
+    "story": "자주 굴려 줘야 하는 이국적인 새의 알을 위해 만든 오베이션 56 모델이야.",
+    "en": {
+      "name": "An incubator that turns parrot eggs",
+      "story": "The Ovation 56 Zoologica is built for exotic eggs that need frequent turning.",
+      "category": "Pet supplies"
+    },
+    "price": 1399.99,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/incubator-turns-parrot-eggs.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0601/9550/4282/files/ovation-56-ex-incubator.jpg?v=1735937930",
+    "source": "https://www.mypetchicken.com/products/ovation-56-zoologica-exotic-egg-incubator?currency=USD",
+    "seller": "My Pet Chicken"
+  },
+  {
+    "id": "1-5-inch-tall-metal-tetrahedron",
+    "matchup": 77,
+    "group": "specimens",
+    "category": "수집품·표본",
+    "name": "높이 3.8cm인 작은 금속 삼각뿔",
+    "story": "삼각형 네 장으로 둘러싸인 정사면체야. 재료는 무거운 금속인 텅스텐을 95% 함유한 합금이야.",
+    "en": {
+      "name": "A 1.5-inch-tall metal tetrahedron",
+      "story": "Four triangular faces make up this small, unusually dense tungsten solid.",
+      "category": "Collectibles"
+    },
+    "price": 2499.99,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "높이 약 3.8cm",
+      "en": "Tetrahedron / 1.5\""
+    },
+    "photo": "/auction/products/1-5-inch-tall-metal-tetrahedron.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0663/7286/2054/files/1232_source_1637771769.jpg?v=1792448303",
+    "source": "https://www.tungsten.com/products/tungsten-pyramid-tetrahedron?currency=USD&variant=45519255339110",
+    "seller": "Midwest Tungsten Service"
+  },
+  {
+    "id": "large-rug-looks-splattered-pink-paint",
+    "matchup": 77,
+    "group": "home",
+    "category": "생활용품",
+    "name": "분홍 물감이 떨어진 듯한 대형 러그",
+    "story": "바닥을 덮은 분홍 얼룩 하나하나가 원래 무늬야. 폭만 약 2.3m야.",
+    "en": {
+      "name": "A large rug that looks splattered with pink paint",
+      "story": "The drips are part of the design. The rug measures around 2.3 metres across.",
+      "category": "Home goods"
+    },
+    "price": 1995,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "다크 러스트",
+      "en": "Dark Rust"
+    },
+    "photo": "/auction/products/large-rug-looks-splattered-pink-paint.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0588/0070/1647/files/CopyofHP26RUG769_MAUV-COVER.png?v=1790615682",
+    "source": "https://www.houseplant.com/products/gloopy-rug-8-x-10-rectangle?currency=USD&variant=45688846844111",
+    "seller": "Houseplant"
+  },
+  {
+    "id": "600-ml-marsh-snail-vinegar",
+    "matchup": 78,
+    "group": "food",
+    "category": "먹거리",
+    "name": "다슬기를 넣어 만든 흑초 600mL",
+    "story": "현미로 만든 한국산 흑초야. 재료에 다슬기가 들어가.",
+    "en": {
+      "name": "600 ml of marsh snail vinegar",
+      "story": "Kookwanmo combines freshwater snails with a brown rice vinegar base.",
+      "category": "Food"
+    },
+    "price": 110,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "600mL",
+      "en": "600 ml"
+    },
+    "photo": "/auction/products/600-ml-marsh-snail-vinegar.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0263/7086/7274/files/snail.jpg?v=1758918326",
+    "source": "https://www.regalisfoods.com/products/kookwanmo-marsh-snail-black-vinegar-600ml?currency=USD",
+    "seller": "Regalis Foods"
+  },
+  {
+    "id": "cuckoo-wall-clock",
+    "matchup": 78,
+    "group": "home",
+    "category": "생활용품",
+    "name": "벽에 거는 뻐꾸기시계",
+    "story": "시계 안에 정해진 때를 알리는 작은 새가 숨어 있어.",
+    "en": {
+      "name": "A cuckoo wall clock",
+      "story": "A little bird hides inside the case to announce the hour.",
+      "category": "Home goods"
+    },
+    "price": 94,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/cuckoo-wall-clock.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/1140/3964/files/CL66_1_04b40fef-e329-442c-9296-559af0ed61b0.jpg?v=1785796314",
+    "source": "https://www.kikkerland.com/products/cuckoo-clock?currency=USD",
+    "seller": "Kikkerland"
+  },
+  {
+    "id": "two-taxidermy-rats-balancing-ball",
+    "matchup": 79,
+    "group": "specimens",
+    "category": "수집품·표본",
+    "name": "공 위에서 곡예를 하는 쥐 두 마리 박제",
+    "story": "장난감처럼 보이지만 실제 쥐 두 마리를 곡예단처럼 꾸민 박제 작품이야.",
+    "en": {
+      "name": "Two taxidermy rats balancing on a ball",
+      "story": "Two real preserved rats form a tiny circus act on a single ball.",
+      "category": "Collectibles"
+    },
+    "price": 785,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/two-taxidermy-rats-balancing-ball.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0077/2797/2442/files/Paxton_Gate_tax_acrobate_rat_TWO.jpg?v=1794335182",
+    "source": "https://paxtongate.com/products/rat-acrobat-pair?currency=USD",
+    "seller": "Paxton Gate"
+  },
+  {
+    "id": "wall-sized-obstacle-course-cats",
+    "matchup": 79,
+    "group": "animals",
+    "category": "동물 용품",
+    "name": "거실 벽을 통째로 쓰는 고양이 놀이터",
+    "story": "여러 개의 발판과 통로를 벽에 이어 붙여 고양이의 공중 산책로를 만들어.",
+    "en": {
+      "name": "A wall-sized obstacle course for cats",
+      "story": "A network of wall-mounted shelves and walkways gives cats a route above the furniture.",
+      "category": "Pet supplies"
+    },
+    "price": 710,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "밤색 대나무 · 화분 및 잎사귀 선반 포함",
+      "en": "English Chestnut Bamboo/Natural Canvas / Planter Shelves / Leaf Shelf"
+    },
+    "photo": "/auction/products/wall-sized-obstacle-course-cats.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0772/7779/0504/files/jug_eng_na_pl_le.jpg?v=1772572851",
+    "source": "https://www.catastrophicreations.com/products/juggernaut-wall-cat-condo?currency=USD&variant=50613032911144",
+    "seller": "Catastrophic Creations"
+  },
+  {
+    "id": "500-edible-cherry-leaves",
+    "matchup": 80,
+    "group": "food",
+    "category": "먹거리",
+    "name": "먹을 수 있는 벚나무 잎 500장",
+    "story": "한두 장 얹는 장식처럼 보이지만 500장을 한꺼번에 파는 식재료야.",
+    "en": {
+      "name": "500 edible cherry leaves",
+      "story": "These leaves are sold as a cooking ingredient, 500 to a pack.",
+      "category": "Food"
+    },
+    "price": 175,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "500장",
+      "en": "500 pieces"
+    },
+    "photo": "/auction/products/500-edible-cherry-leaves.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0263/7086/7274/files/sakura-leaves.jpg?v=1758831701",
+    "source": "https://www.regalisfoods.com/products/sakura-leaf-500gr?currency=USD",
+    "seller": "Regalis Foods"
+  },
+  {
+    "id": "custom-bobblehead-pet",
+    "matchup": 80,
+    "group": "animals",
+    "category": "동물 용품",
+    "name": "우리 집 강아지를 닮은 끄덕이 인형",
+    "story": "반려동물 사진을 보내면 그 모습을 본떠 머리가 흔들리는 기념 인형을 만들어 줘.",
+    "en": {
+      "name": "A custom bobblehead of your pet",
+      "story": "A pet photo becomes a keepsake figurine with a wobbling head.",
+      "category": "Pet supplies"
+    },
+    "price": 129,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/custom-bobblehead-pet.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0528/6176/3740/files/Bobblehead_Comparison_1.jpg?v=1774314905",
+    "source": "https://www.cuddleclones.com/products/memorial-bobblehead?currency=USD",
+    "seller": "Cuddle Clones"
+  },
+  {
+    "id": "bread-loaf-slippers",
+    "matchup": 81,
+    "group": "wearables",
+    "category": "패션 소품",
+    "name": "발에 신는 식빵 두 덩이",
+    "story": "식빵 껍질처럼 노릇한 색을 낸 실내용 슬리퍼 한 켤레야.",
+    "en": {
+      "name": "Bread loaf slippers",
+      "story": "A pair of soft loafers with a convincingly golden crust.",
+      "category": "Accessories"
+    },
+    "price": 29.99,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "소형",
+      "en": "Small"
+    },
+    "photo": "/auction/products/bread-loaf-slippers.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0020/1755/8579/files/Coddies_-Bread-Loafers-Coddies-129822130.jpg?v=1700664454",
+    "source": "https://coddies.com/products/coddies-loafers?currency=USD&variant=46279951548630",
+    "seller": "Coddies"
+  },
+  {
+    "id": "pair-chicken-feet-fingers",
+    "matchup": 81,
+    "group": "play",
+    "category": "장난감·선물",
+    "name": "손가락 두 개를 닭발로 만드는 인형",
+    "story": "두 손가락에 하나씩 끼우면 책상 위를 닭처럼 걸을 수 있어.",
+    "en": {
+      "name": "A pair of chicken feet for your fingers",
+      "story": "Slip them onto two fingers to strut across a desk.",
+      "category": "Toys & gifts"
+    },
+    "price": 3.95,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/pair-chicken-feet-fingers.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/1365/2497/products/Chicken-Feet.jpg?v=1665806355",
+    "source": "https://mcphee.com/products/chicken-feet-finger-puppets?currency=USD",
+    "seller": "Archie McPhee"
+  },
+  {
+    "id": "crystal-cello-handbag",
+    "matchup": 82,
+    "group": "wearables",
+    "category": "패션 소품",
+    "name": "첼로 모양 크리스털 손가방",
+    "story": "첼로 줄과 몸통 모양을 작은 손가방에 옮겼어.",
+    "en": {
+      "name": "A crystal cello handbag",
+      "story": "The strings and curved body of a cello are worked into a miniature clutch.",
+      "category": "Accessories"
+    },
+    "price": 6995,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/crystal-cello-handbag.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0036/8594/1366/files/CelloArpeggiov2_bc1b0404-e802-43b2-b2cb-ffe90c432a12.jpg?v=1790609587",
+    "source": "https://judithleiber.com/products/cello-arpeggio?currency=USD",
+    "seller": "Judith Leiber"
+  },
+  {
+    "id": "planter-standing-duck-feet",
+    "matchup": 82,
+    "group": "home",
+    "category": "생활용품",
+    "name": "오리발 두 개로 서는 화분",
+    "story": "도자기 화분을 오리 다리 두 개가 받치고 있어.",
+    "en": {
+      "name": "A planter standing on duck feet",
+      "story": "Two little webbed feet support the porcelain pot.",
+      "category": "Home goods"
+    },
+    "price": 20,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/planter-standing-duck-feet.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/1140/3964/files/PL18-S_1_f6e8c8ac-c1bc-4270-84fe-9e6fe3a891cd.jpg?v=1785797245",
+    "source": "https://www.kikkerland.com/products/small-duck-feet-planter?currency=USD",
+    "seller": "Kikkerland"
+  },
+  {
+    "id": "three-solar-powered-desk-pets",
+    "matchup": 83,
+    "group": "play",
+    "category": "장난감·선물",
+    "name": "햇빛에 움직이는 강아지와 고양이 세 마리",
+    "story": "창가에 놓으면 태양 전지로 동물 인형들이 움직여.",
+    "en": {
+      "name": "Three solar-powered desk pets",
+      "story": "A sunny windowsill powers these three little animal figures.",
+      "category": "Toys & gifts"
+    },
+    "price": 67,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/three-solar-powered-desk-pets.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/1140/3964/files/solar-pet-pals-trio.jpg?v=1795812477",
+    "source": "https://www.kikkerland.com/products/solar-pet-pals-trio?currency=USD",
+    "seller": "Kikkerland"
+  },
+  {
+    "id": "brass-spyglass-wooden-box",
+    "matchup": 83,
+    "group": "play",
+    "category": "장난감·선물",
+    "name": "나무 상자에 담긴 황동 망원경",
+    "story": "길이가 약 18cm인 작은 선원용 망원경 스타일이야.",
+    "en": {
+      "name": "A brass spyglass in a wooden box",
+      "story": "The seven-inch telescope comes in its own wooden case.",
+      "category": "Toys & gifts"
+    },
+    "price": 38,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/brass-spyglass-wooden-box.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0077/2797/2442/files/Brass_Spyglass_With_Wood_Box.png?v=1793836544",
+    "source": "https://paxtongate.com/products/brass-spyglass?currency=USD",
+    "seller": "Paxton Gate"
+  },
+  {
+    "id": "umbrella-printed-human-heart",
+    "matchup": 84,
+    "group": "wearables",
+    "category": "패션 소품",
+    "name": "사람 심장 해부도가 그려진 우산",
+    "story": "비 오는 날 펼치면 붉은 심장 그림이 머리 위를 덮어.",
+    "en": {
+      "name": "An umbrella printed with a human heart",
+      "story": "The canopy opens into a red anatomical illustration.",
+      "category": "Accessories"
+    },
+    "price": 48,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/umbrella-printed-human-heart.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0077/2797/2442/files/Paxton_Gate_Umbrella_heart.jpg?v=1794250707",
+    "source": "https://paxtongate.com/products/anatomical-heart-umbrella?currency=USD",
+    "seller": "Paxton Gate"
+  },
+  {
+    "id": "inflatable-party-hat-cats",
+    "matchup": 84,
+    "group": "animals",
+    "category": "동물 용품",
+    "name": "고양이가 쓰는 풍선 파티 모자",
+    "story": "바람을 넣어서 고깔 모양을 만드는 작은 모자야.",
+    "en": {
+      "name": "An inflatable party hat for cats",
+      "story": "A little air turns it into a pointed party hat.",
+      "category": "Pet supplies"
+    },
+    "price": 3.99,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/inflatable-party-hat-cats.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/1365/2497/products/Inflatable-party-hat-for-cats.png?v=1665808386",
+    "source": "https://mcphee.com/products/inflatable-party-hat-for-cats?currency=USD",
+    "seller": "Archie McPhee"
+  },
+  {
+    "id": "desert-island-cat-hideout",
+    "matchup": 85,
+    "group": "animals",
+    "category": "동물 용품",
+    "name": "야자수가 달린 무인도 고양이 집",
+    "story": "고양이에게 야자수와 작은 은신처가 있는 섬을 통째로 선물할 수 있어.",
+    "en": {
+      "name": "A desert island cat hideout",
+      "story": "The miniature island includes a palm tree and a private retreat.",
+      "category": "Pet supplies"
+    },
+    "price": 109.99,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/desert-island-cat-hideout.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0664/8299/5432/files/ChatGPT_Image_2026_5_27_17_24_24.png?v=1779874124",
+    "source": "https://www.pidan.store/products/cat-island?currency=USD",
+    "seller": "pidan"
+  },
+  {
+    "id": "piece-brooklyn-bridge-cable",
+    "matchup": 85,
+    "group": "specimens",
+    "category": "수집품·표본",
+    "name": "뉴욕 브루클린 다리의 강철 케이블 조각",
+    "story": "다리를 지탱하던 초기 현수 케이블에서 떼어 낸 금속 조각이야.",
+    "en": {
+      "name": "A piece of the Brooklyn Bridge cable",
+      "story": "The steel sample comes from an original suspension cable that supported the bridge.",
+      "category": "Collectibles"
+    },
+    "price": 79,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/piece-brooklyn-bridge-cable.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0709/1715/files/add-on-small-riker-2025-brooklyn-bridge-01.jpg?v=1750947517",
+    "source": "https://shop.minimuseum.com/products/brooklyn-bridge-suspension-cable?currency=USD",
+    "seller": "Mini Museum"
+  },
+  {
+    "id": "toasted-sandwich-handbag",
+    "matchup": 86,
+    "group": "wearables",
+    "category": "패션 소품",
+    "name": "토스트 샌드위치 모양 손가방",
+    "story": "햄과 채소가 보이는 단면까지 반짝이는 크리스털로 꾸민 주디스 리버 가방이야.",
+    "en": {
+      "name": "A toasted sandwich handbag",
+      "story": "Judith Leiber turned the layers of a toasted sandwich into a crystal-covered clutch.",
+      "category": "Accessories"
+    },
+    "price": 8995,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/toasted-sandwich-handbag.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0036/8594/1366/files/Sandwich_F_1_cf500d16-1bbe-4938-b148-f072d7b7c247.jpg?v=1743108670",
+    "source": "https://judithleiber.com/products/sandwich-lightly-toasted?currency=USD",
+    "seller": "Judith Leiber"
+  },
+  {
+    "id": "1-8-kg-tin-golden-caviar",
+    "matchup": 86,
+    "group": "food",
+    "category": "먹거리",
+    "name": "캐비아를 가득 담은 1.8kg짜리 통",
+    "story": "작은 시식용 통이 아니라 칼루가 캐비아를 담은 원통 한 개의 가격이야.",
+    "en": {
+      "name": "A 1.8 kg tin of golden caviar",
+      "story": "This is the original large-format tin of golden Kaluga caviar, weighing nearly four pounds.",
+      "category": "Food"
+    },
+    "price": 5000,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "한 통 1.8kg",
+      "en": "1.8 Kilo Original Tin"
+    },
+    "photo": "/auction/products/1-8-kg-tin-golden-caviar.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0263/7086/7274/products/OT_Farm_Tin.jpg?v=1716253732",
+    "source": "https://www.regalisfoods.com/products/large-grain-golden-kaluga-caviar-farmed-in-china?currency=USD&variant=38130523242693",
+    "seller": "Regalis Foods"
+  },
+  {
+    "id": "tiny-swimming-pool-ring",
+    "matchup": 87,
+    "group": "wearables",
+    "category": "패션 소품",
+    "name": "수영장 모양 반지",
+    "story": "분홍 타일에 물빛과 사다리까지 손가락 위에 올렸어.",
+    "en": {
+      "name": "A tiny swimming pool ring",
+      "story": "Pink tiles, blue water and a tiny ladder fit on one finger.",
+      "category": "Accessories"
+    },
+    "price": 175,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "미국 5호",
+      "en": "5"
+    },
+    "photo": "/auction/products/tiny-swimming-pool-ring.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/2128/8929/files/JR0026-Skinny_Dip_Ring_v6_wg_2.jpg?v=1738690489",
+    "source": "https://studiocult.co/products/skinny-dip-ring?currency=USD&variant=46068463534305",
+    "seller": "STUDIOCULT"
+  },
+  {
+    "id": "potato-chip-bag-clips",
+    "matchup": 87,
+    "group": "home",
+    "category": "생활용품",
+    "name": "감자칩 모양 과자 봉지 집게",
+    "story": "봉지를 닫는 집게 자체가 감자칩처럼 생겼어.",
+    "en": {
+      "name": "Potato chip bag clips",
+      "story": "The clips sealing your snack bag look like the contents.",
+      "category": "Home goods"
+    },
+    "price": 10,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/potato-chip-bag-clips.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0265/8936/4279/files/PotatoClips_pak_front.jpg?v=1762457394",
+    "source": "https://www.genuinefred.com/products/potato-clips?currency=USD",
+    "seller": "Genuine Fred"
+  },
+  {
+    "id": "single-metal-ruler",
+    "matchup": 88,
+    "group": "home",
+    "category": "생활용품",
+    "name": "길이를 재는 금속 자 한 개",
+    "story": "크레이그힐이 만든 메트롤로그 자야. 눈금으로 길이를 읽는 문구류야.",
+    "en": {
+      "name": "A single metal ruler",
+      "story": "Craighill’s Metrolog ruler has a solid metal body with measuring marks along its edge.",
+      "category": "Home goods"
+    },
+    "price": 98,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/single-metal-ruler.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/1040/0808/files/Metrolog_Ruler_9554_260707_v2.jpg?v=1786655759",
+    "source": "https://www.craighill.co/products/metrolog-ruler?currency=USD",
+    "seller": "Craighill"
+  },
+  {
+    "id": "fossil-armour-plate-giant-armadillo-relative",
+    "matchup": 88,
+    "group": "specimens",
+    "category": "수집품·표본",
+    "name": "거대 아르마딜로 친척의 등딱지 화석",
+    "story": "글립토돈의 등을 덮던 작은 뼈판 하나야. 지름은 약 5cm야.",
+    "en": {
+      "name": "A fossil armour plate from a giant armadillo relative",
+      "story": "This two-inch scute was part of the armour of a glyptodon.",
+      "category": "Collectibles"
+    },
+    "price": 89,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/fossil-armour-plate-giant-armadillo-relative.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0709/1715/files/19875GS260925-MAIN-018.jpg?v=1793304550",
+    "source": "https://shop.minimuseum.com/products/glyptodon-scute-1-987?currency=USD",
+    "seller": "Mini Museum"
+  },
+  {
+    "id": "silver-cicada-wing-earrings",
+    "matchup": 89,
+    "group": "wearables",
+    "category": "패션 소품",
+    "name": "매미 날개 모양 은 귀걸이",
+    "story": "날개에 갈라진 가느다란 맥까지 은으로 표현한 귀걸이야.",
+    "en": {
+      "name": "Silver cicada wing earrings",
+      "story": "The tiny branching veins of a cicada wing are reproduced in sterling silver.",
+      "category": "Accessories"
+    },
+    "price": 550,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "18",
+      "en": "18"
+    },
+    "photo": "/auction/products/silver-cicada-wing-earrings.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0077/2797/2442/files/Silver_cicada_wing_earrings_on_black.png?v=1793909426",
+    "source": "https://paxtongate.com/products/cicada-wing-earrings-large?currency=USD&variant=67839436816608",
+    "seller": "Paxton Gate"
+  },
+  {
+    "id": "slice-tree-survived-tunguska-blast",
+    "matchup": 89,
+    "group": "specimens",
+    "category": "수집품·표본",
+    "name": "퉁구스카 대폭발을 견딘 나무 조각",
+    "story": "1908년 시베리아 폭발을 견딘 나무의 단면을 액자에 담았어.",
+    "en": {
+      "name": "A slice of a tree that survived the Tunguska blast",
+      "story": "The display holds a cross section of a tree that survived the 1908 blast in Siberia.",
+      "category": "Collectibles"
+    },
+    "price": 499,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "1908년 나무 단면 한정판",
+      "en": "1908 Cross Section - Limited Edition"
+    },
+    "photo": "/auction/products/slice-tree-survived-tunguska-blast.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0709/1715/files/add-on-small-riker-2024-Tunguska-cross-section-v2_116eff90-e919-4fed-8971-2d5b66865da4.jpg?v=1728314924",
+    "source": "https://shop.minimuseum.com/products/tunguska-event-surviving-tree?currency=USD&variant=41157604835411",
+    "seller": "Mini Museum"
+  },
+  {
+    "id": "robe-covered-pet-s-face",
+    "matchup": 90,
+    "group": "wearables",
+    "category": "패션 소품",
+    "name": "우리 집 반려동물 얼굴을 도배한 가운",
+    "story": "사진 속 얼굴을 반복해서 인쇄하는 주문 제작 가운이야.",
+    "en": {
+      "name": "A robe covered in your pet’s face",
+      "story": "The maker repeats a pet portrait across a personalised robe.",
+      "category": "Accessories"
+    },
+    "price": 53.99,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "체크무늬 · S · 경량 · 한 마리",
+      "en": "Snowy Gingham / S / Lightweight / 1 Pet"
+    },
+    "photo": "/auction/products/robe-covered-pet-s-face.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0528/6176/3740/files/AdultRobe_SnowyGingham_Model.png?v=1793668984",
+    "source": "https://www.cuddleclones.com/products/adult-custom-pet-face-robes-snowy-gingham?currency=USD&variant=47850359488668",
+    "seller": "Cuddle Clones"
+  },
+  {
+    "id": "fried-chicken-candy",
+    "matchup": 90,
+    "group": "food",
+    "category": "먹거리",
+    "name": "프라이드치킨 맛 사탕",
+    "story": "바삭한 닭튀김 맛을 딱딱한 사탕에 담았어.",
+    "en": {
+      "name": "Fried chicken candy",
+      "story": "The tin holds hard candies flavoured like fried chicken.",
+      "category": "Food"
+    },
+    "price": 8.25,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/fried-chicken-candy.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/1365/2497/products/fried-chicken-candy.png?v=1665808533",
+    "source": "https://mcphee.com/products/fried-chicken-candy?currency=USD",
+    "seller": "Archie McPhee"
+  },
+  {
+    "id": "sunburst-clock-wooden-spindles",
+    "matchup": 91,
+    "group": "home",
+    "category": "생활용품",
+    "name": "나무 막대가 햇살처럼 뻗은 벽시계",
+    "story": "긴 막대들이 숫자 대신 시간을 가리키는 표지 역할을 해.",
+    "en": {
+      "name": "A sunburst clock with wooden spindles",
+      "story": "The radiating spindles mark the hours in place of numerals.",
+      "category": "Home goods"
+    },
+    "price": 820,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/sunburst-clock-wooden-spindles.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0508/7988/9594/files/Spindle-Wall-Clock-Vitra-01.jpg?v=1797727149",
+    "source": "https://luminaire.com/products/spindle-wall-clock?currency=USD",
+    "seller": "Luminaire"
+  },
+  {
+    "id": "lounging-capybara-toothbrush-holder",
+    "matchup": 91,
+    "group": "home",
+    "category": "생활용품",
+    "name": "카피바라 모양 칫솔 받침",
+    "story": "느긋하게 누운 카피바라가 칫솔을 대신 받쳐 줘.",
+    "en": {
+      "name": "A lounging capybara toothbrush holder",
+      "story": "A laid-back capybara cradles the brush between uses.",
+      "category": "Home goods"
+    },
+    "price": 14.95,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/lounging-capybara-toothbrush-holder.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0888/0266/files/Capybrush-1.jpg?v=1772089830",
+    "source": "https://www.ototodesign.com/products/capybrush?currency=USD",
+    "seller": "OTOTO"
+  },
+  {
+    "id": "pocket-audience-at-push-button",
+    "matchup": 92,
+    "group": "play",
+    "category": "장난감·선물",
+    "name": "버튼을 누르면 관객 소리가 나는 기계",
+    "story": "관객이 없어도 원하는 타이밍에 효과음을 낼 수 있어.",
+    "en": {
+      "name": "A pocket audience at the push of a button",
+      "story": "Cue an audience reaction even when you’re the only person in the room.",
+      "category": "Toys & gifts"
+    },
+    "price": 13.75,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/pocket-audience-at-push-button.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/1365/2497/files/instant-audience-b.jpg?v=1762965747",
+    "source": "https://mcphee.com/products/instant-audience?currency=USD",
+    "seller": "Archie McPhee"
+  },
+  {
+    "id": "horse-unicorn-wedding-cake-topper",
+    "matchup": 92,
+    "group": "play",
+    "category": "장난감·선물",
+    "name": "말과 유니콘의 결혼식 케이크 장식",
+    "story": "신랑 신부 자리에 말과 유니콘이 서 있는 장식이야.",
+    "en": {
+      "name": "A horse and unicorn wedding cake topper",
+      "story": "A horse and a unicorn take the couple’s place on top of a wedding cake.",
+      "category": "Toys & gifts"
+    },
+    "price": 9.95,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/horse-unicorn-wedding-cake-topper.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/1365/2497/products/unicorn_and_horse_wedding_cake_topper_combo.jpg?v=1665807582",
+    "source": "https://mcphee.com/products/unicorn-and-horse-wedding-cake-topper?currency=USD",
+    "seller": "Archie McPhee"
+  },
+  {
+    "id": "translucent-blue-shark-sculpture",
+    "matchup": 93,
+    "group": "home",
+    "category": "생활용품",
+    "name": "파란빛이 도는 투명 상어 조각상",
+    "story": "바다를 헤엄치는 상어의 몸을 파란 아크릴로 만들었어.",
+    "en": {
+      "name": "A translucent blue shark sculpture",
+      "story": "Blue acrylic gives this swimming shark a glassy silhouette.",
+      "category": "Home goods"
+    },
+    "price": 1425,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/translucent-blue-shark-sculpture.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0270/1082/6274/files/acrylic_shark_turquoise_a_83c1f923-2132-44b7-a0fb-c6b6f3314c3e.jpg?v=1757481982",
+    "source": "https://jonathanadler.com/products/giant-acrylic-shark?currency=USD",
+    "seller": "Jonathan Adler"
+  },
+  {
+    "id": "emergency-underpants-dispenser",
+    "matchup": 93,
+    "group": "wearables",
+    "category": "패션 소품",
+    "name": "휴지처럼 뽑아 쓰는 비상용 팬티",
+    "story": "티슈 상자처럼 생긴 통에 급할 때 꺼내 쓰는 속옷을 담았어.",
+    "en": {
+      "name": "An emergency underpants dispenser",
+      "story": "An emergency change of underwear comes in a tissue-style dispenser.",
+      "category": "Accessories"
+    },
+    "price": 8.95,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/emergency-underpants-dispenser.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/1365/2497/products/emergency-underpants-dispenser.png?v=1665808731",
+    "source": "https://mcphee.com/products/emergency-underpants-dispenser?currency=USD",
+    "seller": "Archie McPhee"
+  },
+  {
+    "id": "circular-saw-pizza-cutter",
+    "matchup": 94,
+    "group": "home",
+    "category": "생활용품",
+    "name": "원형 전기톱처럼 생긴 피자 커터",
+    "story": "전기 공구처럼 보이지만 손으로 굴려 피자를 자르는 도구야.",
+    "en": {
+      "name": "A circular saw pizza cutter",
+      "story": "Roll the wheel by hand to cut a slice. No electricity required.",
+      "category": "Home goods"
+    },
+    "price": 20,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/circular-saw-pizza-cutter.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0265/8936/4279/files/pizza_boss_3000_prod2.jpg?v=1789493417",
+    "source": "https://www.genuinefred.com/products/pizza-boss-3000?currency=USD",
+    "seller": "Genuine Fred"
+  },
+  {
+    "id": "spread-eagle-frog-sponge",
+    "matchup": 94,
+    "group": "home",
+    "category": "생활용품",
+    "name": "팔다리를 쫙 편 개구리 수세미",
+    "story": "배를 바닥에 대고 접시 위를 미끄러지는 주방 수세미야.",
+    "en": {
+      "name": "A spread-eagle frog sponge",
+      "story": "This flat frog spends its days sliding across dirty dishes.",
+      "category": "Home goods"
+    },
+    "price": 6.25,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/spread-eagle-frog-sponge.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/1365/2497/files/13213FrogSpongePackage.jpg?v=1793898182",
+    "source": "https://mcphee.com/products/frog-dish-sponge?currency=USD",
+    "seller": "Archie McPhee"
+  },
+  {
+    "id": "clear-vase-blue-test-tube-inside",
+    "matchup": 95,
+    "group": "home",
+    "category": "생활용품",
+    "name": "파란 시험관 하나가 박힌 투명 꽃병",
+    "story": "투명한 몸체 안쪽의 가느다란 관에 꽃을 꽂아.",
+    "en": {
+      "name": "A clear vase with a blue test tube inside",
+      "story": "Slip a stem into the narrow blue chamber inside the clear block.",
+      "category": "Home goods"
+    },
+    "price": 260,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "파랑",
+      "en": "Blue"
+    },
+    "photo": "/auction/products/clear-vase-blue-test-tube-inside.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0270/1082/6274/files/bel_air_test_tube_blue_vase_a_e7eca7bb-5368-44d8-a59f-61ae78e95ca9.jpg?v=1757477439",
+    "source": "https://jonathanadler.com/products/bel-air-test-tube-vase-2?currency=USD",
+    "seller": "Jonathan Adler"
+  },
+  {
+    "id": "bigfoot-research-kit",
+    "matchup": 95,
+    "group": "play",
+    "category": "장난감·선물",
+    "name": "전설의 빅풋을 찾는 탐사 키트",
+    "story": "숲속의 거대 괴물을 추적하는 설정으로 만든 탐험 놀이 세트야.",
+    "en": {
+      "name": "A Bigfoot research kit",
+      "story": "A novelty field kit for a make-believe hunt for the elusive creature.",
+      "category": "Toys & gifts"
+    },
+    "price": 20,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/bigfoot-research-kit.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/1365/2497/products/bigfoot_research_kit.jpg?v=1665807724",
+    "source": "https://mcphee.com/products/bigfoot-research-kit?currency=USD",
+    "seller": "Archie McPhee"
+  },
+  {
+    "id": "shelter-ducks-geese",
+    "matchup": 96,
+    "group": "animals",
+    "category": "동물 용품",
+    "name": "오리와 거위가 자는 전용 집",
+    "story": "낮은 입구로 물새가 드나들 수 있게 설계한 야외용 집이야.",
+    "en": {
+      "name": "A shelter for ducks and geese",
+      "story": "A low entrance lets waterfowl waddle into their outdoor shelter.",
+      "category": "Pet supplies"
+    },
+    "price": 639,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/shelter-ducks-geese.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0601/9550/4282/files/Nestera-duck-goose-house.png?v=1781093156",
+    "source": "https://www.mypetchicken.com/products/nestera-duck-goose-house?currency=USD",
+    "seller": "My Pet Chicken"
+  },
+  {
+    "id": "squishy-corgi-bottom",
+    "matchup": 96,
+    "group": "play",
+    "category": "장난감·선물",
+    "name": "말랑한 웰시코기 엉덩이 장난감",
+    "story": "강아지의 통통한 뒷모습만 떼어 손으로 주무르는 장난감으로 만들었어.",
+    "en": {
+      "name": "A squishy corgi bottom",
+      "story": "Squeeze the plump rear end of a corgi and watch it spring back.",
+      "category": "Toys & gifts"
+    },
+    "price": 10,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/squishy-corgi-bottom.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0828/9543/8110/files/mediumNV1143.jpg?v=1793106716",
+    "source": "https://www.itsugar.com/products/the-big-squij-corgi-butt?currency=USD",
+    "seller": "IT’SUGAR"
+  },
+  {
+    "id": "three-legged-lemon-squeezer",
+    "matchup": 97,
+    "group": "home",
+    "category": "생활용품",
+    "name": "다리 세 개 달린 레몬 착즙기",
+    "story": "필리프 스탁이 디자인한 주시 살리프야. 다리 사이에 컵을 놓고 위에서 레몬을 짜.",
+    "en": {
+      "name": "A three-legged lemon squeezer",
+      "story": "Philippe Starck’s Juicy Salif leaves room for a glass between its three legs.",
+      "category": "Home goods"
+    },
+    "price": 150,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/three-legged-lemon-squeezer.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0342/9262/9644/products/01_PSJS_aaf8c62d-b352-4aa9-b63a-2a52c9ae15aa.jpg?v=1652871135",
+    "source": "https://us.alessi.com/products/juicy-salif-citrus-squeezer?currency=USD",
+    "seller": "Alessi"
+  },
+  {
+    "id": "framed-stick-insect",
+    "matchup": 97,
+    "group": "specimens",
+    "category": "수집품·표본",
+    "name": "진짜 나뭇가지를 닮은 대벌레 액자",
+    "story": "두 장의 유리 사이에 나뭇가지처럼 생긴 곤충 표본을 고정했어.",
+    "en": {
+      "name": "A framed stick insect",
+      "story": "A real insect specimen sits between two panes of glass, camouflaged as a twig.",
+      "category": "Collectibles"
+    },
+    "price": 140,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "검정 · 6×8인치",
+      "en": "Black / 6x8\""
+    },
+    "photo": "/auction/products/framed-stick-insect.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0077/2797/2442/files/Paxton_Gate_Framed_stick_bug.jpg?v=1764663653",
+    "source": "https://paxtongate.com/products/double-glass-framed-stick-bug?currency=USD",
+    "seller": "Paxton Gate"
+  },
+  {
+    "id": "metal-tool-drawing-circles",
+    "matchup": 98,
+    "group": "home",
+    "category": "생활용품",
+    "name": "원 하나 그리는 금속 도구",
+    "story": "카메라 조리개처럼 구멍을 키웠다 줄였다 해. 그 안쪽을 따라 연필을 돌리면 돼.",
+    "en": {
+      "name": "A metal tool for drawing circles",
+      "story": "Its opening changes size like a camera iris. Trace the inside with a pencil.",
+      "category": "Home goods"
+    },
+    "price": 209,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/metal-tool-drawing-circles.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/2229/3061/products/MC_Iris_Packshot_Lead-1.jpg?v=1764761228",
+    "source": "https://www.makerscabinet.com/products/iris?currency=USD",
+    "seller": "Makers Cabinet"
+  },
+  {
+    "id": "red-fabric-amelia-earhart-s-plane",
+    "matchup": 98,
+    "group": "specimens",
+    "category": "수집품·표본",
+    "name": "아멜리아 에어하트 비행기의 빨간 천 조각",
+    "story": "에어하트의 록히드 베가 5B 비행기에서 나온 붉은 천을 잘라 전시용으로 담았어.",
+    "en": {
+      "name": "Red fabric from Amelia Earhart’s plane",
+      "story": "This display holds a sample of red fabric from Earhart’s Lockheed Vega 5B.",
+      "category": "Collectibles"
+    },
+    "price": 199,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/red-fabric-amelia-earhart-s-plane.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0709/1715/files/Earhart-MAIN-009.jpg?v=1712672902",
+    "source": "https://shop.minimuseum.com/products/amelia-earhart-vega-5b?currency=USD",
+    "seller": "Mini Museum"
+  },
+  {
+    "id": "dinosaur-soap-dispenser",
+    "matchup": 99,
+    "group": "home",
+    "category": "생활용품",
+    "name": "목을 누르면 비누가 나오는 공룡",
+    "story": "긴 목을 펌프로 쓰는 공룡 모양 손 세정제 통이야.",
+    "en": {
+      "name": "A dinosaur soap dispenser",
+      "story": "Press the long neck to pump soap out of the dinosaur.",
+      "category": "Home goods"
+    },
+    "price": 29.95,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/dinosaur-soap-dispenser.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0888/0266/files/Soapasaurus1.webp?v=1727265134",
+    "source": "https://www.ototodesign.com/products/soapasaurous?currency=USD",
+    "seller": "OTOTO"
+  },
+  {
+    "id": "fragment-cray-1-supercomputer-board",
+    "matchup": 99,
+    "group": "specimens",
+    "category": "수집품·표본",
+    "name": "초기 슈퍼컴퓨터 크레이원 회로판 조각",
+    "story": "슈퍼컴퓨터를 잘게 나눠 파는 표본 중 칩이 없는 회로판 옵션이야.",
+    "en": {
+      "name": "A fragment of a Cray-1 supercomputer board",
+      "story": "This is a sample of the module board without the optional chip.",
+      "category": "Collectibles"
+    },
+    "price": 29,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "회로판만",
+      "en": "Module Board Only"
+    },
+    "photo": "/auction/products/fragment-cray-1-supercomputer-board.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0709/1715/products/add-on-supercomputer-board-01.jpg?v=1579804573",
+    "source": "https://shop.minimuseum.com/products/first-super-computer?currency=USD&variant=32325460394067",
+    "seller": "Mini Museum"
+  },
+  {
+    "id": "five-clothes-hanger-paper-clips",
+    "matchup": 100,
+    "group": "home",
+    "category": "생활용품",
+    "name": "옷걸이 모양 종이 클립 5개",
+    "story": "서류 모서리에 끼우면 종이에 옷걸이가 달린 것처럼 보여.",
+    "en": {
+      "name": "Five clothes hanger paper clips",
+      "story": "Five miniature hangers keep loose sheets together.",
+      "category": "Home goods"
+    },
+    "price": 13.99,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/five-clothes-hanger-paper-clips.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0910/8029/4710/files/Layer_1_923047de-9f1b-4092-ad7a-7a038a9741d4.jpg?v=1756260714",
+    "source": "https://yetch.store/products/the-coat-hinger-paperclip?currency=USD",
+    "seller": "Yetch"
+  },
+  {
+    "id": "emergency-goat-sound-machine",
+    "matchup": 100,
+    "group": "play",
+    "category": "장난감·선물",
+    "name": "염소 울음소리를 내는 비상 버튼",
+    "story": "아무 때나 염소가 필요하다면 버튼 하나로 울음소리를 재생해.",
+    "en": {
+      "name": "An emergency goat sound machine",
+      "story": "Carry a push-button supply of goat noises in your pocket.",
+      "category": "Toys & gifts"
+    },
+    "price": 13.75,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/emergency-goat-sound-machine.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/1365/2497/files/Emergency-Goat-b.jpg?v=1753904042",
+    "source": "https://mcphee.com/products/emergency-goat?currency=USD",
+    "seller": "Archie McPhee"
+  },
+  {
+    "id": "pink-dumbbell-handbag",
+    "matchup": 101,
+    "group": "wearables",
+    "category": "패션 소품",
+    "name": "분홍색 아령 모양 손가방",
+    "story": "근육 대신 지갑을 가볍게 해 줄 아령이야. 주디스 리버의 크리스털 가방이야.",
+    "en": {
+      "name": "A pink dumbbell handbag",
+      "story": "Judith Leiber traded the weights for crystals. The only thing getting lighter is your wallet.",
+      "category": "Accessories"
+    },
+    "price": 4995,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/pink-dumbbell-handbag.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0036/8594/1366/files/Dumbbell_ArmCandy_F.jpg?v=1782312120",
+    "source": "https://judithleiber.com/products/dumbbell-arm-candy?currency=USD",
+    "seller": "Judith Leiber"
+  },
+  {
+    "id": "100-pounds-beef-retired-dairy-cow",
+    "matchup": 101,
+    "group": "food",
+    "category": "먹거리",
+    "name": "은퇴한 젖소의 앞부분 고기 45kg",
+    "story": "우유를 생산하던 젖소의 앞쪽 부위를 100파운드 단위로 파는 상품이야.",
+    "en": {
+      "name": "100 pounds of beef from a retired dairy cow",
+      "story": "This listing covers a whole forequarter of beef from a former dairy cow.",
+      "category": "Food"
+    },
+    "price": 2000,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "앞쪽 부위 · 약 45kg",
+      "en": "L Forequarter (100 lbs)"
+    },
+    "photo": "/auction/products/100-pounds-beef-retired-dairy-cow.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0263/7086/7274/files/IMG_2969.jpg?v=1760457702",
+    "source": "https://www.regalisfoods.com/products/heritage-dairy-cow?currency=USD&variant=45201988485317",
+    "seller": "Regalis Foods"
+  },
+  {
+    "id": "two-small-metal-dice",
+    "matchup": 102,
+    "group": "play",
+    "category": "장난감·선물",
+    "name": "작은 금속 주사위 두 개",
+    "story": "일반 주사위보다 묵직해. 텅스텐 함량이 95%인 합금을 깎아 만들었어.",
+    "en": {
+      "name": "Two small metal dice",
+      "story": "Each die is machined from an alloy containing 95% tungsten.",
+      "category": "Toys & gifts"
+    },
+    "price": 99.99,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "1cm 두 개",
+      "en": "1 cm Set"
+    },
+    "photo": "/auction/products/two-small-metal-dice.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0663/7286/2054/files/956_source_1588361282.jpg?v=1792442422",
+    "source": "https://www.tungsten.com/products/tungsten-dice-set-of-2?currency=USD&variant=45519247573094",
+    "seller": "Midwest Tungsten Service"
+  },
+  {
+    "id": "six-large-japanese-persimmons",
+    "matchup": 102,
+    "group": "food",
+    "category": "먹거리",
+    "name": "일본산 단감 여섯 알",
+    "story": "일본에서 키운 후유 품종의 큰 단감만 여섯 개 골라 담았어.",
+    "en": {
+      "name": "Six large Japanese persimmons",
+      "story": "The box contains six large Fuyu persimmons from Japan.",
+      "category": "Food"
+    },
+    "price": 78,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "대과 6개",
+      "en": "6 Persimmons (Large)"
+    },
+    "photo": "/auction/products/six-large-japanese-persimmons.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0783/4252/1113/files/23550ff15cd8b30ed41ee5bd441c0ac0.png?v=1794196971",
+    "source": "https://ikigaifruits.com/products/fuyu-persimmon?currency=USD&variant=68593595384089",
+    "seller": "Ikigai Fruits"
+  },
+  {
+    "id": "black-wooden-whale-shelf",
+    "matchup": 103,
+    "group": "home",
+    "category": "생활용품",
+    "name": "선반에 놓는 검은 나무 고래",
+    "story": "임스 부부가 집에 두었던 고래 장식을 작은 크기로 재현해 손으로 칠했어.",
+    "en": {
+      "name": "A black wooden whale for a shelf",
+      "story": "The Eames House Whale is based on a sculpture that hung in the designers’ home.",
+      "category": "Home goods"
+    },
+    "price": 1460,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/black-wooden-whale-shelf.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0508/7988/9594/files/Eames-House-Whale-Vitra-06.jpg?v=1797717627",
+    "source": "https://luminaire.com/products/eames-house-whale?currency=USD",
+    "seller": "Luminaire"
+  },
+  {
+    "id": "meteorite-mars",
+    "matchup": 103,
+    "group": "specimens",
+    "category": "수집품·표본",
+    "name": "화성에서 날아온 운석 표본",
+    "story": "화성에서 떨어져 나온 암석이 지구에 도착했어. 표본 번호는 NWA 7397이야.",
+    "en": {
+      "name": "A meteorite from Mars",
+      "story": "This piece of Martian rock landed on Earth. Its meteorite designation is NWA 7397.",
+      "category": "Collectibles"
+    },
+    "price": 929,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/meteorite-mars.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0709/1715/files/3448MAME251204-MAIN-008.jpg?v=1765225015",
+    "source": "https://shop.minimuseum.com/products/martian-meteorite-nwa-7397-3-448g?currency=USD",
+    "seller": "Mini Museum"
+  },
+  {
+    "id": "matching-dishes-cat-its-human",
+    "matchup": 104,
+    "group": "animals",
+    "category": "동물 용품",
+    "name": "집사와 고양이가 같이 쓰는 커플 식기",
+    "story": "사람용 머그잔과 고양이용 그릇이 한 세트야.",
+    "en": {
+      "name": "Matching dishes for a cat and its human",
+      "story": "The human gets a mug. The cat gets a matching bowl.",
+      "category": "Pet supplies"
+    },
+    "price": 18.56,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/matching-dishes-cat-its-human.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0265/8936/4279/products/howligans_5251712_1_49d448cb-1e00-4ac7-b2cc-a3ed67ef8a69.jpg?v=1762457425",
+    "source": "https://www.genuinefred.com/products/howligans-mug-and-bowl-set-cat-crazy-cat-lady?currency=USD",
+    "seller": "Genuine Fred"
+  },
+  {
+    "id": "strip-cassette-tape-flown-skylab",
+    "matchup": 104,
+    "group": "specimens",
+    "category": "수집품·표본",
+    "name": "우주정거장에서 재생한 카세트테이프 조각",
+    "story": "우주비행사들이 들었던 카세트 속 자기 테이프를 조금 잘라 카드에 넣었어.",
+    "en": {
+      "name": "A strip of cassette tape flown on Skylab",
+      "story": "This card holds a sliver of magnetic tape from an astronaut’s cassette.",
+      "category": "Collectibles"
+    },
+    "price": 19,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/strip-cassette-tape-flown-skylab.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0709/1715/files/astronaut-mixtape-MAIN-006.jpg?v=1768928338",
+    "source": "https://shop.minimuseum.com/products/astronaut-mixtape-skylab-mission-flown-cassette-tape-display-card?currency=USD",
+    "seller": "Mini Museum"
+  },
+  {
+    "id": "wood-grown-seed-orbited-moon",
+    "matchup": 105,
+    "group": "specimens",
+    "category": "수집품·표본",
+    "name": "달을 돌아온 씨앗에서 자란 나무 단면",
+    "story": "아르테미스 1호에 실렸던 씨앗이 지구에서 자랐어. 그 나무의 줄기 단면이야.",
+    "en": {
+      "name": "Wood grown from a seed that orbited the Moon",
+      "story": "The seed flew on Artemis I. This trunk section grew on Earth after the trip.",
+      "category": "Collectibles"
+    },
+    "price": 199,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "줄기 단면",
+      "en": "Trunk Cross-Section"
+    },
+    "photo": "/auction/products/wood-grown-seed-orbited-moon.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0709/1715/files/Artemis-Moon-Tree-slice-MAIN-012_88adeb54-3868-46ba-bb12-6c763f4b18f8.jpg?v=1791491549",
+    "source": "https://shop.minimuseum.com/products/artemis-i-moon-tree-wood?currency=USD&variant=56294081102196",
+    "seller": "Mini Museum"
+  },
+  {
+    "id": "ring-gem-caught-bear-trap",
+    "matchup": 105,
+    "group": "wearables",
+    "category": "패션 소품",
+    "name": "보석을 덫으로 잡은 모양의 반지",
+    "story": "작은 덫의 이빨이 보석 양옆을 물고 있는 디자인이야.",
+    "en": {
+      "name": "A ring with a gem caught in a bear trap",
+      "story": "Miniature trap jaws close around the stone in the middle.",
+      "category": "Accessories"
+    },
+    "price": 145,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "미국 5호",
+      "en": "5"
+    },
+    "photo": "/auction/products/ring-gem-caught-bear-trap.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/2128/8929/products/JR0015SLVCL_Rend01_Opt.jpg?v=1662490195",
+    "source": "https://studiocult.co/products/trap-ring?currency=USD&variant=45989994627297",
+    "seller": "STUDIOCULT"
+  },
+  {
+    "id": "piece-apollo-14-moon-tree",
+    "matchup": 106,
+    "group": "specimens",
+    "category": "수집품·표본",
+    "name": "아폴로 14호 달나무 조각",
+    "story": "우주에 다녀온 씨앗에서 자란 플라타너스의 일부야.",
+    "en": {
+      "name": "A piece of an Apollo 14 Moon tree",
+      "story": "The sycamore grew on Earth from a seed carried on Apollo 14.",
+      "category": "Collectibles"
+    },
+    "price": 29,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/piece-apollo-14-moon-tree.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0709/1715/products/add-on-apollo-14-moon-tree-1000.jpg?v=1646747718",
+    "source": "https://shop.minimuseum.com/products/apollo-14-moon-tree?currency=USD",
+    "seller": "Mini Museum"
+  },
+  {
+    "id": "string-glowing-pickles",
+    "matchup": 106,
+    "group": "home",
+    "category": "생활용품",
+    "name": "피클이 줄줄이 달린 장식 조명",
+    "story": "전구마다 초록색 오이피클 모양 덮개를 씌웠어.",
+    "en": {
+      "name": "A string of glowing pickles",
+      "story": "Each little light is shaped like a green pickle.",
+      "category": "Home goods"
+    },
+    "price": 18.75,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/string-glowing-pickles.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/1365/2497/files/Pickle-String-Lights.jpg?v=1770313309",
+    "source": "https://mcphee.com/products/pickle-string-lights?currency=USD",
+    "seller": "Archie McPhee"
+  },
+  {
+    "id": "solar-powered-waving-lucky-cat",
+    "matchup": 107,
+    "group": "play",
+    "category": "장난감·선물",
+    "name": "태양광으로 손을 흔드는 마네키네코",
+    "story": "햇빛을 받으면 한쪽 앞발로 손님을 부르는 동작을 반복해.",
+    "en": {
+      "name": "A solar-powered waving lucky cat",
+      "story": "Sunlight makes one paw beckon passers-by.",
+      "category": "Toys & gifts"
+    },
+    "price": 28,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/solar-powered-waving-lucky-cat.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/1140/3964/files/1621__WB1.jpg?v=1795637652",
+    "source": "https://www.kikkerland.com/products/solar-cat?currency=USD",
+    "seller": "Kikkerland"
+  },
+  {
+    "id": "ice-cream-cone-spice-grinder",
+    "matchup": 107,
+    "group": "home",
+    "category": "생활용품",
+    "name": "아이스크림 콘 모양 향신료 분쇄기",
+    "story": "분홍색 소프트아이스크림처럼 생긴 손잡이를 돌려 향신료를 갈아.",
+    "en": {
+      "name": "An ice cream cone spice grinder",
+      "story": "Twist the pink swirl of soft serve to grind your seasoning.",
+      "category": "Home goods"
+    },
+    "price": 16,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/ice-cream-cone-spice-grinder.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0265/8936/4279/files/5327909_Spice-Cream.jpg?v=1736380022",
+    "source": "https://www.genuinefred.com/products/spice-cream?currency=USD",
+    "seller": "Genuine Fred"
+  },
+  {
+    "id": "taxidermy-mouse-dressed-as-santa",
+    "matchup": 108,
+    "group": "specimens",
+    "category": "수집품·표본",
+    "name": "산타 복장을 입은 생쥐 박제 장식",
+    "story": "실제 생쥐 박제에 빨간 산타 옷을 입히고 둥근 장식 안에 넣었어.",
+    "en": {
+      "name": "A taxidermy mouse dressed as Santa",
+      "story": "A real preserved mouse wears a tiny Santa suit inside a round ornament.",
+      "category": "Collectibles"
+    },
+    "price": 325,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/taxidermy-mouse-dressed-as-santa.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0077/2797/2442/files/Paxton_Gate_Taxidermy_Mouse_orniment_santaB.jpg?v=1796342162",
+    "source": "https://paxtongate.com/products/taxidermy-santa-mouse-ornament?currency=USD",
+    "seller": "Paxton Gate"
+  },
+  {
+    "id": "large-spanish-red-prawns",
+    "matchup": 108,
+    "group": "food",
+    "category": "먹거리",
+    "name": "스페인산 대형 붉은 새우",
+    "story": "껍질부터 선명한 붉은색인 카라비네로 새우야. 판매처에서 L로 구분한 상품이야.",
+    "en": {
+      "name": "Large Spanish red prawns",
+      "story": "These bright red Carabineros come from Spain. This is the large grade.",
+      "category": "Food"
+    },
+    "price": 275,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "대형",
+      "en": "L"
+    },
+    "photo": "/auction/products/large-spanish-red-prawns.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0263/7086/7274/files/Carabinero.jpg?v=1743374472",
+    "source": "https://www.regalisfoods.com/products/red-carabinero-prawn-1-kilo-box?currency=USD&variant=38130520981701",
+    "seller": "Regalis Foods"
+  },
+  {
+    "id": "lamp-table-disguised-as-spool-thread",
+    "matchup": 109,
+    "group": "home",
+    "category": "생활용품",
+    "name": "실패 모양 수납 테이블 겸 조명",
+    "story": "바늘까지 꽂힌 거대한 실패처럼 보여. 안에 수납공간과 조명도 숨겼어.",
+    "en": {
+      "name": "A lamp and table disguised as a spool of thread",
+      "story": "A giant needle completes the illusion. The spool doubles as a lamp and storage table.",
+      "category": "Home goods"
+    },
+    "price": 699.99,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "빨강",
+      "en": "Red"
+    },
+    "photo": "/auction/products/lamp-table-disguised-as-spool-thread.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0910/8029/4710/files/Group_1-v2.jpg?v=1754367676",
+    "source": "https://yetch.store/products/spooltable?currency=USD&variant=54092456952118",
+    "seller": "Yetch"
+  },
+  {
+    "id": "about-15-lb-bone-ribeye",
+    "matchup": 109,
+    "group": "food",
+    "category": "먹거리",
+    "name": "뼈째 썬 립아이 스테이크 약 6.8kg",
+    "story": "접시 한 장에 담길 양을 상상했다면 함정이야. 평균 15파운드짜리 상품이야.",
+    "en": {
+      "name": "About 15 lb of bone-in ribeye",
+      "story": "The listing is for an average of 15 pounds of bone-in ribeye, enough to fill quite a few plates.",
+      "category": "Food"
+    },
+    "price": 650,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "평균 6.8kg",
+      "en": "15lb avg"
+    },
+    "photo": "/auction/products/about-15-lb-bone-ribeye.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0263/7086/7274/files/vintagebeefriservaboneinribeye_96100169-024e-4cfd-85f0-7ec190ec95bc.png?v=1786023899",
+    "source": "https://www.regalisfoods.com/products/grass-fed-yellow-fat-bone-in-ribeye-reserva?currency=USD",
+    "seller": "Regalis Foods"
+  },
+  {
+    "id": "locket-fragment-vlad-s-fortress",
+    "matchup": 110,
+    "group": "wearables",
+    "category": "패션 소품",
+    "name": "드라큘라의 모델이 살던 성벽 조각 목걸이",
+    "story": "블라드 3세의 포에나리 요새에서 나온 작은 벽 조각이 들어 있어.",
+    "en": {
+      "name": "A locket with a fragment of Vlad’s fortress",
+      "story": "Inside the locket is a fragment from Poenari, the fortress of Vlad III.",
+      "category": "Accessories"
+    },
+    "price": 129,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/locket-fragment-vlad-s-fortress.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0709/1715/files/dracula-brick-pendant-on-dracula-brick-smokeandlight-MAIN-007_b70b0fbe-57c3-4437-9e59-3ce7e4201724.jpg?v=1727730676",
+    "source": "https://shop.minimuseum.com/products/dracula-brick-locket?currency=USD",
+    "seller": "Mini Museum"
+  },
+  {
+    "id": "secret-box-disguised-as-book",
+    "matchup": 110,
+    "group": "home",
+    "category": "생활용품",
+    "name": "책인 척하는 비밀 보관함",
+    "story": "책장에 세워 놓으면 다른 책들 사이에 소지품을 숨길 수 있어.",
+    "en": {
+      "name": "A secret box disguised as a book",
+      "story": "Slide the hollow volume onto a shelf to hide small valuables.",
+      "category": "Home goods"
+    },
+    "price": 58,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "올웨이즈 비 널링",
+      "en": "Always Be Knurling"
+    },
+    "photo": "/auction/products/secret-box-disguised-as-book.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/1040/0808/files/False_Books_11698_260707_v2.jpg?v=1786745417",
+    "source": "https://www.craighill.co/products/false-books?currency=USD&variant=48691890585837",
+    "seller": "Craighill"
+  },
+  {
+    "id": "box-japanese-satsuma-mandarins",
+    "matchup": 111,
+    "group": "food",
+    "category": "먹거리",
+    "name": "일본 온주밀감 한 상자",
+    "story": "손으로 까먹는 작은 귤이 10~12개 정도 들어 있어.",
+    "en": {
+      "name": "A box of Japanese satsuma mandarins",
+      "story": "Each box contains around 10 to 12 easy-peel mandarins.",
+      "category": "Food"
+    },
+    "price": 99,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/box-japanese-satsuma-mandarins.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0783/4252/1113/files/01_____111824_642f2987-0a46-4de6-904b-395cba1e8b97.jpg?v=1732052994",
+    "source": "https://ikigaifruits.com/products/unshu-mikan?currency=USD",
+    "seller": "Ikigai Fruits"
+  },
+  {
+    "id": "replica-human-foot-skeleton",
+    "matchup": 111,
+    "group": "specimens",
+    "category": "수집품·표본",
+    "name": "사람 발뼈를 그대로 본뜬 모형",
+    "story": "발가락 끝에서 발뒤꿈치까지 뼈가 어떻게 연결되는지 보여 주는 복제품이야.",
+    "en": {
+      "name": "A replica human foot skeleton",
+      "story": "The replica shows how the bones fit together from heel to toe.",
+      "category": "Collectibles"
+    },
+    "price": 64.99,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/replica-human-foot-skeleton.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/1467/6660/files/DSC06809.jpg?v=1782940344",
+    "source": "https://www.skullsunlimited.com/products/replica-human-foot-33138-639185144746984415?currency=USD",
+    "seller": "Skulls Unlimited"
+  },
+  {
+    "id": "stone-slice-near-stonehenge-quarry",
+    "matchup": 112,
+    "group": "specimens",
+    "category": "수집품·표본",
+    "name": "스톤헨지 채석장 인근의 돌 조각",
+    "story": "웨일스의 채석장 근처에서 가져온 돌이야. 유적을 떼어 낸 건 아니야.",
+    "en": {
+      "name": "A stone slice from near a Stonehenge quarry",
+      "story": "This bluestone was collected near a Welsh quarry. The monument remains intact.",
+      "category": "Collectibles"
+    },
+    "price": 39,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/stone-slice-near-stonehenge-quarry.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0709/1715/products/add-on-stonehenge-2022-1000.jpg?v=1641486885",
+    "source": "https://shop.minimuseum.com/products/stonehenge-bluestone-quarry-slab?currency=USD",
+    "seller": "Mini Museum"
+  },
+  {
+    "id": "sea-slug-slippers",
+    "matchup": 112,
+    "group": "wearables",
+    "category": "패션 소품",
+    "name": "바다 민달팽이 모양 슬리퍼",
+    "story": "알록달록한 바다 민달팽이의 돌기를 발등에 옮겨 놨어.",
+    "en": {
+      "name": "Sea slug slippers",
+      "story": "Colourful sea slug frills cover the tops of these slippers.",
+      "category": "Accessories"
+    },
+    "price": 33.99,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "소형",
+      "en": "Small"
+    },
+    "photo": "/auction/products/sea-slug-slippers.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0020/1755/8579/files/1_7_61553efa-4677-49fd-b3a7-9380b1af9143.jpg?v=1762427822",
+    "source": "https://coddies.com/products/coddies-sea-slug-slippers?currency=USD&variant=46275872784598",
+    "seller": "Coddies"
+  },
+  {
+    "id": "oversized-loch-ness-monster-ladle",
+    "matchup": 113,
+    "group": "home",
+    "category": "생활용품",
+    "name": "네스호 괴물 모양 대형 국자",
+    "story": "냄비에 넣으면 목과 머리만 수면 위로 올라와.",
+    "en": {
+      "name": "An oversized Loch Ness monster ladle",
+      "story": "Only the monster’s neck and head poke out of the soup.",
+      "category": "Home goods"
+    },
+    "price": 19.95,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "보라색",
+      "en": "Purple"
+    },
+    "photo": "/auction/products/oversized-loch-ness-monster-ladle.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0888/0266/files/Jumbo_Nessie_Purple_1.webp?v=1729673320",
+    "source": "https://www.ototodesign.com/products/jumbo-nessie-purple?currency=USD",
+    "seller": "OTOTO"
+  },
+  {
+    "id": "emotional-support-rubber-chicken",
+    "matchup": 113,
+    "group": "play",
+    "category": "장난감·선물",
+    "name": "마음이 힘들 때 껴안는 고무 닭",
+    "story": "누르면 소리를 내는 닭에게 위로를 구하라는 장난감이야.",
+    "en": {
+      "name": "An emotional support rubber chicken",
+      "story": "Squeeze the bird when you need a noisy little pep talk.",
+      "category": "Toys & gifts"
+    },
+    "price": 17.5,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/emotional-support-rubber-chicken.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/1365/2497/products/emotional-support-chicken.png?v=1665809017",
+    "source": "https://mcphee.com/products/emotional-support-chicken?currency=USD",
+    "seller": "Archie McPhee"
+  },
+  {
+    "id": "bubble-tea-clutch-straw",
+    "matchup": 114,
+    "group": "wearables",
+    "category": "패션 소품",
+    "name": "빨대 꽂은 버블티 모양 손가방",
+    "story": "컵 아래 타피오카 알갱이까지 표현한 주디스 리버 손가방이야.",
+    "en": {
+      "name": "A bubble tea clutch with a straw",
+      "story": "The designer even added individual tapioca pearls to the bottom of this clutch.",
+      "category": "Accessories"
+    },
+    "price": 5695,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/bubble-tea-clutch-straw.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0036/8594/1366/files/FrozenDrink_BubbleTea_NEW_F.jpg?v=1717601964",
+    "source": "https://judithleiber.com/products/frozen-drink-bubble-tea?currency=USD",
+    "seller": "Judith Leiber"
+  },
+  {
+    "id": "five-puppets-turn-hand-into-cat",
+    "matchup": 114,
+    "group": "play",
+    "category": "장난감·선물",
+    "name": "손가락 다섯 개를 고양이로 만드는 인형",
+    "story": "손가락에 머리 하나와 발 네 개를 나눠 끼워야 완성돼.",
+    "en": {
+      "name": "Five puppets that turn a hand into a cat",
+      "story": "A head and four paws turn one hand into a surprisingly agile cat.",
+      "category": "Toys & gifts"
+    },
+    "price": 7.5,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/five-puppets-turn-hand-into-cat.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/1365/2497/products/handicat-1.jpg?v=1665807873",
+    "source": "https://mcphee.com/products/handicat?currency=USD",
+    "seller": "Archie McPhee"
+  },
+  {
+    "id": "about-pound-japanese-a5-wagyu",
+    "matchup": 115,
+    "group": "food",
+    "category": "먹거리",
+    "name": "일본 A5 와규 스테이크 약 450g",
+    "story": "한 줄로 잘라 낸 채끝 부위야. 판매 규격은 16~17온스야.",
+    "en": {
+      "name": "About a pound of Japanese A5 wagyu",
+      "story": "This striploin portion weighs 16 to 17 ounces.",
+      "category": "Food"
+    },
+    "price": 155,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "16~17온스",
+      "en": "16-17 oz"
+    },
+    "photo": "/auction/products/about-pound-japanese-a5-wagyu.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0263/7086/7274/files/japanesea5striploin.png?v=1788536334",
+    "source": "https://www.regalisfoods.com/products/portioned-miyazaki-a5-striploin?currency=USD&variant=38130515181765",
+    "seller": "Regalis Foods"
+  },
+  {
+    "id": "squirrel-office-desk",
+    "matchup": 115,
+    "group": "play",
+    "category": "장난감·선물",
+    "name": "책상 위에 앉아 일하는 다람쥐 인형",
+    "story": "앞발을 원하는 각도로 구부릴 수 있는 라텍스 다람쥐야.",
+    "en": {
+      "name": "A squirrel for your office desk",
+      "story": "Bend the latex squirrel’s arms into a new office pose.",
+      "category": "Toys & gifts"
+    },
+    "price": 21.95,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/squirrel-office-desk.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/1365/2497/files/office-squirrel.jpg?v=1694025066",
+    "source": "https://mcphee.com/products/office-squirrel?currency=USD",
+    "seller": "Archie McPhee"
+  },
+  {
+    "id": "japanese-strawberry-gift-set-three-boxes",
+    "matchup": 116,
+    "group": "food",
+    "category": "먹거리",
+    "name": "세 상자에 담긴 일본 딸기 선물 세트",
+    "story": "뚜껑을 열면 서로 다른 딸기를 비교해 먹을 수 있어. 미니 다마테바코 한 세트 가격이야.",
+    "en": {
+      "name": "A Japanese strawberry gift set in three boxes",
+      "story": "The Mini Tamatebako presents different Japanese strawberries for a side-by-side tasting.",
+      "category": "Food"
+    },
+    "price": 880,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/japanese-strawberry-gift-set-three-boxes.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0783/4252/1113/files/01_______060723_cce8c068-0d23-42de-8970-87b5d8514d42.jpg?v=1691549982",
+    "source": "https://ikigaifruits.com/products/mini-tamatebako?currency=USD",
+    "seller": "Ikigai Fruits"
+  },
+  {
+    "id": "brass-hand-holding-wall-light",
+    "matchup": 116,
+    "group": "home",
+    "category": "생활용품",
+    "name": "사람 손이 전등을 쥔 황동 벽 조명",
+    "story": "벽에서 손이 불쑥 튀어나온 듯한 조명이야. 오른쪽을 향하는 모델이야.",
+    "en": {
+      "name": "A brass hand holding a wall light",
+      "story": "The lamp looks as if a hand has reached out of the wall. This is the right-facing version.",
+      "category": "Home goods"
+    },
+    "price": 750,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "오른쪽 방향",
+      "en": "Right Facing"
+    },
+    "photo": "/auction/products/brass-hand-holding-wall-light.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0270/1082/6274/files/brass_hand_sconce_right.jpg?v=1756527193",
+    "source": "https://jonathanadler.com/products/brass-hand-sconce?currency=USD&variant=31491493068834",
+    "seller": "Jonathan Adler"
+  },
+  {
+    "id": "vampire-wine-stopper",
+    "matchup": 117,
+    "group": "home",
+    "category": "생활용품",
+    "name": "흡혈귀 모양 와인 마개",
+    "story": "마시다 남은 와인병 입구에 흡혈귀를 꽂아 둬.",
+    "en": {
+      "name": "A vampire wine stopper",
+      "story": "Let a tiny vampire guard the rest of your wine.",
+      "category": "Home goods"
+    },
+    "price": 15.95,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/vampire-wine-stopper.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0888/0266/files/CountCorkula1.webp?v=1703501761",
+    "source": "https://www.ototodesign.com/products/count-corkula?currency=USD",
+    "seller": "OTOTO"
+  },
+  {
+    "id": "squawking-pigeon-toy",
+    "matchup": 117,
+    "group": "play",
+    "category": "장난감·선물",
+    "name": "손으로 누르면 우는 비둘기",
+    "story": "손에 쥐고 누르면 비둘기가 시끄럽게 울어.",
+    "en": {
+      "name": "A squawking pigeon toy",
+      "story": "One squeeze makes this pigeon squawk.",
+      "category": "Toys & gifts"
+    },
+    "price": 11.25,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/squawking-pigeon-toy.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/1365/2497/products/Squawking-Pigeon.png?v=1665809125",
+    "source": "https://mcphee.com/products/squawking-pigeon?currency=USD",
+    "seller": "Archie McPhee"
+  },
+  {
+    "id": "miniature-black-pine-gripping-rock",
+    "matchup": 118,
+    "group": "home",
+    "category": "생활용품",
+    "name": "돌을 움켜쥔 작은 소나무 분재",
+    "story": "뿌리가 돌을 감싼 채로 자란 일본 흑송이야. 판매자가 1430번으로 구분한 바로 그 나무야.",
+    "en": {
+      "name": "A miniature black pine gripping a rock",
+      "story": "Its roots wrap around the rock. This particular Japanese black pine is specimen 1430.",
+      "category": "Home goods"
+    },
+    "price": 1125,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/miniature-black-pine-gripping-rock.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0264/6805/7139/files/root-over-rock-japanese-black-pine-bonsai-1430-2491856.jpg?v=1796784075",
+    "source": "https://www.bonsaify.com/products/root-over-rock-japanese-black-pine-bonsai-1430?currency=USD",
+    "seller": "Bonsaify"
+  },
+  {
+    "id": "translucent-orange-gorilla-sculpture",
+    "matchup": 118,
+    "group": "home",
+    "category": "생활용품",
+    "name": "투명한 주황색 고릴라 조각상",
+    "story": "고릴라의 묵직한 실루엣을 빛이 통하는 아크릴로 만들었어.",
+    "en": {
+      "name": "A translucent orange gorilla sculpture",
+      "story": "Light shines through this chunky gorilla because the sculptor used acrylic.",
+      "category": "Home goods"
+    },
+    "price": 945,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/translucent-orange-gorilla-sculpture.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0270/1082/6274/files/Giant_Acrylic_Gorilla_a_e5360253-51bd-47a6-ac3c-2f14467edd49.jpg?v=1757485279",
+    "source": "https://jonathanadler.com/products/giant-acrylic-gorilla?currency=USD",
+    "seller": "Jonathan Adler"
+  },
+  {
+    "id": "suction-cup-window-bed-cats",
+    "matchup": 119,
+    "group": "animals",
+    "category": "동물 용품",
+    "name": "유리창에 붙이는 고양이 해먹",
+    "story": "흡착판으로 창문에 고정해 햇볕 드는 자리를 만들어 줘.",
+    "en": {
+      "name": "A suction-cup window bed for cats",
+      "story": "Suction cups turn a pane of glass into a sunny perch.",
+      "category": "Pet supplies"
+    },
+    "price": 49.99,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "천연 나무",
+      "en": "Local listing / Natural Wood"
+    },
+    "photo": "/auction/products/suction-cup-window-bed-cats.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0299/6479/5997/files/3985598_MAIN.jpg?v=1780306366",
+    "source": "https://happyandpolly.com/products/cat-window-perch-suction-cup-hammock?currency=USD&variant=44488329887837",
+    "seller": "Happy & Polly"
+  },
+  {
+    "id": "axolotl-finger-puppets",
+    "matchup": 119,
+    "group": "play",
+    "category": "장난감·선물",
+    "name": "손가락에 끼우는 아홀로틀 인형",
+    "story": "머리 양옆에 분홍 아가미까지 달린 작은 인형들이야.",
+    "en": {
+      "name": "Axolotl finger puppets",
+      "story": "Little pink gills stick out on either side of their heads.",
+      "category": "Toys & gifts"
+    },
+    "price": 7.95,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/axolotl-finger-puppets.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/1365/2497/products/finger-axolotls-2_9c81c3fc-4dd7-45f9-88ce-ea3b8725bd18.jpg?v=1665806324",
+    "source": "https://mcphee.com/products/finger-axolotls-set-of-4?currency=USD",
+    "seller": "Archie McPhee"
+  },
+  {
+    "id": "vase-giant-staring-eye",
+    "matchup": 120,
+    "group": "home",
+    "category": "생활용품",
+    "name": "큰 눈 하나가 그려진 꽃병",
+    "story": "꽃을 꽂으면 아래에서 커다란 눈동자가 빤히 쳐다봐.",
+    "en": {
+      "name": "A vase with a giant staring eye",
+      "story": "An oversized eye peers out from beneath the flowers.",
+      "category": "Home goods"
+    },
+    "price": 325,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/vase-giant-staring-eye.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0270/1082/6274/files/druggist_eye_vase.jpg?v=1757481814",
+    "source": "https://jonathanadler.com/products/druggist-eye-vase?currency=USD",
+    "seller": "Jonathan Adler"
+  },
+  {
+    "id": "racing-rubber-chickens",
+    "matchup": 120,
+    "group": "play",
+    "category": "장난감·선물",
+    "name": "바퀴 달린 고무 닭 경주 세트",
+    "story": "고무 닭에 바퀴가 달려 있어 책상에서 경주를 시킬 수 있어.",
+    "en": {
+      "name": "Racing rubber chickens",
+      "story": "Wheels under the birds turn a tabletop into a poultry racetrack.",
+      "category": "Toys & gifts"
+    },
+    "price": 15,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/racing-rubber-chickens.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/1365/2497/products/racing-rubber-chickens.png?v=1665808939",
+    "source": "https://mcphee.com/products/racing-rubber-chickens-set-of-3?currency=USD",
+    "seller": "Archie McPhee"
+  },
+  {
+    "id": "300-million-year-old-fossil-tree",
+    "matchup": 121,
+    "group": "specimens",
+    "category": "수집품·표본",
+    "name": "3억 년 전 나무의 뿌리 화석",
+    "story": "석탄기에 자라던 석송류의 뿌리야. 사진 속 표본 길이는 약 18.5cm야.",
+    "en": {
+      "name": "A 300-million-year-old fossil tree root",
+      "story": "This fossil root from a Carboniferous lycopod measures about 18.5 cm.",
+      "category": "Collectibles"
+    },
+    "price": 499,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/300-million-year-old-fossil-tree.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0709/1715/files/72930LTR251119-MAIN-008.jpg?v=1764786572",
+    "source": "https://shop.minimuseum.com/products/carboniferous-lycopod-tree-root-7-293?currency=USD",
+    "seller": "Mini Museum"
+  },
+  {
+    "id": "necklace-made-two-skeletal-hands",
+    "matchup": 121,
+    "group": "wearables",
+    "category": "패션 소품",
+    "name": "해골 손 두 개가 이어진 목걸이",
+    "story": "가느다란 손가락뼈 모양 장식이 양쪽에서 목을 감싸.",
+    "en": {
+      "name": "A necklace made of two skeletal hands",
+      "story": "Two skeletal hands reach around the neck and meet at the front.",
+      "category": "Accessories"
+    },
+    "price": 450,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/necklace-made-two-skeletal-hands.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0077/2797/2442/files/Aged_Silver_Skeletal_Hands_Necklace-1.png?v=1793908480",
+    "source": "https://paxtongate.com/products/skeletal-hands-necklace?currency=USD",
+    "seller": "Paxton Gate"
+  },
+  {
+    "id": "one-engraved-metal-wallet-card",
+    "matchup": 122,
+    "group": "home",
+    "category": "생활용품",
+    "name": "지갑에 넣는 금속 카드 한 장",
+    "story": "카드에 문구를 새겨 주는 상품이야. 소재로 텅스텐을 썼어.",
+    "en": {
+      "name": "One engraved metal wallet card",
+      "story": "The seller engraves your message on a card made of tungsten.",
+      "category": "Home goods"
+    },
+    "price": 159.99,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/one-engraved-metal-wallet-card.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0663/7286/2054/files/stand_2__64713.jpg?v=1776427405",
+    "source": "https://www.tungsten.com/products/tungsten-card-custom-engraved?currency=USD",
+    "seller": "Midwest Tungsten Service"
+  },
+  {
+    "id": "fossil-spinosaurus-tooth",
+    "matchup": 122,
+    "group": "specimens",
+    "category": "수집품·표본",
+    "name": "스피노사우루스의 이빨 화석",
+    "story": "끝이 자연스럽게 닳은 이빨이야. 사진 속 표본 길이는 약 6.6cm야.",
+    "en": {
+      "name": "A fossil Spinosaurus tooth",
+      "story": "This 2.599-inch tooth has natural wear at its tip.",
+      "category": "Collectibles"
+    },
+    "price": 159,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/fossil-spinosaurus-tooth.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0709/1715/files/25990ASNW260217-MAIN-061.jpg?v=1796849752",
+    "source": "https://shop.minimuseum.com/products/spinosaurus-tooth-xl-2-599-natural-wear-fossil-1?currency=USD",
+    "seller": "Mini Museum"
+  },
+  {
+    "id": "ring-shaped-like-desktop-folder",
+    "matchup": 123,
+    "group": "wearables",
+    "category": "패션 소품",
+    "name": "컴퓨터의 ‘새 폴더’ 모양 반지",
+    "story": "파일 이름을 바꾸려고 클릭한 것처럼 글자 칸까지 달려 있어.",
+    "en": {
+      "name": "A ring shaped like a desktop folder",
+      "story": "The tiny label looks just like a folder waiting to be renamed.",
+      "category": "Accessories"
+    },
+    "price": 145,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "미국 5호",
+      "en": "5"
+    },
+    "photo": "/auction/products/ring-shaped-like-desktop-folder.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/2128/8929/files/Folder_R_2.jpg?v=1764865699",
+    "source": "https://studiocult.co/products/new-folder-ring?currency=USD&variant=46510189412577",
+    "seller": "STUDIOCULT"
+  },
+  {
+    "id": "polished-ammonite-fossil",
+    "matchup": 123,
+    "group": "specimens",
+    "category": "수집품·표본",
+    "name": "속이 보이게 광을 낸 암모나이트 화석",
+    "story": "나선형 껍데기 표면을 다듬어 복잡한 봉합선 무늬가 드러나.",
+    "en": {
+      "name": "A polished ammonite fossil",
+      "story": "Polishing the coiled shell brings out its branching suture patterns.",
+      "category": "Collectibles"
+    },
+    "price": 139,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/polished-ammonite-fossil.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0709/1715/files/2820AP230517-MAIN-003.jpg?v=1722972206",
+    "source": "https://shop.minimuseum.com/products/polished-sutured-ammonite-2-81-phylloceras-1?currency=USD",
+    "seller": "Mini Museum"
+  },
+  {
+    "id": "kettle-dragon-its-spout",
+    "matchup": 124,
+    "group": "home",
+    "category": "생활용품",
+    "name": "주둥이에 작은 용이 앉은 주전자",
+    "story": "디자이너 마이클 그레이브스가 주전자에 날개 달린 용 모양 휘슬을 붙였어.",
+    "en": {
+      "name": "A kettle with a dragon on its spout",
+      "story": "Michael Graves put a little prehistoric whistle on the spout of his Tea Rex kettle.",
+      "category": "Home goods"
+    },
+    "price": 350,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/kettle-dragon-its-spout.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0342/9262/9644/products/9093REX-01.jpg?v=1614866654",
+    "source": "https://us.alessi.com/products/tea-rex-kettle?currency=USD",
+    "seller": "Alessi"
+  },
+  {
+    "id": "full-face-pizza-mask",
+    "matchup": 124,
+    "group": "wearables",
+    "category": "패션 소품",
+    "name": "얼굴 전체를 덮는 피자 가면",
+    "story": "얼굴 자리에 페퍼로니 피자 한 조각이 나타나.",
+    "en": {
+      "name": "A full-face pizza mask",
+      "story": "One oversized slice of pepperoni pizza takes the place of your face.",
+      "category": "Accessories"
+    },
+    "price": 7.95,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/full-face-pizza-mask.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/1365/2497/products/Pizza-Mask.jpg?v=1672857132",
+    "source": "https://mcphee.com/products/pizza-mask?currency=USD",
+    "seller": "Archie McPhee"
+  },
+  {
+    "id": "handbag-disguised-as-brick-phone",
+    "matchup": 125,
+    "group": "wearables",
+    "category": "패션 소품",
+    "name": "벽돌폰 모양 손가방",
+    "story": "안테나와 숫자 버튼까지 달린 주디스 리버 가방이야. 전화는 안 걸려.",
+    "en": {
+      "name": "A handbag disguised as a brick phone",
+      "story": "This Judith Leiber clutch has an antenna and keypad, but you can’t make a call.",
+      "category": "Accessories"
+    },
+    "price": 7995,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/handbag-disguised-as-brick-phone.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0036/8594/1366/files/BrickPhoneJet3-4.jpg?v=1790624579",
+    "source": "https://judithleiber.com/products/brick-phone-call-me?currency=USD",
+    "seller": "Judith Leiber"
+  },
+  {
+    "id": "flat-woven-tiger-stripe-rug",
+    "matchup": 125,
+    "group": "home",
+    "category": "생활용품",
+    "name": "호랑이 줄무늬를 넣은 대형 러그",
+    "story": "가죽을 닮은 무늬를 평직으로 짜 넣은 조너선 애들러의 러그야.",
+    "en": {
+      "name": "A flat-woven tiger stripe rug",
+      "story": "Jonathan Adler’s flat weave borrows its pattern from a tiger’s coat.",
+      "category": "Home goods"
+    },
+    "price": 2700,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/flat-woven-tiger-stripe-rug.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0270/1082/6274/files/tiger_rug_cognac_blk_a.jpg?v=1792892882",
+    "source": "https://jonathanadler.com/products/tiger-rug-cognac-black-6-x-9-36217?currency=USD",
+    "seller": "Jonathan Adler"
+  },
+  {
+    "id": "candle-already-looks-melted",
+    "matchup": 126,
+    "group": "home",
+    "category": "생활용품",
+    "name": "녹아내려 울퉁불퉁해 보이는 양초",
+    "story": "켜기 전부터 흘러내린 모양이야. 80온스짜리 대형 글루피 캔들이야.",
+    "en": {
+      "name": "A candle that already looks melted",
+      "story": "The drips are built into the design of this 80-ounce Gloopy candle.",
+      "category": "Home goods"
+    },
+    "price": 445,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "복숭아색",
+      "en": "Peach"
+    },
+    "photo": "/auction/products/candle-already-looks-melted.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0588/0070/1647/files/GLOOPYPEACHXLCANDLEPDP.png?v=1792694771",
+    "source": "https://www.houseplant.com/products/the-xl-gloopy-candle?currency=USD&variant=45680481403087",
+    "seller": "Houseplant"
+  },
+  {
+    "id": "automatic-door-chicken-coop",
+    "matchup": 126,
+    "group": "animals",
+    "category": "동물 용품",
+    "name": "닭장 문을 여닫는 자동문 세트",
+    "story": "닭이 드나드는 작은 문에 전동 개폐 장치를 붙인 상품이야.",
+    "en": {
+      "name": "An automatic door for a chicken coop",
+      "story": "The little doorway includes a powered opener for the flock.",
+      "category": "Pet supplies"
+    },
+    "price": 429.98,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/automatic-door-chicken-coop.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0601/9550/4282/files/solar_chicken_coop_door.jpg?v=1796927324",
+    "source": "https://www.mypetchicken.com/products/automatic-chicken-door-solar-module-bundle?currency=USD",
+    "seller": "My Pet Chicken"
+  },
+  {
+    "id": "ace-hearts-throw-pillow",
+    "matchup": 127,
+    "group": "home",
+    "category": "생활용품",
+    "name": "하트 에이스 카드 한 장 모양 쿠션",
+    "story": "앞면의 하트와 글자를 실로 수놓은 장식용 베개야.",
+    "en": {
+      "name": "An ace of hearts throw pillow",
+      "story": "The playing card design on the front is worked in needlepoint.",
+      "category": "Home goods"
+    },
+    "price": 150,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/ace-hearts-throw-pillow.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0270/1082/6274/files/dealer_s_choice_ace_of_hearts_needlepoint_pillow_a.jpg?v=1757565170",
+    "source": "https://jonathanadler.com/products/ace-of-hearts-needlepoint-pillow?currency=USD",
+    "seller": "Jonathan Adler"
+  },
+  {
+    "id": "piece-original-yankee-stadium",
+    "matchup": 127,
+    "group": "specimens",
+    "category": "수집품·표본",
+    "name": "옛 양키 스타디움의 벽돌 조각",
+    "story": "1923년에 문을 연 뉴욕 야구장의 벽돌을 작게 나눠 전시용으로 담았어.",
+    "en": {
+      "name": "A piece of the original Yankee Stadium",
+      "story": "This small display holds brick from the New York ballpark that opened in 1923.",
+      "category": "Collectibles"
+    },
+    "price": 49,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/piece-original-yankee-stadium.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0709/1715/files/yankee-brick-desk-01-MAIN-001.jpg?v=1747333625",
+    "source": "https://shop.minimuseum.com/products/1923-yankee-stadium-brick?currency=USD",
+    "seller": "Mini Museum"
+  },
+  {
+    "id": "real-beetle-riding-motorbike",
+    "matchup": 128,
+    "group": "specimens",
+    "category": "수집품·표본",
+    "name": "오토바이를 탄 진짜 딱정벌레 액자",
+    "story": "작은 곤충 표본을 묘기 오토바이 선수처럼 연출한 입체 작품이야.",
+    "en": {
+      "name": "A real beetle riding a motorbike",
+      "story": "A mounted weevil becomes a stunt rider in this miniature scene.",
+      "category": "Collectibles"
+    },
+    "price": 128,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/real-beetle-riding-motorbike.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0077/2797/2442/files/Weevil-Knievel-Beetle-Diorama.jpg?v=1759455791",
+    "source": "https://paxtongate.com/products/weevil-knievel-diorama?currency=USD",
+    "seller": "Paxton Gate"
+  },
+  {
+    "id": "replica-set-orca-ear-bones",
+    "matchup": 128,
+    "group": "specimens",
+    "category": "수집품·표본",
+    "name": "범고래 귀뼈 복제품",
+    "story": "거대한 범고래의 머리 안에 들어 있는 작은 귀뼈를 재현했어.",
+    "en": {
+      "name": "A replica set of orca ear bones",
+      "story": "These small teaching replicas show what sits inside an orca’s head.",
+      "category": "Collectibles"
+    },
+    "price": 100,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/replica-set-orca-ear-bones.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/1467/6660/files/DSC03221.jpg?v=1774298107",
+    "source": "https://www.skullsunlimited.com/products/real-replica-orca-ear-bones?currency=USD",
+    "seller": "Skulls Unlimited"
+  },
+  {
+    "id": "acrylic-hand-grasping-at-thin-air",
+    "matchup": 129,
+    "group": "home",
+    "category": "생활용품",
+    "name": "허공을 움켜쥔 투명한 손 조각상",
+    "story": "손가락을 구부린 모습을 아크릴로 깎아 만든 장식품이야.",
+    "en": {
+      "name": "An acrylic hand grasping at thin air",
+      "story": "The curved fingers are part of a sculpted acrylic ornament.",
+      "category": "Home goods"
+    },
+    "price": 1425,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/acrylic-hand-grasping-at-thin-air.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0270/1082/6274/files/acrylic_hand_a.jpg?v=1757479435",
+    "source": "https://jonathanadler.com/products/giant-acrylic-hand?currency=USD",
+    "seller": "Jonathan Adler"
+  },
+  {
+    "id": "gold-toned-tray-horse-border",
+    "matchup": 129,
+    "group": "home",
+    "category": "생활용품",
+    "name": "금빛 바닥에 말 무늬를 두른 쟁반",
+    "story": "가장자리에 말을 그려 넣은 로브제의 직사각형 장식 쟁반이야.",
+    "en": {
+      "name": "A gold-toned tray with a horse border",
+      "story": "Horses run around the rim of this rectangular L’Objet tray.",
+      "category": "Home goods"
+    },
+    "price": 1275,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/gold-toned-tray-horse-border.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0509/5315/8812/files/DAC1154.jpg?v=1752760613",
+    "source": "https://www.l-objet.com/products/horse-rectangular-tray?currency=USD",
+    "seller": "L’Objet"
+  },
+  {
+    "id": "five-seven-japanese-pears",
+    "matchup": 130,
+    "group": "food",
+    "category": "먹거리",
+    "name": "일본 니가타에서 키운 배 5~7개",
+    "story": "한 상자가 약 3kg이야. 계절에 따라 들어가는 배 품종이 달라져.",
+    "en": {
+      "name": "Five to seven Japanese pears",
+      "story": "The box weighs about 3 kg. The grower chooses the pear variety by season.",
+      "category": "Food"
+    },
+    "price": 148,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/five-seven-japanese-pears.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0783/4252/1113/files/01____3__100423.jpg?v=1696908154",
+    "source": "https://ikigaifruits.com/products/akizuki-shinmizuki-shinkou?currency=USD",
+    "seller": "Ikigai Fruits"
+  },
+  {
+    "id": "interlocking-metal-puzzle",
+    "matchup": 130,
+    "group": "play",
+    "category": "장난감·선물",
+    "name": "금속 부품을 맞물리는 입체 퍼즐",
+    "story": "안드로메다라는 이름의 퍼즐이야. 뾰족한 부품을 다시 맞추는 게 관건이야.",
+    "en": {
+      "name": "An interlocking metal puzzle",
+      "story": "The challenge of the Andromeda puzzle is getting the pointed pieces to lock back together.",
+      "category": "Toys & gifts"
+    },
+    "price": 125,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/interlocking-metal-puzzle.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/1040/0808/files/Andromeda_Puzzle_0913_260707_v2.jpg?v=1786653156",
+    "source": "https://www.craighill.co/products/andromeda-puzzle?currency=USD",
+    "seller": "Craighill"
+  },
+  {
+    "id": "pirate-shaped-chopping-board",
+    "matchup": 131,
+    "group": "home",
+    "category": "생활용품",
+    "name": "해적 모자를 쓴 주방 도마",
+    "story": "안대를 찬 해적 얼굴 위에서 채소를 썰 수 있어.",
+    "en": {
+      "name": "A pirate-shaped chopping board",
+      "story": "Chop vegetables on the face of an eye-patched pirate.",
+      "category": "Home goods"
+    },
+    "price": 29.95,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/pirate-shaped-chopping-board.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0888/0266/files/PirateBoard1.webp?v=1699803519",
+    "source": "https://www.ototodesign.com/products/pirate-board?currency=USD",
+    "seller": "OTOTO"
+  },
+  {
+    "id": "public-toilet-survival-kit",
+    "matchup": 131,
+    "group": "play",
+    "category": "장난감·선물",
+    "name": "공중화장실 비상 생존 키트",
+    "story": "공중화장실에서 난감한 순간을 대비한 주머니 크기의 키트야.",
+    "en": {
+      "name": "A public toilet survival kit",
+      "story": "A pocket-sized supply kit for less-than-ideal bathroom stops.",
+      "category": "Toys & gifts"
+    },
+    "price": 7.5,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/public-toilet-survival-kit.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/1365/2497/products/public_toilet_survival_kit.jpg?v=1665807445",
+    "source": "https://mcphee.com/products/public-toilet-survival-kit?currency=USD",
+    "seller": "Archie McPhee"
+  },
+  {
+    "id": "red-clothes-hanger-folds-against-wall",
+    "matchup": 132,
+    "group": "home",
+    "category": "생활용품",
+    "name": "벽에 접어 두는 빨간 옷걸이",
+    "story": "옷을 걸고도 벽 쪽으로 접을 수 있어. 소형 브래킷 세트 가격이야.",
+    "en": {
+      "name": "A red clothes hanger that folds against the wall",
+      "story": "The hanger folds flat to save space. This is the small bracket kit.",
+      "category": "Home goods"
+    },
+    "price": 149.99,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "소형 브래킷 세트 · 빨강",
+      "en": "SMALL COAT HINGER BRACKET KIT / Red"
+    },
+    "photo": "/auction/products/red-clothes-hanger-folds-against-wall.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0910/8029/4710/files/YTCH_Small_Coat_Hinger_Shelf_Kit_c285f24a-8dd1-48c9-9eec-3f8e3354bcdd.jpg?v=1740105486",
+    "source": "https://yetch.store/products/the-coat-hinger?currency=USD&variant=51471173419318",
+    "seller": "Yetch"
+  },
+  {
+    "id": "perfume-called-funeral-home",
+    "matchup": 132,
+    "group": "food",
+    "category": "향수",
+    "name": "장례식장 냄새를 재현한 향수",
+    "story": "디메테르가 장례식장의 꽃 향기를 주제로 만든 미니 스프레이야.",
+    "en": {
+      "name": "A perfume called Funeral Home",
+      "story": "Demeter took inspiration from floral arrangements at a funeral home.",
+      "category": "Perfume"
+    },
+    "price": 9,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/perfume-called-funeral-home.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0709/3449/5507/files/FuneralHome-MiniPurseSpray-.17oz.jpg?v=1762199894",
+    "source": "https://demeterfragrance.com/products/funeral-home-mini-purse-spray?currency=USD",
+    "seller": "Demeter Fragrance Library"
+  },
+  {
+    "id": "brass-holder-pencil-stubs",
+    "matchup": 133,
+    "group": "home",
+    "category": "생활용품",
+    "name": "짧아진 연필을 꽂아 쓰는 황동 손잡이",
+    "story": "연필이 손으로 잡기 어려울 만큼 짧아지면 손잡이에 끼워서 더 쓸 수 있어.",
+    "en": {
+      "name": "A brass holder for pencil stubs",
+      "story": "The holder gives a short pencil enough length to write again.",
+      "category": "Home goods"
+    },
+    "price": 125,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/brass-holder-pencil-stubs.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/2229/3061/products/MC_Ferrule_Packshot_Lead_2.jpg?v=1764761207",
+    "source": "https://www.makerscabinet.com/products/ferrule?currency=USD",
+    "seller": "Makers Cabinet"
+  },
+  {
+    "id": "piece-cape-canaveral-launch-site",
+    "matchup": 133,
+    "group": "specimens",
+    "category": "수집품·표본",
+    "name": "로켓 발사대의 내화벽돌 조각",
+    "story": "새턴 로켓이 떠날 때 열기를 견딘 케이프커내버럴 34번 발사대 벽돌이야.",
+    "en": {
+      "name": "A piece of a Cape Canaveral launch site",
+      "story": "The display holds material from the launch complex that stayed on the ground.",
+      "category": "Collectibles"
+    },
+    "price": 99,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/piece-cape-canaveral-launch-site.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0709/1715/files/LC-34-Fire-Brick-MAIN-002-3.jpg?v=1733775151",
+    "source": "https://shop.minimuseum.com/products/cape-canaveral-launch-complex-34-firebrick-limited-supply?currency=USD",
+    "seller": "Mini Museum"
+  },
+  {
+    "id": "brass-elephant-box",
+    "matchup": 134,
+    "group": "home",
+    "category": "생활용품",
+    "name": "금색 코끼리 모양 보관함",
+    "story": "등 쪽에 작은 손잡이가 달려 있어 뚜껑을 열어 볼 수 있어.",
+    "en": {
+      "name": "A brass elephant box",
+      "story": "Lift the little knob on the elephant’s back to open the brass box.",
+      "category": "Home goods"
+    },
+    "price": 350,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/brass-elephant-box.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0270/1082/6274/files/brass_elephant_box_a.jpg?v=1757486268",
+    "source": "https://jonathanadler.com/products/brass-elephant-box?currency=USD",
+    "seller": "Jonathan Adler"
+  },
+  {
+    "id": "pigeon-finger-puppets",
+    "matchup": 134,
+    "group": "play",
+    "category": "장난감·선물",
+    "name": "손가락에 앉히는 비둘기 인형",
+    "story": "손가락 위에 비둘기 떼가 모여 앉는 기분을 낼 수 있어.",
+    "en": {
+      "name": "Pigeon finger puppets",
+      "story": "A flock of pigeons can roost right on your fingertips.",
+      "category": "Toys & gifts"
+    },
+    "price": 9.95,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/pigeon-finger-puppets.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/1365/2497/products/Finger-Pigeons.jpg?v=1665809158",
+    "source": "https://mcphee.com/products/finger-pigeons-set-of-4?currency=USD",
+    "seller": "Archie McPhee"
+  },
+  {
+    "id": "kilo-hand-dived-sea-lettuce",
+    "matchup": 135,
+    "group": "food",
+    "category": "먹거리",
+    "name": "잠수부가 채취한 바다상추 1kg",
+    "story": "스페인 갈리시아 앞바다에서 잠수부가 채취한 해조류를 소금에 절였어.",
+    "en": {
+      "name": "A kilo of hand-dived sea lettuce",
+      "story": "Divers gather this seaweed off Galicia in Spain. It’s preserved in salt.",
+      "category": "Food"
+    },
+    "price": 106,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "1kg",
+      "en": "1 kg"
+    },
+    "photo": "/auction/products/kilo-hand-dived-sea-lettuce.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0263/7086/7274/files/salted-sea-lettuce.jpg?v=1758893201",
+    "source": "https://www.regalisfoods.com/products/diver-caught-salted-sea-lettuce-1-kilo?currency=USD",
+    "seller": "Regalis Foods"
+  },
+  {
+    "id": "tile-fragment-space-shuttle-challenger",
+    "matchup": 135,
+    "group": "specimens",
+    "category": "수집품·표본",
+    "name": "우주왕복선 챌린저호의 타일 조각",
+    "story": "우주 비행에 쓰였던 단열 타일 일부를 전시용으로 담았어.",
+    "en": {
+      "name": "A tile fragment from Space Shuttle Challenger",
+      "story": "The display holds a small piece of a flown thermal protection tile.",
+      "category": "Collectibles"
+    },
+    "price": 89,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/tile-fragment-space-shuttle-challenger.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0709/1715/products/add-on-shutte-challenger-01-1000.jpg?v=1648487600",
+    "source": "https://shop.minimuseum.com/products/space-shuttle-challenger-lrsi-tile?currency=USD",
+    "seller": "Mini Museum"
+  },
+  {
+    "id": "beaded-picture-scattered-pills",
+    "matchup": 136,
+    "group": "home",
+    "category": "생활용품",
+    "name": "알약이 흩어진 모습을 수놓은 그림",
+    "story": "알록달록한 약통과 캡슐을 작은 구슬로 한 땀씩 표현한 벽 장식이야.",
+    "en": {
+      "name": "A beaded picture of scattered pills",
+      "story": "Tiny beads form a colourful picture of capsules spilling out of a bottle.",
+      "category": "Home goods"
+    },
+    "price": 1400,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/beaded-picture-scattered-pills.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0270/1082/6274/files/beaded_wall_art_happypills_a.jpg?v=1757482508",
+    "source": "https://jonathanadler.com/products/happy-pills-beaded-wall-art?currency=USD",
+    "seller": "Jonathan Adler"
+  },
+  {
+    "id": "diamond-shaped-wall-clock",
+    "matchup": 136,
+    "group": "home",
+    "category": "생활용품",
+    "name": "마름모꼴 나무 벽시계",
+    "story": "숫자 대신 입체적인 마름모 형태가 눈에 띄는 조지 넬슨의 시계야.",
+    "en": {
+      "name": "A diamond-shaped wall clock",
+      "story": "George Nelson’s sculptural clock uses a diamond-shaped face without printed numbers.",
+      "category": "Home goods"
+    },
+    "price": 835,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/diamond-shaped-wall-clock.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0508/7988/9594/files/Diamond-Clock-Vitra-05.jpg?v=1797708481",
+    "source": "https://luminaire.com/products/diamond-clock?currency=USD",
+    "seller": "Luminaire"
+  },
+  {
+    "id": "deep-sea-anglerfish-slippers",
+    "matchup": 137,
+    "group": "wearables",
+    "category": "패션 소품",
+    "name": "이마에 미끼를 단 아귀 슬리퍼",
+    "story": "발을 넣으면 이빨 사이로 발등이 보이는 심해어 실내화야.",
+    "en": {
+      "name": "Deep-sea anglerfish slippers",
+      "story": "Slip your feet between the teeth of two plush deep-sea predators.",
+      "category": "Accessories"
+    },
+    "price": 24.99,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "소형",
+      "en": "Small"
+    },
+    "photo": "/auction/products/deep-sea-anglerfish-slippers.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0020/1755/8579/files/1_8.jpg?v=1731508367",
+    "source": "https://coddies.com/products/coddies-angler-fish-slippers?currency=USD&variant=44494202110166",
+    "seller": "Coddies"
+  },
+  {
+    "id": "tin-corn-candy",
+    "matchup": 137,
+    "group": "food",
+    "category": "먹거리",
+    "name": "옥수수 맛 사탕 한 통",
+    "story": "노란 옥수수 알갱이 맛을 작은 사탕에 옮겼어.",
+    "en": {
+      "name": "A tin of corn candy",
+      "story": "These little hard candies taste like corn on the cob.",
+      "category": "Food"
+    },
+    "price": 8.25,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/tin-corn-candy.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/1365/2497/files/13192corncandy.jpg?v=1791221579",
+    "source": "https://mcphee.com/products/corn-candy?currency=USD",
+    "seller": "Archie McPhee"
+  },
+  {
+    "id": "2-kg-frozen-sea-buckthorn-berries",
+    "matchup": 138,
+    "group": "food",
+    "category": "먹거리",
+    "name": "얼린 비타민나무 열매 2kg",
+    "story": "작고 주황색인 열매를 하나씩 급속 냉동해 놓았어.",
+    "en": {
+      "name": "2 kg of frozen sea buckthorn berries",
+      "story": "The tiny orange berries are individually quick-frozen.",
+      "category": "Food"
+    },
+    "price": 100,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "2kg",
+      "en": "2 kg bag"
+    },
+    "photo": "/auction/products/2-kg-frozen-sea-buckthorn-berries.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0263/7086/7274/files/seabuckthorn-berries.jpg?v=1758831803",
+    "source": "https://www.regalisfoods.com/products/sea-buckthorn-berries?currency=USD",
+    "seller": "Regalis Foods"
+  },
+  {
+    "id": "heat-shield-tile-fragment-buran",
+    "matchup": 138,
+    "group": "specimens",
+    "category": "수집품·표본",
+    "name": "소련 우주왕복선 부란의 내열 타일 조각",
+    "story": "우주왕복선의 외부를 보호하던 내열 타일 일부야.",
+    "en": {
+      "name": "A heat shield tile fragment from Buran",
+      "story": "A small piece of thermal protection tile from the Soviet space shuttle.",
+      "category": "Collectibles"
+    },
+    "price": 89,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/heat-shield-tile-fragment-buran.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0709/1715/files/buran-tile-MAIN-004_8cb5044b-310e-4a6f-baf3-6d0b69e913e0.jpg?v=1796151320",
+    "source": "https://shop.minimuseum.com/products/buran-spacecraft-tile-fragment-soviet-shuttle?currency=USD",
+    "seller": "Mini Museum"
+  },
+  {
+    "id": "golden-lobster-handbag",
+    "matchup": 139,
+    "group": "wearables",
+    "category": "패션 소품",
+    "name": "금빛 바닷가재 모양 손가방",
+    "story": "집게발과 꼬리까지 반짝이는 주디스 리버의 셸던 클러치야.",
+    "en": {
+      "name": "A golden lobster handbag",
+      "story": "Judith Leiber’s Sheldon clutch sparkles from the tips of its claws to its tail.",
+      "category": "Accessories"
+    },
+    "price": 9995,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/golden-lobster-handbag.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0036/8594/1366/files/Lobster_GoldenFancy_F.jpg?v=1782316961",
+    "source": "https://judithleiber.com/products/lobster-sheldon?currency=USD",
+    "seller": "Judith Leiber"
+  },
+  {
+    "id": "pair-peacocks-beadwork",
+    "matchup": 139,
+    "group": "home",
+    "category": "생활용품",
+    "name": "구슬로 만든 공작새 한 쌍의 초상",
+    "story": "두 공작새가 서로를 바라보는 모양으로 색색의 구슬을 수놓았어.",
+    "en": {
+      "name": "A pair of peacocks in beadwork",
+      "story": "Rows of coloured beads form the plumage of two facing peacocks.",
+      "category": "Home goods"
+    },
+    "price": 1850,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/pair-peacocks-beadwork.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0270/1082/6274/files/peacock_beaded_art_a.jpg?v=1757486017",
+    "source": "https://jonathanadler.com/products/peacock-beaded-art?currency=USD",
+    "seller": "Jonathan Adler"
+  },
+  {
+    "id": "scorpion-hoop-earrings",
+    "matchup": 140,
+    "group": "wearables",
+    "category": "패션 소품",
+    "name": "가시가 돋친 듯한 전갈 귀걸이 한 쌍",
+    "story": "구부러진 전갈 꼬리가 동그란 귀걸이의 일부가 돼.",
+    "en": {
+      "name": "Scorpion hoop earrings",
+      "story": "The scorpions’ curved tails follow the shape of the hoops.",
+      "category": "Accessories"
+    },
+    "price": 288,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/scorpion-hoop-earrings.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0077/2797/2442/files/Paxton_Gate_earring_scorp_hoop.jpg?v=1793907800",
+    "source": "https://paxtongate.com/products/scorpion-hoops?currency=USD",
+    "seller": "Paxton Gate"
+  },
+  {
+    "id": "basketball-hoop-egg-separator",
+    "matchup": 140,
+    "group": "home",
+    "category": "생활용품",
+    "name": "농구 골대 모양 달걀 분리기",
+    "story": "골대에 달걀을 깨 넣으면 흰자가 아래로 빠져나가.",
+    "en": {
+      "name": "A basketball hoop egg separator",
+      "story": "Crack an egg into the hoop to let the white drain through.",
+      "category": "Home goods"
+    },
+    "price": 14.95,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/basketball-hoop-egg-separator.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0888/0266/files/DunkN_Egg1.webp?v=1699977109",
+    "source": "https://www.ototodesign.com/products/dunk-n-egg?currency=USD",
+    "seller": "OTOTO"
+  },
+  {
+    "id": "carton-fries-you-can-carry-as",
+    "matchup": 141,
+    "group": "wearables",
+    "category": "패션 소품",
+    "name": "빨간 감자튀김 봉투 모양 손가방",
+    "story": "봉투 밖으로 튀어나온 감자튀김까지 반짝이는 파티용 가방이야.",
+    "en": {
+      "name": "A carton of fries you can carry as a clutch",
+      "story": "The golden fries sticking out of this crystal clutch are part of the bag.",
+      "category": "Accessories"
+    },
+    "price": 5995,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/carton-fries-you-can-carry-as.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0036/8594/1366/files/FrenchFries_Fresh-Hot_F_NEW.webp?v=1750967381",
+    "source": "https://judithleiber.com/products/french-fries-fresh-and-hot?currency=USD",
+    "seller": "Judith Leiber"
+  },
+  {
+    "id": "electric-guitar-nail-clipper",
+    "matchup": 141,
+    "group": "home",
+    "category": "생활용품",
+    "name": "일렉기타 모양 손톱깎이",
+    "story": "기타 몸통을 누르면 손톱이 잘리는 도구야.",
+    "en": {
+      "name": "An electric guitar nail clipper",
+      "story": "The tiny guitar doubles as the lever of a nail clipper.",
+      "category": "Home goods"
+    },
+    "price": 10,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/electric-guitar-nail-clipper.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/1140/3964/files/MN93_1_eb15ec21-985e-4e61-9fac-b357e62b6e85.jpg?v=1785797198",
+    "source": "https://www.kikkerland.com/products/guitar-nail-clipper?currency=USD",
+    "seller": "Kikkerland"
+  },
+  {
+    "id": "vase-mesh-trapped-inside-glass",
+    "matchup": 142,
+    "group": "home",
+    "category": "생활용품",
+    "name": "유리 속에 금속 그물이 갇힌 꽃병",
+    "story": "보치의 84.2 꽃병이야. 바깥 유리 너머로 안쪽 망이 비쳐 보여.",
+    "en": {
+      "name": "A vase with mesh trapped inside glass",
+      "story": "A web of mesh is visible inside the glass of Bocci’s 84.2 vase.",
+      "category": "Home goods"
+    },
+    "price": 760,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/vase-mesh-trapped-inside-glass.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0508/7988/9594/files/84-Vase-Bocci-12.jpg?v=1794414620",
+    "source": "https://luminaire.com/products/84-series-vase-bocci?currency=USD",
+    "seller": "Luminaire"
+  },
+  {
+    "id": "brittle-star-fossil-stone",
+    "matchup": 142,
+    "group": "specimens",
+    "category": "수집품·표본",
+    "name": "팔 다섯 개가 남은 거미불가사리 화석",
+    "story": "가느다란 팔이 별 모양으로 퍼져 있는 해양 생물의 흔적이야.",
+    "en": {
+      "name": "A brittle star fossil in stone",
+      "story": "The delicate arms of an ancient marine animal spread across the stone.",
+      "category": "Collectibles"
+    },
+    "price": 129,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/brittle-star-fossil-stone.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0709/1715/files/47440BRST260924-MAIN-017.jpg?v=1792529262",
+    "source": "https://shop.minimuseum.com/products/fossil-brittle-star-4-744-ophiurida?currency=USD",
+    "seller": "Mini Museum"
+  },
+  {
+    "id": "giant-panda-skull-replica",
+    "matchup": 143,
+    "group": "specimens",
+    "category": "수집품·표본",
+    "name": "대왕판다 머리뼈 복제품",
+    "story": "판다의 턱과 이빨 구조를 볼 수 있게 만든 교육용 복제품이야.",
+    "en": {
+      "name": "A giant panda skull replica",
+      "story": "This teaching model reproduces the panda’s jaw and teeth.",
+      "category": "Collectibles"
+    },
+    "price": 149.99,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/giant-panda-skull-replica.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/1467/6660/files/DSC02631_8de51af3-9caf-4503-9886-05357a3a599c.jpg?v=1795014854",
+    "source": "https://www.skullsunlimited.com/products/replica-giant-panda-skull-211972-639294997867073288?currency=USD",
+    "seller": "Skulls Unlimited"
+  },
+  {
+    "id": "steam-breathing-microwave-dragon",
+    "matchup": 143,
+    "group": "home",
+    "category": "생활용품",
+    "name": "입에서 김을 뿜는 전자레인지 청소용 드래곤",
+    "story": "용이 내뿜는 수증기로 전자레인지 안쪽의 때를 불려.",
+    "en": {
+      "name": "A steam-breathing microwave dragon",
+      "story": "Steam escapes through the dragon’s mouth to soften splatters inside the microwave.",
+      "category": "Home goods"
+    },
+    "price": 19.95,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/steam-breathing-microwave-dragon.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0888/0266/files/Dracowave1_2fff9414-0c72-4851-99fc-dce144208d62.webp?v=1732711505",
+    "source": "https://www.ototodesign.com/products/dracowave-1?currency=USD",
+    "seller": "OTOTO"
+  },
+  {
+    "id": "fragment-foil-apollo-13",
+    "matchup": 144,
+    "group": "specimens",
+    "category": "수집품·표본",
+    "name": "아폴로 13호 사령선의 얇은 필름 조각",
+    "story": "달을 돌아 지구로 귀환한 사령선에서 나온 단열 필름 일부야.",
+    "en": {
+      "name": "A fragment of foil from Apollo 13",
+      "story": "This foil came from the command module that carried the Apollo 13 crew home.",
+      "category": "Collectibles"
+    },
+    "price": 276,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "중형 · 2×2mm",
+      "en": "Medium (2mm x 2mm)"
+    },
+    "photo": "/auction/products/fragment-foil-apollo-13.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0709/1715/files/2mm-apollo-13-whipkey-01-front.jpg?v=1738878588",
+    "source": "https://shop.minimuseum.com/products/apollo-13-command-module-foil?currency=USD&variant=51782432457076",
+    "seller": "Mini Museum"
+  },
+  {
+    "id": "moustache-shaped-dust-brush",
+    "matchup": 144,
+    "group": "home",
+    "category": "생활용품",
+    "name": "콧수염 모양 미니 빗자루",
+    "story": "얼굴에 콧수염을 붙이듯 브러시를 받침에 걸어 둬.",
+    "en": {
+      "name": "A moustache-shaped dust brush",
+      "story": "Hang the bristles beneath the face to give the holder a moustache.",
+      "category": "Home goods"
+    },
+    "price": 14.99,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/moustache-shaped-dust-brush.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/2653/1666/products/Peleg-dustache_01_f9c5332f-9bf8-41cb-b1c8-0697594563ef.jpg?v=1642927960",
+    "source": "https://www.peleg-design.com/products/dustache?currency=USD",
+    "seller": "Peleg Design"
+  },
+  {
+    "id": "pendant-wood-woodstock-stage",
+    "matchup": 145,
+    "group": "wearables",
+    "category": "패션 소품",
+    "name": "우드스톡 무대 나무를 넣은 펜던트",
+    "story": "1969년 우드스톡 공연 무대의 목재 조각으로 만든 기념 장신구야.",
+    "en": {
+      "name": "A pendant with wood from the Woodstock stage",
+      "story": "The pendant contains a sliver of the stage from the 1969 music festival.",
+      "category": "Accessories"
+    },
+    "price": 199,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/pendant-wood-woodstock-stage.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0709/1715/files/IMG_8688.jpg?v=1762538517",
+    "source": "https://shop.minimuseum.com/products/cosmic-vibration-necklace?currency=USD",
+    "seller": "Mini Museum"
+  },
+  {
+    "id": "tiny-hands-fingertips",
+    "matchup": 145,
+    "group": "play",
+    "category": "장난감·선물",
+    "name": "손가락 끝에 끼우는 더 작은 손",
+    "story": "손가락마다 다시 손가락 다섯 개가 생기는 착시를 만들 수 있어.",
+    "en": {
+      "name": "Tiny hands for your fingertips",
+      "story": "Each fingertip can sprout another five fingers.",
+      "category": "Toys & gifts"
+    },
+    "price": 11.25,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/tiny-hands-fingertips.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/1365/2497/files/hands_ity_bity.png?v=1773848693",
+    "source": "https://mcphee.com/products/itty-bitty-hands?currency=USD",
+    "seller": "Archie McPhee"
+  },
+  {
+    "id": "translucent-green-frog-sculpture",
+    "matchup": 146,
+    "group": "home",
+    "category": "생활용품",
+    "name": "청록색 투명 개구리 조각상",
+    "story": "개구리가 웅크린 모습을 아크릴 덩어리로 표현했어.",
+    "en": {
+      "name": "A translucent green frog sculpture",
+      "story": "Solid acrylic captures a frog crouching before a leap.",
+      "category": "Home goods"
+    },
+    "price": 745,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/translucent-green-frog-sculpture.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0270/1082/6274/files/acrylic-frog_green_a.jpg?v=1757484523",
+    "source": "https://jonathanadler.com/products/giant-acrylic-frog-1?currency=USD",
+    "seller": "Jonathan Adler"
+  },
+  {
+    "id": "racing-cats-loaf-position",
+    "matchup": 146,
+    "group": "play",
+    "category": "장난감·선물",
+    "name": "식빵 자세로 달리는 고양이 장난감",
+    "story": "네 발을 숨기고 웅크린 고양이들이 그대로 달려 나가.",
+    "en": {
+      "name": "Racing cats in loaf position",
+      "story": "These little cats race without untucking their paws.",
+      "category": "Toys & gifts"
+    },
+    "price": 23,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/racing-cats-loaf-position.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/1365/2497/files/racing-Breadloaf-Cats.jpg?v=1730913078",
+    "source": "https://mcphee.com/products/racing-bread-loaf-cats-set-of-4?currency=USD",
+    "seller": "Archie McPhee"
+  },
+  {
+    "id": "kilo-preserved-cherry-blossoms",
+    "matchup": 147,
+    "group": "food",
+    "category": "먹거리",
+    "name": "소금에 절인 벚꽃 1kg",
+    "story": "봄에 딴 벚꽃의 색과 모양을 살려 절인 식용 꽃이야.",
+    "en": {
+      "name": "A kilo of preserved cherry blossoms",
+      "story": "The blossoms are picked in spring and salted to preserve their shape and colour.",
+      "category": "Food"
+    },
+    "price": 175,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "1kg",
+      "en": "1 kg"
+    },
+    "photo": "/auction/products/kilo-preserved-cherry-blossoms.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0263/7086/7274/files/sakura-flower.jpg?v=1758831641",
+    "source": "https://www.regalisfoods.com/products/sakura-flower-500gr?currency=USD",
+    "seller": "Regalis Foods"
+  },
+  {
+    "id": "single-brass-pen-magnetic-mechanism",
+    "matchup": 147,
+    "group": "home",
+    "category": "생활용품",
+    "name": "자석이 들어간 황동 볼펜 한 자루",
+    "story": "안쪽 자석으로 펜촉을 넣고 빼는 라즐로 볼펜이야.",
+    "en": {
+      "name": "A single brass pen with a magnetic mechanism",
+      "story": "Inside the polished brass Lazlo, a magnet helps move the tip in and out.",
+      "category": "Home goods"
+    },
+    "price": 130,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "광택 황동",
+      "en": "Polished Brass"
+    },
+    "photo": "/auction/products/single-brass-pen-magnetic-mechanism.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/2229/3061/files/Gold02.jpg?v=1764169148",
+    "source": "https://www.makerscabinet.com/products/laz-bra?currency=USD&variant=43931167981734",
+    "seller": "Makers Cabinet"
+  },
+  {
+    "id": "solar-powered-double-rainbow-maker",
+    "matchup": 148,
+    "group": "home",
+    "category": "생활용품",
+    "name": "햇빛으로 무지개를 만드는 창문 장식",
+    "story": "창문에 붙이면 햇빛을 받아 무지갯빛을 실내에 흩뿌려.",
+    "en": {
+      "name": "A solar-powered double rainbow maker",
+      "story": "Sunlight powers the mechanism that scatters little rainbows around the room.",
+      "category": "Home goods"
+    },
+    "price": 50,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/solar-powered-double-rainbow-maker.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/1140/3964/files/RM1588-D_1.jpg?v=1785797261",
+    "source": "https://www.kikkerland.com/products/solar-powered-rainbowmaker-double-swarovski-crystal?currency=USD",
+    "seller": "Kikkerland"
+  },
+  {
+    "id": "piece-salyut-7-space-station",
+    "matchup": 148,
+    "group": "specimens",
+    "category": "수집품·표본",
+    "name": "옛 소련 우주정거장 살류트 7호 조각",
+    "story": "궤도를 돌던 소련 우주정거장의 일부를 보관용 케이스에 담은 표본이야.",
+    "en": {
+      "name": "A piece of the Salyut 7 space station",
+      "story": "The display preserves a tiny sample from the Soviet orbital station.",
+      "category": "Collectibles"
+    },
+    "price": 49,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/piece-salyut-7-space-station.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0709/1715/files/salyut-7-MAIN-021.jpg?v=1752598316",
+    "source": "https://shop.minimuseum.com/products/salyut-7-space-station?currency=USD",
+    "seller": "Mini Museum"
+  },
+  {
+    "id": "toast-butter-sponges",
+    "matchup": 149,
+    "group": "home",
+    "category": "생활용품",
+    "name": "식빵 모양 주방 수세미",
+    "story": "노릇한 토스트와 버터 모양으로 설거지하는 수세미 세트야.",
+    "en": {
+      "name": "Toast and butter sponges",
+      "story": "Wash the dishes with a slice of toast and a pat of butter.",
+      "category": "Home goods"
+    },
+    "price": 8,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/toast-butter-sponges.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0265/8936/4279/files/tidy-toast_5346789_1.jpg?v=1784914963",
+    "source": "https://www.genuinefred.com/products/tidy-toast?currency=USD",
+    "seller": "Genuine Fred"
+  },
+  {
+    "id": "miniature-pickleball-set",
+    "matchup": 149,
+    "group": "play",
+    "category": "장난감·선물",
+    "name": "손바닥 위에서 즐기는 초미니 피클볼",
+    "story": "원래 코트에서 하는 운동을 작은 장난감 크기로 줄였어.",
+    "en": {
+      "name": "A miniature pickleball set",
+      "story": "The court sport gets shrunk to a tabletop toy.",
+      "category": "Toys & gifts"
+    },
+    "price": 6.95,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/miniature-pickleball-set.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/1365/2497/files/World_s-Smallest_Pickleball.jpg?v=1732222264",
+    "source": "https://mcphee.com/products/world-s-smallest-pickleball?currency=USD",
+    "seller": "Archie McPhee"
+  },
+  {
+    "id": "set-japanese-grape-pur-es",
+    "matchup": 150,
+    "group": "food",
+    "category": "먹거리",
+    "name": "일본 포도로 만든 퓌레 세트",
+    "story": "야마가타현 후지미노리 포도를 갈아 만든 퓌레야.",
+    "en": {
+      "name": "A set of Japanese grape purées",
+      "story": "The purée is made from Fujiminori grapes grown in Yamagata.",
+      "category": "Food"
+    },
+    "price": 168,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/set-japanese-grape-pur-es.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0783/4252/1113/files/01_______061625.jpg?v=1751866079",
+    "source": "https://ikigaifruits.com/products/fujiminori-grape-groumet-fruit-puree?currency=USD",
+    "seller": "Ikigai Fruits"
+  },
+  {
+    "id": "300-million-year-old-fossil-dropping",
+    "matchup": 150,
+    "group": "specimens",
+    "category": "수집품·표본",
+    "name": "3억 년 전 동물의 똥 화석",
+    "story": "공룡이 나타나기도 전인 석탄기에 남겨진 배설물이 돌처럼 굳었어.",
+    "en": {
+      "name": "A 300-million-year-old fossil dropping",
+      "story": "This fossilised dropping dates to the Carboniferous, before dinosaurs appeared.",
+      "category": "Collectibles"
+    },
+    "price": 119,
+    "priceType": "retail",
+    "checked": "2026-12-21",
+    "option": {
+      "ko": "",
+      "en": ""
+    },
+    "photo": "/auction/products/300-million-year-old-fossil-dropping.jpg",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0709/1715/files/23370MCFC250501-MAIN-003.jpg?v=1749831883",
+    "source": "https://shop.minimuseum.com/products/mazon-creek-coprolite-fossil-2-33?currency=USD",
+    "seller": "Mini Museum"
   }
 ]

@@ -18,6 +18,18 @@ const rows = [
    'lobster-perfume bacon-wrapping-paper sea-monkey-diploma squirrel-horse-head cat-wine t-rex-rock titanic-coal']
 ].map(columns=>columns.map(s=>s.split(' ')));
 
+// Keep old challenge dates intact. Alternate two pools of 56 days. The
+// opening and the early reversal stay intact, three categories get new pairs.
+const extraRows = [
+  ['box-12-15-giant-japanese-strawberries 600-ml-marsh-snail-vinegar ounce-albino-sturgeon-caviar 500-edible-cherry-leaves kilo-hand-dived-sea-lettuce five-seven-japanese-pears kilo-preserved-cherry-blossoms',
+   'stone-sold-as-dinosaur-gastrolith trilobite-fossil-devonian slice-tree-survived-tunguska-blast wood-grown-seed-orbited-moon 300-million-year-old-fossil-tree real-beetle-riding-motorbike giant-panda-skull-replica 300-million-year-old-fossil-dropping'],
+  ['backless-wooden-stool translucent-purple-mushroom-sculpture black-wooden-whale-shelf brass-hand-holding-wall-light beaded-picture-scattered-pills acrylic-hand-grasping-at-thin-air plant-stand-carved-look-like-roots',
+   'narwhal-skull-replica-its-tusk wooden-henhouse-fenced-yard 1-5-inch-tall-metal-tetrahedron 1-8-kg-tin-golden-caviar grey-metal-ball-just-5-5 about-15-lb-bone-ribeye two-taxidermy-rats-balancing-ball 100-pounds-beef-retired-dairy-cow'],
+  ['emergency-frog-sound-machine shrimp-finger-puppets pocket-audience-at-push-button racing-rubber-chickens emotional-support-rubber-chicken squirrel-office-desk racing-cats-loaf-position squawking-pigeon-toy',
+   'planter-standing-duck-feet lounging-capybara-toothbrush-holder circular-saw-pizza-cutter five-clothes-hanger-paper-clips string-glowing-pickles steam-breathing-microwave-dragon emergency-underpants-dispenser']
+].map(columns=>columns.map(s=>s.split(' ')));
+const expandedFrom=Date.parse('2026-12-22')/86400000;
+
 export function seoulDay(now=Date.now()) {
   return new Date(now+9*3600000).toISOString().slice(0,10);
 }
@@ -43,7 +55,8 @@ export function dailyQuiz(url,catalog,today=seoulDay()) {
     [sides[i],sides[j]]=[sides[j],sides[i]];
   }
   const deck=order.flatMap(i=>{
-    const [a,b]=rows[i];
+    const expanded=n>=expandedFrom && Math.floor((n-expandedFrom)/56)%2===0;
+    const [a,b]=expanded&&i>=2?extraRows[i-2]:rows[i];
     const pair=[a[(n+3*i)%a.length],b[(n+5*i)%b.length]];
     const winner=catalog.get(pair[0]).price>catalog.get(pair[1]).price?0:1;
     return sides[i]===winner?pair:pair.reverse();
