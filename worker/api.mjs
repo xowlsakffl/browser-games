@@ -23,6 +23,14 @@ const textKeys = ['title','role','summary','bond','opening','crossroads','habitC
 const properties = Object.fromEntries(textKeys.map(key => [key,textField]));
 properties.presentFortune = {type:'string',description:'deed 원문 다음에 붙는 오늘의 짧은 장면. 현생의 도움 또는 치르는 대가를 두 문장 이내로 그린다. 과거를 다시 쓰거나 풀이 자체를 논평하지 않는다.'};
 
+// Set the two opposing actions before the model writes the dilemma. The answer is
+// a decision under pressure, not a trait inferred later from an arbitrary scene.
+const approaches = [
+  ['남들이 보는 앞에서 당사자 편에 서거나 대신 책임을 진다','공개적으로 나서지 않고 조용히 사실부터 확인한다'],
+  ['판단을 미루고 남몰래 현장의 흔적이나 당사자의 말을 확인한다','확인을 기다리지 않고 남들 앞에서 한쪽을 지지한다'],
+  ['결정하기 전에 당사자에게 먼저 다가가 무슨 도움을 원하는지 묻는다','상대에게 묻지 않고 자기 판단대로 처리한다'],
+  ['나도 의심받거나 손해 볼까 봐 증언이나 개입을 피하고 한발 물러선다. 증거 공개나 고발, 공개 변호는 금지한다','위험을 감수하고 먼저 나서서 사실을 밝히거나 대신 책임을 진다'],
+];
 const ties = [
   '사랑했던 두 사람만 아는 약속 하나를 정한다. 누가 어느 순간 그 약속을 지켰거나 깼는지 끝에 보여준다.',
   '무엇이 당신의 목숨을 위협했고 그 사람이 어떤 손해를 감수해 당신을 살렸는지 행동으로 보여준다. 단순한 호의로 끝내지 않는다.',
@@ -35,7 +43,7 @@ function authorInput(answers) {
   const setting=settingForAnswers(landscapes[answers[0]],answers);
   const {era,place,roles,work,detail,history}=setting;
   const responses=questions.map(({title,options},i)=>({question:title,answer:options[answers[i]]}));
-  return {setting,settingForWriter:{era,place,roles,work,detail,history},responses,tie:ties[answers[8]],behaviorCue:responses[7].answer};
+  return {setting,settingForWriter:{era,place,roles,work,detail,history},responses,action:approaches[answers[7]],tie:ties[answers[8]],behaviorCue:responses[7].answer};
 }
 
 function resultData(t,p) {
@@ -177,9 +185,20 @@ export async function api(request,env,providerFetch=fetch) {
   const deadline=AbortSignal.timeout(85000);
   let stage='connection';
   try {
-    const storySchema={type:'object',additionalProperties:false,required:Object.keys(properties),properties:{...properties,role:{type:'string',enum:brief.setting.roles},habitCue:{type:'string',enum:[brief.behaviorCue]}}};
+    const [actual,alternate]=brief.action;
+    const storySchema={type:'object',additionalProperties:false,required:Object.keys(properties),properties:{...properties,
+      choiceMade:{type:'string',description:'본편 버튼. 이 행동을 현장 속 구체적인 동작으로 쓴다. '+actual},
+      choiceOther:{type:'string',description:'다른 결말 버튼. 본편과 반대로 행동한다. '+alternate},
+      deed:{type:'string',description:'choiceMade를 그대로 실행하는 한 문장. 반드시 다음 행동을 한다. '+actual},
+      bond:{type:'string',description:'본편에서 실제로 드러날 인연의 행동. '+brief.tie},
+      keepsake:{type:'string',description:'고른 물건은 '+brief.responses[1].answer+'이다. 본편에서 쓴 그 물건 또는 시대에 맞춘 같은 기능의 물건 이름.'},
+      role:{type:'string',enum:brief.setting.roles},habitCue:{type:'string',enum:[brief.behaviorCue]}}};
     const response=await providerFetch('https://api.openai.com/v1/responses',{method:'POST',headers:{Authorization:'Bearer '+env.OPENAI_API_KEY,'Content-Type':'application/json'},
-      body:JSON.stringify({model:'gpt-6-luna',reasoning:{effort:'none'},store:false,instructions:instructions+'\n9번 인연의 필수 사건: '+brief.tie+'\n'+epilogueInstructions,input:JSON.stringify({setting:brief.settingForWriter,answers:brief.responses}),max_output_tokens:4800,text:{format:{type:'json_schema',name:'korean_past_life',strict:true,schema:storySchema}}}),
+      body:JSON.stringify({model:'gpt-6-luna',reasoning:{effort:'none'},store:false,instructions:instructions+'\n'+epilogueInstructions+
+        '\n이 이야기의 두 길을 먼저 고정한다. 아래 규칙이 다른 예시보다 우선한다.\n'+
+        '본편에서 당신이 취할 행동: '+actual+'\n오직 다른 결말에서 취할 행동: '+alternate+
+        '\n9번 인연의 필수 사건: '+brief.tie+
+        '\n갈림길에서 두 행동의 판단 기준을 동일하게 하라. 긴급한 사고가 났다면 수습하고 난 뒤의 선택에 집중한다. 두 가지를 한꺼번에 시키지 않는다. 본편에서 실제로 한 행동이 deed, middle, ending, focusHabit, presentFortune에 끝까지 일치해야 한다. 다른 선택은 otherOutcome에만 쓴다. 인연이 보인 행동은 bond와 본편에서 같은 사실이어야 한다. 유품이 갑자기 나타나지 않도록 2번 물건을 opening 또는 crossroads부터 사건에 쓴다.',input:JSON.stringify({setting:brief.settingForWriter,answers:brief.responses}),max_output_tokens:4800,text:{format:{type:'json_schema',name:'korean_past_life',strict:true,schema:storySchema}}}),
       signal:AbortSignal.any([request.signal,deadline])});
     if(response.status===429){
       const detail=await response.json().catch(()=>({}));
