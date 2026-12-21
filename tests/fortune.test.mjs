@@ -294,3 +294,20 @@ test('아홉 번째 인연은 본편의 단서로 남고 세 가지 예상 중 �
   assert.ok(jobCards(landscapes[1],answers).some(c=>c.role===reading.role));
   assert.equal('jobGuess' in input,false);
 });
+
+test('네 가지 설문 태도가 본편 행동과 다른 결말의 지침을 따로 결정한다',async()=>{
+  const actions=['대신 책임을 진다','남몰래','도움을 원하는지 묻는다','한발 물러선다'];
+  const opposite=['조용히 사실부터','남들 앞에서','묻지 않고','위험을 감수하고'];
+  for (let i=0;i<actions.length;i++) {
+    const answers=[...base];
+    answers[7]=i;
+    answers[8]=2;
+    const {schema}=await run(answers);
+    const fields=schema.properties;
+    assert.ok(fields.choiceMade.description.includes(actions[i]));
+    assert.ok(fields.deed.description.includes(actions[i]));
+    assert.ok(fields.choiceOther.description.includes(opposite[i]));
+    assert.ok(fields.keepsake.description.includes(questions[1].options[answers[1]]));
+    assert.ok(fields.bond.description.includes('배신'));
+  }
+});

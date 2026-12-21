@@ -53,14 +53,21 @@ $('flipPath').addEventListener('click',()=>displayPath($('otherPath').hidden,tru
 function offerFriendGuess(keys,picked) {
   if (!keys.includes(picked) || !keys.every(key=>activeReading[key]) || activeReading.choiceMade === activeReading.choiceOther) return;
   $('dilemma').hidden=false;
+  // The recap includes the answer, so reveal all of it only after a guess or a skip.
+  $('outcome').hidden=true;
+  $('fortuneCard').hidden=true;
+  $('explain').hidden=true;
   $('dilemmaTitle').textContent='친구는 어느 쪽을 골랐을까요?';
   $('choiceHint').textContent='전생의 선택과 지금 친구의 선택은 다를 수도 있어요.';
   $('skipChoice').textContent='바로 전체 기록 보기';
   $('sceneChoices').replaceChildren();
   function finish(guess) {
     $('dilemma').hidden=true;
+    $('outcome').hidden=false;
+    displayPath(false);
     if(guess) $('comparison').textContent=(guess===picked?'맞혔어요! ':'아쉽게 빗나갔어요. ')+
       (picked==='choiceMade'?'친구는 전생과 같은 쪽을 골랐어요.':'친구는 전생과 다른 쪽을 골랐어요.');
+    $('sharedChoices').before($('comparison'));
     $('comparison').focus({preventScroll:true});
     $('comparison').scrollIntoView({block:'start'});
   }
@@ -85,7 +92,7 @@ function revealScene(pick,fromButton=false) {
     $('comparison').textContent = !guessed ? '두 갈래의 기록' : (sharedView ? '친구는 ' : '그날 나는 ')+
       (pick==='choiceMade'?'전생과 같은 쪽을 골랐어요.':'전생과 다른 쪽을 골랐어요.');
   } else {
-    $('comparison').textContent = otherFirst ? '전생과 다른 선택! 방금 고른 길부터 열었어요.' :
+    $('comparison').textContent = otherFirst ? '이번엔 전생과 다른 길을 골랐어요.' :
       pick==='choiceMade' ? '전생에도 같은 쪽을 골랐어요.' : '전생의 기록을 열었어요.';
   }
   for(const [id,key,label] of [['madeTab','choiceMade','전생의 길'],['otherTab','choiceOther','다른 길']]) {
