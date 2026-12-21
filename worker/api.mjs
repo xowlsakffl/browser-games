@@ -1,5 +1,5 @@
 import { questions, validAnswers, surveyVersion, landscapes } from '../web/survey.js';
-import { drawContext } from '../web/history.js';
+import { settingForAnswers } from '../web/history.js';
 
 const respond = (obj,status=200) => new Response(JSON.stringify(obj),{status,headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff'}});
 const declinedReading = () => respond({error:'AI가 이번 입력으로 전생 풀이를 작성하지 못했습니다. 입력으로 돌아가 내용을 확인해주세요.'},422);
@@ -8,26 +8,34 @@ const instructions = `당신은 한국사 단편 소설가다. 실제 독자의 
 setting.history에서 확인되는 물건이나 조건 하나를 사건에 사용한다. 관직·사료·실존 인물과의 인연을 지어내지 않는다. 선사 시대에 문자·화폐를 쓰지 않는다. 역할은 제공된 roles 중 하나로 고르고, 소속과 임무는 본문에 쓴다. 침공군을 현지 주민으로 바꾸지 않는다.
 1번 장소는 서버가 정한 배경의 단서다. 2번 물건은 한 인물과 얽혀 사건에 쓰이고 훗날 다른 뜻을 얻는다. 시대에 있을 수 없는 은반지·지도·유리 거울 등을 그대로 등장시키지 말고 그 쓰임이나 추억을 당시의 물건으로 옮긴다. 3번 꿈은 도입이나 반복되는 이미지로, 4번 평소 역할은 사람들 사이의 위치로, 5번 두려움과 6번 가치는 결정의 대가로 쓴다. ‘딱히 없음’과 ‘기억나는 꿈 없음’은 해당 단서를 생략한다는 뜻이다. 꿈이나 공포에서 실제 전생·질병·죽음의 원인을 추론하지 않는다.
 7번은 판단 근거이고 8번은 그 판단이 행동으로 바뀌는 방식이다. habitCue는 8번 응답 원문이다. choiceMade와 deed는 이 답의 태도를 실천한 행동이어야 한다. 한발 물러난 사람이 모두 앞에서 결백을 외쳤다고 풀이하지 않는다. 억울한 친구를 매번 등장시키지 말고 당시 일터의 곤란으로 바꾼다. 행동으로 누가 도움을 얻고 무엇을 잃었는지 focusHabit에서 구체적으로 짚는다. 9번 인연은 본편에서 역할을 하고 끝에서 다시 떠오르는 동일한 사람이다. 설문을 차례로 복창하지 말고 단서가 한 사건 안에서 만나게 한다. presentFortune은 본편 deed에서 실제로 한 행동의 득이나 대가가 오늘도 생긴다면 어떤 모습일지 그리는 짧은 비유다. 현실의 직업·자산·가족·건강을 지어내지 않는다. 서버가 deed를 복 풀이 앞에 붙인다. 일어나지 않은 대체 결말의 선행을 본편의 복으로 돌리지 않는다.
-summary와 title은 선택 전까지의 곤란만 드러낸다. choiceMade와 choiceOther는 상대 또는 목적어를 포함하고 어미를 통일한 짧은 두 행동이다. 각각 대가가 다르다. 본편 인물은 choiceMade를 실행한다.
+첫 문장은 이미 벌어진 사고나 누군가의 수상한 말로 시작한다. title은 결말을 숨긴 제목, summary는 독자가 무엇을 걸고 선택하는지 드러나는 한두 문장(65자 이내)이다. 고를 수 있는 일을 불가능하다고 쓰지 않는다. 직업 소개나 꿈을 꿨다는 설명으로 시작하지 않는다.
+bond는 9번의 인연이 누구이고 어떤 행동으로 그 관계가 드러났는지, 다 읽은 사람에게 건네는 구체적인 한 문장(70자 이내)이다. 그 사람을 처음부터 부를 수 있는 이름이나 별칭 하나로 정한다. 본편을 읽어도 그 사람이 누군지 알 수 있어야 한다. 다른 사람에게 그 역할을 넘기지 않는다. 첫 장면의 사소한 말이나 물건 하나가 끝에 가서 전혀 다른 뜻으로 읽히게 한다.
+choiceMade와 choiceOther는 지금 누를 버튼이다. 반드시 ‘봉투를 몰래 뜯는다’처럼 목적어와 현재형 동사로 20자 안팎, ‘당신은’과 마침표 없이 쓴다. 한쪽은 사람을, 한쪽은 내 몫이나 신념을 잃을 위험이 있다. 선악이 뻔하지 않게 한다. 본편 인물은 choiceMade를 실행한다. deed는 그 순간의 구체적인 행동이며 버튼 문구를 그대로 쓰지 않는다.
+focusHabit은 이 사람의 버릇을 친한 친구가 콕 찌르는 두 문장이다. 4·7·8번의 조합이 낳은 득과 민망한 대가를 이야기 속 한 장면으로 짚는다. 두루뭉술한 칭찬이나 훈계는 피한다. presentFortune은 현대 일상에 같은 버릇이 튀어나온 장면으로 웃음이나 뜨끔함을 준다. 옛 소품만 반복하지 않는다.
 한 편의 역사 단편으로 읽히도록 도입부터 다른 결말까지 합쳐 한글 약 1,100~1,500자를 쓴다. 아래 장면마다 사건이 한 걸음씩 전진해야 한다. 자연스러운 2인칭 존댓말을 쓰되 같은 어미가 계속 이어지지 않게 한다. 모호한 감상이나 같은 사실을 다시 말해서 분량을 채우지 않는다.
 opening에는 주인공이 평소 하던 일에 이상이 생기는 순간을, crossroads에는 그 이상을 두고 상대가 주인공과 다르게 원하는 것이 무엇인지 쓴다. 각각 100~155자의 한 문단이다. 독자가 두 선택을 모두 상상할 수 있는 찰나에 멈춘다.
 deed는 habitCue가 행동으로 드러나는 선택 한 문장이다. middle은 그 즉시 상대가 보인 뜻밖의 반응과 눈앞에서 바뀐 일(100~160자), consequence는 그 여파로 누군가 한 번 더 움직이는 두 번째 장면(130~190자)이다. 두 사람 사이의 사정이 드러날 때는 설명보다 짧은 말이나 행동을 쓴다. 긴박함이 어울리지 않는 일터라면 엇갈린 셈, 실없는 농담, 민망한 침묵도 사건이 될 수 있다.
 ending은 얼마 뒤 누가 무엇을 되찾거나 떠안았는지 보여주는 장면(110~170자)이다. later는 일상이 다시 돌아온 날의 짧은 장면(100~160자)으로 끝낸다. 처음과 달라진 관계를 독자가 알아차릴 만한 행동을 남긴다. 선행을 했어도 실수의 대가는 남을 수 있다. 마지막에 교훈을 덧붙이지 않는다.
 `;
 const textField={type:'string'};
-const epilogueInstructions = `keepsake는 이 인물이 만졌던 물건의 짧은 이름이다. keepsakeStory는 한 문단(150~230자)으로, 닳거나 고쳐 쓴 자국을 알아보는 사람과 그가 훗날 이 물건을 어디에 썼는지를 그린다. 본편의 마지막 장면을 재연하지 않는다. otherOutcome은 choiceOther를 정말로 실행한 짧은 별개의 결말(170~250자)이다. 첫 행동, 그로 인해 달라진 상대의 대응, 이 길에서만 생기는 이득이나 손실을 차례로 보여준다. 가정형을 매 문장 되풀이하거나 본편과 비교해 어느 쪽이 낫다고 평하지 않는다.`;
-const textKeys = ['title','role','summary','opening','crossroads','habitCue','choiceMade','deed','middle','consequence','ending','later','presentFortune','choiceOther','otherOutcome','keepsake','keepsakeStory','focusHabit'];
+const epilogueInstructions = `keepsake는 이 인물이 만졌던 물건의 짧은 이름이다. keepsakeStory는 한 문단(150~230자)으로, 닳거나 고쳐 쓴 자국을 알아보는 사람과 그가 훗날 이 물건을 어디에 썼는지를 그린다. 본편의 마지막 장면을 재연하지 않는다. otherOutcome은 choiceOther를 정말로 실행한 짧은 별개의 결말(170~250자)이다. 같은 두 사람이 주인공이다. 첫 행동, 그로 인해 뒤집힌 상대의 대응, 이 길에서만 얻게 된 것과 잃은 것을 보여준다. 마지막은 대사나 물증 하나로 닫아 이 결말만 읽어도 완결되게 한다. 가정형을 매 문장 되풀이하거나 본편과 비교해 어느 쪽이 낫다고 평하지 않는다.`;
+const textKeys = ['title','role','summary','bond','opening','crossroads','habitCue','choiceMade','deed','middle','consequence','ending','later','presentFortune','choiceOther','otherOutcome','keepsake','keepsakeStory','focusHabit'];
 const properties = Object.fromEntries(textKeys.map(key => [key,textField]));
 properties.presentFortune = {type:'string',description:'deed 원문 다음에 붙는 오늘의 짧은 장면. 현생의 도움 또는 치르는 대가를 두 문장 이내로 그린다. 과거를 다시 쓰거나 풀이 자체를 논평하지 않는다.'};
 
+const ties = [
+  '사랑했던 두 사람만 아는 약속 하나를 정한다. 누가 어느 순간 그 약속을 지켰거나 깼는지 끝에 보여준다.',
+  '무엇이 당신의 목숨을 위협했고 그 사람이 어떤 손해를 감수해 당신을 살렸는지 행동으로 보여준다. 단순한 호의로 끝내지 않는다.',
+  '상대는 처음에 신뢰를 얻고 뒤에서 당신의 비밀이나 공을 자기 몫과 바꾼다. 본편에서 배신이 사실로 드러나는 증거나 말 한마디가 반드시 나온다. 누명을 벗는 오해로 끝내지 않는다.',
+  '당신이 지켜 주겠다고 한 사람에게 약속한 구체적인 일과 끝내 지키지 못한 순간을 본편에 남긴다. 손실을 마지막에 기적으로 돌려놓지 않는다.',
+];
+
 function authorInput(answers) {
   // Replaying the same answers after a connection failure keeps the historical setting.
-  let seed=answers.reduce((n,answer)=>Math.imul(n ^ (answer+1),16777619)>>>0,2166136261);
-  function random(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296;}
-  const setting=drawContext(landscapes[answers[0]],random);
+  const setting=settingForAnswers(landscapes[answers[0]],answers);
   const {era,place,roles,work,detail,history}=setting;
   const responses=questions.map(({title,options},i)=>({question:title,answer:options[answers[i]]}));
-  return {setting,settingForWriter:{era,place,roles,work,detail,history},responses,behaviorCue:responses[7].answer};
+  return {setting,settingForWriter:{era,place,roles,work,detail,history},responses,tie:ties[answers[8]],behaviorCue:responses[7].answer};
 }
 
 function resultData(t,p) {
@@ -48,6 +56,9 @@ function resultData(t,p) {
     {label:'이야기의 무대',detail:p.setting.selectionNote},
     {label:'답이 드러난 장면',detail},
   ];
+  if (typeof t.bond==='string' && /[가-힣]/.test(t.bond) && t.bond.length<=180) {
+    clues.push({label:'그날의 인연',detail:t.bond.trim()});
+  }
   const deed = t.deed.trim();
   let present = t.presentFortune.trim();
   for (const opening of [deed, '“'+deed+'”', '"'+deed+'"']) {
@@ -168,7 +179,7 @@ export async function api(request,env,providerFetch=fetch) {
   try {
     const storySchema={type:'object',additionalProperties:false,required:Object.keys(properties),properties:{...properties,role:{type:'string',enum:brief.setting.roles},habitCue:{type:'string',enum:[brief.behaviorCue]}}};
     const response=await providerFetch('https://api.openai.com/v1/responses',{method:'POST',headers:{Authorization:'Bearer '+env.OPENAI_API_KEY,'Content-Type':'application/json'},
-      body:JSON.stringify({model:'gpt-6-luna',reasoning:{effort:'none'},store:false,instructions:instructions+'\n'+epilogueInstructions,input:JSON.stringify({setting:brief.settingForWriter,answers:brief.responses}),max_output_tokens:4800,text:{format:{type:'json_schema',name:'korean_past_life',strict:true,schema:storySchema}}}),
+      body:JSON.stringify({model:'gpt-6-luna',reasoning:{effort:'none'},store:false,instructions:instructions+'\n9번 인연의 필수 사건: '+brief.tie+'\n'+epilogueInstructions,input:JSON.stringify({setting:brief.settingForWriter,answers:brief.responses}),max_output_tokens:4800,text:{format:{type:'json_schema',name:'korean_past_life',strict:true,schema:storySchema}}}),
       signal:AbortSignal.any([request.signal,deadline])});
     if(response.status===429){
       const detail=await response.json().catch(()=>({}));

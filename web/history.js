@@ -388,11 +388,45 @@ export function shortRole(role,place) {
 export function drawContext(landscape,random=Math.random) {
   const pick=items=>items[Math.floor(random()*items.length)];
   const matches=landscape.key==='any' ? catalog : catalog.filter(entry=>entry.landscapes?.includes(landscape.key));
-  const byPeriod=Map.groupBy(matches,entry=>periods.find(period=>entry.endYear<=period.through));
+  const byPeriod=new Map();
+  for (const entry of matches) {
+    const group=periods.find(period=>entry.endYear<=period.through);
+    if (!byPeriod.has(group)) byPeriod.set(group,[]);
+    byPeriod.get(group).push(entry);
+  }
   const period=pick([...byPeriod.keys()]);
   const {era,place,roles,work,detail,history,sources}=pick(byPeriod.get(period));
   const selectionNote=landscape.key==='any'
     ? '장소를 따로 고르지 않아 한국사 전체에서 배경을 골랐습니다. 이야기의 무대는 ‘'+place+'’입니다.'
     : '그립다고 고른 곳은 ‘'+landscape.label+'’입니다. 이 풍경과 가까운 한국사 현장 가운데 ‘'+place+'’에서 이야기가 시작됩니다.';
   return {era,place,roles,work,detail,history,sources,period:period.key,selectionNote};
+}
+
+// The browser and the writer must draw the same setting, including after a retry.
+function storyRandom(answers) {
+  let seed=answers.reduce((n,answer)=>Math.imul(n ^ (answer+1),16777619)>>>0,2166136261);
+  function random(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296;}
+  return random;
+}
+export function settingForAnswers(landscape,answers) {
+  return drawContext(landscape,storyRandom(answers));
+}
+
+// Include every possible job for the chosen scene. Only the writer picks the real job.
+export function jobCards(landscape,answers) {
+  const setting=settingForAnswers(landscape,answers);
+  const random=storyRandom([...answers,34]);
+  const cards=setting.roles.map(role=>({role,period:setting.period}));
+  const pool=catalog.filter(entry=>!entry.roles.some(role=>setting.roles.includes(role)));
+  while (cards.length<3 && pool.length) {
+    const [entry]=pool.splice(Math.floor(random()*pool.length),1);
+    const role=entry.roles[Math.floor(random()*entry.roles.length)];
+    if (cards.some(card=>card.role===role)) continue;
+    cards.push({role,period:periods.find(p=>entry.endYear<=p.through).key});
+  }
+  for(let i=cards.length-1;i>0;i--) {
+    const j=Math.floor(random()*(i+1));
+    [cards[i],cards[j]]=[cards[j],cards[i]];
+  }
+  return cards;
 }

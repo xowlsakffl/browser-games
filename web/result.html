@@ -15,8 +15,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="./assets/seal.svg" type="image/svg+xml">
   <link rel="preload" as="font" href="./assets/myeongjo-entry.woff2" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./result.js"></script>
+  <link rel="stylesheet" href="./style.css?v=paths1">
+  <script type="module" src="./result.js?v=paths1"></script>
   <link rel="stylesheet" href="/game-links.css">
 </head>
 <body>
@@ -42,34 +42,46 @@
           <dl class="identity-data"><div><dt>시대</dt><dd id="resultEra"></dd></div><div><dt>무대</dt><dd id="resultPlace"></dd></div></dl>
         </div></article>
         <a id="sharedStart" class="shared-start" href="./#reading" hidden>나도 전생 테스트 하기</a>
-        <div class="record-actions" role="group" aria-label="결과 저장과 공유">
-          <button type="button" id="saveCard"><i data-icon="download"></i>카드 이미지 저장</button>
-          <button type="button" id="saveRecord"><i data-icon="book"></i>전체 기록 이미지 저장</button>
-          <button type="button" id="shareRecord"><i data-icon="share"></i>공유하기</button>
-        </div>
-        <p class="record-share-note">공유 링크를 받은 사람은 결말과 내 선택이 이야기에 쓰인 대목까지 볼 수 있어요.</p>
-        <p id="resultMessage" role="status"></p>
-        <input id="manualCopy" type="text" readonly hidden aria-label="전체 기록 공유 링크">
+        <p class="job-verdict" id="jobVerdict" hidden></p>
         <article class="reading-paper">
           <h2 id="resultTitle"></h2><div id="sceneOpening" class="scene-prose"></div>
           <section id="dilemma" class="dilemma" aria-labelledby="dilemmaTitle" hidden>
-            <h3 id="dilemmaTitle">지금의 나라면?</h3>
+            <h3 id="dilemmaTitle">지금이라면, 어느 쪽을 고를까요?</h3>
+            <p id="choiceHint">먼저 고른 길의 결말부터 열립니다. 두 결말 모두 볼 수 있어요.</p>
             <div id="sceneChoices" class="scene-choices"></div>
             <button type="button" id="skipChoice" class="skip-choice">선택하지 않고 결말 보기</button>
           </section>
           <div id="outcome" class="outcome" hidden>
             <dl id="sharedChoices" class="shared-choices" hidden></dl>
             <p id="comparison" class="comparison" tabindex="-1"></p>
+            <div id="routes" role="group" aria-label="결말 바꿔 읽기" hidden>
+              <button id="madeTab" type="button" aria-controls="lifePath"></button>
+              <button id="otherTab" type="button" aria-controls="otherPath"></button>
+            </div>
+            <div id="lifePath">
             <section><h3>전생의 내가 한 선택</h3><div id="sceneDeed" class="scene-prose"></div><p id="habitEcho" class="habit-echo" hidden></p></section>
             <section><h3>그날 이후</h3><div id="sceneEnding" class="scene-prose"></div></section>
             <section id="keepsakeSection" hidden><h3 id="keepsakeTitle"></h3><div id="keepsakeText" class="scene-prose"></div></section>
-            <details id="otherPath" class="other-path" hidden><summary>다른 선택을 했다면?</summary><div id="otherText" class="scene-prose"></div></details>
+            <aside id="bondPanel" hidden><h3>그날의 인연</h3><p id="bondText"></p></aside>
+            </div>
+            <section id="otherPath" hidden><h3 id="otherTitle">또 하나의 결말</h3><div id="otherText" class="scene-prose"></div></section>
+            <button type="button" id="flipPath" hidden></button>
           </div>
         </article>
         <section id="fortuneCard" class="fortune-card" aria-labelledby="fortuneHeading" hidden>
           <span class="fortune-seal" aria-hidden="true">福</span><div><h2 id="fortuneHeading">이번 생에 돌아온 복</h2><p id="fortuneText"></p></div>
         </section>
         <details id="explain" class="explain"><summary><i data-icon="scroll"></i>왜 이런 전생이 나왔을까?<span class="chevron"></span></summary><dl id="clues"></dl></details>
+        <div class="after-story">
+        <div class="record-actions" role="group" aria-label="결과 저장과 공유">
+          <button type="button" id="saveCard"><i data-icon="download"></i>카드 이미지 저장</button>
+          <button type="button" id="saveRecord"><i data-icon="book"></i>전체 기록 이미지 저장</button>
+          <button type="button" id="shareRecord"><i data-icon="share"></i>공유하기</button>
+        </div>
+        <p class="record-share-note"><span id="shareHint">친구에게 내 선택을 맞혀 보라고 해보세요. 두 결말과 풀이도 함께 공유돼요.</span></p>
+        <p id="resultMessage" role="status"></p>
+        <input id="manualCopy" type="text" readonly hidden aria-label="전체 기록 공유 링크">
+        </div>
         <section class="history"><h2>기록과 창작 사이</h2><p id="historyText"></p><div id="sourceLinks"></div></section>
         <a class="archive-next" href="./records.html" target="_blank" rel="noopener noreferrer">다른 시대의 전생 이야기 읽기 <small>무료 · 새 탭에서 열기</small></a>
         <button type="button" id="again" class="primary wide">새 전생 풀이 시작</button>

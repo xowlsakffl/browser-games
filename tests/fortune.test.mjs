@@ -4,7 +4,7 @@ import { api } from '../worker/api.mjs';
 import { localD1 } from './local-d1.mjs';
 import { questions, validAnswers, surveyVersion, landscapes } from '../web/survey.js';
 import { generateReading } from '../web/reading.js';
-import { drawContext, shortRole } from '../web/history.js';
+import { drawContext, shortRole, jobCards, settingForAnswers } from '../web/history.js';
 const base=[2,3,1,0,1,1,2,2,0];
 const generated = {
   title:'갈림길에서', role:'짐꾼', summary:'누구의 짐을 먼저 나를지 정하는 날입니다.',
@@ -266,4 +266,31 @@ test('missing quota storage blocks a valid request before any provider call',asy
   assert.equal(res.status,503);
   assert.equal((await res.json()).code,'quota_unavailable');
   assert.equal(calls,0);
+});
+
+test('직업 맞히기는 응답마다 서로 다른 카드 세 장과 집필 가능한 모든 직업을 담는다',()=>{
+  const places=new Set();
+  for(let n=0;n<1500;n++) {
+    let seed=n*104729;
+    const answers=questions.map((q,i)=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return i===0?n%landscapes.length:seed%q.options.length;});
+    const setting=settingForAnswers(landscapes[answers[0]],answers);
+    places.add(setting.place);
+    const cards=jobCards(landscapes[answers[0]],answers);
+    assert.equal(cards.length,3);
+    assert.equal(new Set(cards.map(c=>c.role)).size,3);
+    assert.ok(setting.roles.every(role=>cards.some(c=>c.role===role && c.period===setting.period)));
+    assert.deepEqual(cards,jobCards(landscapes[answers[0]],answers));
+  }
+  assert.ok(places.size>=30);
+});
+
+test('아홉 번째 인연은 본편의 단서로 남고 세 가지 예상 중 하나가 실제 직업이 된다',async()=>{
+  const answers=[1,2,2,1,0,0,1,1,2];
+  const bond='만복은 당신이 맡긴 지도를 팔아 자기 삯을 챙겼습니다.';
+  const {reading,input,schema}=await run(answers,{...generated,bond});
+  assert.equal(input.answers[8].answer,'나를 배신한 사람');
+  assert.ok(schema.required.includes('bond'));
+  assert.equal(reading.clues.find(c=>c.label==='그날의 인연').detail,bond);
+  assert.ok(jobCards(landscapes[1],answers).some(c=>c.role===reading.role));
+  assert.equal('jobGuess' in input,false);
 });
