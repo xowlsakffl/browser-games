@@ -27,19 +27,74 @@ function eraImage(period) {
   return periodKeys.includes(period) ? './assets/era-'+period+'.jpg' : './assets/landscape.jpg';
 }
 
+// Viewing a different ending must not overwrite the first choice sent to friends.
+function displayPath(alternate,focus=false) {
+  const both = savedView || sharedView;
+  const hasOther = Boolean(activeReading.otherOutcome);
+  const showOther = hasOther && alternate;
+  $('lifePath').hidden = showOther && !both;
+  $('otherPath').hidden = !hasOther || (!showOther && !both);
+  $('routes').hidden = $('flipPath').hidden = !hasOther || both;
+  $('madeTab').setAttribute('aria-pressed',String(!showOther));
+  $('otherTab').setAttribute('aria-pressed',String(showOther));
+  $('flipPath').textContent = showOther ? '전생의 결말 읽기' : '다른 길로 가 보기';
+  $('fortuneCard').hidden = $('lifePath').hidden || !$('fortuneText').textContent;
+  $('explain').hidden = $('lifePath').hidden;
+  if(focus) {
+    const target = $('comparison');
+    target.focus({preventScroll:true});
+    target.scrollIntoView({block:'start'});
+  }
+}
+$('madeTab').addEventListener('click',()=>displayPath(false));
+$('otherTab').addEventListener('click',()=>displayPath(true));
+$('flipPath').addEventListener('click',()=>displayPath($('otherPath').hidden,true));
+
+function offerFriendGuess(keys,picked) {
+  if (!keys.includes(picked) || !keys.every(key=>activeReading[key]) || activeReading.choiceMade === activeReading.choiceOther) return;
+  $('dilemma').hidden=false;
+  $('dilemmaTitle').textContent='친구는 어느 쪽을 골랐을까요?';
+  $('choiceHint').textContent='전생의 선택과 지금 친구의 선택은 다를 수도 있어요.';
+  $('skipChoice').textContent='바로 전체 기록 보기';
+  $('sceneChoices').replaceChildren();
+  function finish(guess) {
+    $('dilemma').hidden=true;
+    if(guess) $('comparison').textContent=(guess===picked?'맞혔어요! ':'아쉽게 빗나갔어요. ')+
+      (picked==='choiceMade'?'친구는 전생과 같은 쪽을 골랐어요.':'친구는 전생과 다른 쪽을 골랐어요.');
+    $('comparison').focus({preventScroll:true});
+    $('comparison').scrollIntoView({block:'start'});
+  }
+  for (const key of keys) {
+    const button=node('button',activeReading[key]);
+    button.type='button';
+    button.addEventListener('click',()=>finish(key));
+    $('sceneChoices').append(button);
+  }
+  $('skipChoice').onclick=()=>finish(null);
+}
+
 function revealScene(pick,fromButton=false) {
   const reading=activeReading;
   activePick=pick;
   prepareLink();
   const guessed = pick === 'choiceMade' || pick === 'choiceOther';
-  $('comparison').textContent = guessed
-    ? (pick === 'choiceMade' ? '전생의 당신도 같은 선택을 했습니다.' : '전생의 당신은 다른 쪽을 택했습니다.')
-    : '그날의 기록을 펼쳤습니다.';
   $('dilemma').hidden = true;
   $('outcome').hidden = false;
-  $('fortuneCard').hidden = !$('fortuneText').textContent;
+  const otherFirst = pick === 'choiceOther' && Boolean(reading.otherOutcome);
+  if (sharedView || savedView) {
+    $('comparison').textContent = !guessed ? '두 갈래의 기록' : (sharedView ? '친구는 ' : '그날 나는 ')+
+      (pick==='choiceMade'?'전생과 같은 쪽을 골랐어요.':'전생과 다른 쪽을 골랐어요.');
+  } else {
+    $('comparison').textContent = otherFirst ? '전생과 다른 선택! 방금 고른 길부터 열었어요.' :
+      pick==='choiceMade' ? '전생에도 같은 쪽을 골랐어요.' : '전생의 기록을 열었어요.';
+  }
+  for(const [id,key,label] of [['madeTab','choiceMade','전생의 길'],['otherTab','choiceOther','다른 길']]) {
+    const name=key===pick ? (otherFirst?'내가 고른 길':'내 선택 · 전생의 길') : label;
+    $(id).replaceChildren(node('span',name),node('strong',reading[key] || label));
+  }
+  $('otherTitle').textContent=otherFirst && !sharedView && !savedView ? '내가 고른 결말' : '또 하나의 결말';
+  displayPath(otherFirst,fromButton);
   if (fromButton) {
-    $('comparison').focus();
     if (!activeExample && !sharedView && !savedView) {
       const session=readSession();
       if (session?.reading?.title === reading.title && session.reading.place === reading.place) {
@@ -49,7 +104,7 @@ function revealScene(pick,fromButton=false) {
     }
   }
 }
-$('skipChoice').addEventListener('click',()=>revealScene('skip',true));
+
 
 function showReading(record,isExample,session,view = 'own') {
   const reading={...record,role:shortRole(record.role,record.place)};
@@ -68,6 +123,18 @@ function showReading(record,isExample,session,view = 'own') {
   $('resultView').hidden = false;
   document.title=reading.role+' · 전생록';
   $('resultKind').textContent=shared?'친구가 보낸 전생 인물첩':savedView?'내 전생 목록에 보관한 기록':isExample?'전생 인물첩 · 예시':'전생 인물첩 · '+reading.engine+' 집필';
+  $('dilemmaTitle').textContent='지금이라면, 어느 쪽을 고를까요?';
+  $('choiceHint').textContent=reading.otherOutcome?'먼저 고른 길부터 열립니다. 두 결말 모두 볼 수 있어요.':'내 선택과 전생의 선택을 비교해 보세요.';
+  $('skipChoice').textContent='선택하지 않고 결말 보기';
+  $('skipChoice').onclick=()=>revealScene('skip',true);
+  $('explain').hidden=true;
+  const guess=!expanded && !isExample && session?.jobGuess;
+  $('jobVerdict').hidden=!guess;
+  $('jobVerdict').textContent=guess ? (guess===reading.role?'직업 적중! '+guess+' 맞혔어요.':'내 예상은 '+guess+' · 전생은 '+reading.role) : '';
+  $('jobVerdict').classList.toggle('hit',Boolean(guess && guess===reading.role));
+  const bond=reading.clues.find(c=>c.label==='그날의 인연');
+  $('bondPanel').hidden=!bond;
+  $('bondText').textContent=bond?.detail || '';
   $('resultTitle').textContent=reading.title;
   $('resultEra').textContent=reading.era;
   $('resultPlace').textContent=reading.place;
@@ -83,7 +150,7 @@ function showReading(record,isExample,session,view = 'own') {
   $('keepsakeTitle').textContent='당신이 남긴 물건 · '+(reading.keepsake || '');
   showProse('keepsakeText',reading.keepsakeStory || '');
   $('otherPath').hidden=!reading.otherOutcome;
-  $('otherPath').open=false;
+
   showProse('otherText',reading.otherOutcome || '');
   $('fortuneText').textContent=reading.fortune || reading.clues.find(clue=>clue.label==='전생에 쌓은 복')?.detail || '';
   $('outcome').hidden=true;
@@ -98,12 +165,12 @@ function showReading(record,isExample,session,view = 'own') {
       button.addEventListener('click',()=>revealScene(key,true));
       $('sceneChoices').append(button);
     }
-    if (!isExample && ['choiceMade','choiceOther','skip'].includes(session?.scenePick)) revealScene(session.scenePick);
+    if (!isExample && !expanded && ['choiceMade','choiceOther','skip'].includes(session?.scenePick)) revealScene(session.scenePick);
   } else {
     revealScene('skip');
   }
   $('storyQuote').textContent=reading.summary;
-  $('clues').replaceChildren(...reading.clues.filter(clue=>clue.label!=='전생에 쌓은 복').map(clue=>{
+  $('clues').replaceChildren(...reading.clues.filter(clue=>!['전생에 쌓은 복','그날의 인연'].includes(clue.label)).map(clue=>{
     const div=node('div',undefined,'clue');
     const description=node('dd',clue.detail);
     div.append(node('dt',clue.label),description);
@@ -131,7 +198,7 @@ function showReading(record,isExample,session,view = 'own') {
   $('explain').open=expanded;
   if(expanded){
     revealScene(session?.scenePick || 'skip');
-    $('otherPath').open=true;
+    if (shared) offerFriendGuess(keys,session?.scenePick);
     for(const detail of document.querySelectorAll('#explain details, #fortuneCard details')) detail.open=true;
     if(shared)$('again').textContent='나도 전생 테스트 하기';
   }
@@ -220,6 +287,9 @@ $('saveRecord').addEventListener('click',async()=>{
 });
 
 function prepareLink(){
+  const challenge = !sharedView && ['choiceMade','choiceOther'].includes(activePick);
+  $('shareRecord').lastChild.textContent=challenge?'친구에게 내 선택 맞히기':'공유하기';
+  $('shareHint').textContent=challenge?'친구가 내 선택을 맞혀볼 수 있어요. 두 결말과 풀이도 함께 공유돼요.':'공유 링크에는 전체 결말과 풀이가 담겨요.';
   currentLink=sharedView ? Promise.resolve(location.href) :
     fullRecordLink(activeReading,activePick,archivedObservations,activeExample).catch(()=>null);
 }
