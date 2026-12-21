@@ -104,7 +104,7 @@ async function edition(lang, standalone) {
     const schema={'@context':'https://schema.org','@type':kind==='guide'?'CollectionPage':'WebPage',
       url,name:title,description:desc,inLanguage:lang,
       isPartOf:{'@type':'WebSite','@id':auctionOrigin+'/#website',url:auctionOrigin+'/',name:w.brand,alternateName:copy[ko?'en':'ko'].brand}};
-    if(kind==='game') schema.mainEntity={'@type':'VideoGame',name:w.brand,description:desc,gamePlatform:'Web browser',inLanguage:['ko','en'],isAccessibleForFree:true};
+    if(kind==='game') schema.mainEntity={'@type':'VideoGame',name:slug==='daily'?title:w.brand,url,description:desc,gamePlatform:'Web browser',inLanguage:['ko','en'],isAccessibleForFree:true};
     if(featureImage) schema.primaryImageOfPage={'@type':'ImageObject',contentUrl:origin+img,caption:name};
     const meta=(type,key,value)=>'<meta '+type+'="'+key+'" content="'+esc(value)+'">';
     return '<!doctype html><html lang="'+lang+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title>'+
@@ -114,10 +114,14 @@ async function edition(lang, standalone) {
       meta('name','robots','max-image-preview:large')+(standalone?meta('name','google-adsense-account','ca-pub-9112551758734193'):'')+
       '<script type="application/ld+json">'+JSON.stringify(schema).replaceAll('<','\\u003c')+'</script>'+
       '<link rel="icon" href="/auction/price-tag.svg" type="image/svg+xml" sizes="any"><link rel="icon" href="/auction/favicon.ico" sizes="16x16 32x32 48x48 64x64"><link rel="apple-touch-icon" href="/auction/apple-touch-icon.png" sizes="180x180">'+
+      (kind==='game'?'<link rel="preload" as="fetch" href="/auction/products.json" crossorigin><link rel="modulepreload" href="/auction/daily.mjs">':'')+
       '<link rel="stylesheet" href="/auction/game.css"><link rel="stylesheet" href="/game-links.css">'+(standalone?'<script type="module" src="/auction/language.mjs"></script>':'')+(kind==='game'?'<script type="module" src="/auction/game.js"></script>':kind==='privacy'?'':'<script type="module" src="/auction/guide-currency.mjs"></script><script defer src="/public-ads.js"></script>')+'</head>';
   }
+  const dailyLabel=ko?'오늘의 5판':'Daily 5';
+  const dailyQuestion=ko?'오늘은 뭐가 더 비쌀까?':'Daily price quiz';
   function masthead(slug) {
-    return '<header class="masthead"><a class="brand" href="'+href('')+'">'+w.brand+'</a><nav class="site-nav" aria-label="'+(ko?'주 메뉴':'Main navigation')+'"><a href="'+href('')+'"'+(!slug?' aria-current="page"':'')+'>'+w.gameNav+'</a><a href="'+href('products')+'"'+(slug==='products'?' aria-current="page"':'')+'>'+w.recordsNav+'</a></nav><nav id="languages" class="languages" aria-label="'+w.lang+'">'+['ko','en'].map(l=>'<a href="'+route(l,slug)+'" hreflang="'+l+'" lang="'+l+'"'+(l===lang?' aria-current="page"':'')+'>'+(l==='ko'?'한국어':'English')+'</a>').join('')+'</nav></header>';
+    const dailyLink=standalone?'<a href="'+href('daily')+'"'+(slug==='daily'?' aria-current="page"':'')+'>'+dailyLabel+'</a>':'';
+    return '<header class="masthead"><a class="brand" href="'+href('')+'">'+w.brand+'</a><nav class="site-nav" aria-label="'+(ko?'주 메뉴':'Main navigation')+'"><a href="'+href('')+'"'+(!slug?' aria-current="page"':'')+'>'+(standalone?(ko?'50판 도전':'Play 50'):w.gameNav)+'</a>'+dailyLink+'<a href="'+href('products')+'"'+(slug==='products'?' aria-current="page"':'')+'>'+w.recordsNav+'</a></nav><nav id="languages" class="languages" aria-label="'+w.lang+'">'+['ko','en'].map(l=>'<a href="'+route(l,slug)+'" hreflang="'+l+'" lang="'+l+'"'+(l===lang?' aria-current="page"':'')+'>'+(l==='ko'?'한국어':'English')+'</a>').join('')+'</nav></header>';
   }
   function footer(game) {
     return gameLinks(lang,game?'auction-game':'auction-records',standalone)+'<footer><nav class="wrap game-footer"><a class="footer-brand" href="'+href('')+'">'+w.brand+'</a><a href="'+href(game?'products':'')+'">'+(game?w.archiveLink:w.back)+'</a><a href="'+(standalone?href('privacy'):'/privacy.html'+(ko?'':'#auction-privacy-en'))+'">'+w.privacy+'</a>'+(standalone?'<a href="/sitemap.xml" type="application/xml">'+(ko?'사이트맵':'Sitemap')+' (XML)</a>':'')+'</nav></footer>';
@@ -158,8 +162,29 @@ async function edition(lang, standalone) {
     if (!unchanged) await writeFile(file,page);
     published.push({lang,slug,modified});
   }
-  const game=shell.replace('{{masthead}}','').replace(/\{\{(\w+)\}\}/g,(_,key)=>esc(key==='intro'?w.rules:w[key])).replace(/data-copy="(\w+)">[^<]*/g,(_,key)=>'data-copy="'+key+'">'+esc(w[key]));
-  await save('',w.title,w.description,game+'<noscript><p>'+w.js+'</p></noscript>'+quickPlay()+topics()+featureLinks(),'game');
+  function gameBody(daily=false) {
+    const question=daily?dailyQuestion:w.question;
+    const intro=daily?(ko?'둘 중 비싼 쪽을 골라 봐. 오늘은 누구나 같은 다섯 문제야.':'Which costs more? Pick one photo. Everyone gets the same five pairs today.'):w.rules;
+    return shell.replace('{{masthead}}','').replace(/\{\{(\w+)\}\}/g,(_,key)=>esc(key==='intro'?intro:key==='question'?question:w[key])).replace(/data-copy="(\w+)">[^<]*/g,(_,key)=>'data-copy="'+key+'">'+esc(w[key]))
+      +'<noscript><p>'+w.js+'</p></noscript>';
+  }
+  function modeGuide(daily){
+    if(!standalone)return '';
+    const title=daily?(ko?'친구랑 같은 문제로 겨루는 법':'How to play the daily price quiz with friends'):
+      (ko?'사진으로 푸는 가격 맞히기 게임':'How to play Which Costs More');
+    const tip=daily?(ko?'실제 판매가를 기준으로 5판을 겨뤄요. 매일 한국 시간 자정에 조합이 바뀌고, 마지막 영수증을 공유하면 내일도 같은 다섯 문제로 점수를 겨룰 수 있어요.':
+      'Pick the more expensive product in each of five pairs. New pairs arrive at midnight in Seoul (15:00 UTC). Share your receipt to challenge a friend to the same five, even after the daily reset.'):
+      (ko?'실제 상품 100개가 한 번씩 나와요. 더 비싼 쪽을 고르면 두 상품의 판매가와 판매처가 공개돼요. 내 기록에서 가장 크게 속은 문제를 확인하고 오답만 다시 풀어 보세요.':
+      'Which is more expensive? Compare two photos to reveal the sellers’ prices. Play 50 rounds without repeating a product, see which price fooled you most and retry just the ones you missed.');
+    return '<section class="mode-guide"><div><h2>'+title+'</h2><p>'+tip+'</p></div><a href="'+href(daily?'':'daily')+'">'+(daily?(ko?'50판 도전':'Play all 50 rounds'):(ko?'오늘의 가격 퀴즈 5판':'Play the daily price quiz'))+' →</a></section>';
+  }
+  await save('',w.title,w.description,gameBody()+modeGuide(false)+quickPlay()+topics()+featureLinks(),'game');
+  if(standalone){
+    const title=ko?'오늘의 가격 퀴즈 5문제 | 뭐가 더 비쌀까?':'Daily Price Quiz – 5 New Pairs | Which Costs More?';
+    const description=ko?'오늘 친구보다 몇 개 더 맞힐 수 있을까? 매일 바뀌는 이색 상품 사진 5쌍을 보고 더 비싼 쪽을 고르세요. 실제 판매가를 확인하고 같은 문제로 친구와 겨뤄 보세요.':
+      'Which costs more today? Guess the pricier item in five new pairs of unusual products. Reveal real prices, retry your misses and send the same quiz to a friend.';
+    await save('daily',title,description,gameBody(true)+modeGuide(true)+priceGuide(lang)+topics(),'game');
+  }
   function readingLinks(item) {
     if(!standalone)return '';
     return Object.entries(features)

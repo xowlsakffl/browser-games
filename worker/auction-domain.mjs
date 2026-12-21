@@ -60,7 +60,7 @@ export async function serveAuction(request, env) {
     } else return new Response(null,{status:404});
   }
   if (path.endsWith('/index.html')) path = path.slice(0, -10);
-  if (/^\/(?:ko|en|(?:en\/)?(?:privacy|products|matchups)(?:\/[a-z0-9-]+)?)$/.test(path)) path += '/';
+  if (/^\/(?:ko|en|(?:en\/)?(?:daily|(?:privacy|products|matchups)(?:\/[a-z0-9-]+)?))$/.test(path)) path += '/';
   path = path.replace(/^\/(en\/)?matchups\/black-pebble-vs-gold-crocodile\/$/, '/$1matchups/murchison-meteorite-vs-gold-crocodile/');
   if (path !== url.pathname || url.hostname !== auctionHost || url.protocol !== 'https:') {
     url.protocol = 'https:'; url.host = auctionHost; url.pathname = path;
@@ -77,11 +77,11 @@ export async function serveAuction(request, env) {
     return env.ASSETS.fetch(new Request(url,request));
   }
   if (['/ads.txt','/'+indexNowKey+'.txt','/public-ads.js','/game-links.css','/assets/scribe.jpg','/assets/sans.woff2','/auction/price-tag.svg','/auction/share-ko.jpg','/auction/share-en.jpg','/auction/favicon.ico','/auction/apple-touch-icon.png'].includes(path) ||
-      /^\/auction\/(?:game\.(?:js|css)|(?:copy|deck|challenge|progress|currency|guide-currency|guide-tools|language|first-picks)\.mjs|products\.json|products\/[\w-]+\.jpg)$/.test(path)) return env.ASSETS.fetch(request);
+      /^\/auction\/(?:game\.(?:js|css)|(?:copy|deck|daily|challenge|progress|currency|guide-currency|guide-tools|language|first-picks)\.mjs|products\.json|products\/[\w-]+\.jpg)$/.test(path)) return env.ASSETS.fetch(request);
   if (['/robots.txt','/sitemap.xml','/sitemap.txt','/naver4f8230199d6f176eecae939416fad195.html'].includes(path)) {
     url.pathname = internalPrefix + path.slice(1);
   }
-  else if (path === '/ko/' || /^\/(?:en\/)?(?:(?:privacy|products|matchups)(?:\/[a-z0-9-]+)?\/)?$/.test(path)) {
+  else if (path === '/ko/' || /^\/(?:en\/)?(?:(?:daily|(?:privacy|products|matchups)(?:\/[a-z0-9-]+)?)\/)?$/.test(path)) {
     if (url.searchParams.get('setlang') === '1') {
       url.searchParams.delete('setlang');
       const lang = path.startsWith('/en/') ? 'en' : 'ko';

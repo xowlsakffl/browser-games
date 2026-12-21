@@ -21,11 +21,28 @@
   <button type="button" class="next" id="next" hidden>{{next}}</button>
 </section>
 <div class="pair" id="pair" role="group" aria-label="{{choices}}"></div>
+<div class="run-tools">
 <button type="button" class="basket" id="basket" aria-haspopup="dialog" hidden>
   <span class="basket-label" id="basket-label"></span>
   <span class="basket-picks" id="basket-picks" aria-hidden="true"></span>
   <span class="basket-total" id="basket-total"></span>
 </button>
+<button type="button" id="record" aria-haspopup="dialog" hidden></button>
+</div>
+<dialog class="report" id="report" aria-labelledby="report-title">
+  <div class="receipt-head">
+    <h2 id="report-title"></h2>
+    <form method="dialog"><button type="submit" id="report-close" autofocus>×</button></form>
+  </div>
+  <div class="run-score" id="run-score"></div>
+  <p class="run-highlight" id="run-highlight"></p>
+  <div class="run-actions">
+    <button type="button" id="retry-misses" hidden></button>
+    <button type="button" id="run-again" hidden></button>
+    <a id="full-game" hidden></a>
+  </div>
+  <div id="round-log"></div>
+</dialog>
 <dialog class="receipt" id="receipt" aria-labelledby="receipt-title">
   <div class="receipt-head">
     <h2 id="receipt-title"></h2>

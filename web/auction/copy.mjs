@@ -214,7 +214,7 @@ export const copy = {
     method:'각 상품에 적힌 날짜에 판매처에서 확인한 미국 달러 가격을 비교해요. 크기와 수량은 각 상품에 표시했고, 별도 배송비와 세금은 제외했어요. 개인 매물은 판매자가 제시한 즉시구매가예요. 현재 판매가와 재고는 달라질 수 있어요.',
     js:'플레이하려면 자바스크립트를 켜 주세요. 상품 도감은 바로 열 수 있어요.',
     score:'정답',streak:'연속',right:'정답!',wrong:'오답!',winner:'더 비싼 상품',correctPick:'✓ 내 선택 · 정답',miss:'✕ 내 선택 · 오답',answer:'✓ 정답',lang:'언어 선택',
-    difference:'가격 차이',next:'다음 대결',stories:'이걸 진짜 팔아?',finished:'상품 100개를 다 봤어. 다시 섞어서 한 번 더 해 볼까?',reshuffle:'다시 섞기',
+    difference:'가격 차이',next:'다음 대결',stories:'이걸 진짜 팔아?',finished:'50판 끝! 결과에서 최고 연속 정답과 틀린 문제를 확인해 봐.',reshuffle:'다시 섞기',
     record:'판매 페이지 보기',photo:'판매처 사진',failed:'상품 사진을 불러오지 못했어.',retry:'사진 다시 불러오기',skip:'이 대결 건너뛰기',ready:'두 상품 사진을 불러왔어.',loading:'상품 사진을 불러오는 중이야.',
     fxLoading:'원화 환율 조회 중…',fxFailed:'환율을 불러오지 못했어.',retryRate:'환율 다시 조회',fxCached:'저장된 기준환율',fxDate:'기준환율',
     price:'표시가',dealer:'판매자 제시가',asking:'개인 매물 즉시구매가',retail:'판매처 표시가',date:'가격 확인',unavailableDuel:'이전 대결이 종료되어 새 상품 대결을 열었어.'
@@ -230,7 +230,7 @@ export const copy = {
     method:'We compare US dollar listing prices on the date shown for each product for the sizes and quantities shown. Additional shipping and taxes are excluded. For private listings we use the seller’s Buy It Now price. Prices and availability may change.',
     js:'Enable JavaScript to play. The product guide is also available without it.',
     score:'Correct',streak:'Streak',right:'Correct!',wrong:'Incorrect!',winner:'The pricier product',correctPick:'✓ Your pick · Correct',miss:'✕ Your pick · Incorrect',answer:'✓ Correct answer',lang:'Choose language',
-    difference:'Price difference',next:'Next matchup',stories:'Someone actually sells this?',finished:'That’s all 100 products. Shuffle for another run!',reshuffle:'Shuffle again',
+    difference:'Price difference',next:'Next matchup',stories:'Someone actually sells this?',finished:'That’s round 50! Check your best streak and review your picks.',reshuffle:'Shuffle again',
     record:'Visit seller',photo:'Seller’s photo',failed:'A product photo couldn’t load.',retry:'Retry photos',skip:'Skip matchup',ready:'Both product photos are ready.',loading:'Loading product photos.',
     fxLoading:'Getting the USD/KRW rate…',fxFailed:'The exchange rate is unavailable.',retryRate:'Retry rate',fxCached:'Saved reference rate',fxDate:'Reference rate',
     price:'Listed price',dealer:'Dealer’s asking price',asking:'Private seller’s asking price',retail:'Retail listing',date:'Price checked',unavailableDuel:'That matchup has retired. Here’s a new product matchup.'

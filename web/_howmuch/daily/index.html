@@ -1,0 +1,89 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>오늘의 가격 퀴즈 5문제 | 뭐가 더 비쌀까?</title><meta name="theme-color" content="#29233e"><meta name="description" content="오늘 친구보다 몇 개 더 맞힐 수 있을까? 매일 바뀌는 이색 상품 사진 5쌍을 보고 더 비싼 쪽을 고르세요. 실제 판매가를 확인하고 같은 문제로 친구와 겨뤄 보세요."><link rel="canonical" href="https://howmuch.win/daily/"><link rel="alternate" hreflang="ko" href="https://howmuch.win/daily/"><link rel="alternate" hreflang="en" href="https://howmuch.win/en/daily/"><link rel="alternate" hreflang="x-default" href="https://howmuch.win/en/daily/"><meta property="og:type" content="website"><meta property="og:site_name" content="뭐가 더 비쌀까?"><meta property="og:title" content="오늘의 가격 퀴즈 5문제 | 뭐가 더 비쌀까?"><meta property="og:description" content="오늘 친구보다 몇 개 더 맞힐 수 있을까? 매일 바뀌는 이색 상품 사진 5쌍을 보고 더 비싼 쪽을 고르세요. 실제 판매가를 확인하고 같은 문제로 친구와 겨뤄 보세요."><meta property="og:url" content="https://howmuch.win/daily/"><meta property="og:image" content="https://howmuch.win/auction/share-ko.jpg"><meta property="og:image:alt" content="뭐가 더 비쌀까?"><meta property="og:locale" content="ko_KR"><meta name="twitter:card" content="summary_large_image"><meta name="robots" content="max-image-preview:large"><meta name="google-adsense-account" content="ca-pub-9112551758734193"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","url":"https://howmuch.win/daily/","name":"오늘의 가격 퀴즈 5문제 | 뭐가 더 비쌀까?","description":"오늘 친구보다 몇 개 더 맞힐 수 있을까? 매일 바뀌는 이색 상품 사진 5쌍을 보고 더 비싼 쪽을 고르세요. 실제 판매가를 확인하고 같은 문제로 친구와 겨뤄 보세요.","inLanguage":"ko","isPartOf":{"@type":"WebSite","@id":"https://howmuch.win/#website","url":"https://howmuch.win/","name":"뭐가 더 비쌀까?","alternateName":"Which Costs More?"},"mainEntity":{"@type":"VideoGame","name":"오늘의 가격 퀴즈 5문제 | 뭐가 더 비쌀까?","url":"https://howmuch.win/daily/","description":"오늘 친구보다 몇 개 더 맞힐 수 있을까? 매일 바뀌는 이색 상품 사진 5쌍을 보고 더 비싼 쪽을 고르세요. 실제 판매가를 확인하고 같은 문제로 친구와 겨뤄 보세요.","gamePlatform":"Web browser","inLanguage":["ko","en"],"isAccessibleForFree":true}}</script><link rel="icon" href="/auction/price-tag.svg" type="image/svg+xml" sizes="any"><link rel="icon" href="/auction/favicon.ico" sizes="16x16 32x32 48x48 64x64"><link rel="apple-touch-icon" href="/auction/apple-touch-icon.png" sizes="180x180"><link rel="preload" as="fetch" href="/auction/products.json" crossorigin><link rel="modulepreload" href="/auction/daily.mjs"><link rel="stylesheet" href="/auction/game.css"><link rel="stylesheet" href="/game-links.css"><script type="module" src="/auction/language.mjs"></script><script type="module" src="/auction/game.js"></script></head><body><main><header class="masthead"><a class="brand" href="/ko/">뭐가 더 비쌀까?</a><nav class="site-nav" aria-label="주 메뉴"><a href="/ko/">50판 도전</a><a href="/daily/" aria-current="page">오늘의 5판</a><a href="/products/">상품 도감</a></nav><nav id="languages" class="languages" aria-label="언어 선택"><a href="/daily/" hreflang="ko" lang="ko" aria-current="page">한국어</a><a href="/en/daily/" hreflang="en" lang="en">English</a></nav></header>
+<p id="previous-link" role="status" hidden></p>
+<div class="game-space">
+<div class="auction-stage">
+<div class="game-bar">
+  <div class="round-line"><div class="round-caption"><p class="round" id="round"></p><span id="stage" hidden></span></div><progress id="round-progress" value="1" max="50" aria-hidden="true"></progress></div>
+  <div class="stats">
+    <span><span class="stat-icon correct-icon" aria-hidden="true">✓</span><span data-copy="score">정답</span> <strong id="score">0 / 0</strong></span>
+    <span><span class="stat-icon streak-icon" aria-hidden="true">ϟ</span><span data-copy="streak">연속</span> <strong id="streak">0</strong></span>
+  </div>
+  <button type="button" id="resume" class="text-button" hidden></button>
+  <button type="button" id="restart" class="text-button" hidden></button>
+</div>
+<section class="heading" id="heading" aria-labelledby="question">
+  <div class="hero-copy">
+    <div class="verdict-title"><span class="stamp" id="stamp" aria-hidden="true" hidden></span><h1 id="question" tabindex="-1">오늘은 뭐가 더 비쌀까?</h1></div>
+    <p class="play-intro" id="play-intro" data-shared="둘 중 더 비싼 상품을 골라 봐. 고르면 양쪽 가격이 공개돼.">둘 중 비싼 쪽을 골라 봐. 오늘은 누구나 같은 다섯 문제야.</p>
+    <p class="winning-item" id="winning-item" hidden></p>
+    <button type="button" id="view-five" aria-haspopup="dialog" hidden></button>
+  </div>
+  <button type="button" class="next" id="next" hidden>다음 대결</button>
+</section>
+<div class="pair" id="pair" role="group" aria-label="더 비싼 상품 고르기"></div>
+<div class="run-tools">
+<button type="button" class="basket" id="basket" aria-haspopup="dialog" hidden>
+  <span class="basket-label" id="basket-label"></span>
+  <span class="basket-picks" id="basket-picks" aria-hidden="true"></span>
+  <span class="basket-total" id="basket-total"></span>
+</button>
+<button type="button" id="record" aria-haspopup="dialog" hidden></button>
+</div>
+<dialog class="report" id="report" aria-labelledby="report-title">
+  <div class="receipt-head">
+    <h2 id="report-title"></h2>
+    <form method="dialog"><button type="submit" id="report-close" autofocus>×</button></form>
+  </div>
+  <div class="run-score" id="run-score"></div>
+  <p class="run-highlight" id="run-highlight"></p>
+  <div class="run-actions">
+    <button type="button" id="retry-misses" hidden></button>
+    <button type="button" id="run-again" hidden></button>
+    <a id="full-game" hidden></a>
+  </div>
+  <div id="round-log"></div>
+</dialog>
+<dialog class="receipt" id="receipt" aria-labelledby="receipt-title">
+  <div class="receipt-head">
+    <h2 id="receipt-title"></h2>
+    <form method="dialog"><button type="submit" id="receipt-close" autofocus>×</button></form>
+  </div>
+  <p class="receipt-score" id="receipt-score"></p>
+  <ol id="receipt-items"></ol>
+  <div class="receipt-sum"><span id="receipt-sum-label"></span><strong id="receipt-sum"></strong></div>
+  <p class="receipt-fact" id="receipt-fact"></p>
+  <button type="button" id="share-five" hidden></button>
+  <span id="five-status" role="status"></span>
+  <input type="url" id="five-url" readonly hidden>
+</dialog>
+<p class="sr-only" role="status" id="loading"></p>
+<div class="recovery" id="recovery" hidden><span data-copy="failed">상품 사진을 불러오지 못했어.</span><button type="button" id="retry" data-copy="retry">사진 다시 불러오기</button><button type="button" id="skip" data-copy="skip">이 대결 건너뛰기</button></div>
+</div>
+
+<section class="result" id="result" hidden aria-label="대결 결과">
+  <div class="result-summary">
+    <div class="result-top">
+      <div><p class="outcome" id="outcome" data-copy="difference">가격 차이</p><h2 id="gap"><span id="gap-primary"></span><small class="secondary-price" id="gap-secondary"></small></h2><p id="price-multiple" hidden></p></div>
+      <div class="share-row"><button type="button" id="share-duel"></button><span id="share-status" role="status"></span><input type="url" id="share-url" readonly hidden></div>
+    </div>
+    <p class="finish-note" id="first-accuracy" hidden></p>
+    <p class="finish-note" id="finish-note" hidden data-copy="finished">50판 끝! 결과에서 최고 연속 정답과 틀린 문제를 확인해 봐.</p>
+    <div class="rate-note"><span id="rate-note"></span> <a id="rate-source" href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" target="_blank" rel="noopener noreferrer">ECB</a><button type="button" id="fx-retry" data-copy="retryRate" hidden></button></div>
+  </div>
+  <div class="stories"><h2 data-copy="stories">이걸 진짜 팔아?</h2><div class="story-grid" id="stories-body"></div></div>
+</section>
+<p class="sr-only" aria-live="polite" id="announcement"></p>
+</div>
+<noscript><p>플레이하려면 자바스크립트를 켜 주세요. 상품 도감은 바로 열 수 있어요.</p></noscript><section class="mode-guide"><div><h2>친구랑 같은 문제로 겨루는 법</h2><p>실제 판매가를 기준으로 5판을 겨뤄요. 매일 한국 시간 자정에 조합이 바뀌고, 마지막 영수증을 공유하면 내일도 같은 다섯 문제로 점수를 겨룰 수 있어요.</p></div><a href="/ko/">50판 도전 →</a></section><details class="archive-guide"><summary>어떤 가격을 비교하나요?</summary><p>각 상품에 적힌 날짜에 판매처에서 확인한 미국 달러 가격을 비교해요. 크기와 수량은 각 상품에 표시했고, 별도 배송비와 세금은 제외했어요. 개인 매물은 판매자가 제시한 즉시구매가예요. 현재 판매가와 재고는 달라질 수 있어요.</p><p><span class="guide-rate">기준환율 · 2026-12-08 · 1 USD ≈ 1,318.96원</span> · <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html">ECB</a></p></details><nav class="topic-nav"><div class="section-title"><h2>상품 둘러보기</h2><a href="/products/">전체 상품 ↗</a></div><ul><li><a href="/products/specimens/"><span><strong>돌·화석과 수집품</strong><small>18개 상품</small></span><img src="/auction/products/t-rex-rock.jpg" width="128" height="100" loading="lazy" alt=""></a></li><li><a href="/products/food/"><span><strong>먹거리와 이상한 향기</strong><small>14개 상품</small></span><img src="/auction/products/jerky-bouquet.jpg" width="128" height="100" loading="lazy" alt=""></a></li><li><a href="/products/animals/"><span><strong>반려동물과 집사 용품</strong><small>11개 상품</small></span><img src="/auction/products/squirrel-horse-head.jpg" width="128" height="100" loading="lazy" alt=""></a></li><li><a href="/products/home/"><span><strong>집에 두는 별난 물건</strong><small>27개 상품</small></span><img src="/auction/products/croissant-lamp.jpg" width="128" height="100" loading="lazy" alt=""></a></li><li><a href="/products/wearables/"><span><strong>입고 신는 물건</strong><small>11개 상품</small></span><img src="/auction/products/mackerel-slippers.jpg" width="128" height="100" loading="lazy" alt=""></a></li><li><a href="/products/play/"><span><strong>게임과 황당한 선물</strong><small>19개 상품</small></span><img src="/auction/products/yodelling-pickle.jpg" width="128" height="100" loading="lazy" alt=""></a></li></ul></nav><nav class="game-discovery" aria-labelledby="game-discovery-title">
+  <h2 id="game-discovery-title">다른 거 해보기</h2>
+  <div class="discovery-list">
+    <a class="discovery-card game-reading" href="https://jeonsaengrok.com/#reading" hreflang="ko">
+      <img src="/assets/scribe.jpg" alt="" width="88" height="80" loading="lazy" decoding="async">
+      <span class="discovery-copy"><strong>전생록</strong><span>아홉 가지 선택으로 내 전생 직업과 그날의 결말을 만나봐.</span></span>
+    </a>
+    <a class="discovery-card game-auction" href="#heading">
+      <img src="/auction/price-tag.svg" alt="" width="88" height="80" loading="lazy" decoding="async">
+      <span class="discovery-copy"><strong>뭐가 더 비쌀까?</strong><span>공룡 똥 화석과 오리 모양 과자처럼 별난 상품의 실제 가격을 맞혀 봐.</span></span>
+    </a>
+  </div>
+</nav><footer><nav class="wrap game-footer"><a class="footer-brand" href="/ko/">뭐가 더 비쌀까?</a><a href="/products/">100개 상품 가격과 판매처</a><a href="/privacy/">개인정보·광고 안내</a><a href="/sitemap.xml" type="application/xml">사이트맵 (XML)</a></nav></footer></main></body></html>

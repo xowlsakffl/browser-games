@@ -1,4 +1,5 @@
 https://howmuch.win/ko/
+https://howmuch.win/daily/
 https://howmuch.win/products/
 https://howmuch.win/products/specimens/
 https://howmuch.win/products/food/
@@ -22,6 +23,7 @@ https://howmuch.win/matchups/tungsten-cube-vs-horse-lamp/
 https://howmuch.win/matchups/elephant-coffee-vs-paper/
 https://howmuch.win/privacy/
 https://howmuch.win/en/
+https://howmuch.win/en/daily/
 https://howmuch.win/en/products/
 https://howmuch.win/en/products/specimens/
 https://howmuch.win/en/products/food/

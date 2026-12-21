@@ -20,6 +20,10 @@ function shuffle(list) {
   return list;
 }
 
+export function reviewDeck(log) {
+  return shuffle(log.filter(p=>!p.correct)).flatMap(p=>shuffle([...p.pair]));
+}
+
 export function matchupKey(ids) {
   return [...ids].sort().join('~');
 }

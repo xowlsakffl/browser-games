@@ -94,7 +94,7 @@ test('네이버 소유 확인 파일은 가격 게임 도메인에서만 제공�
 test('새 도메인의 사이트맵에 실린 모든 주소가 올바른 언어와 광고 설정으로 열린다',async()=>{
   const sitemap=await (await visit(auctionOrigin+'/sitemap.xml')).text();
   const pages=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
-  assert.equal(new Set(pages).size,2*(3+Object.keys(groups).length+Object.keys(features).length));
+  assert.equal(new Set(pages).size,2*(4+Object.keys(groups).length+Object.keys(features).length));
   assert.equal(pages.length,new Set(pages).size);
   const entries=new Set(pages);
   const records=[...sitemap.matchAll(/<url><loc>([^<]+)<\/loc><lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>(.*?)<\/url>/g)];
@@ -115,7 +115,7 @@ test('새 도메인의 사이트맵에 실린 모든 주소가 올바른 언어�
     assert.ok(html.includes(`lang="${url.pathname.startsWith('/en/')?'en':'ko'}"`));
     assert.ok(html.includes(`name="google-adsense-account" content="ca-${publisher}"`));
     assert.equal(html.includes('src="/public-ads.js"'),archive);
-    assert.equal(html.includes('src="/auction/game.js"'),['/ko/','/en/'].includes(url.pathname));
+    assert.equal(html.includes('src="/auction/game.js"'),['/ko/','/en/','/daily/','/en/daily/'].includes(url.pathname));
     assert.ok(html.includes('https://jeonsaengrok.com/#reading'));
     assert.ok(html.includes('rel="icon" href="/auction/price-tag.svg"'),page);
     assert.ok(html.includes('rel="apple-touch-icon" href="/auction/apple-touch-icon.png"'),page);
@@ -261,4 +261,25 @@ test('기존 경매 주소는 도메인 전환 후에만 이동하며 대표 주
   assert.ok(originalSitemap.includes(old+'/'));
   assert.ok(!originalSitemap.includes(old+'/auction/'));
   assert.equal((await visit(auctionOrigin+'/',false,'POST')).status,405);
+});
+
+test('오늘의 퀴즈는 양 언어의 게임과 상품 도감에서 찾을 수 있고 언어 전환 시 날짜를 보존한다',async()=>{
+  for(const [lang,root,prefix] of [['ko','/ko/','/'],['en','/en/','/en/']]){
+    const path=prefix+'daily/';
+    for(const home of [root,prefix+'products/']){
+      const page=await (await visit(auctionOrigin+home)).text();
+      assert.ok(page.includes('href="'+path+'"'));
+    }
+    const alias=await visit(auctionOrigin+path.slice(0,-1)+'?day=2026-12-21&beat=3');
+    assert.equal(alias.status,308);
+    assert.equal(alias.headers.get('location'),auctionOrigin+path+'?day=2026-12-21&beat=3');
+    const page=await (await visit(auctionOrigin+path)).text();
+    assert.ok(page.includes(lang==='ko'?'오늘의 가격 퀴즈':'Daily Price Quiz'));
+    assert.ok(page.includes('href="'+root+'"'));
+    assert.ok(page.includes('id="report"'));
+    const change=await visit(auctionOrigin+path+'?day=2026-12-21&beat=0&setlang=1');
+    assert.equal(change.status,303);
+    assert.equal(change.headers.get('location'),auctionOrigin+path+'?day=2026-12-21&beat=0');
+  }
+  assert.equal((await visit(auctionOrigin+'/auction/daily.mjs')).status,200);
 });
