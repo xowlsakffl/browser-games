@@ -1,4 +1,30 @@
-import { shortRole } from './history.js';
+import { shortRole, character, abilities } from './history.js';
+
+// Earlier records predate the new AI fields. Keep their text intact and label the extra scene.
+export function withEpilogue(r){
+  const {seed,stats}=character(r);
+  const item=r.keepsake||'낡은 신발';
+  const old=[
+    ['산길에서 남의 짐까지 지고 가다 발을 헛디딤','내 것부터 좀 받아 줘…','열한 명. 짐 주인은 안 옴','한 번도 못 받아 낸 품삯','남의 일을 먼저 떠맡고 돌아오는 길에야 두 손이 비었다는 걸 눈치채는군요. 오늘도 다 같이 먹은 밥값이 당신 카드로 긁힙니다.'],
+    ['폭우 속에 잃어버린 물건을 찾으러 되돌아감','찾았다! 아니, 이쪽 말고…','여섯 명과 물건을 주운 이','한 짝만 남은 신발','놓고 온 물건이 마음에 걸려 마지막 걸음을 꼭 되돌렸습니다. 오늘도 문을 잠갔는지 확인하러 돌아갔다가 약속에 늦습니다.'],
+    ['밤새 말다툼을 말리다가 추위에 쓰러짐','둘은 이제 화해했어?','일곱 명. 둘은 나란히 왔음','남의 비밀 세 가지','두 사람이 다투면 꼭 중간에 끼어들었습니다. 오늘도 둘이 화해하고 밥 먹으러 간 줄 모르고 혼자 장문의 답장을 쓰고 있군요.'],
+    ['달아날 뒷길을 살피다 낭떠러지에서 추락','앞길은 멀쩡했다고?','세 명. 둘은 길을 잘못 듦','숨긴 곳을 잊은 비상식량','빠져나갈 구멍을 찾느라 정작 앞을 못 봤습니다. 오늘도 모임에서 먼저 가려고 출입문 옆에 앉았다가 신발 정리를 도맡습니다.']
+  ];
+  const i=['사람들 앞','무슨 일이','친구에게','나까지'].findIndex(p=>r.habitCue?.startsWith(p));
+  const [cause,lastWords,mourners,estate,karma]=old[i<0?seed%4:i];
+  const extra={...r,stats};
+  if(!r.cause||!r.age||!r.lastWords||!r.mourners||!r.estate){
+    Object.assign(extra,{age:String(38+seed%38),cause,lastWords,mourners,estate:estate+' · '+item,appendix:'외전'});
+  }
+  extra.headline ||= r.choiceMade?'그날의 선택 · '+r.choiceMade:r.title;
+  extra.verdict ||= ['다 구해 놓고 본인 몫만 놓쳤다','확인하러 간 사람이 제일 늦었다','둘의 평화는 내 수명으로 샀다','눈치는 빨랐고 발은 한발 늦었다'][i<0?seed%4:i];
+  extra.karma ||= karma;
+  return extra;
+}
+export function obituary(r){
+  return [['사망 나이',r.age+'세'],['사인',r.cause],['마지막 유언','“'+r.lastWords+'”'],['조문객',r.mourners],['남은 재산',r.estate]];
+}
+
 const quizFields={title:80,role:64,era:120,place:160,summary:240,period:16,choiceMade:80,choiceOther:80};
 
 export function quizCard(reading) {
@@ -48,6 +74,12 @@ export function recordSections(reading, {pick, observations = [], references = [
   for (const clue of clues) {
     if (clue.label !== '전생에 쌓은 복') sections.push({heading: clue.label, body: clue.detail});
   }
+  if(reading.cause && reading.age){
+    sections.push({heading:'한 줄 평',body:[reading.headline,reading.verdict].filter(Boolean).join('\n')},
+      {heading:'전생 능력치',body:abilities.map((name,i)=>name+' '+character(reading).stats[i]+'/5').join('   ')},
+      {heading:'사망 기록'+(reading.appendix?' · 외전':''),body:obituary(reading).map(([k,v])=>k+' · '+v).join('\n')},
+      {heading:'현생에 남은 업보',body:reading.karma});
+  }
   if (observations.length) {
     sections.push({heading: '이 기록에 보관한 단서', body: observations.map(o => [o.name, o.reading].filter(Boolean).join(' · ')).join('\n')});
   }
@@ -56,7 +88,8 @@ export function recordSections(reading, {pick, observations = [], references = [
 }
 
 const readingFields = ['title', 'role', 'era', 'place', 'period', 'summary', 'choiceMade', 'choiceOther',
-  'keepsake', 'keepsakeStory', 'otherOutcome', 'habitCue', 'fortune', 'history', 'engine'];
+  'keepsake', 'keepsakeStory', 'otherOutcome', 'habitCue', 'fortune', 'history', 'engine',
+  'stats','appendix','headline','verdict','age','cause','lastWords','mourners','estate','karma'];
 const string = value => typeof value === 'string' ? value : '';
 function namedPairs(values, first, second) {
   return Array.isArray(values) ? values.filter(Boolean).map(value => ({[first]: string(value[first]), [second]: string(value[second])})) : [];
