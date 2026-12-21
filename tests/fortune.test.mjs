@@ -311,3 +311,79 @@ test('네 가지 설문 태도가 본편 행동과 다른 결말의 지침을 �
     assert.ok(fields.bond.description.includes('배신'));
   }
 });
+
+import { validCharacter, quickCharacter, ratings, character } from '../web/history.js';
+import { relationship } from '../web/pair.js';
+import { homeQR } from '../web/fate-art.js';
+import { withEpilogue, fullRecordLink, readFullRecord, recordSections } from '../web/result-export.js';
+
+test('전생 인물과 사망 기록을 한 번에 생성하고 공유본과 전체 이미지에 유지한다',async()=>{
+  const extra={headline:'밥을 빌리러 왔다가 솥을 털었다',verdict:'배짱 하나는 인정',age:'52',cause:'솥을 들다 넘어짐',lastWords:'뚜껑은 어딨지',mourners:'옆집 한 명',estate:'뚜껑 없는 솥',karma:'오늘도 밥은 친구가 샀습니다.'};
+  const {reading,schema}=await run(base,{...generated,...extra});
+  const copy=await readFullRecord(new URL(await fullRecordLink(reading,'choiceOther')).hash);
+  const image=JSON.stringify(recordSections(copy.reading));
+  for(const [field,text] of Object.entries(extra)){
+    assert.ok(schema.required.includes(field));assert.equal(copy.reading[field],text);assert.ok(image.includes(text));
+  }
+  assert.equal(reading.stats,ratings(base));
+  assert.equal(withEpilogue(reading).appendix,undefined);
+  assert.equal(withEpilogue(generated).appendix,'외전');
+  assert.equal(character(withEpilogue(generated)).stats.length,4);
+});
+
+test('친구가 응답하기 전에는 두 좌석에서 진술이 감춰지고 먼저 저장한 답만 남는다',async t=>{
+  const db=localD1();t.after(()=>db.close());
+  const send=async(action,key,player,pick,origin='https://site.test')=>{
+    const body=JSON.stringify({action,key,player,pick});
+    return api(new Request('https://site.test/api/duel',{method:'POST',headers:{origin,'content-type':'application/json','content-length':String(Buffer.byteLength(body))},body}),{DB:db},()=>assert.fail('AI 호출 금지'));
+  };
+  const host=crypto.randomUUID(),a=quickCharacter(base,landscapes[base[0]]),b=quickCharacter(Array(9).fill(0),landscapes[0]);
+  assert.ok(validCharacter(a)&&validCharacter(b));
+  assert.equal((await send('create',host,a,0,'https://other.test')).status,403);
+  assert.equal((await send('create',host,{...a,role:'임의문구'},1)).status,400);
+  const created=await (await send('create',host,{...a,title:'집필 원문'},0)).json();
+  const guest=created.invite;assert.ok(guest&&host!==guest);
+  assert.equal(created.ready,false);assert.ok(!created.pair);
+  const pending=await (await send('guest',guest)).json();
+  assert.deepEqual(Object.keys(pending).sort(),['expires','ready']);
+  assert.equal((await send('host',guest)).status,404);
+  assert.equal((await send('join',guest,b,5)).status,400);
+  await send('create',host,a,1);
+  await send('join',guest,b,1);
+  const retry=await (await send('join',guest,b,0)).json();
+  const final=await (await send('host',host)).json();
+  assert.deepEqual(final.pair,[{...a,pick:0},{...b,pick:1}]);
+  assert.deepEqual(retry.pair,final.pair);
+  assert.deepEqual(relationship(retry.pair),relationship(final.pair));
+  const outcomes=new Set();
+  for(const x of [0,1])for(const y of [0,1])outcomes.add(relationship([{...a,pick:x},{...b,pick:y}]).ruling);
+  assert.equal(outcomes.size,4);
+  await db.prepare('UPDATE fate_rooms SET expires=1').run();
+  assert.equal((await send('guest',guest)).status,404);
+  await send('create',crypto.randomUUID(),b,1);
+  assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM fate_rooms').first()).n,1);
+});
+
+test('카드 QR의 데이터와 오류 정정 부호가 공개 홈페이지에만 대응한다',()=>{
+  const q=homeQR(),bits=[];
+  assert.equal(q.length,25);
+  for(let k=0;k<12;k++){
+    const right=24-2*k-(k>=9?1:0);
+    for(let i=0;i<25;i++)for(const x of [right,right-1]){
+      const y=k%2?i:24-i;
+      if(x===6||y===6||(x<9&&y<9)||(x>=17&&y<9)||(x<9&&y>=17)||(x>=16&&x<=20&&y>=16&&y<=20))continue;
+      bits.push(Number(q[y][x])^Number((x+y)%2===0));
+    }
+  }
+  assert.equal(bits.length,359);
+  const number=s=>parseInt(s.join(''),2);
+  const size=number(bits.slice(4,12));
+  const url=Array.from({length:size},(_,i)=>String.fromCharCode(number(bits.slice(12+8*i,20+8*i)))).join('');
+  assert.equal(url,'https://jeonsaengrok.com/');
+  const codes=Array.from({length:44},(_,i)=>number(bits.slice(8*i,8*i+8)));
+  for(let power=0;power<10;power++){
+    let acc=0;
+    for(const byte of codes){for(let i=0;i<power;i++)acc=acc>127?(acc*2)^285:acc*2;acc^=byte;}
+    assert.equal(acc,0);
+  }
+});
