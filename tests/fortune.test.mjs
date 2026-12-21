@@ -387,3 +387,23 @@ test('카드 QR의 데이터와 오류 정정 부호가 공개 홈페이지에�
     assert.equal(acc,0);
   }
 });
+
+test('두 인물의 성향에 따라 판결마다 여섯 편씩 총 24편이 열리고 다른 판결과 겹치지 않는다',()=>{
+  const seen=new Set();
+  for(const x of [0,1])for(const y of [0,1]){
+    const titles=new Set();
+    for(const stats of ['5111','1511','1151','1115'])for(let seed=0;seed<24;seed++){
+      const pair=[{stats,seed,pick:x},{stats,seed:500,pick:y}];
+      const result=relationship(pair);
+      assert.equal(result.score,100);
+      assert.equal(new Set(result.comments).size,2);
+      assert.deepEqual(relationship(pair),result);
+      assert.ok(result.title&&result.punch&&result.story);
+      assert.ok(!seen.has(result.title));
+      titles.add(result.title);
+    }
+    assert.equal(titles.size,6);
+    for(const title of titles)seen.add(title);
+  }
+  assert.equal(seen.size,24);
+});
