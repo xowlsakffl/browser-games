@@ -47,7 +47,7 @@ const catalog = [
     endYear: 357,
     era: '고구려 357년',
     place: '황해도 안악 일대, 우물과 부엌이 따로 있는 집',
-    roles: ['하인', '요리사'],
+    roles: ['노비', '요리사', '집사'],
     work: '우물가에서 물을 길어 솥 옆에 채우기, 불 앞에 선 사람에게 식재료를 건네고 빈 그릇을 거두기',
     detail: '물을 긷는 곳과 음식을 익히는 곳은 떨어져 있었다. 솥이 끓을 때 물동이가 비면 누군가는 다시 우물까지 다녀와야 했다.',
     history: '357년으로 추정되는 안악 3호분 벽화에는 우물과 부엌, 외양간이 그려져 있다. 벽화에 묘사된 집안일을 이야기의 무대로 삼았다.',
@@ -57,7 +57,7 @@ const catalog = [
     endYear: 400,
     era: '삼국시대, 4세기 금관가야',
     place: '김해의 물길 가까운 덩이쇠 짐터',
-    roles: ['짐꾼', '뱃사공'],
+    roles: ['짐꾼', '뱃사공', '도둑'],
     landscapes: ['market'],
     work: '다른 물건과 바꿀 덩이쇠를 세어 모으기, 한 번에 들 수 있는 무게로 짐을 나누어 물가로 나르기',
     detail: '덩이쇠는 다른 쇠 물건의 재료로 다시 쓸 수 있었다. 하나를 빠뜨리면 물가까지 옮긴 묶음을 다시 풀어 세어야 했다.',
@@ -68,7 +68,7 @@ const catalog = [
     endYear: 900,
     era: '남북국시대, 9세기 발해',
     place: '발해 수도 상경성, 지붕에 올릴 기와를 쌓아 둔 마당',
-    roles: ['기와장이', '인부'],
+    roles: ['기와장이', '인부', '감독관'],
     work: '문자를 찍은 기와와 민기와를 나누어 놓기, 가장자리가 깨진 것을 빼고 지붕에 올릴 몫을 건네기',
     detail: '서로 포개질 기와 한쪽이 깨지면 틈이 났다. 무거운 기와를 높이 올리기 전에 마당에서 골라내는 편이 쉬웠다.',
     history: '발해 상경성의 궁궐터와 절터에서 문자를 찍거나 새긴 기와가 발견됐다. 같은 유적에 남은 여러 표식이 이야기 속 분류 일감의 실마리다.',
@@ -88,7 +88,7 @@ const catalog = [
     endYear: 1592,
     era: '조선 1592년',
     place: '충주 탄금대와 달천 강가',
-    roles: ['마부', '뱃사공'],
+    roles: ['마부', '뱃사공', '밀정'],
     work: '말에게 먹일 풀을 모으기, 강가로 몰려온 사람에게 길을 일러주기, 떨어진 일행의 소식을 전하기',
     detail: '강가에는 말이 달리기 힘든 논이 이어졌고, 고개 너머에서 온 소식은 사람의 입을 거쳐야 했다.',
     history: '임진왜란 초기에 조선군과 일본군이 충주에서 맞붙었다. 성에 머물던 주민들도 피해를 입었다.',
@@ -98,7 +98,7 @@ const catalog = [
     endYear: 612,
     era: '612년 · 수나라의 고구려 침공',
     place: '살수에서 물러나는 수나라 군대',
-    roles: ['병사'],
+    roles: ['병사', '장교', '탈영병'],
     work: '고구려를 침공한 수나라 병사다. 패전하고 돌아오는 길에 헤어진 동료의 소식을 그 집에 전할 처지다.',
     detail: '살아 돌아온 사람이 하는 말만 고향에 닿는다. 동료의 마지막 부탁과 자기에게 유리한 이야기가 다를 수 있다.',
     history: '612년 수나라가 고구려를 침공했다. 평양으로 향했던 수나라 군대는 물러나던 중 살수에서 고구려군에 크게 패했다.',
@@ -108,8 +108,8 @@ const catalog = [
     endYear: 1019,
     era: '1019년 · 고려와 거란의 전쟁',
     place: '귀주를 지나 고향으로 물러나는 거란군',
-    roles: ['병사', '마부'],
-    work: '고려를 침공한 거란군의 일원으로 귀주에서 패하고 돌아간다. 돌아오지 않은 동료의 짐을 그 가족 앞에 내려놓는다.',
+    roles: ['기병', '마부', '포로'],
+    work: '고려를 침공했다가 귀주에서 패한 거란군이다. 잡힌 포로라면 고향에 돌아갈 동료에게 짐을 맡긴다. 돌아오지 않은 동료의 짐을 그 가족 앞에 내려놓는다.',
     detail: '짐의 임자가 없으면 살아남은 사람이 대신 대답해야 한다. 잃어버린 물건 하나 때문에 그동안 숨겨 온 거래가 드러날 수 있다.',
     history: '고려를 침공한 소배압의 거란군은 퇴각 중이던 1019년 귀주에서 강감찬이 이끈 고려군에 크게 패했다.',
     sources: [{label:'국사편찬위원회 · 귀주대첩',url:'https://contents.history.go.kr/mobile/kc/view.do?levelId=kc_i200400'}],
@@ -118,7 +118,7 @@ const catalog = [
     endYear: 1109,
     era: '1109년 · 고려가 동북 9성을 돌려주던 해',
     place: '고려군이 물러간 뒤 돌아온 여진 마을',
-    roles: ['농민', '목동'],
+    roles: ['농민', '목동', '사냥꾼'],
     landscapes: ['field'],
     work: '동북 변경의 여진 마을에서 살다 터전을 떠났다가 돌아온 인물이다. 고향에 남겨 둔 집과 그동안 그곳에서 산 사람의 몫이 겹친다.',
     detail: '집의 옛 임자는 주춧돌 자리를 기억하고 새 임자는 새로 올린 지붕값을 기억한다. 양쪽 말을 다 들어도 집은 한 채다.',
@@ -129,8 +129,8 @@ const catalog = [
     endYear: 1592,
     era: '1592년 · 임진왜란',
     place: '충주에 들어온 일본군의 숙영지',
-    roles: ['병사'],
-    work: '조선을 침략한 일본군의 병사로 충주에 와 있다. 민가에서 가져간 그릇이나 식량의 주인이 눈앞에 나타났을 때 동료와 주민 앞에서 자기 몫을 정한다.',
+    roles: ['병사', '정찰병', '장수'],
+    work: '조선을 침략한 일본군 소속으로 충주에 와 있다. 민가에서 가져간 그릇이나 식량의 주인이 눈앞에 나타났을 때 동료와 주민 앞에서 자기 몫을 정한다.',
     detail: '같은 쌀 한 말이 일본군에게는 다음 끼니이고 집을 빼앗긴 주민에게는 남은 전부일 수 있다. 양심이 조금 남았다고 이미 끼친 피해가 사라지지는 않는다.',
     history: '1592년 충주에서 고니시 유키나가의 일본군과 신립의 조선군이 맞붙었다. 조선군이 패했고 피난하지 못한 주민들 사이에서도 희생이 컸다.',
     sources: [{label:'한국학중앙연구원 · 탄금대전투',url:'https://encykorea.aks.ac.kr/Article/E0058773'}],
@@ -139,7 +139,7 @@ const catalog = [
     endYear: 550,
     era: '백제 웅진시대, 6세기 전반',
     place: '웅진의 왕릉 공사터',
-    roles: ['인부', '벽돌공'],
+    roles: ['인부', '벽돌공', '도굴꾼'],
     work: '가마에서 온 전돌을 무늬대로 가려 놓기, 둥글게 휘는 천장에 맞춰 벽돌 줄을 맞추기',
     detail: '무덤방의 양쪽 벽은 위로 갈수록 안쪽으로 휜다. 글자가 새겨진 전돌도 나왔다.',
     history: '지금의 공주에 있는 무령왕릉은 벽돌을 쌓은 무덤이다. 부여 정동리 가마터에서도 공주의 벽돌무덤에서 나온 것과 같은 전돌이 발견됐다.',
@@ -162,7 +162,7 @@ const catalog = [
     endYear: 1323,
     era: '고려와 원의 교역기, 1323년',
     place: '고려 신안 앞바다의 무역선',
-    roles: ['선원', '짐꾼'],
+    roles: ['선원', '짐꾼', '밀수꾼'],
     landscapes: ['coast'],
     work: '도자기 꾸러미의 임자를 목간으로 구분하기, 짐칸에서 그릇이 서로 부딪히지 않게 살피기',
     detail: '화물에는 나무 꼬리표를 달았다. 한 배에 깨지기 쉬운 그릇과 무거운 동전이 함께 실렸다.',
@@ -184,7 +184,7 @@ const catalog = [
     endYear: 1600,
     era: '조선 16세기 후반',
     place: '풍기 순흥의 소수서원, 오늘날의 영주',
-    roles: ['유생', '필사공'],
+    roles: ['유생', '필사공', '노비'],
     work: '여러 사람이 돌려 볼 책을 베끼기, 같은 경전 구절을 달리 풀이한 대목을 모아 강학을 준비하기',
     detail: '유생들은 강학당에 모였고 서책은 따로 보관했다. 여럿이 한 책을 보려면 손으로 옮겨 쓸 시간이 들었다.',
     history: '1543년에 세운 백운동서원이 1550년에 소수서원이라는 이름을 받았다. 강학과 제향을 함께 맡은 지방 교육기관이었다.',
@@ -194,7 +194,7 @@ const catalog = [
     endYear: 1800,
     era: '조선 18세기',
     place: '동래부 초량왜관의 개시대청',
-    roles: ['통역사', '상인'],
+    roles: ['역관', '상인', '밀정'],
     landscapes: ['market','coast'],
     work: '서로 다른 말로 오간 값을 옮겨 전하기, 약속한 수량과 창고에 들인 물목을 맞춰 보기',
     detail: '공식 거래는 왜관 안의 개시대청에서 했다. 여기에 드나들며 교역할 수 있는 조선 상인의 수가 정해져 있었다.',
@@ -205,7 +205,7 @@ const catalog = [
     endYear: 1800,
     era: '조선 후기, 18세기',
     place: '대구 경상감영 객사 주변 약령시',
-    roles: ['약재상'],
+    roles: ['약재상', '사기꾼', '의원'],
     landscapes: ['market'],
     work: '산지별로 온 약재 꾸러미를 나누기, 말린 뿌리를 골라 무게를 달고 운송할 양을 정하기',
     detail: '장은 봄과 가을에 섰다. 먼 고을에서 나온 약재도 장이 열리는 시기에 맞춰 가져와야 했다.',
@@ -216,7 +216,7 @@ const catalog = [
     endYear: 1859,
     era: '조선 후기, 1850년대',
     place: '강릉 단오의 놀이마당',
-    roles: ['탈꾼', '악사'],
+    roles: ['탈꾼', '악사', '무당'],
     landscapes: ['market'],
     work: '가면 너머로 악사의 장단에 맞춰 몸짓하기, 뒤쪽 구경꾼에게까지 동작의 뜻이 보이게 자리 잡기',
     detail: '관노가면극은 대사가 없는 탈놀이다. 무거운 장면도 우스운 장면도 몸짓과 음악으로 전해야 한다.',
@@ -240,7 +240,7 @@ const catalog = [
     endYear: 1795,
     era: '조선 정조 19년, 1795년',
     place: '수원 화성 행궁의 잔칫상 준비터',
-    roles: ['요리사', '심부름꾼'],
+    roles: ['숙수', '내시', '기생'],
     work: '여럿이 나눠 만들 상차림의 수를 헤아리기, 그릇과 재료를 나누고 음식을 내는 때를 맞추기',
     detail: '큰 잔치에는 임시 주방인 숙설소를 두었다. 여러 상에 오르는 음식을 차례에 맞춰 내야 했다.',
     history: '『원행을묘정리의궤』에는 화성 행차 때 차린 음식이 실려 있다. 왕실의 여드레 행차에 어떤 식사가 마련됐는지 살필 수 있다.',
@@ -264,7 +264,7 @@ const catalog = [
     endYear: 1898,
     era: '대한제국 1898년 여름',
     place: '한성의 독립신문 인쇄 작업터',
-    roles: ['식자공', '교정원'],
+    roles: ['식자공', '교정원', '기자'],
     work: '한글 지면의 띄어쓰기를 읽어 보기, 견본에서 빠진 글자를 찾아 표시하기, 찍어 낸 신문을 접어 나누기',
     detail: '날마다 신문을 내기 시작한 뒤로 오늘 찾은 오자는 오늘 손봐야 했다. 한 칸의 틈을 잘못 두면 소리 내 읽는 뜻까지 달라졌다.',
     history: '독립신문은 한글판에 띄어쓰기를 썼다. 한글판과 영문판을 따로 내던 이 신문은 1898년 7월부터 일간으로 발행되었다.',
@@ -294,7 +294,7 @@ const catalog = [
     endYear: 1969,
     era: '1960년대 후반',
     place: '서울 청계천 평화시장 봉제 작업장',
-    roles: ['재봉사', '견습공'],
+    roles: ['재봉사', '견습공', '사장'],
     landscapes: ['market'],
     work: '막 재봉틀에서 나온 옷의 실밥 따기, 다림질한 옷을 포개고 다음 묶음을 가져오는 견습 일',
     detail: '비좁은 작업대에 옷이 쌓이면 옆사람이 움직일 자리부터 없어졌다. 실밥 하나가 남으면 이미 포갠 옷을 다시 풀어야 했다.',
@@ -429,4 +429,37 @@ export function jobCards(landscape,answers) {
     [cards[i],cards[j]]=[cards[j],cards[i]];
   }
   return cards;
+}
+
+// The four bars describe the fictional character. Only this small profile goes into a duel.
+export const abilities=['배짱','물욕','처세','의리'];
+export function storySeed(text){
+  let h=2166136261;
+  for(const c of text) h=Math.imul(h^c.codePointAt(0),16777619)>>>0;
+  return h;
+}
+export function ratings(a){
+  const [,item,,company,,value,judge,move]=a;
+  const cap=n=>Math.min(5,Math.max(1,n));
+  return [cap([4,2,3,1][move]+Number(company===0)+Number(item===0||judge===0)),
+    cap([1,2,5,3,1][value]+Number(item===3)+Number(move===3)),
+    cap([3,3,4,4,1][company]+Number(judge===2||judge===3)+Number(move===1)-Number(move===0)),
+    cap([5,3,4,1][move]+Number(value===0||company===1)-Number(value===1&&move!==0))].join('');
+}
+export function character(reading){
+  const {period,role,title,place,habitCue}=reading;
+  const seed=storySeed([period,role,title,place,habitCue].join('|'));
+  const move=['사람들 앞','무슨 일이','친구에게','나까지'].findIndex(p=>habitCue?.startsWith(p));
+  const old=[(seed%5)+1,((seed>>>4)%5)+1,((seed>>>8)%5)+1,[5,3,4,1][move]||3].join('');
+  return {period,role,stats:/^[1-5]{4}$/.test(reading.stats)?reading.stats:old,seed};
+}
+export function validCharacter(p){
+  if(!p || typeof p.stats!=='string'||!/^[1-5]{4}$/.test(p.stats)||!Number.isInteger(p.seed)||p.seed<0||p.seed>4294967295)return false;
+  if(!periods.some(e=>e.key===p.period))return false;
+  return ['서기','하인','통역사','학생','일꾼','견습생','조수','심부름꾼'].includes(p.role)||catalog.some(e=>e.roles.includes(p.role));
+}
+export function quickCharacter(answers,landscape){
+  const setting=settingForAnswers(landscape,answers);
+  const seed=storySeed('quick/'+answers.join(''));
+  return {period:setting.period,role:setting.roles[seed%setting.roles.length],stats:ratings(answers),seed};
 }

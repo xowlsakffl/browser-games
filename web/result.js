@@ -1,8 +1,9 @@
 import './site.js';
 import { readSession, clearSession, writeSession } from './reading-session.js';
 import { example } from './sample.js';
-import { shortRole } from './history.js';
-import { fullRecordLink, readFullRecord } from './result-export.js';
+import { portrait, drawPoster } from './fate-art.js';
+import { shortRole, abilities, character } from './history.js';
+import { fullRecordLink, readFullRecord, withEpilogue, obituary } from './result-export.js';
 import { recordImage } from './record-image.js';
 import { savedReading, saveReadingPick } from './saved-readings.js';
 const $ = id => document.getElementById(id);
@@ -37,9 +38,11 @@ function displayPath(alternate,focus=false) {
   $('routes').hidden = $('flipPath').hidden = !hasOther || both;
   $('madeTab').setAttribute('aria-pressed',String(!showOther));
   $('otherTab').setAttribute('aria-pressed',String(showOther));
-  $('flipPath').textContent = showOther ? '전생의 결말 읽기' : '다른 길로 가 보기';
+  $('flipPath').textContent = showOther ? '전생의 결말과 사망 기록 보기' : '다른 길로 가 보기';
   $('fortuneCard').hidden = $('lifePath').hidden || !$('fortuneText').textContent;
   $('explain').hidden = $('lifePath').hidden;
+  $('fatePanel').hidden=$('lifePath').hidden;
+  $('afterStory').hidden=false;
   if(focus) {
     const target = $('comparison');
     target.focus({preventScroll:true});
@@ -57,6 +60,7 @@ function offerFriendGuess(keys,picked) {
   $('outcome').hidden=true;
   $('fortuneCard').hidden=true;
   $('explain').hidden=true;
+  $('fatePanel').hidden=$('afterStory').hidden=true;
   $('dilemmaTitle').textContent='친구는 어느 쪽을 골랐을까요?';
   $('choiceHint').textContent='전생의 선택과 지금 친구의 선택은 다를 수도 있어요.';
   $('skipChoice').textContent='바로 전체 기록 보기';
@@ -114,7 +118,7 @@ function revealScene(pick,fromButton=false) {
 
 
 function showReading(record,isExample,session,view = 'own') {
-  const reading={...record,role:shortRole(record.role,record.place)};
+  const reading=withEpilogue({...record,role:shortRole(record.role,record.place)});
   const shared = view === 'shared';
   sharedView = shared;
   $('sharedStart').hidden = !shared;
@@ -147,6 +151,8 @@ function showReading(record,isExample,session,view = 'own') {
   $('resultPlace').textContent=reading.place;
   $('resultRole').textContent=reading.role;
   $('eraArt').src=eraImage(reading.period);
+  $('fatePanel').hidden=$('afterStory').hidden=true;
+  prepareFate(reading,shared);
   const [opening,action,...ending]=reading.paragraphs;
   showProse('sceneOpening',opening);
   showProse('sceneDeed',action);
@@ -216,68 +222,73 @@ function showReading(record,isExample,session,view = 'own') {
   $('resultRole').focus({preventScroll:true});
 }
 
-function cardText(ctx,message,x,top,width,height,startSize,color) {
-  ctx.save();
-  ctx.fillStyle=color;
-  ctx.textBaseline='top';
-  for(let size=startSize;size>=18;size-=2){
-    ctx.font='700 '+size+'px LocalMyeongjo,serif';
-    const lines=[];
-    let line='';
-    for(const char of message){
-      if(line&&ctx.measureText(line+char).width>width){lines.push(line.trimEnd());line='';}
-      if(line||char.trim())line+=char;
-    }
-    if(line)lines.push(line);
-    const leading=Math.ceil(size*1.36);
-    if(lines.length*leading>height&&size>19)continue;
-    lines.forEach((text,i)=>ctx.fillText(text,x,top+i*leading,width));
-    break;
-  }
-  ctx.restore();
-}
 function downloadFile(blob,filename){
   const url=URL.createObjectURL(blob),a=node('a');
   a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),60000);
 }
 
-$('saveCard').addEventListener('click',async()=>{
+let posterTask;
+function prepareFate(r,shared){
+  posterTask=null;
+  $('deathRecord').open=false;
+  $('poster').hidden=true;
+  $('posterMessage').textContent='';
+  $('portrait').setAttribute('aria-label',r.role+' 인물화');
+  portrait($('portrait'),r);
+  $('statBars').replaceChildren(...abilities.map((label,i)=>{
+    const row=node('div'),score=Number(r.stats[i]);
+    row.append(node('span',label),node('b',score+'/5'));
+    for(let n=0;n<5;n++)row.append(node('i','',n<score?'filled':''));
+    return row;
+  }));
+  $('fateCaption').textContent='전생의 행적'+(r.appendix?' · 사망 기록은 새로 덧붙인 외전입니다':'');
+  $('fateHeadline').textContent=r.headline;
+  $('fateVerdict').textContent='“'+r.verdict+'”';
+  $('deathRows').replaceChildren(...obituary(r).map(([key,value])=>{
+    const row=node('div');row.append(node('dt',key),node('dd',value));return row;
+  }));
+  $('fateKarma').textContent=r.karma;
+  $('duoLink').href='./friend.html#start'+(shared?'':'/'+encodeURIComponent(JSON.stringify(character(r))));
+  $('sendPoster').textContent=typeof navigator.share==='function'?'카드 이미지 공유':'카드 이미지 저장';
+}
+function getPoster(){
+  if(!posterTask){
+    const r=activeReading;
+    const canvas=node('canvas');
+    posterTask=drawPoster(canvas,r,$('portrait'),$('eraArt')).then(blob=>{
+      if(activeReading===r){
+        const preview=$('poster');
+        preview.width=canvas.width;preview.height=canvas.height;
+        preview.getContext('2d').drawImage(canvas,0,0);preview.hidden=false;
+      }
+      return blob;
+    }).catch(err=>{if(activeReading===r)posterTask=null;throw err;});
+  }
+  return posterTask;
+}
+$('deathRecord').addEventListener('toggle',()=>{
+  if($('deathRecord').open)getPoster().catch(()=>{$('posterMessage').textContent='카드 버튼을 눌러 다시 시도해 주세요.';});
+});
+async function posterAction(share){
   if(!activeReading||savingCard)return;
   savingCard=true;
-  const reading=activeReading;
+  const message=share?$('posterMessage'):$('resultMessage');
   try{
-    const cardWords = [reading.role,reading.title,reading.summary,reading.era,reading.place,'전생록 錄'].join(' ');
-    await Promise.all([document.fonts.load('700 36px LocalMyeongjo',cardWords),document.fonts.load('700 30px LocalSuit','당신의 전생 직업 시대 무대')]);
-    const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1280;
-    const ctx=canvas.getContext('2d');
-    ctx.fillStyle='#29483f';ctx.fillRect(0,0,1080,1280);
-    ctx.fillStyle='#f3ebd9';ctx.fillRect(27,27,1026,1226);
-    const art=new Image();art.src=eraImage(reading.period);await art.decode();
-    const artHeight=280;
-    const scale=Math.max(1026/art.naturalWidth,artHeight/art.naturalHeight);
-    const cropWidth=1026/scale,cropHeight=artHeight/scale;
-    ctx.drawImage(art,(art.naturalWidth-cropWidth)/2,(art.naturalHeight-cropHeight)/2,cropWidth,cropHeight,27,27,1026,artHeight);
-    ctx.fillStyle='#294439';ctx.font='700 37px LocalMyeongjo,serif';ctx.fillText('전생록',74,108);
-    ctx.fillStyle='#924334';ctx.fillRect(935,65,61,61);ctx.fillStyle='#fff0d6';ctx.font='700 33px LocalMyeongjo,serif';ctx.fillText('錄',948,109);
-    ctx.strokeStyle='#ac9266';ctx.lineWidth=2;ctx.strokeRect(39,39,1002,1202);
-    ctx.fillStyle='#84402c';ctx.font='700 30px LocalSuit,sans-serif';ctx.fillText('당신의 전생 직업',76,375);
-    cardText(ctx,reading.role,70,414,935,204,82,'#203d33');
-    ctx.fillStyle='#aa946f';ctx.fillRect(76,645,928,2);
-    cardText(ctx,reading.title,76,687,922,111,43,'#503828');
-    cardText(ctx,reading.summary,76,819,922,162,32,'#4b493e');
-    ctx.fillStyle='#29483f';ctx.fillRect(42,1001,996,238);
-    const facts=[['시대',reading.era],['무대',reading.place]];
-    facts.forEach(([label,value],i)=>{
-      const yy=1076+i*86;ctx.fillStyle='#d9c399';ctx.font='26px LocalSuit,sans-serif';ctx.fillText(label,78,yy);
-      cardText(ctx,value,183,yy-32,800,68,36,'#f9f2df');
-    });
-    const blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(),'image/png'));
-    downloadFile(blob,'전생록-결과카드.png');
-    $('resultMessage').textContent='결과 카드를 이미지로 저장했습니다.';
-  }catch{$('resultMessage').textContent='이미지를 저장하지 못했습니다. 다시 시도해주세요.';}
+    const blob=await getPoster();
+    const filename='전생록-결과카드.png';
+    if(share&&navigator.share&&typeof File==='function'){
+      const data={files:[new File([blob],filename,{type:'image/png'})]};
+      if(navigator.canShare?.(data)){
+        try{await navigator.share(data);return;}catch(e){if(e.name==='AbortError')return;}
+      }
+    }
+    downloadFile(blob,filename);message.textContent='전생 카드 이미지를 저장했어요.';
+  }catch{message.textContent='이미지를 만들지 못했어요. 다시 시도해 주세요.';}
   finally{savingCard=false;}
-});
+}
+$('saveCard').addEventListener('click',()=>posterAction(false));
+$('sendPoster').addEventListener('click',()=>posterAction(true));
 
 $('saveRecord').addEventListener('click',async()=>{
   if(!activeReading || $('saveRecord').disabled)return;

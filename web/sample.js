@@ -1,4 +1,10 @@
 export const example = {
+  stats:'1341', headline:'실수 한 번 덮으려다 보름치 쌀을 털렸다',
+  verdict:'사과는 공짜였는데 쌀로 결제했다.',
+  age:'64', cause:'장맛비에 떠내려가는 쌀되를 건지다 익사',
+  lastWords:'그 되, 아직 한 집 남았어!', mourners:'열일곱 명. 셋은 쌀을 들고 왔다.',
+  estate:'쌀 반 되, 미룬 사과 세 마디',
+  karma:'나까지 의심받을까 봐 한발 물러섰던 당신. 실수했다고 말하는 대신 보름 내내 제 쌀을 퍼 줬죠. 이번 생에도 단체 주문을 잘못 넣으면 말없이 두 그릇을 먹습니다.',
   title: '장부에서 사라진 세 줄',
   period: 'joseon',
   era: '조선 후기 · 정조 때', place: '수원 화성', role: '서기',
@@ -23,4 +29,3 @@ export const example = {
   history:'수원 화성은 1794년부터 1796년까지 축조됐습니다. 『화성성역의궤』 권4 「식례」에는 화공 한 사람의 하루 품삯이 4전 2푼으로 적혀 있습니다. 같은 권의 「공장」에는 장인들이 일한 날수가 남았습니다. 세 집의 품삯을 미룬 서기와 그가 나른 쌀은 이 기록에서 착안한 허구입니다.',
   sources:[{label:'한국학중앙연구원 장서각 · 화성성역의궤',url:'https://jsg.aks.ac.kr/dir/view?dataId=JSG_K2-3604'},{label:'수원화성박물관 · 화성축성실',url:'https://smuseum.suwon.go.kr/hs/contents/view?contentsNo=141&menuLevel=3&menuNo=113'},{label:'국사편찬위원회 · 화성성역의궤',url:'https://contents.history.go.kr/mobile/eh/view.do?code=eh_age_30&levelId=eh_r0280_0010'}]
 };
-

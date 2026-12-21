@@ -15,8 +15,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="./assets/seal.svg" type="image/svg+xml">
   <link rel="preload" as="font" href="./assets/myeongjo-entry.woff2" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=paths1">
-  <script type="module" src="./result.js?v=paths1"></script>
+  <link rel="stylesheet" href="./style.css?v=fate1">
+  <script type="module" src="./result.js?v=fate1"></script>
   <link rel="stylesheet" href="/game-links.css">
 </head>
 <body>
@@ -37,8 +37,10 @@
         <div class="record-tools"><button type="button" id="resultBack" class="text-button"><i data-icon="return"></i><span>홈으로 돌아가기</span></button></div>
         <article class="identity-card" aria-label="전생 인물첩"><div class="identity-frame">
           <img id="eraArt" class="era-panorama" alt="">
+          <canvas id="portrait" role="img" aria-label="전생 인물화"></canvas>
           <div class="identity-top"><p id="resultKind"></p><span class="ink-stamp" aria-hidden="true">前生</span></div>
-          <div class="role-block"><p class="role-label">당신의 전생 직업</p><h1 id="resultRole" tabindex="-1"></h1><p id="storyQuote"></p></div>
+          <div class="role-block"><p class="role-label">전생 직업</p><h1 id="resultRole" tabindex="-1"></h1><p id="storyQuote"></p></div>
+          <div id="statBars" aria-label="전생 능력치"></div>
           <dl class="identity-data"><div><dt>시대</dt><dd id="resultEra"></dd></div><div><dt>무대</dt><dd id="resultPlace"></dd></div></dl>
         </div></article>
         <a id="sharedStart" class="shared-start" href="./#reading" hidden>나도 전생 테스트 하기</a>
@@ -68,11 +70,26 @@
             <button type="button" id="flipPath" hidden></button>
           </div>
         </article>
+        <section id="fatePanel" hidden>
+          <div class="fate-title"><span id="fateCaption">전생의 행적</span><h2 id="fateHeadline"></h2><p id="fateVerdict"></p></div>
+          <details id="deathRecord">
+            <summary><b aria-hidden="true">終</b><span>사망 기록 열람하기<small>사인 · 유언 · 조문객 · 남은 재산</small></span></summary>
+            <dl id="deathRows"></dl>
+            <div class="karma"><h3>현생에 남은 업보</h3><p id="fateKarma"></p></div>
+            <div class="poster-zone">
+              <canvas id="poster" aria-label="공유용 인물 카드 미리보기" hidden></canvas>
+              <div><strong>네 전생은 어땠어?</strong><p>전생 직업부터 마지막 유언까지 한 장에 담았어요.</p>
+              <button type="button" id="sendPoster" class="duo-cta">카드 이미지 공유</button>
+              <p role="status" id="posterMessage"></p></div>
+            </div>
+          </details>
+          <a id="duoLink" href="./friend.html#start"><span>친구랑 둘이서 · 의리 테스트</span><strong>전생에 우린 무슨 사이였을까?</strong><small>친구 이름을 대면 나만 풀려난다. 네 선택은?　→</small></a>
+        </section>
         <section id="fortuneCard" class="fortune-card" aria-labelledby="fortuneHeading" hidden>
           <span class="fortune-seal" aria-hidden="true">福</span><div><h2 id="fortuneHeading">이번 생에 돌아온 복</h2><p id="fortuneText"></p></div>
         </section>
         <details id="explain" class="explain"><summary><i data-icon="scroll"></i>왜 이런 전생이 나왔을까?<span class="chevron"></span></summary><dl id="clues"></dl></details>
-        <div class="after-story">
+        <div class="after-story" id="afterStory" hidden>
         <div class="record-actions" role="group" aria-label="결과 저장과 공유">
           <button type="button" id="saveCard"><i data-icon="download"></i>카드 이미지 저장</button>
           <button type="button" id="saveRecord"><i data-icon="book"></i>전체 기록 이미지 저장</button>
