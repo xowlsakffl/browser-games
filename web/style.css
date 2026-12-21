@@ -338,3 +338,91 @@ dialog p{font-size:.94rem;color:#595b51;margin-top:4px}
 .after-story{margin:32px 0 24px}
 .after-story #shareRecord{flex:1;min-width:min(100%,206px)}
 @media(max-width:520px){#routes button{padding:12px 10px}#routes strong{font-size:.94rem}#routes button span{font-size:.76rem}#bondPanel{padding:14px 14px 14px 48px;background-position:11px 17px;background-size:26px}}
+
+/* 인물첩과 두 사람이 함께 여는 판결문 */
+#portrait{position:absolute;top:clamp(60px,10vw,100px);right:5%;width:clamp(140px,26vw,235px);height:auto;filter:drop-shadow(0 5px 6px #30241330)}
+.identity-frame .ink-stamp{display:none}
+.identity-frame #resultKind{max-width:61%;letter-spacing:0}
+.identity-frame #resultRole{max-width:61%;font-size:clamp(2.2rem,7.6vw,4rem)}
+.identity-frame #storyQuote{max-width:none}
+.identity-frame .role-block{padding-bottom:18px}
+#statBars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 8%;padding:4px clamp(20px,5vw,43px) 26px}
+#statBars div{display:grid;align-items:center;grid-template-columns:2.5em 2em repeat(5,1fr);gap:4px;font-size:.95rem;font-weight:700;color:#29483f}
+#statBars b{font-size:.82em;color:#714831}
+#statBars i{background:#d4c8ac;height:10px;transform:skewX(-14deg)}
+#statBars .filled{background:#326254}
+#statBars div:nth-child(2) .filled{background:#a4442f}
+#fatePanel,.duo,.poster-zone{word-break:keep-all;overflow-wrap:anywhere}
+#fatePanel{margin:24px 0}
+.fate-title{text-align:center;padding:24px 15px 28px}
+.fate-title span,.duo-label{font-weight:700;color:var(--rust);font-size:.9rem}
+.fate-title h2{margin:10px auto;font:700 clamp(1.5rem,4.5vw,2rem)/1.45 var(--serif);color:#203d33;letter-spacing:-.045em}
+.fate-title p{font:700 1.14rem/1.65 var(--serif);color:#953925}
+#deathRecord,.duo{border-radius:8px;overflow:hidden;background:#fffdf7;border:1px solid #b6aa90}
+#deathRecord summary{display:flex;align-items:center;gap:18px;background:#253b36;color:#fff5df;cursor:pointer;padding:24px 6%;font:700 1.42rem/1.3 var(--serif);list-style:none;box-shadow:inset 0 0 0 5px #253b36,inset 0 0 0 6px #b39965}
+#deathRecord summary b{font:700 1.7rem var(--serif);border:2px solid #f3ae8c;color:#f3ae8c;padding:5px 8px;border-radius:7px;transform:rotate(-7deg)}
+#deathRecord summary small{display:block;color:#e4d2a8;font:500 .86rem/1.45 var(--sans);margin-top:6px}
+#deathRecord summary:after{content:'＋';margin-left:auto;font-family:var(--sans)}
+#deathRecord[open] summary:after{content:'−'}
+#deathRows{margin:16px 6% 0}
+#deathRows div{display:grid;grid-template-columns:6.3em 1fr;align-items:baseline;gap:6px;padding:14px 0;border-bottom:1px solid var(--line)}
+#deathRows dt{color:#725637;font-size:.94rem;font-weight:700}
+#deathRows dd{margin:0;font:700 1.06rem/1.64 var(--serif)}
+#deathRows div:nth-child(3) dd{color:#953925;font-size:1.24rem}
+.karma{margin:22px 6%;line-height:1.78}
+.karma h3{margin:0 0 6px;font:700 1.3rem var(--serif);color:var(--rust)}
+.poster-zone{display:flex;align-items:center;gap:6%;padding:25px 6%;background:#efe7d4}
+#poster{width:42%;max-width:260px;height:auto;box-shadow:0 5px 12px #35251629}
+.poster-zone strong{font:700 1.35rem var(--serif)}
+.poster-zone p{margin:9px 0 0;line-height:1.6}
+#duoLink{display:block;border-radius:7px;padding:28px 6%;margin:20px 0;background:linear-gradient(90deg,#50271dfc 15%,#593527da 67%,#50271d9c),url('./assets/era-joseon.jpg') center/cover;color:#fff5de;text-decoration:none}
+#duoLink span,.duo header span{font-size:.89rem;font-weight:700;color:#ffdc93}
+#duoLink strong{display:block;font:700 clamp(1.27rem,4vw,1.75rem)/1.5 var(--serif);margin:9px 0}
+#duoLink small{font-size:.96rem;line-height:1.65}
+#duoLink:hover,.duo-cta:hover{filter:brightness(1.14)}
+.duo header{padding:36px 6%;color:#fff5dd;background:linear-gradient(90deg,#18382f 3%,#243e36de 63%,#233d36aa),url('./assets/era-joseon.jpg') center/cover}
+.duo #duoTitle{outline:none;margin:10px 0 0;color:inherit;font:700 clamp(1.65rem,5.3vw,2.3rem)/1.42 var(--serif);letter-spacing:-.04em}
+.duo-body{padding:clamp(20px,4vw,38px) 6%;line-height:1.72}
+.duo-body small{display:block;font-size:.89rem;line-height:1.65;color:#645c49}
+.duo-body hr{border:none;border-top:1px solid var(--line);margin:23px 0}
+.duo-body .duo-lead{font:700 1.16rem/1.8 var(--serif);margin:0 0 23px}
+.duo-cta,.duo-again,.duo-list button,.duo-text{border-radius:5px;padding:13px 16px;min-height:46px;font-weight:700;line-height:1.4;display:block;font-size:1rem;text-align:center;width:100%}
+.duo-cta{border:0;color:#fffaf0;background:#943f2e;margin:16px 0 10px}
+.duo-again,.duo-list button{border:1px solid #879484;color:#254c41;background:#f4f5e9;margin:10px 0}
+.duo-text{color:#304e41;background:transparent;text-decoration:underline;text-underline-offset:4px;border:none}
+.duo-note,.duo-wait{color:#833421;font-weight:700;margin:15px 0}
+.duo-body input{width:100%;padding:12px;font-size:16px}
+.duo-seats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 18px}
+.duo-seats div{background:#f1ebda;border:1px solid #d7c9aa;text-align:center;padding:18px 6px;border-radius:6px}
+.duo-seats strong,.duo-seats b{display:block;color:#244f40}
+.duo-seats strong{margin:10px 0 4px;font:700 1.55rem var(--serif)}
+.duo-seats span{font-size:.85rem;color:#68553c}
+.duo-seats b{margin-top:8px;font-size:.96rem}
+.duo-seats .traitor,.duo-story strong{color:var(--rust)}
+.duo-story h2{margin:6px 0 10px;font:700 1.62rem/1.45 var(--serif);color:#24483a}
+.duo-story strong{display:block;margin:9px 0 22px;font:700 1.08rem/1.6 var(--serif)}
+.duo details{background:#f2efdf;padding:15px 18px;border-radius:5px}
+.duo summary{cursor:pointer;font-weight:700;color:#204638}
+.duo details p{margin:10px 0}
+.duo button:disabled{opacity:.58}
+@media(max-width:560px){
+  #portrait{width:36%;right:4%;top:52px}
+  #statBars{padding:4px 16px 20px;gap:9px 6%}
+  #statBars div{font-size:.85rem;grid-template-columns:2em 1.7em repeat(5,minmax(0,1fr));gap:3px}
+  #statBars i{height:8px}
+  .identity-frame #resultKind{font-size:.78rem}
+  .identity-frame #resultRole{font-size:clamp(1.8rem,7.5vw,2.35rem);margin:6px 0 13px}
+  .identity-frame .role-block{padding:10px 16px 12px}
+  .identity-frame #storyQuote{font-size:.96rem}
+  #deathRows div{grid-template-columns:4.85em 1fr}
+  #deathRows dd{font-size:1rem}
+  #deathRecord summary{padding:22px 6%;gap:10px;font-size:1.16rem}
+  #deathRecord summary small{font-size:.74rem}
+  #deathRecord summary b{font-size:1.35rem}
+  .poster-zone{flex-direction:column;text-align:center;gap:20px}
+  #poster{width:95%}
+  .duo header{padding:23px 6%}
+  .duo-seats strong{font-size:1.24rem}
+  .duo-seats b{font-size:.89rem}
+  .duo-body #answers button img{width:min(100%,clamp(4.2rem,20vw,6rem))}
+}
