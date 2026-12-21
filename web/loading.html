@@ -7,8 +7,8 @@
   <meta name="robots" content="noindex">
   <title>이야기 집필 중 · 전생록</title>
   <link rel="icon" href="./assets/seal.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./loading.js"></script>
+  <link rel="stylesheet" href="./style.css?v=paths1">
+  <script type="module" src="./loading.js?v=paths1"></script>
 </head>
 <body class="loading-page">
   <main id="writing" class="writing-view" aria-labelledby="writingTitle">
@@ -20,6 +20,11 @@
         <div class="ink-track" role="progressbar" aria-label="이야기 집필 중"><span id="writingInk"></span></div>
         <span id="writingElapsed" role="timer" aria-live="off">대기 0초</span>
       </div>
+      <section id="jobGame" aria-labelledby="jobQuestion" hidden>
+        <h2 id="jobQuestion">셋 중 어느 게 내 전생 직업일까?</h2>
+        <div id="jobChoices" role="group" aria-labelledby="jobQuestion"></div>
+        <p id="jobHint" role="status"></p>
+      </section>
       <button type="button" id="retryWriting" class="primary" hidden>다시 펼치기</button>
       <a id="freeRecords" class="free-records-link" href="./records.html" target="_blank" rel="noopener noreferrer" hidden>무료 전생 이야기 읽기 (새 탭)</a>
       <button type="button" id="stopWriting" class="text-button">입력으로 돌아가기</button>
