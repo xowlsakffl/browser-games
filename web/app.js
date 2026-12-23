@@ -75,6 +75,7 @@ function render(focus=false){
     button.setAttribute('aria-pressed',String(answers[step]===i));
     button.addEventListener('click',event=>{
       if(event.detail>1 || leavingHome)return;
+      const fresh=answers[step]===null;
       answers[step]=i; step++;
       try { saveDraft(); } catch {
         if (publicHome) {
@@ -82,6 +83,11 @@ function render(focus=false){
           $('formNotice').textContent='답을 저장할 수 없어요. 브라우저의 사이트 데이터 설정을 확인해주세요.';
           return;
         }
+      }
+      if(fresh){
+        if(step===1)window.jrMeasure?.('survey_start');
+        if(step===5)window.jrMeasure?.('survey_half');
+        if(step===total)window.jrMeasure?.('survey_complete');
       }
       if (publicHome) { enterReading(); return; }
       render(true);

@@ -2,7 +2,7 @@ import { groundedTitle } from './story-editor.js';
 import './site.js';
 import { readSession, clearSession, writeSession } from './reading-session.js';
 import { example } from './sample.js';
-import { portrait, drawPoster } from './fate-art.js';
+import { portrait, drawPoster } from './fate-art.js?v=card24';
 import { shortRole, abilities, character } from './history.js';
 import { fullRecordLink, readFullRecord, withEpilogue, obituary } from './result-export.js';
 import { recordImage } from './record-image.js';
@@ -123,6 +123,7 @@ function showReading(record,isExample,session,view = 'own') {
   const shared = view === 'shared';
   sharedView = shared;
   $('sharedStart').hidden = !shared;
+  if(shared)window.jrMeasure?.('shared_open');
   savedView = view === 'saved';
   const expanded = shared || savedView;
   $('unavailableRecord').hidden=true;
@@ -285,10 +286,10 @@ async function posterAction(share){
     if(share&&navigator.share&&typeof File==='function'){
       const data={files:[new File([blob],filename,{type:'image/png'})]};
       if(navigator.canShare?.(data)){
-        try{await navigator.share(data);return;}catch(e){if(e.name==='AbortError')return;}
+        try{await navigator.share(data);window.jrMeasure?.('share');return;}catch(e){if(e.name==='AbortError')return;}
       }
     }
-    downloadFile(blob,filename);message.textContent='전생 카드 이미지를 저장했어요.';
+    downloadFile(blob,filename);window.jrMeasure?.('card_download');message.textContent='전생 카드 이미지를 저장했어요.';
   }catch{message.textContent='이미지를 만들지 못했어요. 다시 시도해 주세요.';}
   finally{savingCard=false;}
 }
@@ -303,7 +304,7 @@ $('saveRecord').addEventListener('click',async()=>{
   try{
     const blob=await recordImage(reading,{pick:activePick,observations:archivedObservations});
     const title=reading.title.replace(/[<>:"/\\|?*\u0000-\u001f]/g,' ').trim().slice(0,72);
-    downloadFile(blob,'전생록-'+(title || '전체 기록')+'-전체.png');
+    downloadFile(blob,'전생록-'+(title || '전체 기록')+'-전체.png');window.jrMeasure?.('record_download');
     $('resultMessage').textContent='이야기와 풀이 근거를 PNG 이미지 한 장에 담았어요.';
   }catch{$('resultMessage').textContent='전체 기록 이미지를 저장하지 못했어요. 다시 시도해주세요.';}
   finally{$('saveRecord').disabled=false;}
@@ -311,29 +312,47 @@ $('saveRecord').addEventListener('click',async()=>{
 
 function prepareLink(){
   const challenge = !sharedView && ['choiceMade','choiceOther'].includes(activePick);
+  const card=$('friendPreview');
+  card.hidden=!challenge;
+  $('challengeStatus').textContent='';
+  if(challenge){
+    $('challengeTitle').textContent=activeReading.era+'의 '+activeReading.role+'였던 나, 어느 쪽을 골랐을까?';
+    const options=activeReading.reverseChoices?[activeReading.choiceOther,activeReading.choiceMade]:[activeReading.choiceMade,activeReading.choiceOther];
+    $('challengeOptions').textContent='가. '+options[0]+'\n나. '+options[1];
+    $('challengeAction').textContent=typeof navigator.share==='function'?'친구에게 도전장 보내기':'도전장과 링크 복사';
+  }
   $('shareRecord').lastChild.textContent=challenge?'친구에게 내 선택 맞히기':'공유하기';
   $('shareHint').textContent=challenge?'친구가 내 선택을 맞혀볼 수 있어요. 두 결말과 풀이도 함께 공유돼요.':'공유 링크에는 전체 결말과 풀이가 담겨요.';
   currentLink=sharedView ? Promise.resolve(location.href) :
     fullRecordLink(activeReading,activePick,archivedObservations,activeExample).catch(()=>null);
 }
 
-$('shareRecord').addEventListener('click',async()=>{
+async function sendStory(teaser){
   if(!activeReading)return;
-  const url=await currentLink;
-  if(!url){$('resultMessage').textContent='링크를 만들지 못했어요. 전체 기록 이미지를 저장해 보낼 수 있어요.';return;}
-  const data={title:activeReading.title+' · 전생록',url};
+  const report=teaser?$('challengeStatus'):$('resultMessage');
+  report.textContent='';
+  const pending=currentLink;
+  const url=await pending;
+  if(pending!==currentLink)return;
+  if(!url){report.textContent='링크를 만들지 못했어요. 전체 기록 이미지를 저장해 보낼 수 있어요.';return;}
+  const text=teaser?$('challengeTitle').textContent+'\n'+$('challengeOptions').textContent+'\n정답과 두 결말을 확인해 봐.':'내 전생은 '+activeReading.era+'의 '+activeReading.role+'! 너라면 그날 뭘 골랐을까?';
+  const data={title:activeReading.title+' · 전생록',text,url};
+  const copyText=teaser?text+'\n'+url:url;
   if(typeof navigator.share==='function' && (!navigator.canShare || navigator.canShare(data))){
-    try{await navigator.share(data);return;}
+    try{await navigator.share(data);window.jrMeasure?.('share');return;}
     catch(error){if(error.name==='AbortError')return;}
   }
   try{
-    await navigator.clipboard.writeText(url);
-    $('resultMessage').textContent='전체 기록 링크를 복사했어요. 원하는 대화방에 붙여 넣으세요.';
+    await navigator.clipboard.writeText(copyText);
+    window.jrMeasure?.('share_copy');
+    report.textContent=teaser?'선택지 두 개와 전체 기록 주소를 복사했어요. 친구에게 붙여 넣어 보세요.':'전체 기록 링크를 복사했어요. 원하는 대화방에 붙여 넣으세요.';
   }catch{
-    const field=$('manualCopy');field.value=url;field.hidden=false;field.focus();field.select();
-    $('resultMessage').textContent='아래 링크를 복사해서 보내세요.';
+    const field=$('manualCopy');field.value=copyText;field.hidden=false;field.focus();field.select();
+    report.textContent='선택된 내용을 복사해서 보내세요.';
   }
-});
+}
+$('challengeAction').addEventListener('click',()=>sendStory(true));
+$('shareRecord').addEventListener('click',()=>sendStory(false));
 
 async function openRecord() {
   const version=++opening;

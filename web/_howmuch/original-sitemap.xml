@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://jeonsaengrok.com/</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://jeonsaengrok.com/past-life.html</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://jeonsaengrok.com/privacy.html</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://jeonsaengrok.com/records.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://jeonsaengrok.com/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://jeonsaengrok.com/past-life.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://jeonsaengrok.com/privacy.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://jeonsaengrok.com/records.html</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://jeonsaengrok.com/stories/jeongokri-stone-flake.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://jeonsaengrok.com/stories/dongsam-tide.html</loc></url>
   <url><loc>https://jeonsaengrok.com/stories/songguk-ri-seed.html</loc><lastmod>2026-12-02</lastmod></url>
@@ -36,7 +36,7 @@
   <url><loc>https://jeonsaengrok.com/stories/seoul-ticket-machine.html</loc></url>
   <url><loc>https://jeonsaengrok.com/stories/jeongokri-two-handfuls.html</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://jeonsaengrok.com/stories/amsa-three-lines.html</loc></url>
-  <url><loc>https://jeonsaengrok.com/stories/songguk-ri-shadow.html</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://jeonsaengrok.com/stories/songguk-ri-shadow.html</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://jeonsaengrok.com/stories/sinchang-short-thread.html</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://jeonsaengrok.com/stories/anak-ladle.html</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://jeonsaengrok.com/stories/ungjin-clay-print.html</loc><lastmod>2026-12-02</lastmod></url>
@@ -58,4 +58,7 @@
   <url><loc>https://jeonsaengrok.com/stories/gwiju-missing-bell.html</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://jeonsaengrok.com/stories/jurchen-doorpost.html</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://jeonsaengrok.com/stories/chungju-rice-bowl.html</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://jeonsaengrok.com/past-life-job.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://jeonsaengrok.com/past-life-match.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://jeonsaengrok.com/loyalty.html</loc><lastmod>2026-12-23</lastmod></url>
 </urlset>

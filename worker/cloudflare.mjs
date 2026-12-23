@@ -1,6 +1,31 @@
 import { api } from './api.mjs';
 import { auctionHost, auctionOrigin, internalPrefix, legacyDestination, originalHost, serveAuction } from './auction-domain.mjs';
 
+// Scope the reading markup to the Korean site, before it reaches crawlers.
+const images={
+  'seal.svg':'전생록 붉은 인장', 'scribe.jpg':'장부를 쓰는 서기의 초상', 'price-tag.svg':'가격 맞히기 게임의 가격표',
+  'era-early.jpg':'구석기부터 청동기까지 선사시대 이야기의 배경 풍경',
+  'era-ancient.jpg':'고대 왕국과 고려를 무대로 한 전생 이야기의 풍경',
+  'era-joseon.jpg':'조선 시대 전생 이야기의 배경 풍경', 'era-modern.jpg':'개항기와 일제강점기 이야기의 배경 풍경',
+  'era-recent.jpg':'광복 이후 한국을 배경으로 한 전생 이야기의 풍경'
+};
+const measures=new Set(["survey_start","survey_half","survey_complete","generate_request","generate_success","generate_error","share","share_copy","card_download","record_download","shared_open","duo_create","duo_join","duo_result","job_start","job_complete","match_start","match_complete"]);
+export function readingPage(response,path){
+  if(response.status!==200||!response.headers.get('content-type')?.includes('text/html'))return response;
+  const story=path.startsWith('/stories/');
+  const rewrite=new HTMLRewriter()
+    .on('head',{element(e){e.prepend('<script src="/play-metrics.js" defer></script>',{html:true});}})
+    .on('img',{element(e){
+      const src=e.getAttribute('src')||'';
+      const desc=images[src.split('/').pop()];
+      if(!e.getAttribute('alt')?.trim()&&typeof desc==='string')e.setAttribute('alt',desc);
+    }});
+  if(story||['/records.html','/past-life.html'].includes(path)){
+    rewrite.on('main',{element(e){e.append('<nav class="reading-picks" aria-label="전생 놀이" style="display:flex;gap:12px 22px;flex-wrap:wrap;padding:20px 0"><a href="/past-life-job.html">전생 직업 테스트</a><a href="/past-life-match.html">전생 궁합 테스트</a><a href="/loyalty.html">친구 의리 테스트</a></nav>',{html:true});}});
+  }
+  return rewrite.transform(response);
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -30,6 +55,10 @@ export default {
         },
       });
     }
+    if(url.hostname===originalHost&&url.pathname.startsWith('/api/measure/')){
+      const allowed=request.method==='POST'&&request.headers.get('Origin')===url.origin&&!url.search&&measures.has(url.pathname.slice('/api/measure/'.length));
+      return new Response(null,{status:allowed?204:404,headers:{'Cache-Control':'no-store'}});
+    }
     if (url.pathname.startsWith('/api/')) {
       // This deployment has no Sites login. Only the Cloudflare edge supplies the visitor address.
       const apiRequest = new Request(request);
@@ -42,7 +71,9 @@ export default {
     }
     if (url.pathname === '/auction/' || url.pathname === '/auction/en/') url.pathname += 'index.html';
     if (url.pathname === '/') url.pathname = '/index.html';
-    return env.ASSETS.fetch(new Request(url, request));
+    const response=await env.ASSETS.fetch(new Request(url, request));
+    if(url.hostname===originalHost&&request.method==='GET'&&url.pathname.endsWith('.html')&&!url.pathname.startsWith('/auction/'))return readingPage(response,url.pathname);
+    return response;
   }
 };
 

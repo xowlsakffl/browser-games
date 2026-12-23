@@ -97,6 +97,7 @@ async function start(session) {
         try { writeSession({...session,stage:'running'}); } catch { /* Keep the guess in memory. */ }
       });
     } catch { /* Optional while the writer is busy. */ }
+    globalThis.jrMeasure?.('generate_request');
     const reading = await generateReading(session.answers, controller.signal,session.requestId,{
       allowRecovery:!session.autoRetried,
       onRecovery(requestId){
@@ -107,10 +108,12 @@ async function start(session) {
     });
     if (controller.signal.aborted) return;
     writeSession(rememberCompleted({...session, stage: 'done', draft:{}, reading, updated:Date.now()}));
+    globalThis.jrMeasure?.('generate_success');
     stopWait();
     location.replace(resultUrl);
   } catch (error) {
     if (controller.signal.aborted) return;
+    globalThis.jrMeasure?.('generate_error');
     const message = error.message || '전생 이야기를 마치지 못했습니다. 다시 시도해주세요.';
     if (error.reviewInput || error.quotaCode) writeSession({...session,stage:'review',message,quotaCode:error.quotaCode});
     else writeSession({...session,stage:'retry',message,requestId:error.receivedResponse ? null : session.requestId});

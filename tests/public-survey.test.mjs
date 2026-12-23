@@ -109,3 +109,55 @@ test('설문 바로가기, 저장 목록, 결과, 저장소 접근 제한 화면
     assert.doesNotMatch(html,/public-ads\.js|adsbygoogle\.js/);
   }
 });
+
+const webPage = path=>readFileSync(new URL('../web/'+path,import.meta.url),'utf8');
+test('세 공개 테스트를 연결하되 결과와 개인 초대 주소는 색인에서 제외',()=>{
+  const map=webPage('_howmuch/original-sitemap.xml');
+  assert.doesNotMatch(map.slice(map.indexOf("<urlset")),/(friend|result|loading)\.html|[?#]/);
+  for(const page of ['loyalty.html','past-life-job.html','past-life-match.html']){
+    const url='https://jeonsaengrok.com/'+page,html=webPage(page);
+    assert.ok(webPage('index.html').includes('href="/'+page+'"')&&map.includes('<loc>'+url+'</loc>'));
+    assert.ok(html.includes('rel="canonical" href="'+url+'"'));
+    assert.doesNotMatch(html,/noindex|<img[^>]+alt=""/);
+    assert.equal(JSON.parse(html.split('type="application/ld+json">')[1].split('</script>')[0]).url,url);
+  }
+  for(const page of ['friend','result'])assert.match(webPage(page+'.html'),/name="robots" content="noindex"/);
+});
+
+test('통계에는 기록과 쿼리가 빠지며 허용한 경우에만 구글 태그를 읽는다',async()=>{
+  for(const pref of ['','on','off']){
+    const scripts=[],sent=[],win={};
+    const context={window:win,navigator:{},location:new URL('https://jeonsaengrok.com/result.html?secret=data#record.private'),localStorage:{getItem:()=>pref},
+      document:{getElementById:()=>null,referrer:'https://example.org/private?q=secret',querySelector:()=>null,createElement:()=>({}),head:{append:e=>scripts.push(e.src)}},
+      fetch:async(path,opt)=>{sent.push({path,opt});},URL};
+    runInNewContext(webPage('play-metrics.js'),context);
+    win.jrMeasure('survey_complete');win.jrMeasure('answer=private');
+    assert.equal(scripts.length,pref==='on'?1:0);assert.equal(sent.length,pref==='off'?0:1);
+    if(pref==='on')assert.match(JSON.stringify(win.dataLayer),/survey_complete/);
+    assert.doesNotMatch(JSON.stringify([win.dataLayer,scripts,sent]),/secret|private|answer=/);
+    for(const {path,opt} of sent){
+      assert.equal(opt.body,undefined);assert.equal(opt.credentials,'omit');assert.equal(opt.referrerPolicy,'no-referrer');
+      const req=new Request('https://jeonsaengrok.com'+path,{method:opt.method,headers:{Origin:'https://jeonsaengrok.com'}});
+      assert.equal((await worker.fetch(req,{})).status,204);
+    }
+  }
+});
+
+test('추가 집필 없이 직업 27가지, 두 사람 64가지 조합을 모두 마친다',()=>{
+  for(const key of ['job','match']){
+    const titles=new Set();
+    for(let k=0;k<(key==='job'?27:64);k++){
+      const make=()=>({list:[],append(e){this.list.push(e)},replaceChildren(){this.list=[]},scrollIntoView(){},focus(){}});
+      const h2=make(),small=make(),p=make(),actions=make(),button=make(),events=[];
+      const root={...make(),dataset:{game:key},querySelector:s=>({h2,small,p,button,'[data-actions]':actions})[s]};
+      runInNewContext(webPage('quick-reading.js'),{window:{jrMeasure:e=>events.push(e)},document:{querySelector:()=>root,createElement:make}});
+      let value=k;button.onclick();
+      for(let i=0;i<(key==='job'?3:6);i++){
+        if(i===3){assert.equal(actions.list.length,1);actions.list[0].onclick({detail:1});}
+        const count=actions.list.length;actions.list[value%count].onclick({detail:1});value=Math.floor(value/count);
+      }
+      assert.deepEqual(events,[key+'_start',key+'_complete']);assert.ok(h2.textContent&&p.textContent);titles.add(h2.textContent);
+    }
+    assert.equal(titles.size,key==='job'?6:4);
+  }
+});

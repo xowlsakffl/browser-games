@@ -9,14 +9,18 @@
   <meta name="description" content="한국사 속 시대와 직업, 인생을 바꾼 선택과 그 뒤의 결말이 담긴 전생 인물첩입니다.">
   <title>나의 한국사 전생 인물첩 | 전생록</title>
   <meta property="og:type" content="website"><meta property="og:site_name" content="전생록">
-  <meta property="og:title" content="그날, 나는 누구 편에 섰을까? | 전생록">
-  <meta property="og:description" content="전생 인물첩을 펼쳐 시대와 직업, 결정적인 선택을 읽어보세요. 내 전생 이야기도 아홉 가지 답으로 만나볼 수 있어요.">
+  <meta property="og:title" content="친구가 고른 길, 맞힐 수 있어? | 전생록">
+  <meta property="og:description" content="그날 내 앞에 놓인 두 가지 선택. 내가 고른 쪽을 짐작해 보고 두 결말과 마지막 유언까지 열어 봐.">
   <meta property="og:image" content="https://jeonsaengrok.com/assets/era-joseon.jpg">
+  <meta property="og:image:alt" content="전생록의 조선 시대 풍경">
+  <meta name="twitter:title" content="내가 고른 길, 맞힐 수 있어? · 전생록">
+  <meta name="twitter:description" content="갈림길에서 내 선택을 맞혀 보고 두 결말을 펼쳐 봐.">
+  <meta name="twitter:image" content="https://jeonsaengrok.com/assets/era-joseon.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="./assets/seal.svg" type="image/svg+xml">
   <link rel="preload" as="font" href="./assets/myeongjo-entry.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./style.css?v=story23">
-  <script type="module" src="./result.js?v=story23"></script>
+  <script type="module" src="./result.js?v=challenge24"></script>
   <link rel="stylesheet" href="/game-links.css">
 </head>
 <body>
@@ -80,7 +84,7 @@
             <div class="karma"><h3>현생에 남은 업보</h3><p id="fateKarma"></p></div>
             <div class="poster-zone">
               <canvas id="poster" aria-label="공유용 인물 카드 미리보기" hidden></canvas>
-              <div><strong>네 전생은 어땠어?</strong><p>전생 직업부터 마지막 유언까지 한 장에 담았어요.</p>
+              <div><strong>친구에게 보여 줄 전생 인물첩</strong><p>직업과 능력치, 마지막 유언을 한 장에 담았어요. QR을 찍으면 친구도 테스트할 수 있어요.</p>
               <button type="button" id="sendPoster" class="duo-cta">카드 이미지 공유</button>
               <p role="status" id="posterMessage"></p></div>
             </div>
@@ -92,6 +96,14 @@
         </section>
         <details id="explain" class="explain"><summary><i data-icon="scroll"></i>왜 이런 전생이 나왔을까?<span class="chevron"></span></summary><dl id="clues"></dl></details>
         <div class="after-story" id="afterStory" hidden>
+        <section id="friendPreview" hidden style="margin:24px 0;padding:20px;border:1px solid #cdbd9c;border-radius:8px;background:#f6f0df;word-break:keep-all;overflow-wrap:anywhere">
+          <small style="color:#8e3625;font-weight:700">친구에게 보낼 도전장</small>
+          <h3 id="challengeTitle" style="font:700 1.35rem/1.55 var(--serif);margin:6px 0 12px"></h3>
+          <p id="challengeOptions" style="white-space:pre-line;line-height:1.9"></p>
+          <button type="button" id="challengeAction" class="duo-cta">내 선택 맞히기 링크 보내기</button>
+          <p id="challengeStatus" role="status" style="margin-top:8px"></p>
+          <small>친구가 맞히거나 건너뛰면 두 결말과 전체 풀이가 열려요.</small>
+        </section>
         <div class="record-actions" role="group" aria-label="결과 저장과 공유">
           <button type="button" id="saveCard"><i data-icon="download"></i>카드 이미지 저장</button>
           <button type="button" id="saveRecord"><i data-icon="book"></i>전체 기록 이미지 저장</button>
@@ -99,7 +111,7 @@
         </div>
         <p class="record-share-note"><span id="shareHint">친구에게 내 선택을 맞혀 보라고 해보세요. 두 결말과 풀이도 함께 공유돼요.</span></p>
         <p id="resultMessage" role="status"></p>
-        <input id="manualCopy" type="text" readonly hidden aria-label="전체 기록 공유 링크">
+        <textarea id="manualCopy" rows="4" readonly hidden aria-label="전체 기록 공유 링크"></textarea>
         </div>
         <section class="history"><h2>기록과 창작 사이</h2><p id="historyText"></p><div id="sourceLinks"></div></section>
         <a class="archive-next" href="./records.html" target="_blank" rel="noopener noreferrer">다른 시대의 전생 이야기 읽기 <small>무료 · 새 탭에서 열기</small></a>
