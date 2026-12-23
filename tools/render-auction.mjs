@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { gameLinks } from './game-links.mjs';
 import { groups, features, priceQuestions } from './product-guides.mjs';
+import { topics as priceTopics } from './price-topics.mjs';
+import { priceTopicRenderer } from './render-price-topics.mjs';
 import { giftGuide, giftPairs, giftSlug } from './gift-guide.mjs';
 import { comparisons } from './product-comparisons.mjs';
 import { privacyCopy } from './product-privacy.mjs';
@@ -65,6 +67,7 @@ async function edition(lang, standalone) {
   const href=slug=>route(lang,slug);
   const publicPath=slug=>auctionPagePath(lang,slug);
   const quizUrl=ids=>href('')+'?duel='+ids.join('~');
+  const guides=priceTopicRenderer({byId,lang,esc,words,href,quizUrl,priceGuide});
   function quickPlay() {
     if (!standalone) return '';
     const cards=quickQuizzes.map(([slug,k,e])=>{
@@ -213,7 +216,7 @@ async function edition(lang, standalone) {
       'Which is more expensive? Compare two photos to reveal the sellers’ prices. Play three sets of 50 rounds without repeating any of the 300 products. See which price fooled you most and retry your misses.');
     return '<section class="mode-guide"><div><h2>'+title+'</h2><p>'+tip+'</p></div><a href="'+href(daily?'':'daily')+'">'+(daily?(ko?'50판 도전':'Play all 50 rounds'):(ko?'오늘의 가격 퀴즈 5판':'Play the daily price quiz'))+' →</a></section>';
   }
-  await save('',w.title,w.description,gameBody()+modeGuide(false)+quickPlay()+giftLink+topics()+featureLinks(),'game');
+  await save('',w.title,w.description,gameBody()+modeGuide(false)+quickPlay()+giftLink+topics()+(standalone?guides.links():'')+featureLinks(),'game');
   if(standalone){
     const title=ko?'오늘의 가격 퀴즈 5문제 | 뭐가 더 비쌀까?':'Daily Price Quiz – 5 New Pairs | Which Costs More?';
     const description=ko?'오늘 친구보다 몇 개 더 맞힐 수 있을까? 매일 바뀌는 이색 상품 사진 5쌍을 보고 더 비싼 쪽을 고르세요. 실제 판매가를 확인하고 같은 문제로 친구와 겨뤄 보세요.':
@@ -222,20 +225,24 @@ async function edition(lang, standalone) {
   }
   function readingLinks(item) {
     if(!standalone)return '';
-    return Object.entries(features)
+    return guides.mentions(item)+Object.entries(features)
       .filter(([,feature])=>feature.products.includes(item.id))
       .map(([slug])=>'<p><a class="price-story" href="'+href('matchups/'+slug)+'">'+esc(comparisons[slug][lang][0])+' →</a></p>')
       .join('');
   }
   const grid=(list,withLinks=true)=>'<div class="archive-grid">'+list.map(p=>product(p,lang,withLinks?readingLinks(p):'')).join('')+'</div>';
   await save('products',w.catalog+' | '+w.brand,w.catalogDescription,heading(w.catalog,w.catalogDescription+' '+w.before,items.length)+
-    guidePicks()+giftLink+(standalone?'<details class="browse-topics"><summary>'+(ko?'주제별로 보기':'Browse by category')+'</summary>'+topics()+'</details>'+catalogTools():'')+priceGuide(lang)+grid(items)+priceRange(items));
+    guidePicks()+giftLink+(standalone?'<details class="browse-topics"><summary>'+(ko?'주제별로 보기':'Browse by category')+'</summary>'+topics()+'</details>'+catalogTools():'')+priceGuide(lang)+(standalone?guides.links():'')+grid(items)+priceRange(items));
   if(!standalone)return;
   const back='<a class="back-link" href="'+href('products')+'">'+w.archiveLink+'</a>';
   for(const [slug,g] of Object.entries(groups)){
     const list=items.filter(p=>p.group===slug);assert.ok(list.length && list.some(p=>p.id===g.cover));
     const title=ko?g[lang]+' '+list.length+'개 가격 비교':g[lang]+' – Prices for '+list.length+' items';
     await save('products/'+slug,title+' | '+w.brand,g.intro[lang],heading(g[lang],g.intro[lang],list.length)+catalogTools()+priceGuide(lang)+grid(list)+priceRange(list)+back);
+  }
+  for(const topic of priceTopics){
+    const {title,description,body,base}=guides.details(topic);
+    await save('products/'+topic.slug,title,description,body,'feature',base);
   }
   await save(giftSlug,gifts.title,gifts.intro,giftBody(),'guide',byId.get('yodelling-pickle'));
   for(const [slug,f] of Object.entries(features)){

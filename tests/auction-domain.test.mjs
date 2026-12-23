@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises';
 import worker from '../worker/cloudflare.mjs';
 import { auctionOrigin, originalHost } from '../worker/auction-domain.mjs';
 import { prices } from '../web/auction/currency.mjs';
+import { topics } from '../tools/price-topics.mjs';
 import { features, groups } from '../tools/product-guides.mjs';
 import { coffeeCost, filterPrices, searchKey } from '../web/auction/guide-tools.mjs';
 
@@ -94,7 +95,7 @@ test('네이버 소유 확인 파일은 가격 게임 도메인에서만 제공�
 test('새 도메인의 사이트맵에 실린 모든 주소가 올바른 언어와 광고 설정으로 열린다',async()=>{
   const sitemap=await (await visit(auctionOrigin+'/sitemap.xml')).text();
   const pages=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
-  assert.equal(new Set(pages).size,2*(5+Object.keys(groups).length+Object.keys(features).length));
+  assert.equal(new Set(pages).size,2*(5+topics.length+Object.keys(groups).length+Object.keys(features).length));
   assert.equal(pages.length,new Set(pages).size);
   const entries=new Set(pages);
   const records=[...sitemap.matchAll(/<url><loc>([^<]+)<\/loc><lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>(.*?)<\/url>/g)];

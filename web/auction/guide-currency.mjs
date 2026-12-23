@@ -80,3 +80,43 @@ watchRate(fx => {
   refreshFinder?.();
   updateBrew();
 });
+
+function enableGuideQuiz(quiz) {
+  const buttons=[...quiz.querySelectorAll('.guide-pick')];
+  const high=Math.max(...buttons.map(b=>Number(b.dataset.usd)));
+  const heading=quiz.querySelector('h2');
+  for(const button of buttons)button.addEventListener('click',()=>{
+    const right=Number(button.dataset.usd)===high;
+    for(const b of buttons){
+      const win=Number(b.dataset.usd)===high;
+      const badge=b.querySelector('.guide-verdict');
+      b.disabled=true;
+      b.classList.toggle('is-winner',win);
+      b.classList.toggle('is-wrong',!win&&b===button);
+      badge.hidden=false;
+      badge.textContent=(b===button?(ko?'내 선택 · ':'Your pick · '):'')+
+        (win?(ko?'✓ 정답':'✓ Higher'):(ko?'낮은 가격':'Lower'));
+      b.parentElement.querySelector('.guide-reveal').hidden=false;
+    }
+    quiz.querySelector('.guide-answer').hidden=false;
+    heading.textContent=right?(ko?'정답!':'Correct!'):(ko?'오답!':'Incorrect!');
+    heading.className=right?'guide-correct':'guide-incorrect';
+    heading.focus({preventScroll:true});
+  });
+}
+const quiz=document.querySelector('.guide-quiz');
+if(quiz)enableGuideQuiz(quiz);
+
+const meter=document.querySelector('.guide-meter');
+if(meter){
+  const input=meter.querySelector('input');
+  input.addEventListener('input',()=>{
+    const usd=Number(meter.dataset.total)*input.valueAsNumber/Number(meter.dataset.grams);
+    meter.querySelector('b').textContent=input.value+' g';
+    const amount=meter.querySelector('.archive-price');
+    amount.dataset.usd=String(usd);
+    const value=prices(usd,lang,currentRate);
+    amount.querySelector('strong').textContent=value.primary;
+    amount.querySelector('small').textContent=value.secondary;
+  });
+}

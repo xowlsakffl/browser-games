@@ -594,3 +594,91 @@ section.archive-guide { margin-top: 26px; }
   .guide-picks a { flex-direction:column; align-items:center; text-align:center; gap:6px; padding:10px 4px; font-size:.75rem; overflow-wrap:anywhere; }
   .guide-picks strong { font-size:.82rem; }
 }
+
+/* Price guides and embedded two-photo rounds */
+.price-topics { margin: 26px 0; }
+.price-topics h2, .guide-listings h2, .guide-notes h2 { font-size:clamp(1.12rem,2vw,1.45rem); letter-spacing:-.035em; line-height:1.32; }
+.price-topics > div { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:7px; margin-top:14px; }
+.price-topics a { display:flex; align-items:center; justify-content:space-between; gap:5px; min-height:48px; padding:10px 12px; background:var(--surface); border:1px solid var(--line); color:var(--ink); font-size:.9rem; font-weight:700; border-radius:10px; text-decoration:none; line-height:1.25; }
+.price-topics a:hover { border-color:var(--violet); background:var(--lavender); }
+.price-topics a span { color:var(--violet); }
+.guide-hero { display:grid; grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr); align-items:center; gap:clamp(22px,4vw,58px); padding:20px 0 32px; }
+.guide-hero h1 { font-size:clamp(2.1rem,3.65vw,3.15rem); line-height:1.16; letter-spacing:-.054em; }
+.guide-number { display:inline-block; background:var(--lime); border:1.5px solid var(--edge); border-radius:6px; font-size:.78rem; font-weight:860; padding:4px 9px; margin-bottom:14px; letter-spacing:.045em; }
+.guide-hero header p { color:var(--muted); line-height:1.7; margin-top:16px; font-size:1.02rem; }
+.guide-skip { display:inline-block; font-size:.94rem; margin-top:15px; font-weight:760; }
+.guide-quiz { min-width:0; padding:18px; border:2px solid var(--edge); border-radius:19px; background:var(--lavender); box-shadow:0 4px 0 var(--edge); text-align:center; }
+.guide-quiz h2 { font-size:clamp(1.42rem,2.5vw,1.9rem); margin-bottom:15px; letter-spacing:-.045em; line-height:1.2; }
+.guide-quiz .guide-correct { color:#075c34; }
+.guide-quiz .guide-incorrect { color:#a52836; }
+.guide-duel { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; position:relative; }
+.guide-duel::after { content:"VS"; position:absolute; left:50%; top:clamp(44px,7vw,86px); transform:translateX(-50%) rotate(-8deg); padding:5px 9px; border-radius:50%; background:var(--lime); border:2px solid var(--edge); font-weight:940; font-style:italic; pointer-events:none; }
+.guide-contender { display:flex; flex-direction:column; min-width:0; }
+.guide-pick { flex:1; position:relative; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; border:2px solid var(--edge); background:#fff; padding:0; border-radius:13px; box-shadow:0 3px 0 var(--edge); overflow:hidden; transition:transform .12s; }
+.guide-pick:enabled:hover { transform:translateY(-3px); }
+.guide-picture { position:relative; width:100%; display:block; }
+.guide-picture img { display:block; width:100%; object-fit:contain; height:clamp(138px,15.5vw,211px); }
+.guide-picture b { position:absolute; top:8px; left:8px; color:#fff; border-radius:7px; background:var(--ink); font-weight:850; padding:2px 9px; }
+.guide-object { display:flex; flex:1; width:100%; align-items:center; justify-content:center; background:var(--surface); border-top:1px solid var(--line); font-size:1rem; font-weight:800; padding:12px; line-height:1.32; }
+.guide-open a { display:inline-block; margin-top:17px; font-size:.8rem; color:var(--violet); font-weight:690; }
+.guide-pick:disabled { opacity:1; color:var(--ink); cursor:default; -webkit-text-fill-color:currentColor; }
+.guide-verdict { display:block; width:100%; padding:7px; color:white; background:#575367; font-size:.88rem; font-weight:800; }
+.guide-pick.is-winner .guide-verdict { background:#106243; }
+.guide-pick.is-wrong .guide-verdict { background:#af293d; }
+.guide-reveal { display:flex; flex-direction:column; align-items:center; margin-top:12px; font-size:1rem; }
+.guide-reveal a { font-size:.83rem; margin-top:3px; }
+.guide-quiz .archive-price small, .guide-listings small { display:block; color:#625a72; }
+.guide-answer { text-align:left; background:var(--surface); padding:14px; border-radius:12px; margin-top:12px; font-size:.93rem; }
+.guide-answer > div, .guide-more { display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; align-items:center; margin-top:12px; }
+.guide-next, .guide-more a { display:inline-block; text-decoration:none; color:var(--ink); background:var(--lime); border:1.5px solid var(--edge); box-shadow:0 2px 0 var(--edge); padding:9px 15px; border-radius:9px; font-weight:780; }
+.guide-more { justify-content:flex-start; margin:23px 0; }
+.guide-more a:first-child { background:#ffce89; }
+.guide-listings { margin:12px 0 25px; scroll-margin-top:15px; }
+.guide-listings table { width:100%; border-collapse:collapse; table-layout:fixed; font-size:.96rem; margin-top:12px; text-align:left; }
+.guide-listings thead th { background:var(--ink); color:white; font-size:.84rem; }
+.guide-listings th:first-child { width:43%; }
+.guide-listings td, .guide-listings th { padding:11px 15px; border-bottom:1px solid var(--line); }
+.guide-listings tbody { background:var(--surface); }
+.guide-listings .archive-price { font-variant-numeric:tabular-nums; color:var(--violet); }
+.guide-listings p, .guide-credit, .guide-meter p { font-size:.82rem; color:var(--muted); margin-top:8px; }
+.guide-meter { display:grid; grid-template-columns:auto minmax(100px,1fr) auto; align-items:center; gap:6px 24px; background:#e7eddf; padding:20px; border-radius:16px; }
+.guide-meter p { grid-column:1/-1; margin:0; }
+.guide-meter label { font-weight:700; }
+.guide-meter b { color:var(--green); white-space:nowrap; }
+.guide-meter input { width:100%; accent-color:var(--green); height:32px; }
+.guide-meter output { font-size:1.15rem; }
+.guide-meter small { font-size:.81rem; }
+.guide-notes { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(22px,4vw,64px); margin:30px 0; }
+.guide-notes p { line-height:1.75; margin-top:10px; color:#454054; }
+.guide-notes span { color:var(--violet); font-weight:750; }
+@media(max-width:900px){
+  .price-topics > div { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .guide-hero { grid-template-columns:1fr; gap:18px; }
+  .guide-hero h1 { font-size:clamp(1.7rem,5.7vw,2.35rem); }
+  .guide-picture img { height:clamp(120px,32vw,215px); }
+  .guide-duel::after { top:clamp(42px,12vw,90px); }
+  .guide-hero header p { margin-top:9px; font-size:.96rem; }
+  .guide-skip { margin-top:9px; }
+}
+@media(max-width:630px){
+  .price-topics > div { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .price-topics a { font-size:.83rem; }
+  .guide-hero { padding-top:14px; }
+  .guide-number { margin-bottom:10px; font-size:.72rem; }
+  .guide-quiz { padding:13px 10px; }
+  .guide-quiz h2 { margin-bottom:10px; }
+  .guide-duel { gap:8px; }
+  .guide-duel::after { font-size:.78rem; padding:4px 7px; }
+  .guide-picture b { left:5px; top:5px; font-size:.78rem; padding:2px 6px; }
+  .guide-object { font-size:.89rem; padding:10px 6px; }
+  .guide-verdict { font-size:.78rem; }
+  .guide-listings th:first-child { width:38%; }
+  .guide-listings td, .guide-listings th { padding:10px 6px; line-height:1.4; font-size:.83rem; }
+  .guide-listings td:nth-child(2) { font-size:clamp(.71rem,3.1vw,.9rem); }
+  .guide-listings small { margin-top:3px; font-size:.72rem; }
+  .guide-meter { grid-template-columns:1fr auto; gap:5px; padding:14px; }
+  .guide-meter output { text-align:right; font-size:.99rem; }
+  .guide-meter small { display:block; }
+  .guide-meter input { grid-column:1/-1; grid-row:2; }
+  .guide-notes { grid-template-columns:1fr; }
+}
