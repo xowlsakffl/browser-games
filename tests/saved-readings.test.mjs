@@ -52,3 +52,27 @@ test('incomplete sessions and unavailable device storage do not block current re
   assert.equal(rememberCompleted(pending),pending);
   assert.deepEqual(listSavedReadings(),[]);
 });
+
+import {character,validCharacter} from '../web/history.js';
+
+test('저장 제목이 겹치면 공백과 문장 부호도 비교하고 원래 기록과 공유 제목을 유지한다',t=>{
+  useStorage(t,'localStorage',storage());
+  const a=rememberCompleted(finished);
+  const incoming={...finished,requestId:'new-one',reading:{...example,title:example.title.replaceAll(' ','')+'!',titleEcho:'쌀값은 누가 냅니까',titleTwist:'받은 겁니까 빌린 겁니까'}};
+  const b=rememberCompleted(incoming);
+  const c=rememberCompleted({...incoming,requestId:'new-two'});
+  assert.equal(b.reading.title,incoming.reading.titleEcho);
+  assert.equal(c.reading.title,incoming.reading.titleTwist);
+  assert.equal(savedReading(a.savedId).reading.title,example.title);
+  assert.equal(savedReading(b.savedId).reading.title,b.reading.title);
+  assert.equal(rememberCompleted(incoming).reading.title,b.reading.title);
+  assert.ok(!('titleEcho' in b.reading));
+  assert.equal(new Set(listSavedReadings().map(r=>r.reading.title)).size,3);
+});
+
+test('구형 긴 직업과 신형 짧은 직업이 같은 인물로 인연첩을 연다',()=>{
+  const older={title:'볍씨 자루의 매듭',place:'오늘날 부여 송국리의 벼농사 마을',role:'벼농사를 돕는 일꾼'};
+  const p=character(older);
+  assert.ok(validCharacter(p));assert.equal(p.period,'early');assert.equal(p.role,'일꾼');
+  assert.deepEqual(p,character({...older,role:'일꾼',period:'early'}));
+});
