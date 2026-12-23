@@ -64,7 +64,9 @@ function render(focus=false){
     const button=document.createElement('button');
     button.type='button';
     const art=document.createElement('img');
-    art.alt='';
+    art.alt=label;
+    // 선택지의 그림과 같은 문구가 두 번 읽히지 않도록 버튼 이름을 명시한다.
+    button.setAttribute('aria-label',label);
     art.width=art.height=240;
     art.decoding='async';
     art.addEventListener('error',()=>art.remove(),{once:true});
