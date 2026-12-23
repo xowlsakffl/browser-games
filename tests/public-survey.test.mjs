@@ -111,6 +111,15 @@ test('설문 바로가기, 저장 목록, 결과, 저장소 접근 제한 화면
 });
 
 const webPage = path=>readFileSync(new URL('../web/'+path,import.meta.url),'utf8');
+test('전생록 주요 페이지 제목과 링크 미리보기는 네이버 권장 40자 이내',()=>{
+  for(const file of ['index.html','past-life-job.html','past-life-match.html','loyalty.html','records.html','past-life.html']){
+    const html=webPage(file);
+    const title=html.match(/<title>([^<]*)<\/title>/i)?.[1];
+    const og=html.match(/property="og:title"\s+content="([^"]+)"/i)?.[1];
+    for(const text of [title,og])assert.ok(text?.trim()&&[...text].length<=40,file+' 제목 확인: '+text);
+  }
+});
+
 test('세 공개 테스트를 연결하되 결과와 개인 초대 주소는 색인에서 제외',()=>{
   const map=webPage('_howmuch/original-sitemap.xml');
   assert.doesNotMatch(map.slice(map.indexOf("<urlset")),/(friend|result|loading)\.html|[?#]/);
@@ -133,7 +142,12 @@ test('통계에는 기록과 쿼리가 빠지며 허용한 경우에만 구글 �
     runInNewContext(webPage('play-metrics.js'),context);
     win.jrMeasure('survey_complete');win.jrMeasure('answer=private');
     assert.equal(scripts.length,pref==='on'?1:0);assert.equal(sent.length,pref==='off'?0:1);
-    if(pref==='on')assert.match(JSON.stringify(win.dataLayer),/survey_complete/);
+    if(pref==='on'){
+      assert.match(JSON.stringify(win.dataLayer),/survey_complete/);
+      const views=win.dataLayer.filter(([type,name,params])=>
+        (type==='config'&&params.send_page_view!==false)||(type==='event'&&name==='page_view'));
+      assert.equal(views.length,1);
+    }
     assert.doesNotMatch(JSON.stringify([win.dataLayer,scripts,sent]),/secret|private|answer=/);
     for(const {path,opt} of sent){
       assert.equal(opt.body,undefined);assert.equal(opt.credentials,'omit');assert.equal(opt.referrerPolicy,'no-referrer');
