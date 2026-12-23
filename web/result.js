@@ -144,7 +144,11 @@ function showReading(record,isExample,session,view = 'own') {
   $('jobVerdict').textContent=guess ? (guess===reading.role?'직업 적중! '+guess+' 맞혔어요.':'내 예상은 '+guess+' · 전생은 '+reading.role) : '';
   $('jobVerdict').classList.toggle('hit',Boolean(guess && guess===reading.role));
   const bond=reading.clues.find(c=>c.label==='그날의 인연');
-  $('bondPanel').hidden=!bond;
+  const remark=reading.clues.find(c=>c.label==='내가 떠난 뒤');
+  $('bondPanel').hidden=!bond&&!remark;
+  $('lastRemark').hidden=!remark;
+  $('lastRemark').open=false;
+  $('remarkLine').textContent=remark?.detail||'';
   $('bondText').textContent=bond?.detail || '';
   $('resultTitle').textContent=reading.title;
   $('resultEra').textContent=reading.era;
@@ -183,7 +187,7 @@ function showReading(record,isExample,session,view = 'own') {
     revealScene('skip');
   }
   $('storyQuote').textContent=reading.summary;
-  $('clues').replaceChildren(...reading.clues.filter(clue=>!['전생에 쌓은 복','그날의 인연'].includes(clue.label)).map(clue=>{
+  $('clues').replaceChildren(...reading.clues.filter(clue=>!['전생에 쌓은 복','그날의 인연','내가 떠난 뒤'].includes(clue.label)).map(clue=>{
     const div=node('div',undefined,'clue');
     const description=node('dd',clue.detail);
     div.append(node('dt',clue.label),description);
@@ -242,7 +246,7 @@ function prepareFate(r,shared){
     for(let n=0;n<5;n++)row.append(node('i','',n<score?'filled':''));
     return row;
   }));
-  $('fateCaption').textContent='전생의 행적'+(r.appendix?' · 사망 기록은 새로 덧붙인 외전입니다':'');
+  $('fateCaption').textContent=(r.headline===r.choiceMade?'전생의 내가 고른 한 수':'전생의 행적')+(r.appendix?' · 사망 기록은 새로 덧붙인 외전입니다':'');
   $('fateHeadline').textContent=r.headline;
   $('fateVerdict').textContent='“'+r.verdict+'”';
   $('deathRows').replaceChildren(...obituary(r).map(([key,value])=>{

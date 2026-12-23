@@ -1,3 +1,4 @@
+import { editScenes } from './story-editor.js';
 import { shortRole, character, abilities } from './history.js';
 
 // Earlier records predate the new AI fields. Keep their text intact and label the extra scene.
@@ -19,7 +20,7 @@ export function withEpilogue(r){
   extra.headline ||= r.choiceMade?'그날의 선택 · '+r.choiceMade:r.title;
   extra.verdict ||= ['다 구해 놓고 본인 몫만 놓쳤다','확인하러 간 사람이 제일 늦었다','둘의 평화는 내 수명으로 샀다','눈치는 빨랐고 발은 한발 늦었다'][i<0?seed%4:i];
   extra.karma ||= karma;
-  return extra;
+  return editScenes(extra);
 }
 export function obituary(r){
   return [['사망 나이',r.age+'세'],['사인',r.cause],['마지막 유언','“'+r.lastWords+'”'],['조문객',r.mourners],['남은 재산',r.estate]];

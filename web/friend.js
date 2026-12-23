@@ -177,12 +177,19 @@ function quickQuiz(guestKey,version,answers=[]){
 }
 function lobby(guestKey,version){
   const body=screen(guestKey?'친구의 진술이 도착했습니다':'전생 인연첩  /  두 사람','우린 전생에 무슨 사이였을까?',guestKey?'친구의 답은 봉인됐어요. 내 인물을 정하고 취조실에 들어가면 둘의 인연과 의리 판결을 볼 수 있어요.':'내 인물을 정하고 먼저 진술한 뒤 친구를 초대하세요.');
-  let records=[];try{records=listSavedReadings().map(r=>character(r.reading)).filter(validCharacter);}catch{}
+  let records=[];try{records=listSavedReadings().map(({reading})=>({player:character(reading),title:reading.title})).filter(r=>validCharacter(r.player));}catch{}
   if(records.length){
     body.append(el('small','이 기기의 전생 기록으로 바로 참여'));
     const options=el('div',null,'duo-list');
-    for(const p of records.slice(0,6))options.append(button(titles[p.period]+' · '+p.role+'  〉',()=>trial(p,guestKey,version)));
+    const more=el('details');
+    more.append(el('summary','이전 기록 '+(records.length-4)+'개 더 보기'));
+    records.forEach(({player,title},i)=>{
+      const entry=button(titles[player.period]+' · '+player.role+'  〉',()=>trial(player,guestKey,version));
+      entry.append(el('small',title));
+      (i<4?options:more).append(entry);
+    });
     body.append(options);
+    if(records.length>4)body.append(more);
   }
   body.append(button('9문항으로 새 인물 뽑기',()=>quickQuiz(guestKey,version),'duo-cta'),el('small','간편 테스트는 AI 집필 횟수를 쓰지 않아요. 개인 단편은 홈에서 따로 볼 수 있어요.'));
 }

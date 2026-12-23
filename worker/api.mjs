@@ -1,40 +1,75 @@
 import { questions, validAnswers, surveyVersion, landscapes } from '../web/survey.js';
-import { settingForAnswers, ratings, validCharacter } from '../web/history.js';
+import { settingForAnswers, ratings, validCharacter, storySeed } from '../web/history.js';
+
+import { editScenes } from '../web/story-editor.js';
 
 const respond = (obj,status=200) => new Response(JSON.stringify(obj),{status,headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff'}});
 const declinedReading = () => respond({error:'AI가 이번 입력으로 전생 풀이를 작성하지 못했습니다. 입력으로 돌아가 내용을 확인해주세요.'},422);
 
-const instructions = `당신은 한국사 단편 소설가다. 실제 독자의 신상이나 과거 생애를 추측하지 않는다. 배경 자료와 아홉 개의 가상 상황 응답에서 한 인물의 이야기를 쓴다. 한국사 사건의 상대편 인물도 그 현장에 살았던 사람으로 다룬다. 독립적인 외국사 사건으로 옮겨 가지 않는다.
-setting.history에서 확인되는 물건이나 조건 하나를 사건에 사용한다. 관직·사료·실존 인물과의 인연을 지어내지 않는다. 선사 시대에 문자·화폐를 쓰지 않는다. 역할은 제공된 roles 중 하나로 고르고, 소속과 임무는 본문에 쓴다. 침공군을 현지 주민으로 바꾸지 않는다.
-1번 장소는 서버가 정한 배경의 단서다. 2번 물건은 한 인물과 얽혀 사건에 쓰이고 훗날 다른 뜻을 얻는다. 시대에 있을 수 없는 은반지·지도·유리 거울 등을 그대로 등장시키지 말고 그 쓰임이나 추억을 당시의 물건으로 옮긴다. 3번 꿈은 도입이나 반복되는 이미지로, 4번 평소 역할은 사람들 사이의 위치로, 5번 두려움과 6번 가치는 결정의 대가로 쓴다. ‘딱히 없음’과 ‘기억나는 꿈 없음’은 해당 단서를 생략한다는 뜻이다. 꿈이나 공포에서 실제 전생·질병·죽음의 원인을 추론하지 않는다.
-7번은 판단 근거이고 8번은 그 판단이 행동으로 바뀌는 방식이다. habitCue는 8번 응답 원문이다. choiceMade와 deed는 이 답의 태도를 실천한 행동이어야 한다. 한발 물러난 사람이 모두 앞에서 결백을 외쳤다고 풀이하지 않는다. 억울한 친구를 매번 등장시키지 말고 당시 일터의 곤란으로 바꾼다. 행동으로 누가 도움을 얻고 무엇을 잃었는지 focusHabit에서 구체적으로 짚는다. 9번 인연은 본편에서 역할을 하고 끝에서 다시 떠오르는 동일한 사람이다. 설문을 차례로 복창하지 말고 단서가 한 사건 안에서 만나게 한다. presentFortune은 본편 deed에서 실제로 한 행동의 득이나 대가가 오늘도 생긴다면 어떤 모습일지 그리는 짧은 비유다. 현실의 직업·자산·가족·건강을 지어내지 않는다. 서버가 deed를 복 풀이 앞에 붙인다. 일어나지 않은 대체 결말의 선행을 본편의 복으로 돌리지 않는다.
-첫 문장은 이미 벌어진 사고나 누군가의 수상한 말로 시작한다. title은 결말을 숨긴 제목, summary는 독자가 무엇을 걸고 선택하는지 드러나는 한두 문장(65자 이내)이다. 고를 수 있는 일을 불가능하다고 쓰지 않는다. 직업 소개나 꿈을 꿨다는 설명으로 시작하지 않는다.
-bond는 9번의 인연이 누구이고 어떤 행동으로 그 관계가 드러났는지, 다 읽은 사람에게 건네는 구체적인 한 문장(70자 이내)이다. 그 사람을 처음부터 부를 수 있는 이름이나 별칭 하나로 정한다. 본편을 읽어도 그 사람이 누군지 알 수 있어야 한다. 다른 사람에게 그 역할을 넘기지 않는다. 첫 장면의 사소한 말이나 물건 하나가 끝에 가서 전혀 다른 뜻으로 읽히게 한다.
-choiceMade와 choiceOther는 지금 누를 버튼이다. 반드시 ‘봉투를 몰래 뜯는다’처럼 목적어와 현재형 동사로 20자 안팎, ‘당신은’과 마침표 없이 쓴다. 한쪽은 사람을, 한쪽은 내 몫이나 신념을 잃을 위험이 있다. 선악이 뻔하지 않게 한다. 본편 인물은 choiceMade를 실행한다. deed는 그 순간의 구체적인 행동이며 버튼 문구를 그대로 쓰지 않는다.
-focusHabit은 이 사람의 버릇을 친한 친구가 콕 찌르는 두 문장이다. 4·7·8번의 조합이 낳은 득과 민망한 대가를 이야기 속 한 장면으로 짚는다. 두루뭉술한 칭찬이나 훈계는 피한다. presentFortune은 현대 일상에 같은 버릇이 튀어나온 장면으로 웃음이나 뜨끔함을 준다. 옛 소품만 반복하지 않는다.
-한 편의 역사 단편으로 읽히도록 도입부터 다른 결말까지 합쳐 한글 약 1,100~1,500자를 쓴다. 아래 장면마다 사건이 한 걸음씩 전진해야 한다. 자연스러운 2인칭 존댓말을 쓰되 같은 어미가 계속 이어지지 않게 한다. 모호한 감상이나 같은 사실을 다시 말해서 분량을 채우지 않는다.
-opening에는 주인공이 평소 하던 일에 이상이 생기는 순간을, crossroads에는 그 이상을 두고 상대가 주인공과 다르게 원하는 것이 무엇인지 쓴다. 각각 100~155자의 한 문단이다. 독자가 두 선택을 모두 상상할 수 있는 찰나에 멈춘다.
-deed는 habitCue가 행동으로 드러나는 선택 한 문장이다. middle은 그 즉시 상대가 보인 뜻밖의 반응과 눈앞에서 바뀐 일(100~160자), consequence는 그 여파로 누군가 한 번 더 움직이는 두 번째 장면(130~190자)이다. 두 사람 사이의 사정이 드러날 때는 설명보다 짧은 말이나 행동을 쓴다. 긴박함이 어울리지 않는 일터라면 엇갈린 셈, 실없는 농담, 민망한 침묵도 사건이 될 수 있다.
-ending은 얼마 뒤 누가 무엇을 되찾거나 떠안았는지 보여주는 장면(110~170자)이다. later는 일상이 다시 돌아온 날의 짧은 장면(100~160자)으로 끝낸다. 처음과 달라진 관계를 독자가 알아차릴 만한 행동을 남긴다. 선행을 했어도 실수의 대가는 남을 수 있다. 마지막에 교훈을 덧붙이지 않는다.
-단편의 중심은 주인공이 남에게 들키기 싫은 욕심 하나다. setting.roles에 밀정·탈영병·도굴꾼·사기꾼 등 극적인 직업이 있으면 인연과 맞물리는 쪽을 적극 쓴다. work는 현장의 일이며 직업마다 그 일에 끼어드는 이유가 다르다. 실제 인물을 범인으로 만들지 않는다. 온정으로 모두가 화해하거나 단순히 물건 개수만 다시 세는 결말을 피한다. 행동은 8번에 맞추되 동기는 뜻밖이어도 좋다. 도와주고 생색낸 영웅, 친구를 팔고 공까지 챙긴 겁쟁이도 좋다. 득과 대가가 충돌하는 결정적인 한마디를 남긴다. 참사 피해자나 출신을 희화화하지 말고 웃음의 표적은 본인의 모순이다.
-본편 이후를 짧은 사망 기록으로 완성한다. 주인공은 성인이다. 본편과 유품 이야기보다 뒤에 생긴 일이다. 올해가 2026년이므로 최근 무대라면 당시부터 이미 나이 든 인물일 수도 있다. 사인과 유언에는 본편의 사소한 버릇이나 물건이 다른 의미로 돌아온다. 죽은 사람이 다시 행동하거나 과거에 없던 돈이 등장하지 않게 한다. 오늘의 독자가 죽을 때나 건강을 예측하지 않는다. 업보는 상황극으로, 선택한 꿈·공포·물건 중 한 가지를 정확히 짚어 본편의 구체적 행동과 연결하고 오늘 친구가 놀릴 법한 한마디로 끝낸다. 같은 말을 presentFortune과 반복하지 않는다.
-`;
-const textField={type:'string'};
-const epilogueInstructions = `keepsake는 이 인물이 만졌던 물건의 짧은 이름이다. keepsakeStory는 한 문단(150~230자)으로, 닳거나 고쳐 쓴 자국을 알아보는 사람과 그가 훗날 이 물건을 어디에 썼는지를 그린다. 본편의 마지막 장면을 재연하지 않는다. otherOutcome은 choiceOther를 정말로 실행한 짧은 별개의 결말(170~250자)이다. 같은 두 사람이 주인공이다. 첫 행동, 그로 인해 뒤집힌 상대의 대응, 이 길에서만 얻게 된 것과 잃은 것을 보여준다. 마지막은 대사나 물증 하나로 닫아 이 결말만 읽어도 완결되게 한다. 가정형을 매 문장 되풀이하거나 본편과 비교해 어느 쪽이 낫다고 평하지 않는다.`;
-const textKeys = ['title','role','summary','bond','opening','crossroads','habitCue','choiceMade','deed','middle','consequence','ending','later','presentFortune','choiceOther','otherOutcome','keepsake','keepsakeStory','headline','verdict','age','cause','lastWords','mourners','estate','karma','focusHabit'];
-const properties = Object.fromEntries(textKeys.map(key => [key,textField]));
-const endings = {
-  "headline": "본편의 황당하거나 기막힌 행적을 한 줄로 폭로. 주어 생략, 구체적인 동사로 28자 이내",
-  "verdict": "행적에 대한 친구의 뼈 있는 한 줄 평. 28자 이내. 예시 복사 금지",
-  "age": "사망 당시 나이. 26~93 사이 숫자만",
-  "cause": "그 사람다운 구체적인 사망 원인. 25자 이내",
-  "lastWords": "시대 말투를 살린 짧은 마지막 대사. 따옴표 없이 26자 이내",
-  "mourners": "장례를 찾은 인원과 의외의 참석자 등 23자 이내",
-  "estate": "남은 전 재산. 시대에 맞는 엉뚱한 물건과 수량 24자 이내",
-  "karma": "설문 단서 한 가지와 본편의 업보가 만나는 현생의 짧은 장면 65~110자"
+const instructions = `당신은 한국사 현장을 무대로 웃다가 마지막에 한 대 맞는 짧은 소설을 쓰는 작가다. 독자의 진짜 전생이나 신상, 건강, 죽음에 대한 주장은 하지 않는다. 독자에게 2인칭 존댓말로 말하고, 대화만 시대와 관계에 맞게 다르게 쓴다. 주인공은 살아남고 싶고 사랑받고 싶고 가끔 비겁한 성인이다. 가장 웃긴 부분은 사람이 들키기 싫어하는 모순에서 나온다. 약자, 피해자, 출신을 놀리지 않는다.
+
+인물 둘의 이해관계를 먼저 확정한다. 주인공은 오직 ‘당신’이다. 상대는 9번 답의 바로 그 사람이다. 상대에게 시대에 맞는 부르기 쉬운 두세 글자 이름이나 호칭을 하나만 주고 끝까지 유지한다. 물건·직업·개념을 사람 이름으로 쓰지 않는다. 둘이 겉으로 원하는 것과 속으로 바라는 것을 다르게 설정하라. 독자가 선택하기 전에는 누가 배신하는지, 어떤 선택이 본편인지 알려주지 않는다. 본편에서만 성립하는 행동을 다른 결말로 가져가지 않는다.
+
+setting.history는 시대 자료다. 그 안의 구체적인 생활 조건 하나가 사건에 꼭 필요하게 하되 수량 다시 세기, 작업 절차 설명으로 이야기를 끝내지 않는다. roles 중 이 사건에 가장 흥미로운 직업을 고른다. 침공군의 입장과 소속은 그대로 둔다. 사료, 관직, 실존 인물과의 관계를 꾸며내지 않는다. 선사 시대에 문자, 화폐를 쓰지 않는다. 2번 소품은 당시 없었다면 쓰임이 같은 당시 물건으로 바꿔 한 가지 이름만 쓴다. 본편 처음부터 마지막까지 당신이 몸에 지니고 있다. 소품을 잃어버리거나 다른 사람에게 넘기거나 복제하지 말고 그 쓰임·흠집이 거짓말을 밝히거나 새 의미를 얻게 하라. 거래되는 물건과 소품은 구분한다.
+
+1번은 이미 배경에 반영됐다. 3번 꿈은 이미지 하나로, 4번은 모임 속 위치, 5번은 피하고 싶은 위험, 6번은 걸린 것, 7번은 판단의 기준으로 녹인다. 해당 없음은 생략한다. 8번 태도를 끝까지 지키되 행동의 동기는 입체적으로 쓴다. 답을 순서대로 복창하지 않는다. 9번 인연의 결정적인 행동은 반드시 본편에서 목격 가능해야 한다.
+
+짧고 구체적인 첫 대사나 사고로 시작한다. 주인공의 변명이 나중에 부메랑이 되게 한다. 인물이 직접 말하고 행동하게 한다. 시대 설명, 해설, 훈계, 막연한 화해는 빼라. 본편과 다른 결말을 합쳐 한글 약 1100~1500자. 한 장면마다 새 정보가 드러나야 한다. 소설을 다 쓴 뒤 날짜·소유자·근거와 행동 주체가 지켜지는지 확인한다.
+
+본편에서 당신이 실제 면한 난처함은 현재의 복 풀이에, 그때 남에게 떠넘긴 부담이나 욕심이 돌고 돌아 자신에게 돌아오는 상황은 현생의 업보에 쓴다. 서로 다른 일상 장면이다. 오늘도 옛 소품을 쥐고 있거나 옛 인물과 대화하지 않는다. 실제 독자의 직장·가족·질병은 추측하지 않는다. 사망은 본편과 유품 장면이 다 끝난 뒤의 짧은 후일담이다. 옛 버릇이 돌아오는 사인과 유언을 쓰고 익사·굶주림 같은 무관한 불행을 무작위로 붙이지 않는다. 현대 배경이라면 시대에 무리한 시간 점프를 피한다.`;
+
+// Choose a source of conflict and a present-day setting, never a canned ending.
+const twists=[
+  '모두가 부러워한 보상이 알고 보니 아무도 맡기 싫었던 의무다.',
+  '첫 장면에서 큰소리친 바로 그 말을 마지막에 상대가 돌려준다.',
+  '작은 거짓말을 수습하려 한 행동이 가장 강력한 증거가 된다.',
+  '상대가 모르는 줄 알았던 약점을 상대는 첫 장면부터 알고 있었다.',
+  '남들 앞에서 체면을 지킨 값이 처음에 아끼려던 것보다 훨씬 비싸다.',
+  '둘이 같은 약속을 지켰는데 한 단어의 뜻을 서로 다르게 알아들었다.',
+  '아무도 보지 않았다는 자신감을 마지막 한 사람의 대사가 무너뜨린다.',
+  '작은 호의를 한 번 베풀었다가 남들이 아예 그 일을 당신의 본업으로 만들어 버린다.',
+  '둘이 몰래 서로를 이용하려 했다. 상대가 한 수 먼저였다는 물증을 마지막에 드러내라.',
+  '첫날에 주인공이 무심코 흉본 행동을 마지막 날에는 주인공이 똑같이 한다.',
+  '욕심내서 먼저 차지한 자리가 정작 일이 터지면 맨 앞에서 책임져야 하는 자리다.',
+  '서로 알리바이를 만들어 주다가 둘만 알 수 있는 사실을 동시에 말한다.'
+];
+const dailyScenes=['단톡방의 삭제된 메시지','중고 거래 후기','카페에 찍힌 영수증','친구들 여행 정산','택시 합승','식당의 마지막 한 점','배달 주문 요청란','지하철 빈자리','노래방 예약 목록','결제 알림','단체 사진의 구석','편의점 앞의 택배'];
+const endings={
+  verdict:'친구가 캡처해서 보낼 한 줄. 주인공이 얻으려던 것과 실제 치른 값을 구체적인 말장난이나 반어로 찌른다. 가해자와 피해자를 절대로 바꾸지 않는다. 따옴표 없이 26자 이내.',
+  age:'사망 당시 나이. 26~93 사이 숫자만.',
+  cause:'주인공의 나중 사망 원인. 본편의 버릇과 연관된 행동과 구체적인 원인, 29자 이내.',
+  lastWords:'이 사람만 할 수 있는 유언. 앞의 대사나 변명을 비튼다. 따옴표 없이 26자 이내.',
+  mourners:'장례를 찾은 인원과 뜻밖의 인물이나 불참자. 28자 이내.',
+  estate:'남긴 전 재산. 시대에 맞는 물건과 수량, 28자 이내.',
+  karma:'현대 일상 한 장면. 본편 행동이 내게 돌아와 들키는 순간을 대사나 화면 알림으로 끝낸다. 65~115자.'
 };
-for(const [key,description] of Object.entries(endings))properties[key]={type:'string',description};
-properties.presentFortune = {type:'string',description:'deed 원문 다음에 붙는 오늘의 짧은 장면. 현생의 도움 또는 치르는 대가를 두 문장 이내로 그린다. 과거를 다시 쓰거나 풀이 자체를 논평하지 않는다.'};
+const storyFields={
+  role:'주인공의 직업',
+  habitCue:'8번의 태도',
+  keepsake:'주인공이 지닌 물건',
+  title:'이 이야기만의 독특한 사건이나 수상한 대사에서 뽑은 제목. 장소와 소품만 나열하지 말 것. 20자 안팎.',
+  titleEcho:'초반의 대사를 따온 제목. title과 문구가 겹치지 않게 쓴다. 결말은 숨긴다.',
+  titleTwist:'인물 사이에 걸린 대가를 이용한 세 번째 제목. 첫 두 제목과 다른 핵심어를 쓴다.',
+  summary:'갈림길에서 잃을 것에 관한 예고 60자. 반전과 정답은 숨긴다.',
+  opening:'100~155자. 처음부터 무언가 단단히 잘못됐다. 상대 이름과 당신이 소지한 keepsake를 등장시킨다.',
+  crossroads:'100~155자. 두 사람이 당장 다른 것을 원하는 이유와 촉박한 선택. 행동 전에 끊는다.',
+  choiceMade:'주인공이 고른 행동',
+  deed:'주인공이 행동하는 순간',
+  middle:'100~160자. 방금 선택에 대해 상대가 보인 예상 밖의 반응. 두 사람의 손익을 드러내라.',
+  consequence:'130~190자. 상대가 직접 두 번째 행동을 하여 사건을 뒤집는다. 약속 또는 배신의 물증이나 짧은 대사.',
+  ending:'110~170자. 행동의 대가가 닥쳤다. 당신과 상대가 각각 무엇을 얻고 잃었는지 바꾸지 말 것.',
+  later:'100~155자. 독자가 처음 장면을 다시 보고 싶어질 마지막 행동 또는 대사. 감상 없이 끝내라.',
+  presentFortune:'서버가 본편 deed 원문을 붙인다. 이어서 같은 행동이 지금의 일상에서 뜻밖의 도움이나 기회를 얻는 상황을 두 문장 이내로 쓴다. 다른 결말의 공을 돌리지 않는다.',
+  choiceOther:'대안 버튼',
+  otherOutcome:'170~250자. 같은 갈림길에서 오직 다른 행동을 택한 독립된 사건. 상대의 대응, 새 이득과 손실, 마침표 같은 한마디.',
+  keepsakeStory:'130~200자. 처음 물건을 아직 가지고 있는 당신. 흠집이나 쓰임을 한 사람이 알아보고 예상과 다르게 반응한다. 물건이 갑자기 사라지거나 바뀌지 않는다.',
+  bond:'인연의 결정적 행동',
+  whisper:'그 상대가 당신이 자리를 뜬 다음 옆 사람에게 하는 뒷말 딱 한 줄. 이름을 앞에 쓰지 말고, 앞에서는 절대 못한 속내가 들통나게 쓰되 앞의 사실을 바꾸지 말 것. 45자 이내.',
+  ...endings,
+  focusHabit:'4·7·8번 답이 만난 장면을 짚고 독자가 자랑할 장점의 민망한 뒷면을 들춘다. 두 문장.',
+  recovery:'비상용 교정 문장. 만약 keepsake를 잃었다면 당신이 그 물건을 다시 발견해 손에 넣는 구체적인 동작 한 문장. 물건 이름과 찾았다는 말을 넣는다. 본편에는 이 분실을 사용하지 않는다.'
+};
+const properties=Object.fromEntries(Object.entries(storyFields).map(([key,description])=>[key,{type:'string',description}]));
 
 // Set the two opposing actions before the model writes the dilemma. The answer is
 // a decision under pressure, not a trait inferred later from an arbitrary scene.
@@ -56,7 +91,24 @@ function authorInput(answers) {
   const setting=settingForAnswers(landscapes[answers[0]],answers);
   const {era,place,roles,work,detail,history}=setting;
   const responses=questions.map(({title,options},i)=>({question:title,answer:options[answers[i]]}));
-  return {stats:ratings(answers),setting,settingForWriter:{era,place,roles,work,detail,history},responses,action:approaches[answers[7]],tie:ties[answers[8]],behaviorCue:responses[7].answer};
+  return {move:answers[7],stats:ratings(answers),setting,settingForWriter:{era,place,roles,work,detail,history},responses,action:approaches[answers[7]],tie:ties[answers[8]],behaviorCue:responses[7].answer};
+}
+
+// A two-way choice must be real. Avoid silently presenting the rival's deed as mine.
+const cleanKey=text=>text.normalize('NFKC').replace(/[^가-힣0-9a-z]/gi,'');
+const outOfVoice=/^(?:그가|그는|그녀가|그녀는|상대가|상대는|친구가|친구는|동무가|동무는)\s/;
+function checkFork(t,p){
+  const made=t.choiceMade.trim(),other=t.choiceOther.trim();
+  if(cleanKey(made)===cleanKey(other)||cleanKey(t.ending)===cleanKey(t.otherOutcome))return false;
+  if(outOfVoice.test(made)||outOfVoice.test(other)||outOfVoice.test(t.deed.trim()))return false;
+  if(p.behaviorCue.startsWith('나까지') && /공개적으로 (고발|폭로)|모두 앞에서 (외|고발|폭로)|앞장서서 변호/.test(made))return false;
+  return true;
+}
+const fieldLimits={verdict:45,cause:54,lastWords:44,mourners:54,estate:64,karma:190};
+function plain(text,max){
+  if(typeof text!=='string')return '';
+  const value=text.trim().replace(/\s+/g,' ').replace(/^[“”"「]|[“”"」]$/g,'');
+  return value.length<=max&&/[가-힣]/.test(value)?value:'';
 }
 
 function resultData(t,p) {
@@ -65,6 +117,7 @@ function resultData(t,p) {
   for (const [key,max] of Object.entries(limits)) {
     if (typeof t[key]!=='string' || !/[가-힣]/.test(t[key]) || t[key].length>max) return null;
   }
+  if(!checkFork(t,p))return null;
   const paragraphs = [
     t.opening.trim()+'\n\n'+t.crossroads.trim(),
     t.deed.trim()+' '+t.middle.trim()+'\n\n'+t.consequence.trim(),
@@ -93,17 +146,29 @@ function resultData(t,p) {
   clues.push({label:'전생에 쌓은 복',detail:fortune});
   const {era,place,roles,history,sources,period}=p.setting;
   const role=roles.includes(t.role) ? t.role : roles[0];
-  const extras={stats:p.stats};
-  for(const key of Object.keys(endings)){
-    const value=typeof t[key]==='string'?t[key].trim():'';
-    if(key==='age'){
-      const age=Number(value.match(/\d{2}/)?.[0]);
-      if(age>=20&&age<=99)extras.age=String(age);
-    }else if(value && value.length<=300)extras[key]=value;
+  const extras={stats:p.stats,headline:t.choiceMade.trim()};
+  for(const key of Object.keys(fieldLimits)){
+    const value=plain(t[key],fieldLimits[key]);
+    if(value)extras[key]=value;
   }
-  return {...extras,era,place,history,sources,period,title:t.title,role,summary:t.summary,paragraphs,clues,
+  const age=/^(\d{2})(?:세|살)?$/.exec(String(t.age??'').trim());
+  if(age&&+age[1]>=26&&+age[1]<=93)extras.age=age[1];
+  // An ungrounded boast makes a misleading poster even if the text is short.
+  if(!extras.verdict || outOfVoice.test(extras.verdict) || cleanKey(extras.verdict)===cleanKey(extras.headline)){
+    extras.verdict=['의리로 긁고 내 몫으로 갚았다.','확인은 끝났다. 기회도 끝났다.','물어본 게 죄라면 내가 범인이다.','한발 뺐는데 계산은 내 앞으로.'][p.move];
+  }
+  for(const key of ['titleEcho','titleTwist']){
+    const value=plain(t[key],48);
+    if(value&&cleanKey(value)!==cleanKey(t.title))extras[key]=value;
+  }
+  const whisper=plain(t.whisper,95);
+  if(whisper && whisper!==extras.verdict && whisper!==t.bond && !whisper.startsWith('당신은')){
+    clues.push({label:'내가 떠난 뒤',detail:'“'+whisper+'”'});
+  }
+  const reading={...extras,era,place,history,sources,period,title:t.title.trim(),role,summary:t.summary,paragraphs,clues,
     choiceMade:t.choiceMade.trim(),choiceOther:t.choiceOther.trim(),habitCue,fortune,
     keepsake:t.keepsake.trim(),keepsakeStory:t.keepsakeStory.trim(),otherOutcome:t.otherOutcome.trim()};
+  return editScenes(reading,t.recovery);
 }
 
 const dayMilliseconds = 86400000;
@@ -111,7 +176,7 @@ const dayMilliseconds = 86400000;
 function recoverCompleteStory(raw,brief) {
   // Only a completed, validated card is usable. Never complete an unfinished story sentence.
   const candidates=[raw,raw.trimEnd()+'}'];
-  const annotations=[...raw.matchAll(/,\s*"(?:headline|verdict|age|cause|lastWords|mourners|estate|karma|focusHabit)"\s*:/g)];
+  const annotations=[...raw.matchAll(/,\s*"(?:bond|whisper|headline|verdict|age|cause|lastWords|mourners|estate|karma|focusHabit|recovery)"\s*:/g)];
   for(const match of annotations.reverse())candidates.push(raw.slice(0,match.index)+'}');
   for(const candidate of candidates){
     try {
@@ -245,19 +310,29 @@ export async function api(request,env,providerFetch=fetch) {
   let stage='connection';
   try {
     const [actual,alternate]=brief.action;
+    const seed=storySeed(id+'|'+answers.join(''));
+    const twist=twists[seed%twists.length];
+    const today=dailyScenes[(seed>>>12)%dailyScenes.length];
+    const buttonRule='주어 없이 당신이 직접 하는 한 가지 행동. 목적어와 현재형 동사로 20자 안팎. 마침표 없이. ';
     const storySchema={type:'object',additionalProperties:false,required:Object.keys(properties),properties:{...properties,
-      choiceMade:{type:'string',description:'본편 버튼. 이 행동을 현장 속 구체적인 동작으로 쓴다. '+actual},
-      choiceOther:{type:'string',description:'다른 결말 버튼. 본편과 반대로 행동한다. '+alternate},
-      deed:{type:'string',description:'choiceMade를 그대로 실행하는 한 문장. 반드시 다음 행동을 한다. '+actual},
-      bond:{type:'string',description:'본편에서 실제로 드러날 인연의 행동. '+brief.tie},
-      keepsake:{type:'string',description:'고른 물건은 '+brief.responses[1].answer+'이다. 본편에서 쓴 그 물건 또는 시대에 맞춘 같은 기능의 물건 이름.'},
+      choiceMade:{type:'string',description:buttonRule+'결과 카드에도 실리는 본편 행동. '+actual},
+      choiceOther:{type:'string',description:buttonRule+'다른 결말의 행동. '+alternate},
+      deed:{type:'string',description:'반드시 “당신은”으로 시작해 choiceMade를 실제로 한 한 문장. '+actual},
+      bond:{type:'string',description:'상대 이름과 본편에서 벌어진 일을 한 문장으로. '+brief.tie},
+      keepsake:{type:'string',description:'고른 물건은 '+brief.responses[1].answer+'이다. 시대에 맞춘 짧은 물건 이름. 첫 장면부터 주인공이 지닌 물건이다.'},
+      karma:{type:'string',description:endings.karma+' 소재는 '+today+'. 오늘의 장소나 물건의 명칭을 포함하라.'},
       role:{type:'string',enum:brief.setting.roles},habitCue:{type:'string',enum:[brief.behaviorCue]}}};
+    const direction=[instructions,
+      '이번 편에 어울리게 다음 반전의 원리를 변형한다. '+twist,
+      '두 길 중 오직 본편에서 당신이 할 행동은 '+actual,
+      '대체 결말에서만 당신이 할 행동은 '+alternate,
+      '다른 장치보다 다음 9번 인연과 본편 행동이 우선이다. '+brief.tie,
+      '현생 업보의 배경은 '+today+'. 과거의 사건 구조만 옮겨라. 직접 찍힌 흔적을 한 가지 남겨라. 같은 상황을 복 풀이에도 반복하지 않는다.'
+    ].join('\n');
     const response=await providerFetch('https://api.openai.com/v1/responses',{method:'POST',headers:{Authorization:'Bearer '+env.OPENAI_API_KEY,'Content-Type':'application/json'},
-      body:JSON.stringify({model:'gpt-6-luna',reasoning:{effort:'none'},store:false,instructions:instructions+'\n'+epilogueInstructions+
-        '\n이 이야기의 두 길을 먼저 고정한다. 아래 규칙이 다른 예시보다 우선한다.\n'+
-        '본편에서 당신이 취할 행동: '+actual+'\n오직 다른 결말에서 취할 행동: '+alternate+
-        '\n9번 인연의 필수 사건: '+brief.tie+
-        '\n갈림길에서 두 행동의 판단 기준을 동일하게 하라. 긴급한 사고가 났다면 수습하고 난 뒤의 선택에 집중한다. 두 가지를 한꺼번에 시키지 않는다. 본편에서 실제로 한 행동이 deed, middle, ending, focusHabit, presentFortune에 끝까지 일치해야 한다. 다른 선택은 otherOutcome에만 쓴다. 인연이 보인 행동은 bond와 본편에서 같은 사실이어야 한다. 유품이 갑자기 나타나지 않도록 2번 물건을 opening 또는 crossroads부터 사건에 쓴다.',input:JSON.stringify({setting:brief.settingForWriter,answers:brief.responses}),max_output_tokens:4800,text:{format:{type:'json_schema',name:'korean_past_life',strict:true,schema:storySchema}}}),
+      body:JSON.stringify({model:'gpt-6-luna',reasoning:{effort:'none'},store:false,instructions:direction,
+        input:JSON.stringify({setting:brief.settingForWriter,answers:brief.responses}),max_output_tokens:4800,
+        text:{format:{type:'json_schema',name:'korean_past_life',strict:true,schema:storySchema}}}),
       signal:AbortSignal.any([request.signal,deadline])});
     if(response.status===429){
       const detail=await response.json().catch(()=>({}));
