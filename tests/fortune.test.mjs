@@ -318,7 +318,7 @@ import { homeQR } from '../web/fate-art.js';
 import { withEpilogue, fullRecordLink, readFullRecord, recordSections } from '../web/result-export.js';
 
 test('전생 인물과 사망 기록을 한 번에 생성하고 공유본과 전체 이미지에 유지한다',async()=>{
-  const extra={verdict:'배짱 하나는 인정',age:'52',cause:'솥을 들다 넘어짐',lastWords:'뚜껑은 어딨지',mourners:'옆집 한 명',estate:'뚜껑 없는 솥',karma:'오늘도 밥은 친구가 샀습니다.'};
+  const extra={verdict:'배짱 하나는 인정',age:'52',cause:'솥을 들다 넘어짐',lastWords:'뚜껑은 어딨지',mourners:'옆집 한 명',estate:'뚜껑 없는 솥',karma:'친구에게 메뉴를 물었더니 밥값까지 제가 냈습니다.'};
   const {reading,schema}=await run(base,{...generated,...extra});
   const copy=await readFullRecord(new URL(await fullRecordLink(reading,'choiceOther')).hash);
   const image=JSON.stringify(recordSections(copy.reading));
@@ -463,5 +463,51 @@ test('같은 버튼 두 개 또는 상대의 행동으로 시작하는 가짜 �
       calls++;return Response.json({output:[{content:[{type:'output_text',text:JSON.stringify({...generated,...mismatch})}]}]});
     });
     assert.equal((await response.json()).reason,'invalid_story');assert.equal(calls,1);
+  }
+});
+
+test('같은 직업이 둘일 때 편든 사람을 밝히고, 전생과 관계없는 현대 소동이나 작업 지시를 내보내지 않는다',async()=>{
+  const story={...generated,title:'은반지의 안쪽 글자',keepsake:'은반지',
+    opening:'“내 말은 틀릴 리 없소.” 당신은 상인 만복을 보았습니다.',
+    crossroads:'당신이 공개적으로 만복의 편을 들면 누명 쓴 상인이 쫓겨납니다.',
+    choiceMade:'사람들 앞에서 상인 편을 든다',deed:'당신은 사람들 앞에서 상인 편을 든다',
+    middle:'당신의 말에 대청이 조용해졌습니다.',consequence:'반지 안쪽의 흠을 보았습니다.',
+    ending:'당신은 책임을 함께 졌습니다.',bond:'만복은 당신의 공을 자기 몫으로 돌렸습니다.',
+    verdict:'인정받으려 앞장섰다가 만복의 배신까지 대신 떠안았습니다',
+    presentFortune:'서버가 기록한 본편의 행동: 당신은 사람들 앞에서 상인 편을 든다. 확인을 먼저 하면 좋습니다.',
+    karma:'배달 주문 요청란에 문 앞에 두라고 적었습니다. 기사님이 직접 전달을 눌렀습니다.'};
+  const {reading:r,schema}=await run([2,3,1,0,1,1,2,0,2],story);
+  assert.equal(r.title,'내 말은 틀릴 리 없소');
+  assert.equal(r.headline,'사람들 앞에서 만복의 편을 든다');
+  assert.equal(r.choiceMade,r.headline);
+  assert.ok(r.paragraphs[1].startsWith('당신은 사람들 앞에서 만복의 편을 들었습니다. 당신의 말에'));
+  assert.ok(r.fortune.startsWith('“당신은 사람들 앞에서 만복의 편을 들었습니다.”'));
+  assert.equal(r.clues.find(c=>c.label==='전생에 쌓은 복').detail,r.fortune);
+  assert.doesNotMatch(JSON.stringify(r),/서버가|상인 편을 든다|배달 주문|확인을 먼저/);
+  assert.doesNotMatch(schema.properties.presentFortune.description,/서버|deed/);
+  assert.match(r.karma,/보증/);
+  assert.match(r.verdict,/책임자/);
+  assert.deepEqual(editScenes(r),r);
+  const copy=await readFullRecord(new URL(await fullRecordLink(r,'choiceMade')).hash);
+  assert.equal(copy.reading.fortune,r.fortune);
+  assert.equal(copy.reading.karma,r.karma);
+});
+
+test('본문에 있는 글자와 문장 끝에 들어간 대사의 닫는 따옴표를 보존한다',async()=>{
+  const karma='회식 메뉴를 물었습니다. 막내가 말합니다. “저 오늘 퇴사했어요.”';
+  const {reading}=await run(base,{...generated,title:'새겨진 글자',opening:'“제 차례입니다.” 당신은 돌에 새겨진 글자를 읽었습니다.',karma});
+  assert.equal(reading.title,'새겨진 글자');
+  assert.equal(reading.karma,karma);
+  const ambiguous=editScenes({...reading,choiceMade:'상인 편을 든다',paragraphs:['명수의 편을 들면? 만복의 편을 들면?','당신은 상인 편을 들었습니다.'],clues:[{label:'그날의 인연',detail:'만복은 돌아갔습니다.'}]});
+  assert.equal(ambiguous.choiceMade,'상인 편을 든다');
+});
+
+test('현대 장면이라도 여덟 번째 답과 관계없는 경우에는 행동을 살린 장면으로 교체한다',()=>{
+  for(const habitCue of questions[7].options){
+    const r={title:'그해 겨울',habitCue};
+    const stray='택배 기사님이 계단을 걸어 올라왔습니다.';
+    const fixed=modernScene(stray,r);
+    assert.notEqual(fixed,stray);
+    assert.equal(modernScene(fixed,r),fixed);
   }
 });
