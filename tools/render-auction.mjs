@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { gameLinks } from './game-links.mjs';
 import { groups, features, priceQuestions } from './product-guides.mjs';
+import { giftGuide, giftPairs, giftSlug } from './gift-guide.mjs';
 import { comparisons } from './product-comparisons.mjs';
 import { privacyCopy } from './product-privacy.mjs';
 import { prices, rateNote, referenceRate } from '../web/auction/currency.mjs';
@@ -168,6 +169,38 @@ async function edition(lang, standalone) {
     return shell.replace('{{masthead}}','').replace(/\{\{(\w+)\}\}/g,(_,key)=>esc(key==='intro'?intro:key==='question'?question:w[key])).replace(/data-copy="(\w+)">[^<]*/g,(_,key)=>'data-copy="'+key+'">'+esc(w[key]))
       +'<noscript><p>'+w.js+'</p></noscript>';
   }
+  function guidePicks(){
+    if(!standalone)return '';
+    const examples=[
+      ['croissant-lamp-vs-banana-phone','croissant-lamp','크루아상 조명','Croissant lamp'],
+      ['elephant-coffee-vs-paper','elephant-coffee','코끼리 똥 커피 40g','Black Ivory Coffee, 40 g'],
+      ['hot-dog-bag-vs-giraffe-chandelier','hot-dog-bag','핫도그 가방','Crystal hot dog bag']
+    ];
+    return '<nav class="guide-picks" aria-label="'+(ko?'인기 상품 가격':'Sample prices')+'">'+examples.map(([slug,id,k,e])=>{
+      const p=byId.get(id);
+      assert.ok(features[slug].products.includes(id));
+      return '<a href="'+href('matchups/'+slug)+'"><img alt="" width="50" height="50" src="'+p.photo+'"><span>'+esc(ko?k:e)+
+        '<strong data-guide-usd="'+p.price+'">'+prices(p.price,lang).primary+'</strong></span></a>';
+    }).join('')+'</nav>';
+  }
+  const gifts=giftGuide[lang];
+  const giftLink=standalone?'<a class="gift-link" href="'+href(giftSlug)+'">'+esc(gifts.link)+' →</a>':'';
+  function giftBody(){
+    const picks=giftPairs.flatMap(row=>row.ids).map(id=>byId.get(id));
+    assert.equal(new Set(picks).size,8);
+    for(const p of picks) assert.ok(p.price<25 && !p.outOfStock, 'Review gift selection: '+p.id);
+    const rounds=giftPairs.map(row=>{
+      const [title,tip]=row[lang];
+      const pair=row.ids.map(id=>byId.get(id));
+      assert.notEqual(pair[0].price,pair[1].price);
+      return '<section class="gift-pair"><div class="section-title"><h2>'+esc(title)+'</h2><a href="'+quizUrl(row.ids)+'">'+esc(gifts.start)+' →</a></div>'+
+        '<p>'+esc(tip)+'</p>'+grid(pair,false)+'</section>';
+    });
+    return '<nav class="sale-crumbs"><a href="'+href('products')+'">'+w.recordsNav+'</a></nav>'+
+      heading(gifts.title,gifts.intro,picks.length)+rounds.join('')+priceGuide(lang)+
+      '<section class="price-range"><div><h2>'+gifts.quiz+'</h2><p>'+gifts.tip+'</p></div>'+
+      '<a class="sale-play" href="'+quizUrl(['racing-feet','pocket-audience-at-push-button'])+'">'+(ko?'선물 가격 퀴즈':'Play the gift quiz')+' →</a></section>';
+  }
   function modeGuide(daily){
     if(!standalone)return '';
     const title=daily?(ko?'친구랑 같은 문제로 겨루는 법':'How to play the daily price quiz with friends'):
@@ -178,12 +211,12 @@ async function edition(lang, standalone) {
       'Which is more expensive? Compare two photos to reveal the sellers’ prices. Play three sets of 50 rounds without repeating any of the 300 products. See which price fooled you most and retry your misses.');
     return '<section class="mode-guide"><div><h2>'+title+'</h2><p>'+tip+'</p></div><a href="'+href(daily?'':'daily')+'">'+(daily?(ko?'50판 도전':'Play all 50 rounds'):(ko?'오늘의 가격 퀴즈 5판':'Play the daily price quiz'))+' →</a></section>';
   }
-  await save('',w.title,w.description,gameBody()+modeGuide(false)+quickPlay()+topics()+featureLinks(),'game');
+  await save('',w.title,w.description,gameBody()+modeGuide(false)+quickPlay()+giftLink+topics()+featureLinks(),'game');
   if(standalone){
     const title=ko?'오늘의 가격 퀴즈 5문제 | 뭐가 더 비쌀까?':'Daily Price Quiz – 5 New Pairs | Which Costs More?';
     const description=ko?'오늘 친구보다 몇 개 더 맞힐 수 있을까? 매일 바뀌는 이색 상품 사진 5쌍을 보고 더 비싼 쪽을 고르세요. 실제 판매가를 확인하고 같은 문제로 친구와 겨뤄 보세요.':
       'Which costs more today? Guess the pricier item in five new pairs of unusual products. Reveal real prices, retry your misses and send the same quiz to a friend.';
-    await save('daily',title,description,gameBody(true)+modeGuide(true)+priceGuide(lang)+topics(),'game');
+    await save('daily',title,description,gameBody(true)+modeGuide(true)+priceGuide(lang)+giftLink+topics(),'game');
   }
   function readingLinks(item) {
     if(!standalone)return '';
@@ -194,7 +227,7 @@ async function edition(lang, standalone) {
   }
   const grid=(list,withLinks=true)=>'<div class="archive-grid">'+list.map(p=>product(p,lang,withLinks?readingLinks(p):'')).join('')+'</div>';
   await save('products',w.catalog+' | '+w.brand,w.catalogDescription,heading(w.catalog,w.catalogDescription+' '+w.before,items.length)+
-    (standalone?'<details class="browse-topics"><summary>'+(ko?'주제별로 보기':'Browse by category')+'</summary>'+topics()+'</details>'+catalogTools():'')+priceGuide(lang)+grid(items)+priceRange(items));
+    guidePicks()+giftLink+(standalone?'<details class="browse-topics"><summary>'+(ko?'주제별로 보기':'Browse by category')+'</summary>'+topics()+'</details>'+catalogTools():'')+priceGuide(lang)+grid(items)+priceRange(items));
   if(!standalone)return;
   const back='<a class="back-link" href="'+href('products')+'">'+w.archiveLink+'</a>';
   for(const [slug,g] of Object.entries(groups)){
@@ -202,6 +235,7 @@ async function edition(lang, standalone) {
     const title=ko?g[lang]+' '+list.length+'개 가격 비교':g[lang]+' – Prices for '+list.length+' items';
     await save('products/'+slug,title+' | '+w.brand,g.intro[lang],heading(g[lang],g.intro[lang],list.length)+catalogTools()+priceGuide(lang)+grid(list)+priceRange(list)+back);
   }
+  await save(giftSlug,gifts.title,gifts.intro,giftBody(),'guide',byId.get('yodelling-pickle'));
   for(const [slug,f] of Object.entries(features)){
     const pair=f.products.map(id=>byId.get(id));assert.ok(pair.length===2 && pair.every(Boolean), slug);
     const play=quizUrl(f.products);

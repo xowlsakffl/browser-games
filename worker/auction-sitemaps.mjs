@@ -1,8 +1,9 @@
 // Serve the compact feed from the Worker bundle, even if the static asset binding is unavailable.
+import { giftSlug } from '../tools/gift-guide.mjs';
 import { features, groups } from '../tools/product-guides.mjs';
 
 export function compactSitemap(origin, pagePath) {
-  const slugs = ['', 'daily', 'products', ...Object.keys(groups).map(k=>'products/'+k),
+  const slugs = ['', 'daily', 'products', ...Object.keys(groups).map(k=>'products/'+k), giftSlug,
     ...Object.keys(features).map(k=>'matchups/'+k), 'privacy'];
   const entries = ['ko','en'].flatMap(lang=>slugs.map(slug=>{
     const path = pagePath(lang,slug);

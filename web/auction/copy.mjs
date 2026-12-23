@@ -604,9 +604,9 @@ export const revealLines = {
 
 export const copy = {
   ko: {
-    brand:'뭐가 더 비쌀까?', title:'뭐가 더 비쌀까? 가격 맞히기 게임 50문제', catalog:'이색 선물과 별난 상품 300개 가격표',
-    description:'나무 걸상과 샹들리에 중 뭐가 더 비쌀까? 별난 상품 300개의 사진을 보고 더 비싼 쪽을 고르세요. 판매가와 판매처를 확인하고 50판씩 세 세트에 도전해 보세요.',
-    catalogDescription:'코끼리 똥 커피부터 진짜 빵으로 만든 조명까지, 상품 이름이나 예산으로 찾아보세요. 원화 환산가와 달러 판매가, 가격 확인일과 판매처를 함께 볼 수 있어요.',
+    brand:'뭐가 더 비쌀까?', title:'뭐가 더 비쌀까? 사진으로 푸는 가격 맞히기 게임 50문제', catalog:'이색 상품 300개 가격표와 판매처',
+    description:'산처럼 생긴 돌 한 점과 터치스크린 토스터 중 어느 쪽이 더 비쌀까요? 두 사진 중 하나를 고르면 실제 판매가가 공개됩니다. 50문제에 도전하거나 친구와 오늘의 5판을 겨뤄 보세요.',
+    catalogDescription:'크루아상 조명, 코끼리 똥 커피, 핫도그 가방은 얼마일까요? 사진과 실제 판매가를 원화와 달러로 비교하고 예산에 맞는 웃긴 선물을 찾아보세요.',
     rules:'더 비싼 쪽을 골라 봐. 50판씩 세 번, 상품 300개가 한 번씩 나와.',
     sharedRules:'둘 중 더 비싼 상품을 골라 봐. 고르면 양쪽 가격이 공개돼.',
     question:'뭐가 더 비쌀까?', gameNav:'게임하기', recordsNav:'상품 도감', allRecords:'전체 상품', choices:'더 비싼 상품 고르기', result:'대결 결과',
@@ -620,9 +620,9 @@ export const copy = {
     price:'표시가',dealer:'판매자 제시가',asking:'개인 매물 즉시구매가',retail:'판매처 표시가',date:'가격 확인',unavailableDuel:'이전 대결이 종료되어 새 상품 대결을 열었어.'
   },
   en: {
-    brand:'Which Costs More?',title:'Which Costs More? Free Price Guessing Game – 50 Rounds', catalog:'How Much Is It? Prices of 300 Weird Products',
-    description:'Which costs more, a wooden stool or a chandelier? Compare real photos of 300 weird products in three sets of 50 rounds. See the prices and challenge a friend.',
-    catalogDescription:'How much is a real croissant lamp or a crystal hot dog bag? Search by name or budget to find US dollar prices, photos, listing dates and links to sellers.',
+    brand:'Which Costs More?',title:'Which Costs More? Play the Free Price Guessing Game', catalog:'How Much Is It? Prices for 300 Weird Products',
+    description:'Which is more expensive, a rock or a touchscreen toaster? Pick a photo to reveal both prices. Try 50 rounds or challenge a friend to the daily five.',
+    catalogDescription:'Look up the price of a croissant lamp, Black Ivory Coffee or a crystal hot dog bag. Find photos, US prices and seller links, or filter by your gift budget.',
     rules:'Pick the pricier item. Three sets of 50 rounds, 300 products and no repeats.',
     sharedRules:'Pick the more expensive item to reveal both prices.',
     question:'Which costs more?',gameNav:'Play',recordsNav:'Product guide',allRecords:'All products',choices:'Choose the more expensive product',result:'Round result',

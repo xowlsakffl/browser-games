@@ -7,6 +7,7 @@ https://howmuch.win/products/animals/
 https://howmuch.win/products/home/
 https://howmuch.win/products/wearables/
 https://howmuch.win/products/play/
+https://howmuch.win/products/gag-gifts/
 https://howmuch.win/matchups/mountain-stone-vs-photo-toaster/
 https://howmuch.win/matchups/murchison-meteorite-vs-gold-crocodile/
 https://howmuch.win/matchups/space-foil-vs-giraffe-chandelier/
@@ -31,6 +32,7 @@ https://howmuch.win/en/products/animals/
 https://howmuch.win/en/products/home/
 https://howmuch.win/en/products/wearables/
 https://howmuch.win/en/products/play/
+https://howmuch.win/en/products/gag-gifts/
 https://howmuch.win/en/matchups/mountain-stone-vs-photo-toaster/
 https://howmuch.win/en/matchups/murchison-meteorite-vs-gold-crocodile/
 https://howmuch.win/en/matchups/space-foil-vs-giraffe-chandelier/

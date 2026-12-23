@@ -94,7 +94,7 @@ test('네이버 소유 확인 파일은 가격 게임 도메인에서만 제공�
 test('새 도메인의 사이트맵에 실린 모든 주소가 올바른 언어와 광고 설정으로 열린다',async()=>{
   const sitemap=await (await visit(auctionOrigin+'/sitemap.xml')).text();
   const pages=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
-  assert.equal(new Set(pages).size,2*(4+Object.keys(groups).length+Object.keys(features).length));
+  assert.equal(new Set(pages).size,2*(5+Object.keys(groups).length+Object.keys(features).length));
   assert.equal(pages.length,new Set(pages).size);
   const entries=new Set(pages);
   const records=[...sitemap.matchAll(/<url><loc>([^<]+)<\/loc><lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>(.*?)<\/url>/g)];
@@ -293,4 +293,40 @@ test('오늘의 퀴즈는 양 언어의 게임과 상품 도감에서 찾을 수
     assert.equal(change.headers.get('location'),auctionOrigin+path+'?day=2026-12-21&beat=0');
   }
   assert.equal((await visit(auctionOrigin+'/auction/daily.mjs')).status,200);
+});
+
+test('선물 가이드의 여덟 상품과 가격 퀴즈는 실제 판매가와 일치하고 두 언어의 도감에서 연결된다',async()=>{
+  const stock=JSON.parse(await readFile(new URL('auction/products.json',web),'utf8'));
+  const byId=new Map(stock.map(p=>[p.id,p]));
+  for(const lang of ['ko','en']){
+    const prefix=lang==='ko'?'/':'/en/';
+    const path=prefix+'products/gag-gifts/';
+    const html=await (await visit(auctionOrigin+path)).text();
+    const links=[...html.matchAll(/href="\/(ko|en)\/\?duel=([^~"]+)~([^"]+)"/g)];
+    assert.equal(links.length,5);
+    const ids=new Set(links.flatMap(([,locale,a,b])=>{
+      assert.equal(locale,lang);
+      assert.notEqual(byId.get(a).price,byId.get(b).price);
+      return [a,b];
+    }));
+    assert.equal(ids.size,8);
+    for(const id of ids){
+      const p=byId.get(id);
+      assert.ok(!p.outOfStock && p.price<25);
+      assert.ok(html.includes('src="'+p.photo+'"'));
+      assert.ok(html.includes('href="'+p.source.replaceAll('&','&amp;')+'"'));
+    }
+    for(const originPath of ['/'+lang+'/',prefix+'daily/',prefix+'products/']){
+      const body=await (await visit(auctionOrigin+originPath)).text();
+      assert.ok(body.includes('href="'+path+'"'),originPath);
+      if(originPath.endsWith('/products/')){
+        const samples=body.match(/<nav class="guide-picks"[\s\S]*?<\/nav>/)[0];
+        for(const id of ['croissant-lamp','elephant-coffee','hot-dog-bag']){
+          const p=byId.get(id);
+          assert.ok(samples.includes('src="'+p.photo+'"'));
+          assert.ok(samples.includes('data-guide-usd="'+p.price+'"'));
+        }
+      }
+    }
+  }
 });
