@@ -113,7 +113,7 @@ test('설문 바로가기, 저장 목록, 결과, 저장소 접근 제한 화면
 const webPage = path=>readFileSync(new URL('../web/'+path,import.meta.url),'utf8');
 test('세 공개 테스트를 연결하되 결과와 개인 초대 주소는 색인에서 제외',()=>{
   const map=webPage('_howmuch/original-sitemap.xml');
-  assert.doesNotMatch(map,/(friend|result|loading)\.html|[?#]/);
+  assert.doesNotMatch(map.slice(map.indexOf("<urlset")),/(friend|result|loading)\.html|[?#]/);
   for(const page of ['loyalty.html','past-life-job.html','past-life-match.html']){
     const url='https://jeonsaengrok.com/'+page,html=webPage(page);
     assert.ok(webPage('index.html').includes('href="/'+page+'"')&&map.includes('<loc>'+url+'</loc>'));
