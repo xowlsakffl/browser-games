@@ -1,3 +1,4 @@
+import { groundedTitle } from './story-editor.js';
 import './site.js';
 import { readSession, clearSession, writeSession } from './reading-session.js';
 import { example } from './sample.js';
@@ -108,7 +109,7 @@ function revealScene(pick,fromButton=false) {
   if (fromButton) {
     if (!activeExample && !sharedView && !savedView) {
       const session=readSession();
-      if (session?.reading?.title === reading.title && session.reading.place === reading.place) {
+      if (session?.reading && groundedTitle(session.reading) === reading.title && session.reading.place === reading.place) {
         saveReadingPick(session.savedId,pick);
         try { writeSession({...session,scenePick:pick}); } catch {}
       }
