@@ -1,7 +1,7 @@
 // A fixed vocabulary only. No answers, hash, page title, request identifiers or invitation links.
 const allowed=new Set(["survey_start","survey_half","survey_complete","generate_request","generate_success","generate_error","share","share_copy","card_download","record_download","shared_open","duo_create","duo_join","duo_result","job_start","job_complete","match_start","match_complete"]);
 const official=location.origin==='https://jeonsaengrok.com';
-const measurementId='';
+const measurementId='G-70DMPB7VGK';
 const pref='jr.statistics.v1';
 let privacy='';
 try{privacy=localStorage.getItem(pref)||'';}catch{}
@@ -12,7 +12,9 @@ const page={page_location:location.origin+safePath,page_title:'전생록 '+safeP
 try{if(document.referrer)page.page_referrer=new URL(document.referrer).origin+'/';}catch{}
 const enabled=official&&!restricted&&privacy!=='off';
 let ga;
-if(enabled&&privacy==='on'&&/^G-[A-Z0-9]+$/.test(measurementId)){
+if(privacy==='on')startGA();
+function startGA(){
+  if(!enabled||ga||!/^G-[A-Z0-9]+$/.test(measurementId))return;
   window.dataLayer=window.dataLayer||[];
   ga=function(){window.dataLayer.push(arguments);};
   ga('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});
@@ -44,3 +46,18 @@ function preferences(){
   }
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',preferences,{once:true});else preferences();
+// Keep the game usable without analytics. No tag is installed before a positive choice.
+if(official&&!privacy&&!restricted&&measurementId&&['/','/past-life-job.html','/past-life-match.html','/loyalty.html'].includes(path)){
+  const mount=document.querySelector('.hero')||document.querySelector('main');
+  if(mount){
+    const note=document.createElement('aside');note.className='wrap';note.setAttribute('aria-label','방문 통계 선택');
+    note.style.cssText='display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 14px;margin:12px auto;max-width:920px;font-size:14px;color:#4b4a40;background:#f1ecdf;border-radius:6px';
+    const label=document.createElement('span');label.style.flex='1 1 280px';label.textContent='테스트 개선을 위해 Google 애널리틱스 통계 쿠키를 허용할까요?';
+    const info=document.createElement('a');info.href='/privacy.html#statistics';info.textContent='자세히';info.style.textDecoration='underline';note.append(label,info);
+    for(const [value,text] of [['local','거절'],['on','허용']]){
+      const button=document.createElement('button');button.type='button';button.textContent=text;button.style.cssText='font:inherit;cursor:pointer;padding:9px 16px;border:1px solid #817153;border-radius:5px;background:#fffdf7;color:#233e36';
+      button.onclick=()=>{try{localStorage.setItem(pref,value);}catch{}note.remove();if(value==='on')startGA();};note.append(button);
+    }
+    mount.after(note);
+  }
+}
