@@ -122,31 +122,41 @@ export async function drawPoster(canvas,r,avatar,background){
     c.fillStyle=color;c.fillText(s,x,y,w);
   }
   await Promise.allSettled([document.fonts.load('700 48px LocalMyeongjo',r.role+r.headline+r.verdict),document.fonts.load('700 36px LocalSuit',r.cause),background.decode()]);
-  block(0,0,1080,1600,ink);block(24,24,1032,1552,paper);
+  const top=Math.max(...Array.from(r.stats,Number));
+  const lead=abilities[Array.from(r.stats,Number).indexOf(top)];
+  const seal=({배짱:'겁보다 발이 먼저',물욕:'손해는 못 참지',처세:'눈치로 먹고산다',의리:'결국 또 내 몫'})[lead]||'이름을 남기다';
+  // A folded register, a cut-paper portrait and a stamp in the strongest stat's colour.
+  block(0,0,1080,1600,ink);block(23,23,1034,1554,paper);
   if(background.naturalWidth){
-    const h=Math.min(background.naturalHeight,background.naturalWidth*420/1032);
-    c.drawImage(background,0,(background.naturalHeight-h)/2,background.naturalWidth,h,24,24,1032,420);
+    const h=Math.min(background.naturalHeight,background.naturalWidth*530/1034);
+    c.drawImage(background,0,(background.naturalHeight-h)/2,background.naturalWidth,h,23,23,1034,530);
   }
-  const fade=c.createLinearGradient(0,90,0,444);fade.addColorStop(0,'#f9eec922');fade.addColorStop(1,paper);c.fillStyle=fade;c.fillRect(24,90,1032,354);
-  block(69,64,222,68,ink);text('전 생 록',103,111,36,paper,162,true);
-  c.drawImage(avatar,580,72,440,440);
-  text('나의 전생 직업',81,274,34,red,448);
-  text(r.role,72,398,104,ink,506,true);
-  text(r.era,83,476,36,ink,488);text(r.place,83,544,34,'#68513d',902);
-  block(80,588,920,2,'#ae996f');
-  text(r.headline,80,674,46,ink,918,true);
-  text('“'+r.verdict+'”',80,756,48,red,922,true);
+  const fade=c.createLinearGradient(0,23,0,553);fade.addColorStop(0,'#faefd836');fade.addColorStop(1,paper);
+  c.fillStyle=fade;c.fillRect(23,23,1034,530);
+  const wash=c.createLinearGradient(25,0,700,0);wash.addColorStop(0,paper);wash.addColorStop(.64,'#fbf2dede');wash.addColorStop(1,'#fbf2de00');c.fillStyle=wash;c.fillRect(23,23,710,529);
+  block(71,74,184,66,red);text('전 생 록',95,120,38,paper,143,true);
+  text('전생 인물첩',280,120,33,ink,248,true);
+  c.save();c.beginPath();c.arc(790,294,211,0,Math.PI*2);c.fillStyle='#f6e2b5';c.fill();c.clip();c.drawImage(avatar,568,72,444,444);c.restore();
+  c.beginPath();c.arc(790,294,211,0,Math.PI*2);c.strokeStyle=ink;c.lineWidth=4;c.stroke();
+  text(r.era,82,238,41,ink,463,true);
+  text(r.role,72,377,120,ink,483,true);
+  block(79,431,460,68,ink);text(seal,104,479,39,paper,408,true);
+  text(r.place,82,585,36,'#604d35',920,true);block(80,622,920,2,'#baa279');
+  text('그날의 선택',82,688,32,red,193);
+  text(r.headline,288,689,38,ink,710,true);
+  text('“'+r.verdict+'”',78,786,53,red,923,true);
   abilities.forEach((label,i)=>{
-    const x=83+i%2*475,y=863+Math.floor(i/2)*88;
-    text(label,x,y,37,ink,106);
-    for(let j=0;j<5;j++)block(x+111+j*61,y-32,51,33,j<Number(r.stats[i])?ink:'#dfd4b9');
+    const x=83+i%2*475,y=887+Math.floor(i/2)*77;
+    text(label,x,y,34,ink,106);
+    for(let j=0;j<5;j++)block(x+104+j*60,y-29,48,29,j<Number(r.stats[i])?(label===lead?red:ink):'#dfd4b9');
+    text(String(r.stats[i]),x+411,y,31,ink,44);
   });
-  block(52,1016,976,320,ink);
-  text('사망 기록   /   향년 '+r.age+'세'+(r.appendix?'   ·   외전':''),94,1088,35,gold);
-  text(r.cause,94,1170,49,paper,887,true);
-  text('“'+r.lastWords+'”',94,1254,41,paper,889,true);
-  text('넌 전생에 뭐였어?',85,1432,47,ink,638,true);
-  text('jeonsaengrok.com',85,1506,39,red);
+  block(52,1022,976,292,ink);
+  text('마지막 유언   ·   향년 '+r.age+'세'+(r.appendix?'   ·   외전':''),92,1096,35,gold,880);
+  text('“'+r.lastWords+'”',90,1190,56,paper,890,true);
+  text('사인  '+r.cause,94,1262,33,'#ede4cd',887);
+  text('너라면 뭘 골랐을까?',78,1422,54,ink,690,true);
+  text('전생 테스트    jeonsaengrok.com',82,1502,34,red,663);
   block(801,1354,198,198,'#fff');
   homeQR().forEach((row,y)=>row.forEach((on,x)=>{if(on)block(825+x*6,1378+y*6,6,6,'#101010');}));
   return new Promise((ok,fail)=>canvas.toBlob(b=>b?ok(b):fail(new Error('PNG')),'image/png'));
