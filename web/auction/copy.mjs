@@ -1,8 +1,8 @@
 // The winner is first so a price change cannot display a reversed verdict.
 export const revealLines = {
   'mountain-stone~photo-toaster': {
-    ko:"사진 속 수석과 받침 값이면 터치스크린 토스터를 세 대 사고도 남아.",
-    en:"You could buy three touchscreen toasters and still have change from the price of this stone and stand."
+    ko:"이 돌 한 점이 터치스크린 토스터 두 대를 합친 것보다 비싸.",
+    en:"This stone and its stand cost more than two touchscreen toasters put together."
   },
   'schrodinger-mugs~titanic-coal': {
     ko:"타이타닉 석탄이 머그잔 한 개는 이겨. 그런데 고양이가 두 마리였어.",

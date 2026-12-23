@@ -1,5 +1,5 @@
 // ECB reference rate via Frankfurter. Static guides use the dated snapshot until refreshed.
-export const referenceRate = { date: '2026-12-08', rate: 1318.96 };
+export const referenceRate = { date: '2026-12-22', rate: 1338.88 };
 const rateKey = 'auction-faceoff.ecb.usd-krw.v1';
 const rateUrl = 'https://api.frankfurter.dev/v2/rate/USD/KRW?providers=ECB';
 const hour = 3600000;

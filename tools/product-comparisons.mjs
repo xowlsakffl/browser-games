@@ -2,14 +2,14 @@
 export const comparisons = {
   'mountain-stone-vs-photo-toaster': {
     ko: [
-      "토스터를 네 대 담으면 순서가 바뀐다",
+      "토스터를 세 대 담으면 순서가 바뀐다",
       "수석 사진에서 가장 먼저 볼 곳은 받침과 맞닿은 아래쪽이에요. 바닥부터 가장 높은 봉우리까지 한 장면으로 감상하는 돌이라 받침도 한 세트에 들어가요. 채집 장소는 판매자도 두 곳을 후보로 두고 있어요.",
-      "토스터 세 대는 1,349.85달러, 네 대는 1,799.80달러예요. 네 대째에야 이 한 점의 등록가를 299.80달러 넘어요. 다른 수석의 시세를 이 값으로 짐작하긴 어려워요."
+      "토스터 두 대는 899.90달러로 수석보다 293.85달러 저렴해요. 세 대를 담으면 1,349.85달러로 수석보다 156.10달러 비싸져요. 다른 수석의 시세를 이 값으로 짐작하긴 어려워요."
     ],
     en: [
-      "The fourth toaster tips the scale",
+      "The third toaster tips the scale",
       "Look where the stone meets its base. The stand sets the viewing angle for the whole ridgeline, so it comes with this particular stone. Even the dealer offers two possible origins for the specimen.",
-      "Three toasters cost $1,349.85. A fourth takes you to $1,799.80, $299.80 above the asking price. Another stone with a similar silhouette could carry a very different price."
+      "Two toasters cost $899.90, or $293.85 less than the stone. Three cost $1,349.85, putting them $156.10 above it. Another stone with a similar silhouette could carry a very different price."
     ]
   },
   'murchison-meteorite-vs-gold-crocodile': {
