@@ -318,13 +318,16 @@ import { homeQR } from '../web/fate-art.js';
 import { withEpilogue, fullRecordLink, readFullRecord, recordSections } from '../web/result-export.js';
 
 test('전생 인물과 사망 기록을 한 번에 생성하고 공유본과 전체 이미지에 유지한다',async()=>{
-  const extra={headline:'밥을 빌리러 왔다가 솥을 털었다',verdict:'배짱 하나는 인정',age:'52',cause:'솥을 들다 넘어짐',lastWords:'뚜껑은 어딨지',mourners:'옆집 한 명',estate:'뚜껑 없는 솥',karma:'오늘도 밥은 친구가 샀습니다.'};
+  const extra={verdict:'배짱 하나는 인정',age:'52',cause:'솥을 들다 넘어짐',lastWords:'뚜껑은 어딨지',mourners:'옆집 한 명',estate:'뚜껑 없는 솥',karma:'오늘도 밥은 친구가 샀습니다.'};
   const {reading,schema}=await run(base,{...generated,...extra});
   const copy=await readFullRecord(new URL(await fullRecordLink(reading,'choiceOther')).hash);
   const image=JSON.stringify(recordSections(copy.reading));
   for(const [field,text] of Object.entries(extra)){
     assert.ok(schema.required.includes(field));assert.equal(copy.reading[field],text);assert.ok(image.includes(text));
   }
+  assert.equal(reading.headline,generated.choiceMade);
+  assert.equal(copy.reading.headline,reading.headline);
+  assert.ok(image.includes(reading.headline));
   assert.equal(reading.stats,ratings(base));
   assert.equal(withEpilogue(reading).appendix,undefined);
   assert.equal(withEpilogue(generated).appendix,'외전');
@@ -406,4 +409,59 @@ test('두 인물의 성향에 따라 판결마다 여섯 편씩 총 24편이 열
     for(const title of titles)seen.add(title);
   }
   assert.equal(seen.size,24);
+});
+
+import {editScenes,modernScene} from '../web/story-editor.js';
+
+test('빼앗긴 곡식은 빼앗은 쪽의 행적으로 둔갑하지 않고 사라진 칼은 손에서 지운다',async()=>{
+  const story={...generated,keepsake:'작은 돌칼',title:'볍씨 자루의 매듭',
+    opening:'당신이 볍씨 자루에 묶어 둔 작은 칼이 사라졌습니다. 매듭 자국만 남았습니다.',
+    choiceMade:'볍씨 자루를 놓고 물러선다',choiceOther:'매듭의 거짓말을 먼저 밝힌다',
+    deed:'당신은 매듭의 말을 바로잡지 않고 작은 칼을 쥔 채 볍씨 자루에서 한발 물러섭니다.',
+    middle:'동무가 당신의 볍씨를 차지했습니다.',consequence:'그의 볍씨 자루에서 칼이 나왔습니다.',
+    headline:'그는 볍씨를 빼앗고 작은 칼을 숨겼다',
+    whisper:'나를 믿은 게 아니라 네 몫을 잃을까 겁났겠지.',
+    karma:'친구의 말을 듣고 이번에는 물러서지 않고 볍씨를 세어 봅니다.'};
+  const {reading,schema}=await run([3,0,0,4,2,2,0,3,2],story);
+  assert.ok(!schema.required.includes('headline'));
+  assert.equal(reading.headline,story.choiceMade);
+  assert.doesNotMatch(reading.paragraphs[1]+reading.fortune,/쥔 채/);
+  assert.match(reading.paragraphs[1],/바로잡지 않고 볍씨 자루에서/);
+  assert.match(reading.karma,/식당|단톡방/);
+  assert.doesNotMatch(reading.karma,/볍씨/);
+  assert.equal(reading.clues.find(c=>c.label==='전생에 쌓은 복').detail,reading.fortune);
+  assert.ok(recordSections(reading).some(c=>c.body.includes(story.whisper)));
+  const restored=await readFullRecord(new URL(await fullRecordLink(reading,'choiceOther')).hash);
+  assert.equal(restored.reading.headline,story.choiceMade);
+  assert.ok(restored.reading.clues.some(c=>c.detail.includes(story.whisper)));
+  assert.equal(restored.pick,'choiceOther');
+});
+
+test('회수한 물건은 그대로 쓰고 다른 갈래로 소유 관계를 넘기지 않는다',()=>{
+  const bridge='당신은 문턱 아래에서 잃은 은반지를 찾았습니다.';
+  const r={keepsake:'은반지',paragraphs:['은반지가 사라졌습니다.',bridge,'당신은 은반지를 내밀었습니다.'],otherOutcome:'당신은 은반지를 꺼냈습니다.'};
+  const fixed=editScenes(r,bridge);
+  assert.deepEqual(fixed.paragraphs,r.paragraphs);
+  assert.equal(fixed.otherOutcome,bridge+' '+r.otherOutcome);
+  assert.equal(editScenes(fixed,bridge).otherOutcome,fixed.otherOutcome);
+  assert.equal(r.otherOutcome,'당신은 은반지를 꺼냈습니다.');
+  assert.equal(modernScene('단톡방에 남긴 말이 캡처돼 돌아왔습니다.',r),'단톡방에 남긴 말이 캡처돼 돌아왔습니다.');
+});
+
+test('구형 인물첩도 원본 변경 없이 카드 주어와 현대 장면을 복구한다',()=>{
+  const legacy={...generated,headline:'그는 볍씨를 빼앗았다',karma:'당신은 볍씨를 다시 셉니다.',paragraphs:[generated.opening,generated.deed]};
+  const result=withEpilogue(legacy);
+  assert.equal(result.headline,legacy.choiceMade);
+  assert.doesNotMatch(result.karma,/볍씨/);
+  assert.equal(legacy.headline,'그는 볍씨를 빼앗았다');
+});
+
+test('같은 버튼 두 개 또는 상대의 행동으로 시작하는 가짜 갈림길은 통과하지 않는다',async t=>{
+  for(const mismatch of [{choiceOther:generated.choiceMade+'!'},{deed:'그는 당신의 삯을 챙겼습니다.'},{otherOutcome:generated.ending}]){
+    const db=localD1();t.after(()=>db.close());let calls=0;
+    const response=await api(makeRequest(base),{OPENAI_API_KEY:'test',DB:db},async()=>{
+      calls++;return Response.json({output:[{content:[{type:'output_text',text:JSON.stringify({...generated,...mismatch})}]}]});
+    });
+    assert.equal((await response.json()).reason,'invalid_story');assert.equal(calls,1);
+  }
 });
