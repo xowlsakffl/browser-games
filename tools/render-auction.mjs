@@ -29,6 +29,8 @@ const esc = text => String(text).replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&l
 const words = (p, lang) => lang === 'ko' ? p : p.en;
 const legacyOrigin = 'https://jeonsaengrok.com';
 const published = [];
+// Finish validating all language editions before replacing pages used to determine lastmod.
+const pendingPages = [];
 async function previousOutput(file) {
   try { return (await readFile(file, 'utf8')).replaceAll('\r\n', '\n'); }
   catch (error) { if (error.code === 'ENOENT') return ''; throw error; }
@@ -154,13 +156,13 @@ async function edition(lang, standalone) {
   }
   async function save(slug,title,desc,body,kind='guide',image=null) {
     const page=head(slug,title,desc,kind,image)+'<body><main>'+masthead(slug)+body+footer(kind==='game')+'</main></body></html>\n';
-    if(!standalone){await writeFile(new URL((ko?'':'en/')+(slug?'records.html':'index.html'),dir),page);return;}
+    if(!standalone){pendingPages.push([new URL((ko?'':'en/')+(slug?'records.html':'index.html'),dir),page]);return;}
     const folder=new URL('.'+publicPath(slug),root);
     await mkdir(folder,{recursive:true});
     const file = new URL('index.html',folder);
     const unchanged = await previousOutput(file) === page.replaceAll('\r\n', '\n');
     const modified = unchanged ? lastModified.get(auctionOrigin+publicPath(slug)) ?? today : today;
-    if (!unchanged) await writeFile(file,page);
+    if (!unchanged) pendingPages.push([file,page]);
     published.push({lang,slug,modified});
   }
   function gameBody(daily=false) {
@@ -254,6 +256,7 @@ async function edition(lang, standalone) {
   await save('privacy',policy.title+' | '+w.brand,policy.description,'<header class="policy-heading"><h1 class="archive-title">'+policy.title+'</h1><p>'+policy.description+'</p></header><div class="policy-text">'+policy.sections.map(([title,s])=>'<section class="policy-section"><h2>'+esc(title)+'</h2><p>'+esc(s)+'</p></section>').join('')+'<p class="story-links"><a href="https://policies.google.com/technologies/partner-sites?hl='+lang+'">'+policy.google+'</a><a href="https://myadcenter.google.com/">'+policy.controls+'</a></p></div>'+back,'privacy');
 }
 for(const standalone of [false,true]) for(const lang of ['ko','en']) await edition(lang,standalone);
+for(const [file,page] of pendingPages) await writeFile(file,page);
 const xml=published.map(({lang,slug,modified})=>'<url><loc>'+auctionOrigin+auctionPagePath(lang,slug)+'</loc><lastmod>'+modified+'</lastmod>'+['ko','en','x-default'].map(l=>'<xhtml:link rel="alternate" hreflang="'+l+'" href="'+auctionOrigin+auctionPagePath(l,slug)+'"/>').join('')+'</url>');
 await writeFile(new URL('sitemap.xml',root),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'+xml.join('\n')+'\n</urlset>\n');
 const urls=published.map(({lang,slug})=>auctionOrigin+auctionPagePath(lang,slug));
