@@ -447,7 +447,12 @@ export function ratings(a){
     cap([5,3,4,1][move]+Number(value===0||company===1)-Number(value===1&&move!==0))].join('');
 }
 export function character(reading){
-  const {period,role,title,place,habitCue}=reading;
+  const {title,place,habitCue}=reading;
+  // A legacy record may keep a full job description and no period key.
+  const role=shortRole(reading.role,place);
+  const setting=catalog.find(entry=>entry.place===place);
+  const period=periods.some(p=>p.key===reading.period)?reading.period:
+    periods.find(p=>setting&&setting.endYear<=p.through)?.key;
   const seed=storySeed([period,role,title,place,habitCue].join('|'));
   const move=['사람들 앞','무슨 일이','친구에게','나까지'].findIndex(p=>habitCue?.startsWith(p));
   const old=[(seed%5)+1,((seed>>>4)%5)+1,((seed>>>8)%5)+1,[5,3,4,1][move]||3].join('');
