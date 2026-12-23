@@ -70,12 +70,12 @@ function send(body,href,caption){
   const status=el('p',null,'duo-note');status.setAttribute('role','status');
   const manual=el('input');manual.value=href;manual.readOnly=true;manual.hidden=true;manual.setAttribute('aria-label','친구에게 보낼 주소');
   const copy=async()=>{
-    try{await navigator.clipboard.writeText(href);status.textContent='링크를 복사했어요. 붙여넣기가 안 되면 주소 직접 보기를 누르세요.';}
+    try{await navigator.clipboard.writeText(href);window.jrMeasure?.('share_copy');status.textContent='링크를 복사했어요. 붙여넣기가 안 되면 주소 직접 보기를 누르세요.';}
     catch{manual.hidden=false;manual.focus();manual.select();status.textContent='위 주소를 길게 눌러 복사하세요.';}
   };
   const share=button(caption,async()=>{
     if(navigator.share){
-      try{await navigator.share({title:'전생록 · 우리 둘의 인연',text:caption,url:href});return;}
+      try{await navigator.share({title:'전생록 · 친구 의리 테스트',text:caption.includes('판결')?'둘 중 누가 먼저 이름을 댔을까? 우리 둘의 판결문을 확인해 봐.':'나는 벌써 답했어. 내 이름을 대면 너만 풀려난대. 넌 어떻게 할래?',url:href});window.jrMeasure?.('share');return;}
       catch(e){if(e.name==='AbortError')return;}
     }
     await copy();
@@ -99,6 +99,7 @@ function seats(pair,body){
 }
 function resolveRoom(data,guestKey){
   clearTimeout(timer);
+  window.jrMeasure?.('duo_result');
   const result=relationship(data.pair);
   const body=screen('의리 테스트  /  두 사람의 진술',result.ruling);
   seats(data.pair,body);
@@ -149,6 +150,7 @@ function trial(player,guestKey,version){
     status.textContent='진술을 봉인하고 있습니다…';
     try{
       const data=await post(guestKey?'join':'create',key,player,pick);
+      window.jrMeasure?.(guestKey?'duo_join':'duo_create');
       if(version!==revision)return;
       if(guestKey)return resolveRoom(data,key);
       history.replaceState(null,'','#host/'+key);
