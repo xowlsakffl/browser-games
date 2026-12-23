@@ -100,7 +100,9 @@ test('새 도메인의 사이트맵에 실린 모든 주소가 올바른 언어�
   const records=[...sitemap.matchAll(/<url><loc>([^<]+)<\/loc><lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>(.*?)<\/url>/g)];
   assert.equal(records.length,pages.length);
   const robots=await (await visit(auctionOrigin+'/robots.txt')).text();
-  for(const filename of ['sitemap.xml','sitemap.txt'])assert.ok(robots.includes('Sitemap: '+auctionOrigin+'/'+filename));
+  assert.deepEqual(robots.match(/^Sitemap: .+$/gm),['Sitemap: '+auctionOrigin+'/pages.xml']);
+  const simple=await (await visit(auctionOrigin+'/pages.xml')).text();
+  assert.deepEqual([...simple.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]),pages);
   const textMap=await (await visit(auctionOrigin+'/sitemap.txt')).text();
   assert.deepEqual(textMap.trimEnd().split(/\r?\n/),pages);
   assert.equal((await visit(old+'/sitemap.txt',true)).status,404);

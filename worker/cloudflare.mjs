@@ -2,10 +2,10 @@ import { api } from './api.mjs';
 import { auctionHost, auctionOrigin, internalPrefix, legacyDestination, originalHost, serveAuction } from './auction-domain.mjs';
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname.startsWith(internalPrefix)) return new Response(null,{status:404});
-    if (url.hostname === auctionHost || url.hostname === 'www.' + auctionHost) return serveAuction(request, env);
+    if (url.hostname === auctionHost || url.hostname === 'www.' + auctionHost) return serveAuction(request, env, ctx);
     if (url.hostname === originalHost && env.AUCTION_DOMAIN_LIVE === '1' && ['GET','HEAD'].includes(request.method)) {
       const destination = legacyDestination(url.pathname);
       if (destination) return Response.redirect(auctionOrigin + destination + url.search, 308);

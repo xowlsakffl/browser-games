@@ -96,6 +96,7 @@ FROM auction_retention;
 
 ### 상품 가격 게임의 검색과 광고
 
-- **검색 등록** — Google Search Console과 네이버 서치어드바이저에 도메인을 등록했습니다. 소유권을 유지하려면 Cloudflare DNS의 Google 인증 TXT 레코드와 네이버 인증 HTML 파일을 보존합니다. [XML 사이트맵](https://howmuch.win/sitemap.xml)과 [텍스트 사이트맵](https://howmuch.win/sitemap.txt)은 같은 한국어·영어 대표 주소 목록에서 생성합니다.
+- **검색 등록** — Google Search Console과 네이버 서치어드바이저에 도메인을 등록했습니다. 소유권을 유지하려면 Cloudflare DNS의 Google 인증 TXT 레코드와 네이버 인증 HTML 파일을 보존합니다. [대표 사이트맵](https://howmuch.win/pages.xml)은 Worker가 직접 반환합니다. 기존 XML과 텍스트 주소도 같은 목록을 유지합니다.
+- [사이트맵 수집 진단](https://howmuch.win/api/auction/sitemap-status)은 구글 네트워크(AS15169)에서 Worker까지 도달한 요청만 주소·에이전트 분류·메서드·응답 코드별로 합산합니다. D1에 건수와 마지막 UTC 시각(시간 단위)을 저장합니다. 분류는 진단용이며 Googlebot 인증이나 사이트맵 처리 성공을 뜻하지 않습니다.
 - **광고 등록** — `howmuch.win`의 애드센스 소유권 확인과 심사 신청을 마쳤습니다. 사이트별 자동 광고와 유럽 규정 동의 메시지를 설정했습니다. 상품 도감과 추천 대결에서만 광고 코드를 불러옵니다.
 - **검색엔진 갱신 알림** — 최초 공개 후 `node tools/submit-auction-search.mjs`를 실행하면 실제 사이트에서 소유 확인 파일과 사이트맵을 확인한 뒤 IndexNow에 주소를 제출합니다. 이후에는 갱신한 경로만 지정합니다. 예를 들어 한국어 먹거리 안내를 수정했다면 `node tools/submit-auction-search.mjs /products/food/`를 사용합니다.

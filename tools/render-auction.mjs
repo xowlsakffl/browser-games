@@ -224,6 +224,6 @@ const xml=published.map(({lang,slug,modified})=>'<url><loc>'+auctionOrigin+aucti
 await writeFile(new URL('sitemap.xml',root),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'+xml.join('\n')+'\n</urlset>\n');
 const urls=published.map(({lang,slug})=>auctionOrigin+auctionPagePath(lang,slug));
 await writeFile(new URL('sitemap.txt',root),urls.join('\n')+'\n');
-await writeFile(new URL('robots.txt',root),'User-agent: *\nDisallow: /api/\nDisallow: /_howmuch/\nSitemap: '+auctionOrigin+'/sitemap.xml\nSitemap: '+auctionOrigin+'/sitemap.txt\n');
+await writeFile(new URL('robots.txt',root),'User-agent: *\nDisallow: /api/\nDisallow: /_howmuch/\nSitemap: '+auctionOrigin+'/pages.xml\n');
 const original=await readFile(new URL('../web/sitemap.xml',import.meta.url),'utf8');
 await writeFile(new URL('original-sitemap.xml',root),original.split(/\r?\n/).filter(line=>!line.includes('<loc>'+legacyOrigin+'/auction/')).join('\n'));

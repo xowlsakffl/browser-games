@@ -1,3 +1,4 @@
+import { compactSitemap, sitemapResponse, noteSitemapFetch, sitemapStatus } from './auction-sitemaps.mjs';
 import { matchupStats } from './matchup-stats.mjs';
 import { recordAuctionProgress } from './auction-progress.mjs';
 
@@ -40,7 +41,9 @@ export function legacyDestination(path) {
   return match ? auctionPagePath(match[1], match[2] ? 'products' : '') : null;
 }
 
-export async function serveAuction(request, env) {
+const minimalXML = compactSitemap(auctionOrigin, auctionPagePath);
+
+export async function serveAuction(request, env, ctx) {
   const url = new URL(request.url);
   if (url.origin === auctionOrigin && url.pathname === '/api/auction/matchups') return matchupStats(request, env.DB);
   if (url.origin === auctionOrigin && url.pathname === '/api/auction/progress') return recordAuctionProgress(request, env.DB);
@@ -78,7 +81,15 @@ export async function serveAuction(request, env) {
   }
   if (['/ads.txt','/'+indexNowKey+'.txt','/public-ads.js','/game-links.css','/assets/scribe.jpg','/assets/sans.woff2','/auction/price-tag.svg','/auction/share-ko.jpg','/auction/share-en.jpg','/auction/favicon.ico','/auction/apple-touch-icon.png'].includes(path) ||
       /^\/auction\/(?:game\.(?:js|css)|(?:copy|deck|daily|challenge|progress|currency|guide-currency|guide-tools|language|first-picks)\.mjs|products\.json|products\/[\w-]+\.jpg)$/.test(path)) return env.ASSETS.fetch(request);
-  if (['/robots.txt','/sitemap.xml','/sitemap.txt','/naver4f8230199d6f176eecae939416fad195.html'].includes(path)) {
+  if (path === '/api/auction/sitemap-status') return sitemapStatus(env.DB);
+  if (['/pages.xml','/sitemap.xml','/sitemap.txt'].includes(path)) {
+    const assetURL = new URL(internalPrefix+path.slice(1),auctionOrigin);
+    const response = await sitemapResponse(path,request.method,minimalXML,env.ASSETS,assetURL)
+      .catch(()=>new Response(null,{status:503,headers:{'Retry-After':'120'}}));
+    ctx?.waitUntil(noteSitemapFetch(env.DB,request,path,response.status).catch(()=>{}));
+    return response;
+  }
+  if (['/robots.txt','/naver4f8230199d6f176eecae939416fad195.html'].includes(path)) {
     url.pathname = internalPrefix + path.slice(1);
   }
   else if (path === '/ko/' || /^\/(?:en\/)?(?:(?:daily|(?:privacy|products|matchups)(?:\/[a-z0-9-]+)?)\/)?$/.test(path)) {
