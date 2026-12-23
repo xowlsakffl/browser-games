@@ -1,3 +1,4 @@
+import { groundedTitle } from './story-editor.js';
 import { readingSnapshot } from './result-export.js';
 
 
@@ -23,6 +24,7 @@ export function savedReading(id) {
   try {
     const record = JSON.parse(localStorage.getItem(prefix + id));
     if (record?.id !== id || !Number.isFinite(record.created) || !record.reading?.title || !Array.isArray(record.reading.paragraphs)) return null;
+    record.reading.title=groundedTitle(record.reading);
     return record;
   } catch { return null; }
 }
